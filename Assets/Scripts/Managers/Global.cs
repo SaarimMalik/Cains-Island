@@ -20,6 +20,7 @@ public class Global : MonoBehaviour
     public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
+    public SoundManager sound_manager;
 
     [Header("Objects:")]
     public Camera cam;
@@ -38,6 +39,26 @@ public class Global : MonoBehaviour
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
 
+        SceneManager.sceneLoaded += OnSceneLoad;
+
         SceneManager.LoadScene(Init.startSceneName);
+    }
+
+    private void OnSceneLoad(Scene scene, LoadSceneMode mode)
+    {
+        sound_manager.StopAllSFXs();
+
+        GameObject[] mainCameras = GameObject.FindGameObjectsWithTag("MainCamera");
+
+        foreach (GameObject cam in mainCameras)
+        {
+            if (!IsDontDestroyOnLoad(cam))
+                Destroy(cam);
+        }
+    }
+
+    public bool IsDontDestroyOnLoad(GameObject obj)
+    {
+        return obj.scene.name == "DontDestroyOnLoad";
     }
 }

@@ -1,0 +1,176 @@
+using DG.Tweening;
+using UnityEngine;
+
+public enum Music
+{
+    TestTrack1,
+    TestTrack2
+}
+
+public enum SFX
+{
+    TestSFX
+}
+
+[System.Serializable]
+public class SoundEffect
+{
+    public SFX sfx;
+    public AudioSource audioSource;
+    public float baseVolume = 1f;
+
+    public Vector2 location = Vector2.zero;
+    public float playRange = 100f;
+    public bool stopOnSceneUnload = true;
+}
+
+public class SoundManager : MonoBehaviour
+{
+    Global g;
+
+    public float sfxVolume = 1f;
+    public float musicVolume = 1f;
+
+    [SerializeField] private Transform musicObject;
+    public AudioSource[] musicTracks;
+
+    [SerializeField] private Transform sfxObject;
+    [SerializeField] private Transform sfxPoolObject;
+    public AudioSource[] soundEffects;
+    public SoundEffect[][] sfxPool;
+
+    public AudioSource currentPlayingTrack;
+    public float musicBaseVolume = 1f;
+
+    void Awake()
+    {
+        g = Global.Instance;
+
+        soundEffects = sfxObject.GetComponentsInChildren<AudioSource>();
+        
+        sfxPool = new SoundEffect[soundEffects.Length][];
+        for (int i = 0; i < soundEffects.Length; i++)
+        {
+            sfxPool[i] = new SoundEffect[3];
+
+            for (int j = 0; j < sfxPool[i].Length; j++)
+            {
+                AudioSource obj = Instantiate(soundEffects[i].gameObject, sfxPoolObject).GetComponent<AudioSource>();
+
+                sfxPool[i][j] = new SoundEffect();
+                sfxPool[i][j].audioSource = obj;
+                sfxPool[i][j].sfx = (SFX)i;
+            }
+        }
+
+        musicTracks = musicObject.GetComponentsInChildren<AudioSource>();
+    }
+
+    void Update()
+    {
+        UpdateSFXs();
+    }
+
+    public void PlayMusic(Music music, float fadeTime, bool crossFade, float volume = 1f, float pitch = 1f, float fadeDelay = 0f, bool loop = true, bool startAtCurrentTrackTime = false)
+    {
+        AudioSource oldTrack = currentPlayingTrack;
+        AudioSource newTrack = musicTracks[(int)music];
+
+        if (oldTrack != null)
+        {
+            DOTween.To(() => oldTrack.volume, x =>
+            {
+                oldTrack.volume = x * musicVolume;
+            }, 0f, fadeTime).OnComplete(() =>
+            {
+                oldTrack.Stop();
+            }).SetDelay(fadeDelay);
+        }
+
+        newTrack.volume = 0;
+        newTrack.pitch = pitch;
+        newTrack.loop = loop;
+
+        newTrack.Play();
+
+        if (startAtCurrentTrackTime && oldTrack != null)
+            newTrack.time = oldTrack.time;
+
+        DOTween.To(() => newTrack.volume, x =>
+        {
+            newTrack.volume = x * musicVolume;
+        }, volume, fadeTime).OnComplete(() =>
+        {
+            currentPlayingTrack = newTrack;
+            musicBaseVolume = volume;
+        }).SetDelay(crossFade ? fadeDelay : fadeTime);
+    }
+
+    public SoundEffect PlaySFX(SFX sfx, bool loop, float volume, float pitch, Vector2 location = default, float playRange = -1f, bool stopOnSceneUnload = true)
+    {
+        SoundEffect soundEffect = null;
+
+        foreach (SoundEffect s in sfxPool[(int)sfx])
+        {
+            if (!s.audioSource.isPlaying)
+            {
+                soundEffect = s;
+                break;
+            }
+        }
+
+        if (soundEffect == null)
+            soundEffect = sfxPool[(int)sfx][0];
+
+        soundEffect.baseVolume = volume;
+        soundEffect.audioSource.volume = volume * sfxVolume;
+        soundEffect.location = location;
+        soundEffect.playRange = playRange;
+        soundEffect.audioSource.pitch = pitch;
+        soundEffect.audioSource.loop = loop;
+        soundEffect.stopOnSceneUnload = stopOnSceneUnload;
+
+        soundEffect.audioSource.Play();
+
+        return soundEffect;
+    }
+
+    public void StopAllSFXs()
+    {
+        for (int i = 0; i < sfxPool.Length; i++)
+        {
+            foreach (SoundEffect soundEffect in sfxPool[i])
+            {
+                if (soundEffect.audioSource.isPlaying && soundEffect.stopOnSceneUnload)
+                    soundEffect.audioSource.Stop();
+            }
+        }
+    }
+
+    private void UpdateSFXs()
+    {
+        Vector2 playerPos = g.player.transform.position;
+
+        for (int i = 0; i < sfxPool.Length; i++)
+        {
+            foreach (SoundEffect soundEffect in sfxPool[i])
+            {
+                if (soundEffect.audioSource.isPlaying && soundEffect.playRange != -1f)
+                {
+                    float distance = Vector2.Distance(playerPos, soundEffect.location);
+
+                    if (distance > soundEffect.playRange)
+                    {
+                        soundEffect.audioSource.volume = 0f;
+                    }
+                    else
+                    {
+                        float newVolume = 1f - (distance / soundEffect.playRange);
+
+                        soundEffect.audioSource.volume = soundEffect.baseVolume * newVolume * sfxVolume;
+                    }
+                }
+            }
+        }
+    }
+}

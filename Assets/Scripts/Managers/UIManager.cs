@@ -12,9 +12,36 @@ public class UIManager : MonoBehaviour
     [Header("Screen Effects:")]
     public Image blackFadeImage;
 
+    [Header("Debug:")]
+    public Button playTrack1Test;
+    public Button playTrack2Test;
+    public Button playSFXTest;
+
     void Awake()
     {
         g = Global.Instance;
+    }
+
+    private void Start()
+    {
+        playTrack1Test.onClick.AddListener(PlayTrack1Test);
+        playTrack2Test.onClick.AddListener(PlayTrack2Test);
+        playSFXTest.onClick.AddListener(PlaySFXTest);
+    }
+
+    private void PlayTrack1Test()
+    {
+        g.sound_manager.PlayMusic(Music.TestTrack1, 1f, true);
+    }
+
+    private void PlayTrack2Test()
+    {
+        g.sound_manager.PlayMusic(Music.TestTrack2, 1f, true);
+    }
+
+    private void PlaySFXTest()
+    {
+        g.sound_manager.PlaySFX(SFX.TestSFX, false, 1f, 1f);
     }
 
     void Update()
