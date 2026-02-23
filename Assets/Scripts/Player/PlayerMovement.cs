@@ -7,15 +7,18 @@ public class PlayerMovement : MonoBehaviour
     Global g;
 
     [Header("Components")]
-    public SpriteRenderer sr;
-    public Rigidbody2D rb;
+    public SpriteRenderer spriteRenderer;
+    //public Rigidbody2D rb2D;
+    public Rigidbody rb3D;
 
     [Header("Movement")]
     [SerializeField] private float speed = 8f;
-    private bool isFacingRight = true;
-    private float horizontal;
+    private bool _isFacingRight = true;
+    private int _direction = 1;
+    private float _horizontal;
 
     [Header("Jumping")]
+    [SerializeField] private float _fallGravity = 20f;
     [SerializeField] private float jumpPower = 20f;
     [SerializeField] private int _jumpBufferFrames;
     [SerializeField] private int _maxAirJumps;
@@ -36,37 +39,47 @@ public class PlayerMovement : MonoBehaviour
     private bool _canDash = true;
     private bool _dashing = false;
     private bool _dashed = false;
-    private float _gravity;
+    //private bool _gravity;
 
     void Awake()
     {
         g = Global.Instance;
 
-        sr = GetComponentInChildren<SpriteRenderer>();
-        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        rb3D = GetComponent<Rigidbody>();
     }
 
     void Start()
     {
-        _gravity = rb.gravityScale;
+        //_gravity = rb3D.useGravity;
     }
 
     void Update()
     {
         //Debug.Log(g.cam.transform.position);
 
-        horizontal = Input.GetAxisRaw("Horizontal");
+        //read input
+
+        _horizontal = Input.GetAxisRaw("Horizontal");
 
         UpdateJumpVariables();
 
         if (_dashing) return;
         Flip();
 
-        Move();
+        
 
         Jump();
 
         StartDash();
+
+    }
+
+    private void FixedUpdate()
+    {
+        if (_dashing) return;
+        Move();
+
     }
 
     void UpdateJumpVariables()
@@ -94,29 +107,38 @@ public class PlayerMovement : MonoBehaviour
 
     private void Flip()
     {
-        if (isFacingRight && horizontal < 0f || !isFacingRight && horizontal > 0f)
+        if (_isFacingRight && _horizontal < 0f || !_isFacingRight && _horizontal > 0f)
         {
-            isFacingRight = !isFacingRight;
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1f;
-            //transform.localScale = localScale;
+            _isFacingRight = !_isFacingRight;
+            _direction *= -1;
 
-            sr.flipX = isFacingRight;
+            spriteRenderer.flipX = _isFacingRight;
         }
     }
 
     private void Move()
     {
-        rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
+        //rb2D.linearVelocity = new Vector2(horizontal * speed, rb2D.linearVelocity.y);
+
+        if(rb3D.linearVelocity.y < 0)
+        {
+            rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
+        }
+        if(rb3D.linearVelocity.y > 0 && !Input.GetButton("Jump"))
+        {
+            rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
+        }
+
+        rb3D.linearVelocity = new Vector3(_horizontal * speed, rb3D.linearVelocity.y, 0);
     }
 
     private void Jump()
     {
 
 
-        if (Input.GetButtonUp("Jump") && rb.linearVelocity.y > 0f)
+        if (Input.GetButtonUp("Jump") && rb3D.linearVelocity.y > 0f)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * 0.5f);
+            rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, rb3D.linearVelocity.y * 0.5f, 0);
             _jumping = false;
         }
 
@@ -124,7 +146,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (_jumpBufferCounter > 0 && _coyoteTimeCounter > 0f)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
+                rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
                 _jumping = true;
             }
             else if (!IsGrounded() && _airJumpCounter < _maxAirJumps && Input.GetButtonDown("Jump"))
@@ -133,7 +155,7 @@ public class PlayerMovement : MonoBehaviour
                 _airJumpCounter++;
                 _dashed = false;
                 _canDash = true;
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
+                rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
             }
         }
 
@@ -157,10 +179,10 @@ public class PlayerMovement : MonoBehaviour
     {
         _canDash = false;
         _dashing = true;
-        rb.gravityScale = 0f;
-        rb.linearVelocity = new Vector2(transform.localScale.x * _dashSpeed, 0);
+        rb3D.useGravity = false;
+        rb3D.linearVelocity = new Vector3(_direction * _dashSpeed, 0, 0);
         yield return new WaitForSeconds(_dashTime);
-        rb.gravityScale = _gravity;
+        rb3D.useGravity = true;
         _dashing = false;
         yield return new WaitForSeconds(_dashCD);
         _canDash = true;
@@ -168,7 +190,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        //return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        return Physics.Raycast(groundCheck.position, Vector3.down, 0.2f, groundLayer);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

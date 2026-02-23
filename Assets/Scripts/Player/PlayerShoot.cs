@@ -3,7 +3,7 @@ using System.Collections;
 
 public class PlayerShoot : MonoBehaviour
 {
-    private Rigidbody2D _rb;
+    private Rigidbody _rb;
 
     [Header("Shoot Point")]
     [SerializeField] private Transform _shootPoint;
@@ -19,12 +19,12 @@ public class PlayerShoot : MonoBehaviour
     [Header("Grappling Variables")]
     [SerializeField] private float _grappleSpeed;
     private bool canGrapple = false;
-    private Vector2 _grapplePoint;
+    private Vector3 _grapplePoint;
     private bool _isGrappling = false;
 
     private void Start()
     {
-        _rb = GetComponent<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody>();
     }
 
     private void Update()
@@ -51,13 +51,14 @@ public class PlayerShoot : MonoBehaviour
     {
         if (_isGrappling)
         {
-            Vector2 currentPos = _rb.position;
-            Vector2 newPos = Vector2.MoveTowards(currentPos, _grapplePoint, _grappleSpeed * Time.deltaTime);
+            Vector3 currentPos = _rb.position;
+            Vector3 newPos = Vector3.MoveTowards(currentPos, _grapplePoint, _grappleSpeed * Time.deltaTime);
             _rb.MovePosition(newPos);
 
-            if (Vector2.Distance(newPos, _grapplePoint) < 0.2f)
+            if (Vector3.Distance(newPos, _grapplePoint) < 0.2f)
             {
                 EndGrapple();
+                
             }
         }
     }
@@ -93,6 +94,7 @@ public class PlayerShoot : MonoBehaviour
         _isGrappling = true;
         canGrapple = false;
         canShoot = false;
+        _rb.isKinematic = true;
     }
 
     private void EndGrapple()
@@ -100,5 +102,6 @@ public class PlayerShoot : MonoBehaviour
         _isGrappling = false;
         canShoot = true;
         canGrapple = false;
+        _rb.isKinematic = false;
     }
 }

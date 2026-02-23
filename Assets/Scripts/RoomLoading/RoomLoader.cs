@@ -35,7 +35,7 @@ public class RoomLoader : MonoBehaviour
         isLoadingRoom = true;
 
         g.player_movement.enabled = false;
-        g.player_movement.rb.bodyType = RigidbodyType2D.Static;
+        //g.player_movement.rb2D.bodyType = RigidbodyType2D.Static;
 
         float moveDistance = 3f;
 
@@ -83,7 +83,7 @@ public class RoomLoader : MonoBehaviour
         g.player.transform.DOKill();
 
         g.player_movement.enabled = true;
-        g.player_movement.rb.bodyType = RigidbodyType2D.Dynamic;
+        //g.player_movement.rb2D.bodyType = RigidbodyType2D.Dynamic;
 
         isLoadingRoom = false;
     }
