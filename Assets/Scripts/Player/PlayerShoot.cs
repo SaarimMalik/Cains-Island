@@ -27,6 +27,19 @@ public class PlayerShoot : MonoBehaviour
         _rb = GetComponent<Rigidbody>();
     }
 
+    public void ResetAll()
+    {
+        canShoot = true;
+        canGrapple = false;
+        _isGrappling = false;
+        if(_bulletCopy != null)
+        {
+            Destroy(_bulletCopy);
+            _bulletCopy = null;
+        }
+        _rb.isKinematic = false;
+    }
+
     private void Update()
     {
         PointToCursor();

@@ -8,7 +8,6 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Components")]
     public SpriteRenderer spriteRenderer;
-    //public Rigidbody2D rb2D;
     public Rigidbody rb3D;
 
     [Header("Input")]
@@ -19,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private bool _isFacingRight = true;
     private int _direction = 1;
     private float _horizontal;
+    private Vector3 _startPosition;
 
     [Header("Jumping")]
     [SerializeField] private float _fallGravity = 20f;
@@ -42,7 +42,6 @@ public class PlayerMovement : MonoBehaviour
     private bool _canDash = true;
     private bool _dashing = false;
     private bool _dashed = false;
-    //private bool _gravity;
 
     void Awake()
     {
@@ -54,12 +53,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-        //_gravity = rb3D.useGravity;
+        _startPosition = transform.position;
     }
 
     void Update()
     {
-        //Debug.Log(g.cam.transform.position);
 
         //read input
 
@@ -121,7 +119,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move()
     {
-        //rb2D.linearVelocity = new Vector2(horizontal * speed, rb2D.linearVelocity.y);
 
         if(rb3D.linearVelocity.y < 0)
         {
@@ -193,8 +190,24 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        //return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
         return Physics.Raycast(groundCheck.position, Vector3.down, 0.2f, groundLayer);
+    }
+
+    public void ResetAll()
+    {
+        StopAllCoroutines();
+        rb3D.useGravity = true;
+        rb3D.linearVelocity = Vector3.zero;
+        _isFacingRight = true;
+        _direction = 1; 
+        _jumpBufferCounter = 0;
+        _airJumpCounter = 0;
+        _coyoteTimeCounter = 0;
+        _jumping = false;
+        _canDash = true;
+        _dashing = false;
+        _dashed = false;
+        transform.position = _startPosition;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
