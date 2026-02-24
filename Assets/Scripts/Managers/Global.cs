@@ -16,11 +16,14 @@ public class Global : MonoBehaviour
     }
 
     [Header("Scripts:")]
-    public PlayerMovement player_movement;
     public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
+    public GameManager game_manager;
+
+    [HideInInspector] public PlayerShoot player_shoot;
+    [HideInInspector] public PlayerMovement player_movement;
 
     [Header("Objects:")]
     public Camera cam;
@@ -38,6 +41,9 @@ public class Global : MonoBehaviour
         DontDestroyOnLoad(cam.gameObject);
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
+
+        player_shoot = player.GetComponent<PlayerShoot>();
+        player_movement = player.GetComponent<PlayerMovement>();
 
         SceneManager.sceneLoaded += OnSceneLoad;
 
@@ -61,4 +67,6 @@ public class Global : MonoBehaviour
     {
         return obj.scene.name == "DontDestroyOnLoad";
     }
+
+    
 }

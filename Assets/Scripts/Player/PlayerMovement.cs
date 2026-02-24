@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
     //public Rigidbody2D rb2D;
     public Rigidbody rb3D;
 
+    [Header("Input")]
+    
+
     [Header("Movement")]
     [SerializeField] private float speed = 8f;
     private bool _isFacingRight = true;
