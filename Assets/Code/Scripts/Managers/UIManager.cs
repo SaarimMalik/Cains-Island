@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -7,7 +8,11 @@ public class UIManager : MonoBehaviour
     Global g;
 
     public Canvas playerUICanvas;
+    public GameObject menuCanvas;
     public EventSystem eventSystem;
+
+    private GameObject _pauseRoot;
+    private GameObject _HUD;
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
@@ -27,6 +32,9 @@ public class UIManager : MonoBehaviour
         playTrack1Test.onClick.AddListener(PlayTrack1Test);
         playTrack2Test.onClick.AddListener(PlayTrack2Test);
         playSFXTest.onClick.AddListener(PlaySFXTest);
+
+        _pauseRoot = menuCanvas.transform.GetChild(1).gameObject;
+        _HUD = menuCanvas.transform.GetChild(0).gameObject;
     }
 
     private void PlayTrack1Test()
@@ -48,4 +56,25 @@ public class UIManager : MonoBehaviour
     {
         
     }
+
+    public void TogglePauseMenu(bool pauseState)
+    {
+        _pauseRoot.SetActive(pauseState);
+        _HUD.SetActive(!pauseState);
+    }
+
+    public void OpenPanel(GameObject paneltToOpen)
+    {
+
+        _pauseRoot.SetActive(false); //disable the main pause menu 
+        paneltToOpen.SetActive(true);   //enable the menu you're trying to open
+    }
+
+    public void ClosePanel(GameObject panelToClose)
+    {
+        _pauseRoot.SetActive(true);
+        panelToClose.SetActive(false);
+    }
+
+    
 }

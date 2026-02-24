@@ -142,7 +142,11 @@ public class SoundManager : MonoBehaviour
             foreach (SoundEffect soundEffect in sfxPool[i])
             {
                 if (soundEffect.audioSource.isPlaying && soundEffect.stopOnSceneUnload)
+                {
                     soundEffect.audioSource.Stop();
+                    Debug.Log("Stopped playing: " + soundEffect.audioSource.name);
+                }
+                    
             }
         }
     }
