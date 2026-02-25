@@ -124,7 +124,7 @@ public class PlayerMovement : MonoBehaviour
         {
             rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
         }
-        if(rb3D.linearVelocity.y > 0 && !Input.GetButton("Jump"))
+        if(rb3D.linearVelocity.y > 0 && !Input.GetButton("Jump") || rb3D.linearVelocity.y > 0 && Input.GetButton("Jump"))
         {
             rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
         }
@@ -158,7 +158,6 @@ public class PlayerMovement : MonoBehaviour
                 rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
             }
         }
-
     }
 
     private void StartDash()
