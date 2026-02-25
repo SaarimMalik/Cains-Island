@@ -35,7 +35,6 @@ public class RoomLoader : MonoBehaviour
         isLoadingRoom = true;
 
         g.player_movement.enabled = false;
-        //g.player_movement.rb2D.bodyType = RigidbodyType2D.Static;
 
         float moveDistance = 3f;
 
