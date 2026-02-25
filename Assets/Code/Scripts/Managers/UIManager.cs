@@ -11,8 +11,8 @@ public class UIManager : MonoBehaviour
     public GameObject menuCanvas;
     public EventSystem eventSystem;
 
-    private GameObject _pauseRoot;
-    private GameObject _HUD;
+    [SerializeField] private GameObject _pauseRoot;
+    [SerializeField] private GameObject _HUD;
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
@@ -32,9 +32,6 @@ public class UIManager : MonoBehaviour
         playTrack1Test.onClick.AddListener(PlayTrack1Test);
         playTrack2Test.onClick.AddListener(PlayTrack2Test);
         playSFXTest.onClick.AddListener(PlaySFXTest);
-
-        _pauseRoot = menuCanvas.transform.GetChild(1).gameObject;
-        _HUD = menuCanvas.transform.GetChild(0).gameObject;
     }
 
     private void PlayTrack1Test()

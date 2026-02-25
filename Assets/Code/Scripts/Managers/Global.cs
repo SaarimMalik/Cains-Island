@@ -1,3 +1,5 @@
+using System.Net;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,6 +23,8 @@ public class Global : MonoBehaviour
     public UIManager ui_manager;
     public SoundManager sound_manager;
     public GameManager game_manager;
+
+    public Room current_room;
 
     [HideInInspector] public PlayerShoot player_shoot;
     [HideInInspector] public PlayerMovement player_movement;
@@ -61,6 +65,29 @@ public class Global : MonoBehaviour
             if (!IsDontDestroyOnLoad(cam))
                 Destroy(cam);
         }
+
+        GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
+
+        if (Init.trueIfFirstInit)
+        {
+            if (roomObj == null)
+                return;
+
+            Room room = roomObj.GetComponent<Room>();
+
+            if (room.debugSpawnPosition != null)
+            {
+                player_movement.rb3D.position = room.debugSpawnPosition.position;
+                player_movement.rb3D.linearVelocity = Vector3.zero;
+            }
+
+            Init.trueIfFirstInit = false;
+        }
+
+        if (roomObj == null)
+            return;
+
+        current_room = roomObj.GetComponent<Room>();
     }
 
     public bool IsDontDestroyOnLoad(GameObject obj)

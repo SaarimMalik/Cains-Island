@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Components")]
     public SpriteRenderer spriteRenderer;
     public Rigidbody rb3D;
+    public Collider solidCollider;
 
     [Header("Input")]
     
@@ -209,7 +210,7 @@ public class PlayerMovement : MonoBehaviour
         transform.position = _startPosition;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter(Collider collision)
     {
         if (collision.CompareTag("LoadZone"))
         {

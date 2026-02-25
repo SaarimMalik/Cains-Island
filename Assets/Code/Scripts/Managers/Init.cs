@@ -6,6 +6,8 @@ public static class Init
     public static bool initialized = false;
     public static string startSceneName = "";
 
+    public static bool trueIfFirstInit = false;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     public static void Initialize()
     {
@@ -14,6 +16,7 @@ public static class Init
             startSceneName = SceneManager.GetActiveScene().name;
 
             initialized = true;
+            trueIfFirstInit = true;
             SceneManager.LoadScene("Initialize");
         }
     }

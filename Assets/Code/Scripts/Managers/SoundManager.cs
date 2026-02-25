@@ -1,5 +1,8 @@
 using DG.Tweening;
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public enum Music
 {
@@ -42,6 +45,8 @@ public class SoundManager : MonoBehaviour
     public AudioSource currentPlayingTrack;
     public float musicBaseVolume = 1f;
 
+    private List<SoundEffect> pausedSFXs;
+
     void Awake()
     {
         g = Global.Instance;
@@ -64,6 +69,8 @@ public class SoundManager : MonoBehaviour
         }
 
         musicTracks = musicObject.GetComponentsInChildren<AudioSource>();
+
+        pausedSFXs = new List<SoundEffect>();
     }
 
     void Update()
@@ -144,11 +151,65 @@ public class SoundManager : MonoBehaviour
                 if (soundEffect.audioSource.isPlaying && soundEffect.stopOnSceneUnload)
                 {
                     soundEffect.audioSource.Stop();
-                    Debug.Log("Stopped playing: " + soundEffect.audioSource.name);
-                }
-                    
+                }   
             }
         }
+    }
+
+    public void PauseAllSFX(bool pause = true)
+    {
+        if (pause)
+        {
+            for (int i = 0; i < sfxPool.Length; i++)
+            {
+                foreach (SoundEffect soundEffect in sfxPool[i])
+                {
+                    if (soundEffect.audioSource.isPlaying)
+                    {
+                        soundEffect.audioSource.Pause();
+                        pausedSFXs.Add(soundEffect);
+                    }
+                }
+            }
+        }
+        else
+        {
+            foreach (SoundEffect soundEffect in pausedSFXs)
+            {
+                soundEffect.audioSource.Play();
+            }
+
+            pausedSFXs.Clear();
+        }
+    }
+
+    public void PauseMusic(bool pause = true)
+    {
+        if (currentPlayingTrack == null)
+            return;
+
+        if (pause)
+        {
+            currentPlayingTrack.Pause();
+        }
+        else
+        {
+            currentPlayingTrack.Play();
+        }
+    }
+
+    public void StopMusic(float fadeTime = 0f, float fadeDelay = 0f)
+    {
+        if (currentPlayingTrack == null)
+            return;
+
+        DOTween.To(() => currentPlayingTrack.volume, x =>
+        {
+            currentPlayingTrack.volume = x * musicVolume;
+        }, 0f, fadeTime).OnComplete(() =>
+        {
+            currentPlayingTrack.Stop();
+        }).SetDelay(fadeDelay);
     }
 
     private void UpdateSFXs()
