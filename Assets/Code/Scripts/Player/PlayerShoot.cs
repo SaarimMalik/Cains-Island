@@ -44,18 +44,25 @@ public class PlayerShoot : MonoBehaviour
     {
         PointToCursor();
 
+        if(_bulletCopy !=null)
+        {
+            if(_bulletScript.HitValidTarget())
+            {
+                _grapplePoint = _bulletScript.GetGrapplePoint();
+                canGrapple = true;
+                Destroy(_bulletCopy);
+                _bulletCopy = null;
+                canShoot = true;
+            }
+        }
+
+        //input 
         if (Input.GetButtonDown("Fire1") && canShoot)
         {
             StartCoroutine(Shoot());
         }
         if (Input.GetButtonDown("Fire2") && canGrapple)
         {
-            if (_bulletCopy != null)
-            {
-                _grapplePoint = _bulletCopy.transform.position;
-                Destroy(_bulletCopy);
-                _bulletCopy = null;
-            }
             StartGrapple();
         }
     }
@@ -90,7 +97,7 @@ public class PlayerShoot : MonoBehaviour
     IEnumerator Shoot()
     {
         canShoot = false;
-        canGrapple = true;
+        canGrapple = false;
         _bulletCopy = Instantiate(_bullet, _shootPoint.position, Quaternion.identity); //make bullet
         _bulletScript = _bulletCopy.GetComponent<Bullet>();
         _bulletScript.bulletDirection = _shootPoint.right;
@@ -98,7 +105,6 @@ public class PlayerShoot : MonoBehaviour
         Destroy(_bulletCopy);
         _bulletCopy = null;
         canShoot = true;
-        canGrapple = false;
 
     }
 
