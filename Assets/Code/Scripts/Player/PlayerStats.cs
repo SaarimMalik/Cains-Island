@@ -1,0 +1,88 @@
+using DG.Tweening;
+using System.Collections;
+using UnityEngine;
+
+public class PlayerStats : MonoBehaviour
+{
+    Global g;
+
+    public int hp = 100;
+
+    private float iFrames = 0;
+
+    private Coroutine iFrameVisualsRoutine;
+
+    void Awake()
+    {
+        g = Global.Instance;
+    }
+
+    void Update()
+    {
+        if (iFrames > 0)
+            iFrames -= Time.deltaTime;
+
+        g.ui_manager.playerHPSlider.value = hp;
+    }
+
+    public void DamagePlayer(int damage)
+    {
+        if (iFrames > 0)
+            return;
+
+        hp -= damage;
+        iFrames = 1f;
+
+
+        if (hp <= 0)
+        {
+            g.game_manager.hitStun += 0.2f;
+
+            hp = 0;
+            KillPlayer();
+        }
+        else
+        {
+            g.game_manager.hitStun += 0.1f;
+
+            if (iFrameVisualsRoutine != null)
+                StopCoroutine(iFrameVisualsRoutine);
+
+            iFrameVisualsRoutine = StartCoroutine(IFrameVisuals(iFrames));
+        }
+    }
+
+    private IEnumerator IFrameVisuals(float duration)
+    {
+        float elapsedTime = 0f;
+
+        bool lowOpacity = true;
+        Tween opacityTween = null;
+
+        g.player_movement.spriteRenderer.color = Color.red;
+
+        yield return new WaitForSecondsRealtime(0.1f);
+
+        g.player_movement.spriteRenderer.color = Color.white;
+
+        while (elapsedTime < duration)
+        {
+            opacityTween.Kill();
+            opacityTween = g.player_movement.spriteRenderer.DOFade(lowOpacity ? 0.05f : 0.5f, 0.1f);
+
+            lowOpacity = !lowOpacity;
+
+            yield return new WaitForSeconds(0.1f);
+            elapsedTime += 0.1f;
+        }
+
+        opacityTween.Kill();
+
+        g.player_movement.spriteRenderer.color = Color.white;
+    }
+
+    public void KillPlayer()
+    {
+        // implement later with game over ui
+    }
+}

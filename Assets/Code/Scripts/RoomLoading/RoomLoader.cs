@@ -36,32 +36,30 @@ public class RoomLoader : MonoBehaviour
 
         g.player_movement.enabled = false;
 
-        float moveDistance = 3f;
+        float moveForce = 100f;
 
-        Vector2 moveOffset = Vector2.zero;
+        Vector2 moveDirection = Vector2.zero;
         switch (exitDirection)
         {
             case RoomExitDirection.Left:
-                moveOffset = new Vector2(-moveDistance, 0f);
+                moveDirection = new Vector2(-moveForce, 0f);
                 break;
             case RoomExitDirection.Right:
-                moveOffset = new Vector2(moveDistance, 0f);
+                moveDirection = new Vector2(moveForce, 0f);
                 break;
             case RoomExitDirection.Up:
-                moveOffset = new Vector2(0f, moveDistance);
+                moveDirection = new Vector2(0f, moveForce);
                 break;
             case RoomExitDirection.Down:
-                moveOffset = new Vector2(0f, -moveDistance);
+                moveDirection = new Vector2(0f, -moveForce);
                 break;
         }
 
-        g.player.transform.DOMove((Vector2)g.player.transform.position + moveOffset, 1f);
+        g.player_movement.rb3D.AddForce(moveDirection);
 
         g.ui_manager.blackFadeImage.DOFade(1f, 0.5f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(0.55f);
-
-        g.player.transform.DOKill();
 
         Room newRoom;
 
@@ -71,15 +69,21 @@ public class RoomLoader : MonoBehaviour
         newRoom = GameObject.FindGameObjectWithTag("Room").GetComponent<Room>();
 
         g.player_movement.transform.position = newRoom.loadZones[spawnPointIndex].transform.position;
-        g.player.transform.DOMove((Vector2)g.player.transform.position + moveOffset, 1f).SetEase(Ease.OutCubic);
 
-        g.ui_manager.blackFadeImage.DOFade(0f, 0.5f).SetEase(Ease.Linear);
+        RaycastHit groundSearch;
+        if (Physics.Raycast(g.player.transform.position, Vector3.down, out groundSearch, 5f, LayerMask.GetMask("Ground")))
+        {
+            g.player_movement.transform.position = groundSearch.point + (Vector3.up * g.player_movement.solidCollider.bounds.extents.y) + new Vector3(0, 0.05f);
+        }
+
+        g.player_movement.rb3D.linearVelocity = Vector3.zero;
+        g.player_movement.rb3D.AddForce(moveDirection * 4f);
+
+        g.ui_manager.blackFadeImage.DOFade(0f, 0.3f).SetEase(Ease.Linear);
 
         g.cam.transform.position = g.player.transform.position + new Vector3(0, 0, -20);
 
-        yield return new WaitForSeconds(0.55f);
-
-        g.player.transform.DOKill();
+        yield return new WaitForSeconds(0.35f);
 
         g.player_movement.enabled = true;
         //g.player_movement.rb2D.bodyType = RigidbodyType2D.Dynamic;

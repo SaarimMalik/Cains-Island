@@ -109,5 +109,7 @@ public abstract class Enemy : MonoBehaviour
 
     public abstract void Death();
 
+    public abstract void OnTouchPlayer();
+
     public abstract void OnSpawn();
 }

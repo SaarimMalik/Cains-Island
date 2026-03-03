@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,6 +15,14 @@ public static class Init
         if (!initialized)
         {
             startSceneName = SceneManager.GetActiveScene().name;
+
+            #if UNITY_EDITOR
+            if (startSceneName == "Initialize")
+            {
+                EditorApplication.ExitPlaymode();
+                return;
+            }
+            #endif
 
             initialized = true;
             trueIfFirstInit = true;

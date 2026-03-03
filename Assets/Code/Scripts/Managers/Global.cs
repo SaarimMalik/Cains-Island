@@ -28,6 +28,7 @@ public class Global : MonoBehaviour
 
     [HideInInspector] public PlayerShoot player_shoot;
     [HideInInspector] public PlayerMovement player_movement;
+    [HideInInspector] public PlayerStats player_stats;
 
     [Header("Objects:")]
     public Camera cam;
@@ -48,6 +49,7 @@ public class Global : MonoBehaviour
 
         player_shoot = player.GetComponent<PlayerShoot>();
         player_movement = player.GetComponent<PlayerMovement>();
+        player_stats = player.GetComponent<PlayerStats>();
 
         SceneManager.sceneLoaded += OnSceneLoad;
 

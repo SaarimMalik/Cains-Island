@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,6 +14,10 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private GameObject _pauseRoot;
     [SerializeField] private GameObject _HUD;
+
+    [Header("Player:")]
+    public Slider playerHPSlider;
+    //public TMP_Text playerHPText;
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;

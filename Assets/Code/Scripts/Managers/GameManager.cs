@@ -10,6 +10,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private bool _isGamePaused = false;
     private Vector3 _playerStartPos;
 
+    public float hitStun = 0;
+    public float timeScale = 1f;
+
     void Awake()
     {
         g = Global.Instance;
@@ -29,7 +32,15 @@ public class GameManager : MonoBehaviour
             TogglePauseGame();
         }
 
-        
+        if (hitStun > 0)
+        {
+            hitStun -= Time.unscaledDeltaTime;
+            Time.timeScale = 0;
+        }
+        else
+        {
+            Time.timeScale = timeScale;
+        }
     }
 
     public void TogglePauseGame()

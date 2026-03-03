@@ -188,7 +188,7 @@ public class PlayerMovement : MonoBehaviour
         _canDash = true;
     }
 
-    private bool IsGrounded()
+    public bool IsGrounded()
     {
         return Physics.Raycast(groundCheck.position, Vector3.down, 0.2f, groundLayer);
     }

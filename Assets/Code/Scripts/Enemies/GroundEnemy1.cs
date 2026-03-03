@@ -201,6 +201,8 @@ public class GroundEnemy1 : Enemy
             return;
         }
 
+        g.game_manager.hitStun += 0.05f;
+
         sr.color = Color.red;
         sr.DOColor(Color.white, 0.5f);
 
@@ -215,6 +217,11 @@ public class GroundEnemy1 : Enemy
         Destroy(gameObject);
     }
 
+    public override void OnTouchPlayer()
+    {
+        g.player_stats.DamagePlayer(20);
+    }
+
     private void OnTriggerEnter(Collider collision)
     {
         if (collision.CompareTag("Bullet") && iFrames <= 0)
@@ -225,6 +232,11 @@ public class GroundEnemy1 : Enemy
 
             Destroy(collision.gameObject);
             iFrames = 0.1f;
+        }
+
+        if (collision.CompareTag("Player"))
+        {
+            OnTouchPlayer();
         }
     }
 }
