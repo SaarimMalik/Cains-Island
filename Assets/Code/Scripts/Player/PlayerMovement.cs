@@ -156,7 +156,7 @@ public class PlayerMovement : MonoBehaviour
         {
             rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
         }
-        else if (!IsGrounded() && _airJumpCounter < _maxAirJumps && Input.GetButtonDown("Jump"))
+        else if (!IsGrounded() && _airJumpCounter < _maxAirJumps  && _jumpBufferCounter > 0)
         {
             if (_justGrappled)
             {
