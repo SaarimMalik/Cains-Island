@@ -67,7 +67,7 @@ public class PlayerShoot : MonoBehaviour
         {
             StartCoroutine(Shoot());
         }
-        if (Input.GetButtonDown("Fire2") && canGrapple)
+        if (Input.GetButtonDown("Fire2") && canGrapple && _bulletCopy != null)
         {
             StartGrapple();
         }
