@@ -41,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _dashSpeed;
     [SerializeField] private float _dashTime;
     [SerializeField] private float _dashCD;
+    private int _dashBufferCounter = 0;
+    private int _dashBufferFrames;
     private bool _canDash = true;
     private bool _dashing = false;
     private bool _dashed = false;
@@ -56,6 +58,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         _startPosition = transform.position;
+        _dashBufferFrames = _jumpBufferFrames;
     }
 
     void Update()
@@ -66,15 +69,14 @@ public class PlayerMovement : MonoBehaviour
         _horizontal = Input.GetAxisRaw("Horizontal");
 
         UpdateJumpVariables();
+        DashInput();
 
         if (_dashing) return;
         Flip();
 
-        
-
         Jump();
 
-        StartDash();
+        Dash();
 
     }
 
@@ -169,21 +171,36 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void StartDash()
+    private void DashInput()
     {
-        if (Input.GetButtonDown("Dash") && _canDash && !_dashed)
+        
+
+        if(Input.GetButtonDown("Dash"))
         {
-            StartCoroutine(Dash());
-            _dashed = true;
+            _dashBufferCounter = _dashBufferFrames;
+        }
+        else
+        {
+            _dashBufferCounter--;
         }
 
+        
+    }
+
+    private void Dash()
+    {
+        if (_dashBufferCounter > 0 && _canDash && !_dashed)
+        {
+            StartCoroutine(StartDash());
+            _dashed = true;
+        }
         if (IsGrounded())
         {
             _dashed = false;
         }
     }
 
-    IEnumerator Dash()
+    IEnumerator StartDash()
     {
         _canDash = false;
         _dashing = true;
