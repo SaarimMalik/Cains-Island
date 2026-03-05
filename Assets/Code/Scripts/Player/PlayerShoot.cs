@@ -3,6 +3,7 @@ using System.Collections;
 
 public class PlayerShoot : MonoBehaviour
 {
+    Global g;
     private Rigidbody _rb;
 
     [Header("Shoot Point")]
@@ -15,15 +16,22 @@ public class PlayerShoot : MonoBehaviour
     private GameObject _bulletCopy = null;
     private Bullet _bulletScript;
     private bool canShoot = true;
+    [SerializeField] private float _shootCooldown;
 
     [Header("Grappling Variables")]
     [SerializeField] private float _grappleSpeed;
     private bool canGrapple = false;
     private Vector3 _grapplePoint;
+    private Transform _grappleTargetTransform;
     private bool _isGrappling = false;
+
+    [Header("Pushing Variables")]
+    [SerializeField] private float _pushPower;
+    [SerializeField] private float _pushRadius;
 
     private void Start()
     {
+        g = Global.Instance;
         _rb = GetComponent<Rigidbody>();
     }
 
@@ -44,19 +52,32 @@ public class PlayerShoot : MonoBehaviour
     {
         PointToCursor();
 
+        if(_bulletCopy !=null)
+        {
+            if(_bulletScript.HitValidTarget())
+            {
+                _grapplePoint = _bulletScript.GetGrapplePoint();
+                _grappleTargetTransform = _bulletScript.GetHitTransform();
+                canGrapple = true;
+            }
+        }
+
+        //input 
         if (Input.GetButtonDown("Fire1") && canShoot)
         {
             StartCoroutine(Shoot());
         }
         if (Input.GetButtonDown("Fire2") && canGrapple)
         {
-            if (_bulletCopy != null)
-            {
-                _grapplePoint = _bulletCopy.transform.position;
-                Destroy(_bulletCopy);
-                _bulletCopy = null;
-            }
             StartGrapple();
+        }
+        if(Input.GetKeyDown(KeyCode.Q) && _isGrappling)
+        {
+            EndGrapple();
+        }
+        if(Input.GetKeyDown(KeyCode.E) && !_isGrappling)
+        {
+            Push();
         }
     }
 
@@ -64,16 +85,34 @@ public class PlayerShoot : MonoBehaviour
     {
         if (_isGrappling)
         {
-            Vector3 currentPos = _rb.position;
-            Vector3 newPos = Vector3.MoveTowards(currentPos, _grapplePoint, _grappleSpeed * Time.deltaTime);
-            _rb.MovePosition(newPos);
+            g.player_movement.canMove = false;
+            Vector3 direction = (_grapplePoint - transform.position).normalized;
+            _rb.linearVelocity = direction * _grappleSpeed;
 
-            if (Vector3.Distance(newPos, _grapplePoint) < 0.2f)
+            if (Vector3.Distance(transform.position, _grapplePoint) < 1.2f)
             {
                 EndGrapple();
-                
             }
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!_isGrappling) return;
+
+        Vector3 direction = (_grapplePoint - transform.position).normalized;
+
+        foreach (ContactPoint contact in collision.contacts)    //check the surface normal of what we collided with & compare it's angle to our traveling direction
+        {
+            float dotProd = Vector3.Dot(direction, contact.normal); // Dot product = -1 means it's completely opposite us and 0 means it perpendicular, 1 means same direction
+
+            if(dotProd < -0.7f)
+            {
+                EndGrapple();
+                return;
+            }
+        }
+
     }
 
     private void PointToCursor()
@@ -88,18 +127,30 @@ public class PlayerShoot : MonoBehaviour
     }
 
     IEnumerator Shoot()
-    {
-        canShoot = false;
-        canGrapple = true;
+    {   
+        StartCoroutine(ShootCD());
+        canGrapple = false;
+        if(_bulletCopy != null) //destroy existing bullet
+        {
+            Destroy(_bulletCopy);
+            _bulletCopy = null;
+        }
         _bulletCopy = Instantiate(_bullet, _shootPoint.position, Quaternion.identity); //make bullet
         _bulletScript = _bulletCopy.GetComponent<Bullet>();
         _bulletScript.bulletDirection = _shootPoint.right;
         yield return new WaitForSeconds(_bulletLifeTime);
-        Destroy(_bulletCopy);
-        _bulletCopy = null;
-        canShoot = true;
-        canGrapple = false;
+        if( !_bulletScript.HitValidTarget()) //only destroy if it didn't hit something
+        {
+            Destroy(_bulletCopy);
+            _bulletCopy = null;
+        }
+    }
 
+    IEnumerator ShootCD()
+    {
+        canShoot = false;
+        yield return new WaitForSeconds(_shootCooldown);
+        canShoot = true;
     }
 
     private void StartGrapple()
@@ -107,14 +158,40 @@ public class PlayerShoot : MonoBehaviour
         _isGrappling = true;
         canGrapple = false;
         canShoot = false;
-        _rb.isKinematic = true;
+        //_rb.isKinematic = true;
+        _rb.useGravity = false;
     }
 
     private void EndGrapple()
     {
         _isGrappling = false;
-        canShoot = true;
+        if (_bulletCopy != null)
+        {
+            Destroy(_bulletCopy);
+            _bulletCopy = null;
+            canShoot = true;
+        }
         canGrapple = false;
-        _rb.isKinematic = false;
+        //_rb.isKinematic = false;
+        _rb.useGravity = true;
+        g.player_movement.SetJustGrappled(true);
+        g.player_movement.canMove = true;
+    }
+
+    private void Push()
+    {
+        if(_bulletCopy!= null)
+        {
+            if(!g.player_movement.IsGrounded())
+            {
+                _bulletScript.Explode(_pushPower * 2, _pushRadius);
+            }
+            else
+            {
+                _bulletScript.Explode(_pushPower, _pushRadius);
+            }
+            Destroy(_bulletCopy);
+            _bulletCopy = null;
+        }
     }
 }

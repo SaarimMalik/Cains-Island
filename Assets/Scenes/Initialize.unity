@@ -682,8 +682,8 @@ MonoBehaviour:
   playerUICanvas: {fileID: 1969336149}
   menuCanvas: {fileID: 1969336146}
   eventSystem: {fileID: 488480879}
-  _pauseRoot: {fileID: 0}
-  _HUD: {fileID: 0}
+  _pauseRoot: {fileID: 1307294460}
+  _HUD: {fileID: 1200491573}
   playerHPSlider: {fileID: 2031367962}
   blackFadeImage: {fileID: 1399498674}
   playTrack1Test: {fileID: 2135988443}
@@ -4585,7 +4585,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 247
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -5088,6 +5088,10 @@ PrefabInstance:
       propertyPath: spriteRenderer
       value: 
       objectReference: {fileID: 5105984473196614447}
+    - target: {fileID: 3063833315927883946, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 192
+      objectReference: {fileID: 0}
     - target: {fileID: 4322167137918723417, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
       propertyPath: m_LocalPosition.y
       value: -2.589
@@ -5101,8 +5105,20 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6498617045226421771, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: _pushPower
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 6498617045226421771, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: _pushRadius
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 6498617045226421771, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
       propertyPath: _grappleSpeed
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6498617045226421771, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: _shootCooldown
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7785352472912069700, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
       propertyPath: m_LocalScale.x
@@ -5209,7 +5225,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 732063522}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: ed3a45c58bb6d0443babf3ffe3c2e8c5, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
