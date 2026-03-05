@@ -1,68 +1,34 @@
 # Cains-Island
 
-&nbsp;\_\_\_\_\_\_\_\_\_\_\_              \_\_\_\_\_\_\_\_\_\_ 
 
-&nbsp; \[\_ \\\\       \\            /      // \_]
 
-&nbsp; \[\_ //   \\\_   \\\_        \_/   \_\_  \\\\ \_]
+Player Controls:
 
-&nbsp; \[\_ \\\\     \\    \\      /    /    // \_]
 
-&nbsp;  \[\_//      '-.\_ \\\_  \_/ \_.-'     \\\\\_]
 
-&nbsp;  \[\_\\\\       \_\_=':>\[]<:'=\_       //\_]
+* Movement: A \& D
+* Jumping: Space
+* Dash: Left Shift
+* Shoot: LeftMouseButton
+* Grapple: RightMouseButton
+* Cancel Grapple: Q
+* Push: E
 
-&nbsp;   \[//    .-"\_.-'"""""'-.\_'-.\_   \\\\]
 
-&nbsp;    ""--...-"             "-...--""
 
-&nbsp;      /\[."                   ".]\\
+Notes: You can only grapple if the bullet hits a valid target, which for now are the floating platforms in the "Pause Menu" Scene. 
 
-&nbsp;     /\[/                       \\]\\
+&nbsp;      If you want to mark something as a valid target, put it on the "Foreground" layer.
 
-&nbsp;   \_/\[/       \_        \_\_       \\]\\\_
+&nbsp;      You are not able to do anything else while grappling until it is finished
 
-&nbsp;  /\[  |      / \\\_     /  \\      |  ]\\
 
-&nbsp; /\[   |    \_/\_\_\_\_\\\_  |\_\_\_\_\\\_    |   ]\\
 
-&nbsp;/\[    |   / \_\_\_\_\_  \\ |\_\_\_\_\_ \\   |    ]\\
+&nbsp;      You can jump twice and the dash will reset your jump, so you are able to jump->dash->jump
 
-'-.\_   | \_/| |°  |   \\/|°  | |\\\_ |   \_.-'
+&nbsp;      
 
-&nbsp;   '-.|/|=| \\\_\_\_/     \\\_\_\_/ |=|\\|.-'
+&nbsp;      You can push yourself away from a bullet within a certain radius, this can be adjusted in the inspector
 
-&nbsp;        \[ ]                 \[ ]
-
-&nbsp;        |=|.       \_       .|=|
-
-&nbsp;       // \\ "-.\_       \_.-" / \\\\
-
-&nbsp;      \_\\  |\_\_/  '"""""'  \\\_\_|  /\_
-
-&nbsp; .-"""  \\\_| |\\\_\_\_\_/ \\\_\_\_\_/| |\_/  """-.
-
-&nbsp; | |         |/   \\\_/   \\|         | |
-
-&nbsp; \\  |        /    /^\\    \\        |  /
-
-&nbsp;  |  |      /    // \\\\    \\      |  |
-
-&nbsp;   \\  |   \_/    |\_\_\_\_\_|    \\\_   |  /
-
-&nbsp;\_.-"\\\_.-"' '"--..\_\_\_\_\_..--"' '"-.\_/"-.\_
-
-\\ \\                                   / /
-
-&nbsp;\\  \\                               /  /
-
-&nbsp; '.\_ \\ \_\_                     \_\_ / \_.'
-
-&nbsp;    '-.\_ \\ \_\_ \_\_ \_\_ \_\_ \_\_ \_\_ / \_.-'
-
-&nbsp;      / """---....\_\_\_....---""" \\
-
-&nbsp;      \\      /           \\      /
-
-&nbsp;       '-..-'             '-..-'
+&nbsp;      You cannot push while grappling
 
