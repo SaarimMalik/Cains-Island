@@ -7,8 +7,10 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float _bulletSpeed;
     [SerializeField] LayerMask whatIsGrapplable;
     [HideInInspector] public Vector3 bulletDirection;
-    [SerializeField] private bool _hitValid = false;
+    private bool _hitValid = false;
     private Vector2 _grapplePoint;
+    private Transform _hitTransform;
+
 
     void Start()
     {
@@ -29,6 +31,7 @@ public class Bullet : MonoBehaviour
         {
             _hitValid = true;
             _grapplePoint = transform.position;
+            _hitTransform = other.transform;
         }
         else
         {
@@ -36,6 +39,24 @@ public class Bullet : MonoBehaviour
         }
     }
 
+    public void Explode(float explosionPower, float explosionRadius)
+    {
+        Vector3 explosionPos = transform.position;
+        Collider[] affectedColliders = Physics.OverlapSphere(explosionPos, explosionRadius);
+        foreach(Collider collider in affectedColliders)
+        {
+            Rigidbody rb = collider.GetComponent<Rigidbody>();
+            if(rb != null && collider.CompareTag("Player"))
+            {
+                rb.AddExplosionForce(explosionPower, explosionPos, explosionRadius);
+            }
+        }
+    }
+
+    public Transform GetHitTransform()
+    {
+        return _hitTransform;
+    }
 
     public bool HitValidTarget()
     {

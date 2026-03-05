@@ -20,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     private int _direction = 1;
     private float _horizontal;
     private Vector3 _startPosition;
+    [HideInInspector] public bool canMove = true;
 
     [Header("Jumping")]
     [SerializeField] private float _fallGravity = 20f;
@@ -28,9 +29,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private int _maxAirJumps;
     [SerializeField] private float _coyoteTime;
     private int _jumpBufferCounter = 0;
-    private int _airJumpCounter = 0;
+    [SerializeField] private int _airJumpCounter = 0;
     private float _coyoteTimeCounter = 0f;
-    private bool _jumping = false;
+    private bool _justGrappled = false;
 
     [Header("GroundCheck")]
     [SerializeField] private Transform groundCheck;
@@ -88,7 +89,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (IsGrounded())
         {
-            _jumping = false;
             _coyoteTimeCounter = _coyoteTime;
             _airJumpCounter = 0;
         }
@@ -120,44 +120,52 @@ public class PlayerMovement : MonoBehaviour
 
     private void Move()
     {
-
-        if(rb3D.linearVelocity.y < 0)
+        if(canMove)
         {
-            rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
-        }
-        if(rb3D.linearVelocity.y > 0 && !Input.GetButton("Jump") || rb3D.linearVelocity.y > 0 && Input.GetButton("Jump"))
-        {
-            rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
-        }
+            if (rb3D.linearVelocity.y < 0)
+            {
+                rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
+            }
+            if (rb3D.linearVelocity.y > 0)
+            {
+                rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
+            }
 
-        rb3D.linearVelocity = new Vector3(_horizontal * speed, rb3D.linearVelocity.y, 0);
+            //move towards desired velocity - allows push force to still be exerted
+            Vector3 vel = rb3D.linearVelocity;
+            float targetVelX = _horizontal * speed;
+            vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.fixedDeltaTime);
+            rb3D.linearVelocity = vel;
+        }
+        
     }
 
     private void Jump()
     {
 
-
         if (Input.GetButtonUp("Jump") && rb3D.linearVelocity.y > 0f)
         {
             rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, rb3D.linearVelocity.y * 0.5f, 0);
-            _jumping = false;
         }
 
-        if (!_jumping)
+        
+
+        if (_jumpBufferCounter > 0 && _coyoteTimeCounter > 0f)
         {
-            if (_jumpBufferCounter > 0 && _coyoteTimeCounter > 0f)
+            rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
+        }
+        else if (!IsGrounded() && _airJumpCounter < _maxAirJumps && Input.GetButtonDown("Jump"))
+        {
+            if (_justGrappled)
             {
                 rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
-                _jumping = true;
+                _justGrappled = false;
+                return;
             }
-            else if (!IsGrounded() && _airJumpCounter < _maxAirJumps && Input.GetButtonDown("Jump"))
-            {
-                _jumping = true;
-                _airJumpCounter++;
-                _dashed = false;
-                _canDash = true;
-                rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
-            }
+            _airJumpCounter++;
+            _dashed = false;
+            _canDash = true;
+            rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
         }
     }
 
@@ -203,11 +211,16 @@ public class PlayerMovement : MonoBehaviour
         _jumpBufferCounter = 0;
         _airJumpCounter = 0;
         _coyoteTimeCounter = 0;
-        _jumping = false;
+        canMove = true;
         _canDash = true;
         _dashing = false;
         _dashed = false;
         transform.position = _startPosition;
+    }
+
+    public void SetJustGrappled(bool state)
+    {
+        _justGrappled = state;
     }
 
     private void OnTriggerEnter(Collider collision)
