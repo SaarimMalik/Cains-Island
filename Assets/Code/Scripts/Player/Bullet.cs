@@ -23,6 +23,10 @@ public class Bullet : MonoBehaviour
         {
             transform.position += bulletDirection * _bulletSpeed * Time.deltaTime;
         }
+        if(_hitValid)
+        {
+            _grapplePoint = transform.position;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -30,7 +34,7 @@ public class Bullet : MonoBehaviour
         if (((1 << other.gameObject.layer) & whatIsGrapplable) != 0)
         {
             _hitValid = true;
-            _grapplePoint = transform.position;
+            this.transform.parent = other.transform; //become child of what we hit so we move with it
             _hitTransform = other.transform;
         }
         else

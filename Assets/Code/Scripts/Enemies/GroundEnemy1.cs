@@ -230,7 +230,7 @@ public class GroundEnemy1 : Enemy
 
             Hurt(50);
 
-            Destroy(collision.gameObject);
+            //Destroy(collision.gameObject);
             iFrames = 0.1f;
         }
 
