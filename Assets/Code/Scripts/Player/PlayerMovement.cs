@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Components")]
     public SpriteRenderer spriteRenderer;
+    [SerializeField] private GameObject _thingsToFlip;
     public Rigidbody rb3D;
     public Collider solidCollider;
 
@@ -115,8 +116,15 @@ public class PlayerMovement : MonoBehaviour
         {
             _isFacingRight = !_isFacingRight;
             _direction *= -1;
+        }
 
-            spriteRenderer.flipX = _isFacingRight;
+        if(_isFacingRight)
+        {
+            _thingsToFlip.transform.localScale = new Vector3(-1f, 1f, 1f);
+        }
+        else
+        {
+            _thingsToFlip.transform.localScale = new Vector3(1f, 1f, 1f);
         }
     }
 
