@@ -131,8 +131,10 @@ public class PlayerMovement : MonoBehaviour
     {
         _canClimb = false;
         transform.position = _climbEndPosition;
-        _canGrabLedge = true;
+        Invoke("AllowLedgeGrab", .1f);
     }
+
+    private void AllowLedgeGrab() => _canGrabLedge = true;
 
     void UpdateJumpVariables()
     {
