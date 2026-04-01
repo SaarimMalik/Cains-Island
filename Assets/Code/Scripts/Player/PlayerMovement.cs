@@ -11,9 +11,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GameObject _thingsToFlip;
     public Rigidbody rb3D;
     public Collider solidCollider;
+    private BoxCollider _ownCollider;
+    [SerializeField] private BoxCollider _triggerCollider;
+    public Animator playerAnim;
 
     [Header("Input")]
-    
+
 
     [Header("Movement")]
     [SerializeField] private float speed = 8f;
@@ -22,6 +25,9 @@ public class PlayerMovement : MonoBehaviour
     private float _horizontal;
     private Vector3 _startPosition;
     [HideInInspector] public bool canMove = true;
+    [HideInInspector] public bool ledgeDetected = false;
+    private GameObject _ledgeCheck;
+
 
     [Header("Jumping")]
     [SerializeField] private float _fallGravity = 20f;
@@ -48,6 +54,15 @@ public class PlayerMovement : MonoBehaviour
     private bool _dashing = false;
     private bool _dashed = false;
 
+    [Header("Ledging Info")]
+    [SerializeField] private Vector2 offset1;
+    [SerializeField] private Vector2 offset2;
+    private Vector2 _climbStartPosition;
+    private Vector2 _climbEndPosition;
+
+    private bool _canGrabLedge = true;
+    private bool _canClimb;
+
     void Awake()
     {
         g = Global.Instance;
@@ -60,10 +75,14 @@ public class PlayerMovement : MonoBehaviour
     {
         _startPosition = transform.position;
         _dashBufferFrames = _jumpBufferFrames;
+        _ownCollider = GetComponent<BoxCollider>();
+        _ledgeCheck = GetComponentInChildren<LedgeDetection>().gameObject;
     }
 
     void Update()
     {
+        playerAnim.SetBool("canClimb", _canClimb);
+        Debug.Log(ledgeDetected);
 
         //read input
 
@@ -79,6 +98,8 @@ public class PlayerMovement : MonoBehaviour
 
         Dash();
 
+        CheckForLedge(); 
+
     }
 
     private void FixedUpdate()
@@ -86,6 +107,31 @@ public class PlayerMovement : MonoBehaviour
         if (_dashing) return;
         Move();
 
+    }
+
+    private void CheckForLedge()
+    {
+        if(ledgeDetected && _canGrabLedge)
+        {
+            _canGrabLedge = false;
+
+            Vector2 ledgePosition = GetComponentInChildren<LedgeDetection>().transform.position;
+
+            _climbStartPosition = ledgePosition + offset1;
+            _climbEndPosition = ledgePosition + offset2;
+
+            _canClimb = true;
+        }
+
+        if (_canClimb)
+            transform.position = _climbStartPosition;
+    }
+
+    public void LedgeClimbOver()
+    {
+        _canClimb = false;
+        transform.position = _climbEndPosition;
+        _canGrabLedge = true;
     }
 
     void UpdateJumpVariables()
@@ -121,10 +167,17 @@ public class PlayerMovement : MonoBehaviour
         if(_isFacingRight)
         {
             _thingsToFlip.transform.localScale = new Vector3(-1f, 1f, 1f);
+            _ownCollider.center = new Vector3(0.3937449f, _ownCollider.center.y, _ownCollider.center.z);
+            _triggerCollider.center = new Vector3(0.3937449f, _ownCollider.center.y, _ownCollider.center.z);
+            _ledgeCheck.transform.localPosition = new Vector3(1.78f, _ledgeCheck.transform.localPosition.y, _ledgeCheck.transform.localPosition.z);
+
         }
         else
         {
             _thingsToFlip.transform.localScale = new Vector3(1f, 1f, 1f);
+            _ownCollider.center = new Vector3(-0.3937449f, _ownCollider.center.y, _ownCollider.center.z);
+            _triggerCollider.center = new Vector3(-0.3937449f, _ownCollider.center.y, _ownCollider.center.z);
+            _ledgeCheck.transform.localPosition = new Vector3(-1.78f, _ledgeCheck.transform.localPosition.y, _ledgeCheck.transform.localPosition.z);
         }
     }
 
@@ -181,8 +234,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void DashInput()
     {
-        
-
         if(Input.GetButtonDown("Dash"))
         {
             _dashBufferCounter = _dashBufferFrames;
@@ -191,8 +242,6 @@ public class PlayerMovement : MonoBehaviour
         {
             _dashBufferCounter--;
         }
-
-        
     }
 
     private void Dash()
@@ -221,9 +270,9 @@ public class PlayerMovement : MonoBehaviour
         _canDash = true;
     }
 
-    public bool IsGrounded()
+    public bool IsGrounded() //Technically a collision check?
     {
-        return Physics.Raycast(groundCheck.position, Vector3.down, 0.2f, groundLayer);
+        return Physics.Raycast(groundCheck.position, Vector3.down, 0.5f, groundLayer);
     }
 
     public void ResetAll()
