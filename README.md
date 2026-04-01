@@ -13,6 +13,7 @@ Player Controls:
 * Grapple: RightMouseButton
 * Cancel Grapple: Q
 * Push: E
+* Melee: F
 
 
 
