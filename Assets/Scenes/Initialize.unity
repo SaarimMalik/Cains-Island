@@ -5048,6 +5048,22 @@ PrefabInstance:
       propertyPath: _triggerCollider
       value: 
       objectReference: {fileID: 1727894722}
+    - target: {fileID: 3605349656857275589, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: m_Size.x
+      value: 1.7845005
+      objectReference: {fileID: 0}
+    - target: {fileID: 3605349656857275589, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: m_Size.y
+      value: 0.7437491
+      objectReference: {fileID: 0}
+    - target: {fileID: 3605349656857275589, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: m_Center.x
+      value: 0.009798705
+      objectReference: {fileID: 0}
+    - target: {fileID: 3605349656857275589, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: m_Center.y
+      value: 0.39697182
+      objectReference: {fileID: 0}
     - target: {fileID: 4741497995990645446, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
       propertyPath: m_Name
       value: PLAYER
@@ -5139,13 +5155,48 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7316011713650371941, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5105984473196614448}
   m_SourcePrefab: {fileID: 100100000, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
 --- !u!1 &5105984473196614446 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 979907302931656095, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
   m_PrefabInstance: {fileID: 5105984473196614445}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5105984473196614447 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7316011713650371941, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+  m_PrefabInstance: {fileID: 5105984473196614445}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &5105984473196614448
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5105984473196614447}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 1
 --- !u!95 &5105984473196614451 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 8323158304023997712, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}

@@ -13,6 +13,7 @@ public class PlayerMovement : MonoBehaviour
     public Collider solidCollider;
     private BoxCollider _ownCollider;
     [SerializeField] private BoxCollider _triggerCollider;
+    //[SerializeField] private BoxCollider _ledgeCollider;
     public Animator playerAnim;
 
     [Header("Input")]
@@ -117,8 +118,18 @@ public class PlayerMovement : MonoBehaviour
 
             Vector2 ledgePosition = GetComponentInChildren<LedgeDetection>().transform.position;
 
-            _climbStartPosition = ledgePosition + offset1;
-            _climbEndPosition = ledgePosition + offset2;
+            
+            if(!_isFacingRight)
+            {
+                _climbStartPosition = ledgePosition + new Vector2(-offset1.x, offset1.y);
+                _climbEndPosition = ledgePosition + new Vector2(-offset2.x, offset2.y);
+            }
+            else
+            {
+                _climbStartPosition = ledgePosition + offset1;
+                _climbEndPosition = ledgePosition + offset2;
+            }
+            
 
             _canClimb = true;
         }
