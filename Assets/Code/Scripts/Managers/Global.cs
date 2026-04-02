@@ -29,7 +29,9 @@ public class Global : MonoBehaviour
 
     [HideInInspector] public PlayerShoot player_shoot;
     [HideInInspector] public PlayerMovement player_movement;
+    [HideInInspector] public PlayerMelee player_melee;
     [HideInInspector] public PlayerStats player_stats;
+
 
     [Header("Objects:")]
     public Camera cam;
@@ -50,6 +52,7 @@ public class Global : MonoBehaviour
 
         player_shoot = player.GetComponent<PlayerShoot>();
         player_movement = player.GetComponent<PlayerMovement>();
+        player_melee = player.GetComponent<PlayerMelee>();
         player_stats = player.GetComponent<PlayerStats>();
 
         SceneManager.sceneLoaded += OnSceneLoad;
@@ -63,10 +66,26 @@ public class Global : MonoBehaviour
 
         GameObject[] mainCameras = GameObject.FindGameObjectsWithTag("MainCamera");
 
-        foreach (GameObject cam in mainCameras)
+        if(SceneManager.GetActiveScene().name == "MainMenu")
         {
-            if (!IsDontDestroyOnLoad(cam))
-                Destroy(cam);
+            cam.gameObject.SetActive(false);
+            ui_manager.playerUICanvas.gameObject.SetActive(false);
+            player_movement.Freeze(true);
+            player_shoot.Freeze(true);
+            player_melee.Freeze(true);
+        }
+        else
+        {
+            foreach (GameObject cam in mainCameras)
+            {
+                if (!IsDontDestroyOnLoad(cam))
+                    Destroy(cam);
+            }
+            cam.gameObject.SetActive(true);
+            ui_manager.playerUICanvas.gameObject.SetActive(true);
+            player_movement.Freeze(false);
+            player_shoot.Freeze(false);
+            player_melee.Freeze(false);
         }
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
@@ -97,6 +116,4 @@ public class Global : MonoBehaviour
     {
         return obj.scene.name == "DontDestroyOnLoad";
     }
-
-    
 }

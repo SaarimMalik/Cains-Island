@@ -5,6 +5,7 @@ using UnityEngine.InputSystem.LowLevel;
 public class PlayerMovement : MonoBehaviour
 {
     Global g;
+    private bool freeze = false; 
 
     [Header("Components")]
     public SpriteRenderer spriteRenderer;
@@ -80,8 +81,19 @@ public class PlayerMovement : MonoBehaviour
         _ledgeCheck = GetComponentInChildren<LedgeDetection>().gameObject;
     }
 
+    public void Freeze(bool frozen)
+    {
+        freeze = frozen;
+    }
+
     void Update()
     {
+        if(freeze)
+        {
+            rb3D.useGravity = false;
+        }
+        if (freeze) return; //in main menu
+
         playerAnim.SetBool("canClimb", _canClimb);
         Debug.Log(ledgeDetected);
 
@@ -105,7 +117,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (_dashing) return;
+        if (_dashing || freeze) return;
         Move();
     }
 

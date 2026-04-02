@@ -5,6 +5,7 @@ public class PlayerShoot : MonoBehaviour
 {
     Global g;
     private Rigidbody _rb;
+    private bool freeze = false;
 
     [Header("Shoot Point")]
     [SerializeField] private Transform _shootPoint;
@@ -48,8 +49,15 @@ public class PlayerShoot : MonoBehaviour
         _rb.isKinematic = false;
     }
 
+    public void Freeze(bool frozen)
+    {
+        freeze = frozen;
+    }
+
     private void Update()
     {
+        if (freeze) return; //in main menu
+
         PointToCursor();
 
         if(_bulletCopy !=null)
