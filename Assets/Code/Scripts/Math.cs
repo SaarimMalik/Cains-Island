@@ -1,0 +1,65 @@
+using UnityEngine;
+
+public class Math : MonoBehaviour
+{
+    Global g;
+
+    void Awake()
+    {
+        g = Global.Instance;
+    }
+
+    public bool IsPointInCollider(Vector2 point, Collider collider)
+    {
+        return collider.ClosestPoint(point) == (Vector3)point;
+    }
+
+    public bool IsObjectAtPoint(Vector2 point, LayerMask layer, string tag = "NONE")
+    {
+        Vector3 rayCastOrigin = new Vector3(point.x, point.y, -1f);
+        Vector3 rayCastDirection = Vector3.forward;
+        float rayCastLength = 2f;
+
+        RaycastHit hit;
+
+        if (Physics.Raycast(rayCastOrigin, rayCastDirection, out hit, rayCastLength, layer))
+        {
+            if (tag != "NONE")
+                return hit.collider.CompareTag(tag);
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public Vector2 AToB(Vector2 a, Vector2 b)
+    {
+        return b - a;
+    }
+
+    public Vector2 MidPoint(Vector2 a, Vector2 b)
+    {
+        return (a + b) / 2f;
+    }
+
+    public int CapInteger(int val, int min, int max)
+    {
+        if (val < min)
+            val = min;
+        else if (val > max)
+            val = max;
+
+        return val;
+    }
+
+    public float CapFloat(float val, float min, float max)
+    {
+        if (val < min)
+            val = min;
+        else if (val > max)
+            val = max;
+
+        return val;
+    }
+}
