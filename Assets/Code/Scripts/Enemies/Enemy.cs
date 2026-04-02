@@ -75,7 +75,7 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
     public UnityAction[] stateUpdate;
 
     public bool performingAction { get; private set; }
-    private EnemyAction currentAction;
+    public EnemyAction currentAction;
     private Coroutine queuedEventAfterAction;
     private int lastQueuedEventPriority;
 

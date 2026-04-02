@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,6 +13,15 @@ public enum E1_State
 
 public class GroundEnemy1 : Enemy<E1_State>
 {
+    private float enemyWidth;
+    private float enemyHeight;
+
+    private float pursueRange = 6.5f;
+    private float attackRange = 2f;
+
+    private float roamSpeed = 2.5f;
+    private float pursueSpeed = 5f;
+
     // Actions:
     private EnemyAction a_roam;
 
@@ -50,19 +60,26 @@ public class GroundEnemy1 : Enemy<E1_State>
         if (Random.Range(0, 2) == 0)
             walkLeft = false;
 
-        Vector2 offset = new Vector2(2.5f, 0);
+        float distance = Random.Range(2f, 3f);
+
+        Vector2 offset = new Vector2(distance, 0);
         if (walkLeft)
             offset *= -1f;
 
         Vector2 targetPoint = (Vector2)transform.position + offset;
 
-        if (g.math.IsObjectAtPoint(targetPoint, g.groundLayer))
+        Vector2 checkOffset = new Vector2((enemyWidth / 2f) - 0.1f, (-enemyHeight / 2f) + 0.1f);
+        if (walkLeft)
+            checkOffset = new Vector2((-enemyWidth / 2f) + 0.1f, (-enemyHeight / 2f) + 0.1f);
+
+        if (g.math.IsObjectAtPoint(targetPoint + checkOffset, g.groundLayer))
         {
             walkLeft = !walkLeft;
             offset *= -1f;
+            checkOffset = new Vector2(checkOffset.x * -1f, checkOffset.y);
             targetPoint = (Vector2)transform.position + offset;
 
-            if (g.math.IsObjectAtPoint(targetPoint, g.groundLayer))
+            if (g.math.IsObjectAtPoint(targetPoint + checkOffset, g.groundLayer))
             {
                 skipWalk = true;
             }
@@ -70,9 +87,9 @@ public class GroundEnemy1 : Enemy<E1_State>
 
         if (!skipWalk)
         {
-            spriteRenderer.flipX = walkLeft;
+            spriteRenderer.flipX = !walkLeft;
 
-            transform.DOMove((Vector3)targetPoint, 1f).SetEase(Ease.Linear).SetId(actionTweenID);
+            transform.DOMove((Vector3)targetPoint, 2.5f / roamSpeed).SetEase(Ease.Linear).SetId(actionTweenID);
 
             yield return new WaitForSeconds(1f);
         }
@@ -81,14 +98,15 @@ public class GroundEnemy1 : Enemy<E1_State>
             spriteRenderer.flipX = !spriteRenderer.flipX;
         }
 
-        float waitTime = Random.Range(1.5f, 2.5f);
+        float waitTime = Random.Range(1.5f, 3f);
 
         yield return new WaitForSeconds(waitTime);
     }
 
     public override void OnSpawn()
     {
-        
+        enemyWidth = solidCollider.bounds.size.x;
+        enemyHeight = solidCollider.bounds.size.y;
     }
 
     public override void OnUpdate()
@@ -104,6 +122,19 @@ public class GroundEnemy1 : Enemy<E1_State>
 
     private void RoamUpdate()
     {
+        if (Vector2.Distance(g.player.transform.position, transform.position) <= pursueRange)
+        {
+            ChangeState(E1_State.Pursuing);
+
+            if (performingAction)
+            {
+                currentAction.Stop();
+                KillActionTweens();
+            }
+
+            return;
+        }
+
         if (!performingAction)
         {
             StartAction(a_roam);
@@ -117,7 +148,12 @@ public class GroundEnemy1 : Enemy<E1_State>
 
     private void PursueUpdate()
     {
+        if (Vector2.Distance(g.player.transform.position, transform.position) > pursueRange)
+        {
+            ChangeState(E1_State.Roaming);
 
+            return;
+        }
     }
 
     private void AttackStart()

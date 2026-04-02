@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 24494703}
   - component: {fileID: 24494705}
   - component: {fileID: 24494706}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -447,7 +447,7 @@ GameObject:
   - component: {fileID: 549451617}
   - component: {fileID: 549451619}
   - component: {fileID: 549451618}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -784,7 +784,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.2}
+  m_Size: {x: 1.25, y: 3, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &656487917
 Transform:
@@ -795,7 +795,7 @@ Transform:
   m_GameObject: {fileID: 656487914}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.164, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -822,6 +822,7 @@ MonoBehaviour:
   triggerCollider: {fileID: 0}
   spriteRenderer: {fileID: 0}
   spriteObject: {fileID: 0}
+  monoBehaviour: {fileID: 0}
   enemyType: 0
   hp: 100
   state: 0
@@ -1084,7 +1085,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 656487917}
@@ -1138,7 +1139,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7e473bcdc95123f4fb4cdeb33a9d8227, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1402,7 +1403,7 @@ GameObject:
   - component: {fileID: 1030681350}
   - component: {fileID: 1030681352}
   - component: {fileID: 1030681353}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1515,7 +1516,7 @@ GameObject:
   - component: {fileID: 1043321657}
   - component: {fileID: 1043321659}
   - component: {fileID: 1043321658}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1886,7 +1887,7 @@ GameObject:
   - component: {fileID: 1286984123}
   - component: {fileID: 1286984125}
   - component: {fileID: 1286984124}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2042,7 +2043,7 @@ GameObject:
   - component: {fileID: 1536988768}
   - component: {fileID: 1536988770}
   - component: {fileID: 1536988771}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2261,7 +2262,7 @@ GameObject:
   - component: {fileID: 1551233294}
   - component: {fileID: 1551233296}
   - component: {fileID: 1551233295}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2646,7 +2647,7 @@ GameObject:
   - component: {fileID: 1665469982}
   - component: {fileID: 1665469984}
   - component: {fileID: 1665469983}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Square (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2799,7 +2800,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 0.1}
+  m_Size: {x: 1.25, y: 3, z: 0.1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1925215412
 GameObject:
