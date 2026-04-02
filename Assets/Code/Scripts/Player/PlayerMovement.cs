@@ -26,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
     private float _horizontal;
     private Vector3 _startPosition;
     [HideInInspector] public bool canMove = true;
-    [HideInInspector] public bool ledgeDetected = false;
+    public bool ledgeDetected = false;
     private GameObject _ledgeCheck;
 
 
@@ -99,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
 
         Dash();
 
-        CheckForLedge(); 
+        CheckForLedge();
 
     }
 
@@ -107,7 +107,6 @@ public class PlayerMovement : MonoBehaviour
     {
         if (_dashing) return;
         Move();
-
     }
 
     private void CheckForLedge()
@@ -132,15 +131,21 @@ public class PlayerMovement : MonoBehaviour
             
 
             _canClimb = true;
+            canMove = false;
+            rb3D.useGravity = false;
+            rb3D.linearVelocity = Vector3.zero;
+            transform.position = _climbStartPosition;
         }
 
-        if (_canClimb)
-            transform.position = _climbStartPosition;
+        
+            
     }
 
-    public void LedgeClimbOver()
+    public void LedgeClimbOver()    //this is called from animation event
     {
         _canClimb = false;
+        canMove = true;
+        rb3D.useGravity = true;
         transform.position = _climbEndPosition;
         Invoke("AllowLedgeGrab", .1f);
     }
