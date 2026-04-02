@@ -1,242 +1,142 @@
 using DG.Tweening;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
-enum ApproachState
+public enum E1_State
 {
-    NotStarted,
-    DiggingDown,
-    Digging
+    Roaming,
+    Pursuing,
+    Attacking
 }
 
-enum AttackState
+public class GroundEnemy1 : Enemy<E1_State>
 {
-    NotStarted,
-    CooldownBeforeAttack,
-    Jump,
-    CooldownAfterAttack
-}
+    // Actions:
+    private EnemyAction a_roam;
 
-public class GroundEnemy1 : Enemy
-{
-    SpriteRenderer sr;
+    private EnemyAction a_pursueWalk;
+    private EnemyAction a_pursueJump;
+    private EnemyAction a_pursueKickDirt;
 
-    private ApproachState approachState = ApproachState.NotStarted;
-    private Tween approachDigTween;
-    private float digSpeed = 6f;
+    private EnemyAction a_attack1;
+    private EnemyAction a_attack2;
+    private EnemyAction a_attackLunge;
 
-    private AttackState attackState = AttackState.NotStarted;
-    private Tween attackTween;
-    private float cooldownBeforeAttack = 0.5f;
-    private float cooldownAfterAttack = 1.5f;
-    private float cooldownAfterAttackTimer;
+    public override void DefineStatesAndActions()
+    {
+        // States:
+        stateStart = new UnityAction[3];
+        stateUpdate = new UnityAction[3];
 
-    [SerializeField] private GameObject groundObject;
-    private float minX;
-    private float maxX;
+        stateStart[(int)E1_State.Roaming] = RoamStart;
+        stateStart[(int)E1_State.Pursuing] = PursueStart;
+        stateStart[(int)E1_State.Attacking] = AttackStart;
 
-    private bool takeDamageKnockback = true;
+        stateUpdate[(int)E1_State.Roaming] = RoamUpdate;
+        stateUpdate[(int)E1_State.Pursuing] = PursueUpdate;
+        stateUpdate[(int)E1_State.Attacking] = AttackUpdate;
 
-    private Vector3 startPos;
-    private float initialSightRange;
+        // Actions:
+        a_roam = new EnemyAction(this);
+        a_roam.action = A_ROAM;
+    }
 
-    private ParticleSystem digParticles;
+    private IEnumerator A_ROAM()
+    {
+        bool skipWalk = false;
+
+        bool walkLeft = true;
+        if (Random.Range(0, 2) == 0)
+            walkLeft = false;
+
+        Vector2 offset = new Vector2(2.5f, 0);
+        if (walkLeft)
+            offset *= -1f;
+
+        Vector2 targetPoint = (Vector2)transform.position + offset;
+
+        if (g.math.IsObjectAtPoint(targetPoint, g.groundLayer))
+        {
+            walkLeft = !walkLeft;
+            offset *= -1f;
+            targetPoint = (Vector2)transform.position + offset;
+
+            if (g.math.IsObjectAtPoint(targetPoint, g.groundLayer))
+            {
+                skipWalk = true;
+            }
+        }
+
+        if (!skipWalk)
+        {
+            spriteRenderer.flipX = walkLeft;
+
+            transform.DOMove((Vector3)targetPoint, 1f).SetEase(Ease.Linear).SetId(actionTweenID);
+
+            yield return new WaitForSeconds(1f);
+        }
+        else
+        {
+            spriteRenderer.flipX = !spriteRenderer.flipX;
+        }
+
+        float waitTime = Random.Range(1.5f, 2.5f);
+
+        yield return new WaitForSeconds(waitTime);
+    }
 
     public override void OnSpawn()
     {
-        sr = GetComponent<SpriteRenderer>();
-
-        Collider groundCollider = groundObject.GetComponent<Collider>();
-
-        minX = groundCollider.bounds.min.x + 0.75f;
-        maxX = groundCollider.bounds.max.x - 0.75f;
-
-        startPos = transform.position;
-        initialSightRange = sightRange;
-
-        digParticles = transform.GetChild(1).GetComponent<ParticleSystem>();
+        
     }
 
-    public override void RoamingRoutine()
+    public override void OnUpdate()
     {
-        if (startedRoaming)
+        
+    }
+
+    private void RoamStart()
+    {
+        Debug.Log(a_roam.action);
+        //StartAction(a_roam);
+    }
+
+    private void RoamUpdate()
+    {
+        if (!performingAction)
         {
-            if (approachState != ApproachState.NotStarted)
-            {
-                sightRange = 0f;
-
-                approachDigTween.Kill();
-                triggerCollider.enabled = true;
-
-                digParticles.Stop();
-
-                transform.DOMoveY(startPos.y, 0.5f).OnComplete(() =>
-                {
-                    takeDamageKnockback = true;
-                    rb.useGravity = true;
-                    solidCollider.enabled = true;
-
-                    sightRange = initialSightRange;
-                });
-            }
+            StartAction(a_roam);
         }
     }
 
-    public override void ApproachPlayer()
+    private void PursueStart()
     {
-        if (startedApproaching)
-        {
-            approachState = ApproachState.NotStarted;
-        }
 
-        switch (approachState)
-        {
-            case ApproachState.NotStarted:
-                {
-                    takeDamageKnockback = false;
-                    rb.useGravity = false;
-                    solidCollider.enabled = false;
-                    rb.linearVelocity = Vector3.zero;
-
-                    approachState = ApproachState.DiggingDown;
-                    approachDigTween = transform.DOMoveY(startPos.y - 1.5f, 0.5f).SetEase(Ease.OutBounce).OnComplete(() =>
-                    {
-                        approachState = ApproachState.Digging;
-                        triggerCollider.enabled = false;
-
-                        digParticles.Play();
-                    });
-
-                    break;
-                }
-            case ApproachState.DiggingDown:
-                {
-                    break;
-                }
-            case ApproachState.Digging:
-                {
-                    float distanceToPlayerX = g.player.transform.position.x - transform.position.x;
-
-                    transform.position += new Vector3(
-                        (distanceToPlayerX / Mathf.Abs(distanceToPlayerX))
-                        * digSpeed * Time.deltaTime, 0, 0);
-
-                    if (transform.position.x > maxX)
-                        transform.position = new Vector3(maxX, transform.position.y, transform.position.z);
-                    else if (transform.position.x < minX)
-                        transform.position = new Vector3(minX, transform.position.y, transform.position.z);
-
-                    if (Mathf.Abs(distanceToPlayerX) < 0.5f)
-                    {
-                        attackRange = 1000f;
-                        approachState = ApproachState.NotStarted;
-                    }
-
-                    break;
-                }
-        }
     }
 
-    public override void Attack()
+    private void PursueUpdate()
     {
-        if (startedAttacking)
-        {
-            attackState = AttackState.NotStarted;
-        }
 
-        switch (attackState)
-        {
-            case AttackState.NotStarted:
-                {
-                    attackState = AttackState.CooldownBeforeAttack;
-
-                    attackTween = transform.DOMoveY(startPos.y + 3f, 0.5f).SetDelay(cooldownBeforeAttack).SetEase(Ease.OutCubic)
-                        .OnStart(() =>
-                        {
-                            attackState = AttackState.Jump;
-                            triggerCollider.enabled = true;
-
-                            digParticles.Stop();
-                        })
-                        .OnComplete(() =>
-                        {
-                            rb.useGravity = true;
-                            solidCollider.enabled = true;
-                            takeDamageKnockback = true;
-
-                            cooldownAfterAttackTimer = cooldownAfterAttack;
-                            attackState = AttackState.CooldownAfterAttack;
-                        });
-
-                    break;
-                }
-            case AttackState.CooldownBeforeAttack:
-                {
-                    break;
-                }
-            case AttackState.Jump:
-                {
-                    break;
-                }
-            case AttackState.CooldownAfterAttack:
-                {
-                    if (cooldownAfterAttackTimer > 0)
-                    {
-                        cooldownAfterAttackTimer -= Time.deltaTime;
-                    }
-                    else
-                    {
-                        attackRange = 0f;
-                    }
-
-                    break;
-                }
-        }
     }
 
-    public override void Hurt(int damage)
+    private void AttackStart()
     {
-        if (hp - damage <= 0)
-        {
-            Death();
-            return;
-        }
 
-        g.game_manager.hitStun += 0.05f;
-
-        sr.color = Color.red;
-        sr.DOColor(Color.white, 0.5f);
-
-        hp -= damage;
-
-        if (takeDamageKnockback)
-            rb.AddForce(Vector3.up * 1000f);
     }
 
-    public override void Death()
+    private void AttackUpdate()
     {
-        Destroy(gameObject);
+
     }
 
-    public override void OnTouchPlayer()
+    public override void OnHurt(int damage)
     {
-        g.player_stats.DamagePlayer(20);
+        
     }
 
-    private void OnTriggerEnter(Collider collision)
+    public override IEnumerator OnDeath()
     {
-        if (collision.CompareTag("Bullet") && iFrames <= 0)
-        {
-            Debug.Log(hp);
-
-            Hurt(50);
-
-            //Destroy(collision.gameObject);
-            iFrames = 0.1f;
-        }
-
-        if (collision.CompareTag("Player"))
-        {
-            OnTouchPlayer();
-        }
+        yield return null;
     }
 }

@@ -23,6 +23,7 @@ public class Global : MonoBehaviour
     public UIManager ui_manager;
     public SoundManager sound_manager;
     public GameManager game_manager;
+    public Math math;
 
     public Room current_room;
 
@@ -34,8 +35,8 @@ public class Global : MonoBehaviour
     public Camera cam;
     public GameObject player;
 
-    //[Header("Variables:")]
-    // none yet but should be used for generic variables that dont fit in other scripts linked here
+    [Header("Variables:")]
+    public LayerMask groundLayer;
 
     void Awake()
     {

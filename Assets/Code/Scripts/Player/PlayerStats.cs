@@ -15,6 +15,8 @@ public class PlayerStats : MonoBehaviour
     void Awake()
     {
         g = Global.Instance;
+
+        
     }
 
     void Update()

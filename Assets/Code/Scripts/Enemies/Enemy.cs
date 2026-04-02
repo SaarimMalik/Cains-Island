@@ -1,40 +1,85 @@
+using DG.Tweening;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics.Contracts;
 using UnityEngine;
+using UnityEngine.Events;
 
 public enum EnemyType
 {
     GroundEnemy1
 }
 
-public enum EnemyState
+public class EnemyAction
 {
-    Roaming,
-    Approaching,
-    Attacking
+    public MonoBehaviour monoBehaviour;
+
+    public Func<IEnumerator> action;
+    public Coroutine actionRoutine;
+
+    public bool playing { get; private set; }
+
+    public EnemyAction(MonoBehaviour mb)
+    {
+        monoBehaviour = mb;
+    }
+
+    public void Play()
+    {
+        actionRoutine = monoBehaviour.StartCoroutine(Run());
+    }
+
+    public void Stop()
+    {
+        if (actionRoutine == null)
+            return;
+
+        monoBehaviour.StopCoroutine(actionRoutine);
+
+        playing = false;
+    }
+
+    private IEnumerator Run()
+    {
+        playing = true;
+
+        yield return action();
+
+        Stop();
+    }
 }
 
-public abstract class Enemy : MonoBehaviour
+public abstract class Enemy<State> : MonoBehaviour where State : Enum
 {
+    public int ID;
+
     [HideInInspector] public Global g;
 
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public Collider solidCollider;
     [HideInInspector] public Collider triggerCollider;
+    [HideInInspector] public SpriteRenderer spriteRenderer;
+    [HideInInspector] public Transform spriteObject;
+
+    [HideInInspector] public MonoBehaviour monoBehaviour;
 
     public EnemyType enemyType;
 
     public int hp;
 
-    public float sightRange;
-    public float attackRange;
+    public State state;
+    private State lastState;
 
-    [HideInInspector] public float attackCooldown;
-    [HideInInspector] public float iFrames;
+    public UnityAction[] stateStart;
+    public UnityAction[] stateUpdate;
 
-    [HideInInspector] public bool startedRoaming = false;
-    [HideInInspector] public bool startedApproaching = false;
-    [HideInInspector] public bool startedAttacking = false;
-    [HideInInspector] public EnemyState enemyState = EnemyState.Roaming;
-    private EnemyState _enemyState = EnemyState.Approaching;
+    public bool performingAction { get; private set; }
+    private EnemyAction currentAction;
+    private Coroutine queuedEventAfterAction;
+    private int lastQueuedEventPriority;
+
+    public string actionTweenID;
 
     void Awake()
     {
@@ -44,72 +89,118 @@ public abstract class Enemy : MonoBehaviour
         solidCollider = transform.GetChild(0).GetComponent<Collider>();
         triggerCollider = GetComponent<Collider>();
 
+        spriteObject = transform.GetChild(1).transform;
+        spriteRenderer = spriteObject.GetComponent<SpriteRenderer>();
+
         Physics.IgnoreCollision(solidCollider, g.player_movement.solidCollider);
+
+        ID = g.game_manager.enemyIDCounter;
+        g.game_manager.enemyIDCounter++;
+
+        actionTweenID = $"ACTION_TWEEN_{ID}";
     }
 
     private void Start()
     {
+        DefineStatesAndActions();
+
         OnSpawn();
     }
 
     void Update()
     {
-        float distanceToPlayer = Vector2.Distance(g.player.transform.position, transform.position);
-
-        if (attackCooldown > 0)
-            attackCooldown -= Time.deltaTime;
-
-        if (iFrames > 0)
-            iFrames -= Time.deltaTime;
-
-        if (distanceToPlayer <= attackRange && attackCooldown <= 0)
+        if (currentAction != null)
         {
-            enemyState = EnemyState.Attacking;
-
-            if (enemyState != _enemyState)
-                startedAttacking = true;
-
-            Attack();
-
-            startedAttacking = false;
-        }
-        else if (distanceToPlayer <= sightRange)
-        {
-            enemyState = EnemyState.Approaching;
-
-            if (enemyState != _enemyState)
-                startedApproaching = true;
-
-            ApproachPlayer();
-
-            startedApproaching = false;
+            if (currentAction.playing)
+                performingAction = true;
+            else
+                performingAction = false;
         }
         else
         {
-            enemyState = EnemyState.Roaming;
-
-            if (enemyState != _enemyState)
-                startedRoaming = true;
-
-            RoamingRoutine();
-
-            startedRoaming = false;
+            performingAction = false;
         }
 
-        _enemyState = enemyState;
+        OnUpdate();
+
+        if (!EqualityComparer<State>.Default.Equals(state, lastState))
+        {
+            stateStart[Convert.ToInt32(state)]();
+        }
+
+        stateUpdate[Convert.ToInt32(state)]();
+
+        lastState = state;
     }
 
-    public abstract void ApproachPlayer();
+    public void ChangeState(State newState)
+    {
+        state = newState;
+    }
 
-    public abstract void Attack();
+    public void StartAction(EnemyAction action)
+    {
+        KillActionTweens();
 
-    public abstract void RoamingRoutine();
+        if (performingAction)
+            currentAction.Stop();
 
-    public abstract void Hurt(int damage);
+        currentAction = action;
+        action.Play();
+    }
 
-    public abstract void Death();
+    public void QueueEventAfterAction(UnityAction newEvent, int priority = 0)
+    {
+        if (lastQueuedEventPriority <= priority)
+        {
+            if (queuedEventAfterAction != null)
+                StopCoroutine(queuedEventAfterAction);
+            queuedEventAfterAction = StartCoroutine(IQueueEventAfterAction(newEvent));
+        }
+    }
+    private IEnumerator IQueueEventAfterAction(UnityAction newEvent)
+    {
+        while (performingAction)
+            yield return null;
 
-    public abstract void OnTouchPlayer();
+        newEvent();
+
+        lastQueuedEventPriority = 0;
+    }
+
+    public void KillActionTweens()
+    {
+        DOTween.Kill(actionTweenID);
+    }
+
+    public void Hurt(int damage)
+    {
+        hp -= damage;
+
+        if (hp > 0)
+        {
+            OnHurt(damage);
+        }
+        else
+        {
+            StartCoroutine(Death());
+        }
+    }
+
+    private IEnumerator Death()
+    {
+        yield return StartCoroutine(OnDeath());
+
+        Destroy(gameObject);
+    }
+
+    public abstract void DefineStatesAndActions();
 
     public abstract void OnSpawn();
+
+    public abstract void OnUpdate();
+
+    public abstract void OnHurt(int damage);
+
+    public abstract IEnumerator OnDeath();
 }

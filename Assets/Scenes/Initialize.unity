@@ -153,12 +153,16 @@ MonoBehaviour:
   ui_manager: {fileID: 510602965}
   sound_manager: {fileID: 2055450910}
   game_manager: {fileID: 1881495651}
+  math: {fileID: 1234014630}
   current_room: {fileID: 0}
   player_shoot: {fileID: 0}
   player_movement: {fileID: 732063524}
   player_stats: {fileID: 0}
   cam: {fileID: 2006489479}
   player: {fileID: 732063522}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!4 &46138634
 Transform:
   m_ObjectHideFlags: 0
@@ -177,6 +181,7 @@ Transform:
   - {fileID: 2055450911}
   - {fileID: 1881495652}
   - {fileID: 1036511113}
+  - {fileID: 1234014629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &167115999
@@ -2230,6 +2235,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1231033062}
   m_CullTransparentMesh: 1
+--- !u!1 &1234014628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1234014629}
+  - component: {fileID: 1234014630}
+  m_Layer: 0
+  m_Name: Math
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1234014629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234014628}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 46138634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1234014630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234014628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 250e96191d496ab43ae77202f2003106, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Math
 --- !u!1 &1281186530
 GameObject:
   m_ObjectHideFlags: 0
@@ -3998,6 +4047,7 @@ MonoBehaviour:
   _isGamePaused: 0
   hitStun: 0
   timeScale: 1
+  enemyIDCounter: 0
 --- !u!4 &1881495652
 Transform:
   m_ObjectHideFlags: 0

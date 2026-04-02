@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     public float hitStun = 0;
     public float timeScale = 1f;
 
+    public int enemyIDCounter = 0;
+
     void Awake()
     {
         g = Global.Instance;
