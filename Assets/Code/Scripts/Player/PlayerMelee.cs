@@ -4,6 +4,8 @@ public class PlayerMelee : MonoBehaviour
 {
     Global g;
 
+    private bool freeze = false;
+
     public float timeBtwAttack = 0f;
     public float StartTimeBtwAttack;
 
@@ -18,8 +20,15 @@ public class PlayerMelee : MonoBehaviour
         g = Global.Instance;
     }
 
+    public void Freeze(bool frozen)
+    {
+        freeze = frozen;
+    }
+
     private void Update()
     {
+        if (freeze) return; //in main menu
+
         if(timeBtwAttack <= 0)
         {
             if(Input.GetKeyDown(KeyCode.F))

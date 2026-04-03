@@ -59,6 +59,10 @@ public class UIManager : MonoBehaviour
         
     }
 
+    public void ToggleHud(bool toggleValue)
+    {
+        _HUD.SetActive(toggleValue);
+    }
     public void TogglePauseMenu(bool pauseState)
     {
         _pauseRoot.SetActive(pauseState);
