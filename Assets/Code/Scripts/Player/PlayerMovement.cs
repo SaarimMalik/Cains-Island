@@ -336,7 +336,7 @@ public class PlayerMovement : MonoBehaviour
 
             LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
 
-            StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad.name, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+            //StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad.name, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
         }
     }
 }

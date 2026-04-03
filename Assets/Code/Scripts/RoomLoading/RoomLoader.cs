@@ -13,7 +13,9 @@ public class RoomLoader : MonoBehaviour
 {
     Global g;
 
+#if UNITY_EDITOR
     public SceneAsset[] rooms;
+#endif
 
     [HideInInspector] public bool isLoadingRoom = false;
 
