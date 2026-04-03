@@ -69,7 +69,8 @@ public class Global : MonoBehaviour
         if(SceneManager.GetActiveScene().name == "MainMenu")
         {
             cam.gameObject.SetActive(false);
-            ui_manager.playerUICanvas.gameObject.SetActive(false);
+            ui_manager.ToggleHud(false);
+
             player_movement.Freeze(true);
             player_shoot.Freeze(true);
             player_melee.Freeze(true);
@@ -82,7 +83,7 @@ public class Global : MonoBehaviour
                     Destroy(cam);
             }
             cam.gameObject.SetActive(true);
-            ui_manager.playerUICanvas.gameObject.SetActive(true);
+            ui_manager.ToggleHud(true);
             player_movement.Freeze(false);
             player_shoot.Freeze(false);
             player_melee.Freeze(false);
