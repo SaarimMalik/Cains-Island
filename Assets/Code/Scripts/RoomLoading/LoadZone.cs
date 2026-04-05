@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class LoadZone : MonoBehaviour
 {
-    public SceneAsset roomToLoad;
+    public string roomToLoad;
     public int newRoomSpawnPointIndex;
 
     public RoomExitDirection exitDirection;

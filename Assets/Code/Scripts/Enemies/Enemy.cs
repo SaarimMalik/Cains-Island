@@ -50,6 +50,20 @@ public class EnemyAction
     }
 }
 
+public class PathNode
+{
+    public Vector2 position;
+    public bool airNode;
+
+    public bool active = true;
+}
+
+public class FoundPath
+{
+    public PathNode[] pathNodes;
+    public bool[] jumpRequired;
+}
+
 public abstract class Enemy<State> : MonoBehaviour where State : Enum
 {
     public int ID;
@@ -192,6 +206,13 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
         yield return StartCoroutine(OnDeath());
 
         Destroy(gameObject);
+    }
+
+    public FoundPath PathFindToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance, Vector2 enemyOriginPoint, float enemyDistanceFromOriginLimit)
+    {
+        FoundPath path = new FoundPath();
+
+        return path;
     }
 
     public abstract void DefineStatesAndActions();

@@ -15,6 +15,9 @@ public class Room : MonoBehaviour
     [HideInInspector] public List<Vector2Int> rightEdges = new List<Vector2Int>();
     [HideInInspector] public List<Vector2Int> topEdges = new List<Vector2Int>();
 
+    public PathNode[] groundNodes;
+    public PathNode[] airNodes;
+
     private void Awake()
     {
         loadZones = transform.GetChild(0).GetComponentsInChildren<LoadZone>();
