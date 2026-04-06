@@ -8,7 +8,7 @@ public class GenerateNodes : EditorWindow
     private GameObject nodePrefab;
 
     private Transform airNodeParent;
-    private BoxCollider[] terrain;
+    private MeshCollider[] terrain;
 
     private float minimumNodeDistance = 2f;
     private float minimumWallDistance = 1f;
@@ -49,17 +49,21 @@ public class GenerateNodes : EditorWindow
         airNodeParent = GameObject.FindGameObjectWithTag("Room").transform.GetChild(2);
         FindTerrain();
 
-        float maxYTracker = 0f;
-        float minYTracker = 0f;
-        float maxXTracker = 0f;
-        float minXTracker = 0f;
+        Debug.Log(terrain.Length);
+
+        if (terrain.Length < 4)
+            return;
+
+        float maxYTracker = -1000f;
+        float minYTracker = 1000f;
+        float maxXTracker = -1000f;
+        float minXTracker = 1000f;
 
         List<Vector3> pointsToSpawnNodeAt = new List<Vector3>();
 
-        // AIR NODES:
-        foreach (BoxCollider block in terrain)
+        foreach (MeshCollider meshCollider in terrain)
         {
-            Bounds b = block.bounds;
+            Bounds b = meshCollider.bounds;
             Vector3 min = b.min;
             Vector3 max = b.max;
 
@@ -71,22 +75,6 @@ public class GenerateNodes : EditorWindow
                 minYTracker = min.y;
             if (max.y > maxYTracker)
                 maxYTracker = max.y;
-
-            // Corners:
-            Vector3[] corners = new Vector3[4];
-
-            corners[0] = new Vector3(min.x - (minimumWallDistance + MARGIN), min.y - (minimumWallDistance + MARGIN));
-            corners[1] = new Vector3(min.x - (minimumWallDistance + MARGIN), max.y + (minimumWallDistance + MARGIN));
-            corners[2] = new Vector3(max.x + (minimumWallDistance + MARGIN), min.y - (minimumWallDistance + MARGIN));
-            corners[3] = new Vector3(max.x + (minimumWallDistance + MARGIN), max.y + (minimumWallDistance + MARGIN));
-
-            foreach (Vector3 corner in corners)
-            {
-                if (IsNodeValid(corner, null))
-                {
-                    pointsToSpawnNodeAt.Add(corner);
-                }
-            }
         }
 
         roomMaxY = maxYTracker;
@@ -103,14 +91,15 @@ public class GenerateNodes : EditorWindow
             {
                 Vector3 airPoint = new Vector3(roomMinX + (x * minimumNodeDistance), roomMinY + (y * minimumNodeDistance));
 
+                Debug.Log(airPoint);
+
                 if (IsNodeValid(airPoint, pointsToSpawnNodeAt))
                 {
-                    pointsToSpawnNodeAt.Add(airPoint);
+                    AddUnique(pointsToSpawnNodeAt, airPoint);
                 }
             }
         }
 
-        // SPAWNING:
         foreach (Vector3 point in pointsToSpawnNodeAt)
         {
             GameObject node = (GameObject)PrefabUtility.InstantiatePrefab(nodePrefab);
@@ -120,20 +109,29 @@ public class GenerateNodes : EditorWindow
 
     private bool IsNodeValid(Vector3 node, List<Vector3> otherNodes)
     {
+        float minNodeDistSqr = minimumNodeDistance * minimumNodeDistance;
+        float minWallDistSqr = minimumWallDistance * minimumWallDistance;
+
         if (otherNodes != null)
         {
             foreach (Vector3 otherNode in otherNodes)
             {
-                if (Vector3.Distance(node, otherNode) < minimumNodeDistance)
+                if ((node - otherNode).sqrMagnitude < minNodeDistSqr)
                 {
                     return false;
                 }
             }
         }
 
-        foreach (BoxCollider block in terrain)
+        foreach (MeshCollider col in terrain)
         {
-            if (IsPointInBoxCollider(node, block, minimumWallDistance))
+            col.convex = true;
+            Vector3 closestPoint = col.ClosestPoint(node);
+            col.convex = false;
+
+            float distSqr = (closestPoint - node).sqrMagnitude;
+
+            if (distSqr < minWallDistSqr)
             {
                 return false;
             }
@@ -142,14 +140,29 @@ public class GenerateNodes : EditorWindow
         return true;
     }
 
+    private void AddUnique(List<Vector3> list, Vector3 value)
+    {
+        float epsilon = 0.001f;
+
+        foreach (Vector3 existing in list)
+        {
+            if ((existing - value).sqrMagnitude < epsilon * epsilon)
+            {
+                return;
+            }
+        }
+
+        list.Add(value);
+    }
+
     private void FindTerrain()
     {
         int groundLayer = LayerMask.NameToLayer("Ground");
 
-        BoxCollider[] initialColliders = FindObjectsByType<BoxCollider>(FindObjectsSortMode.None);
-        List<BoxCollider> colliders = new List<BoxCollider>();
+        MeshCollider[] initialColliders = FindObjectsByType<MeshCollider>(FindObjectsSortMode.None);
+        List<MeshCollider> colliders = new List<MeshCollider>();
 
-        foreach (BoxCollider collider in initialColliders)
+        foreach (MeshCollider collider in initialColliders)
         {
             if (collider.gameObject.layer == groundLayer && collider.enabled && !collider.isTrigger)
             {
