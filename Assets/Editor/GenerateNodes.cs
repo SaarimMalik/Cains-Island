@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEditor;
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using System;
 
 public class GenerateNodes : EditorWindow
 {
@@ -19,7 +21,7 @@ public class GenerateNodes : EditorWindow
     private float roomMaxX;
     private float roomMinX;
 
-    [MenuItem("Tools/Generate Nodes")]
+    [MenuItem("Tools/Pathfinding/Generate Nodes")]
     public static void ShowWindow()
     {
         GetWindow<GenerateNodes>("Generate Nodes");
@@ -27,7 +29,7 @@ public class GenerateNodes : EditorWindow
 
     private void OnGUI()
     {
-        GUILayout.Label("Generate nodes for enemy pathfinding", EditorStyles.boldLabel);
+        GUILayout.Label("Generate nodes for enemy pathfinding:", EditorStyles.boldLabel);
 
         nodePrefab = (GameObject)EditorGUILayout.ObjectField("Node Prefab:", nodePrefab, typeof(GameObject), false);
 
@@ -61,6 +63,8 @@ public class GenerateNodes : EditorWindow
 
         List<Vector3> pointsToSpawnNodeAt = new List<Vector3>();
 
+        // AIR NODES:
+
         foreach (MeshCollider meshCollider in terrain)
         {
             Bounds b = meshCollider.bounds;
@@ -91,11 +95,9 @@ public class GenerateNodes : EditorWindow
             {
                 Vector3 airPoint = new Vector3(roomMinX + (x * minimumNodeDistance), roomMinY + (y * minimumNodeDistance));
 
-                Debug.Log(airPoint);
-
-                if (IsNodeValid(airPoint, pointsToSpawnNodeAt))
+                if (IsAirNodeValid(airPoint, pointsToSpawnNodeAt))
                 {
-                    AddUnique(pointsToSpawnNodeAt, airPoint);
+                    pointsToSpawnNodeAt.Add(airPoint);
                 }
             }
         }
@@ -104,19 +106,190 @@ public class GenerateNodes : EditorWindow
         {
             GameObject node = (GameObject)PrefabUtility.InstantiatePrefab(nodePrefab);
             node.transform.position = point;
+            node.transform.parent = airNodeParent;
+        }
+
+        pointsToSpawnNodeAt.Clear();
+
+        // GROUND NODES:
+
+        List<MeshCollider> collidersForEachPoint = new List<MeshCollider>();
+
+        foreach (MeshCollider meshCollider in terrain)
+        {
+            Mesh mesh = meshCollider.sharedMesh;
+            Vector3[] vertices = mesh.vertices;
+            int[] triangles = mesh.triangles;
+
+            Transform t = meshCollider.transform;
+
+            for (int i = 0; i < triangles.Length; i += 3)
+            {
+                Vector3 v0 = t.TransformPoint(vertices[triangles[i]]);
+                Vector3 v1 = t.TransformPoint(vertices[triangles[i + 1]]);
+                Vector3 v2 = t.TransformPoint(vertices[triangles[i + 2]]);
+
+                Vector3 normal = Vector3.Cross(v1 - v0, v2 - v0).normalized;
+
+                if (Vector3.Dot(normal, Vector3.up) > 0.9f)
+                {
+                    float leftmostX = v0.x;
+                    float rightmostX = v0.x;
+                    float startY = v0.y;
+                    float endY = v0.y;
+
+                    if (v1.x < leftmostX)
+                    {
+                        leftmostX = v1.x;
+                        startY = v1.y;
+                    }
+                    if (v1.x > rightmostX)
+                    {
+                        rightmostX = v1.x;
+                        endY = v1.y;
+                    }
+
+                    if (v2.x < leftmostX)
+                    {
+                        leftmostX = v2.x;
+                        startY = v2.y;
+                    }
+                    if (v2.x > rightmostX)
+                    {
+                        rightmostX = v2.x;
+                        endY = v2.y;
+                    }
+
+                    List<Vector3> groundPoints = new List<Vector3>();
+
+                    Vector3 leftGroundPoint = new Vector3(leftmostX, startY);
+                    Vector3 rightGroundPoint = new Vector3(rightmostX, endY);
+
+                    if (IsGroundNodeValid(leftGroundPoint, groundPoints, meshCollider))
+                    {
+                        groundPoints.Add(leftGroundPoint);
+
+                    }
+                    if (IsGroundNodeValid(rightGroundPoint, groundPoints, meshCollider))
+                    {
+                        groundPoints.Add(rightGroundPoint);
+                    }
+
+                    float xCounter = leftmostX;
+
+                    while (xCounter < rightmostX)
+                    {
+                        float normalizedXCounter = (xCounter - leftmostX) / (rightmostX - leftmostX);
+                        Vector3 groundPoint = new Vector3(xCounter, Mathf.Lerp(startY, endY, normalizedXCounter));
+
+                        if (IsGroundNodeValid(groundPoint, groundPoints, meshCollider))
+                            groundPoints.Add(groundPoint);
+
+                        xCounter += minimumNodeDistance + MARGIN;
+                    }
+
+                    foreach (Vector3 point in groundPoints)
+                    {
+                        pointsToSpawnNodeAt.Add(point);
+                        collidersForEachPoint.Add(meshCollider);
+                    }
+                }
+            }
+        }
+
+        List<Vector3> temp = new List<Vector3>();
+        foreach (Vector3 p in pointsToSpawnNodeAt)
+            temp.Add(p);
+
+        int indexOffset = 0;
+        for (int i = 0; i < pointsToSpawnNodeAt.Count; i++)
+        {
+            Vector3 point = pointsToSpawnNodeAt[i];
+
+            if (!IsPointUnique(temp, point, indexOffset))
+            {
+                temp.Remove(point);
+                collidersForEachPoint.RemoveAt(indexOffset);
+
+                indexOffset--;
+            }
+
+            indexOffset++;
+        }
+
+        pointsToSpawnNodeAt.Clear();
+        foreach (Vector3 p in temp)
+            pointsToSpawnNodeAt.Add(p);
+
+        for (int i = 0; i < pointsToSpawnNodeAt.Count; i++)
+        {
+            Vector3 point = pointsToSpawnNodeAt[i];
+
+            GameObject node = (GameObject)PrefabUtility.InstantiatePrefab(nodePrefab);
+            node.transform.position = point;
+            node.GetComponent<SpriteRenderer>().color = Color.white;
+            node.transform.parent = collidersForEachPoint[i].transform;
         }
     }
 
-    private bool IsNodeValid(Vector3 node, List<Vector3> otherNodes)
+    private bool IsPointUnique(List<Vector3> points, Vector3 point, int pointIndex)
     {
-        float minNodeDistSqr = minimumNodeDistance * minimumNodeDistance;
-        float minWallDistSqr = minimumWallDistance * minimumWallDistance;
+        int i = -1;
 
+        foreach (Vector3 otherPoint in points)
+        {
+            i++;
+
+            if (pointIndex == i)
+                continue;
+
+            if (Vector3.Distance(otherPoint, point) < MARGIN)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private bool IsGroundNodeValid(Vector3 node, List<Vector3> otherNodes, MeshCollider wallToIgnore)
+    {
         if (otherNodes != null)
         {
             foreach (Vector3 otherNode in otherNodes)
             {
-                if ((node - otherNode).sqrMagnitude < minNodeDistSqr)
+                if (Vector3.Distance(node, otherNode) < minimumNodeDistance)
+                {
+                    return false;
+                }
+            }
+        }
+
+        foreach (MeshCollider col in terrain)
+        {
+            if (col == wallToIgnore)
+                continue;
+
+            col.convex = true;
+            Vector3 closestPoint = col.ClosestPoint(node);
+            col.convex = false;
+
+            if (Vector3.Distance(closestPoint, node) <= minimumWallDistance && closestPoint.y >= node.y - MARGIN)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private bool IsAirNodeValid(Vector3 node, List<Vector3> otherNodes)
+    {
+        if (otherNodes != null)
+        {
+            foreach (Vector3 otherNode in otherNodes)
+            {
+                if (Vector3.Distance(node, otherNode) < minimumNodeDistance)
                 {
                     return false;
                 }
@@ -129,30 +302,13 @@ public class GenerateNodes : EditorWindow
             Vector3 closestPoint = col.ClosestPoint(node);
             col.convex = false;
 
-            float distSqr = (closestPoint - node).sqrMagnitude;
-
-            if (distSqr < minWallDistSqr)
+            if (Vector3.Distance(closestPoint, node) <= minimumWallDistance)
             {
                 return false;
             }
         }
 
         return true;
-    }
-
-    private void AddUnique(List<Vector3> list, Vector3 value)
-    {
-        float epsilon = 0.001f;
-
-        foreach (Vector3 existing in list)
-        {
-            if ((existing - value).sqrMagnitude < epsilon * epsilon)
-            {
-                return;
-            }
-        }
-
-        list.Add(value);
     }
 
     private void FindTerrain()
@@ -194,5 +350,36 @@ public class GenerateNodes : EditorWindow
 
         return point.x >= minX && point.x <= maxX &&
                point.y >= minY && point.y <= maxY;
+    }
+}
+
+public class DeleteNodes : EditorWindow
+{
+    [MenuItem("Tools/Pathfinding/Delete Nodes")]
+    public static void ShowWindow()
+    {
+        GetWindow<DeleteNodes>("Delete Nodes");
+    }
+
+    private void OnGUI()
+    {
+        GUILayout.Label("Delete all enemy pathfinding nodes from scene:", EditorStyles.boldLabel);
+
+        GUILayout.Space(10);
+
+        if (GUILayout.Button("Confirm"))
+        {
+            Delete();
+        }
+    }
+
+    private void Delete()
+    {
+        GameObject[] nodes = GameObject.FindGameObjectsWithTag("Node");
+
+        foreach (GameObject node in nodes)
+        {
+            Undo.DestroyObjectImmediate(node);
+        }
     }
 }
