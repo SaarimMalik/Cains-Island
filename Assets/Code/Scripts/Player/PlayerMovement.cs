@@ -32,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
 
 
     [Header("Jumping")]
+    [SerializeField] private float _groundCheckRadius;
     [SerializeField] private float _fallGravity = 20f;
     [SerializeField] private float jumpPower = 20f;
     [SerializeField] private int _jumpBufferFrames;
@@ -52,9 +53,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _dashCD;
     private int _dashBufferCounter = 0;
     private int _dashBufferFrames;
-    private bool _canDash = true;
-    private bool _dashing = false;
-    private bool _dashed = false;
+    [SerializeField] private bool _canDash = true;
+    [SerializeField] private bool _dashing = false;
+    [SerializeField] private bool _dashed = false;
 
     [Header("Ledging Info")]
     [SerializeField] private Vector2 offset1;
@@ -95,7 +96,7 @@ public class PlayerMovement : MonoBehaviour
         if (freeze) return; //in main menu
 
         playerAnim.SetBool("canClimb", _canClimb);
-        Debug.Log(ledgeDetected);
+        //Debug.Log(ledgeDetected);
 
         //read input
 
@@ -170,6 +171,7 @@ public class PlayerMovement : MonoBehaviour
         {
             _coyoteTimeCounter = _coyoteTime;
             _airJumpCounter = 0;
+            
         }
         else
         {
@@ -217,7 +219,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (rb3D.linearVelocity.y < 0)
             {
-                rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;
+                rb3D.linearVelocity += Vector3.up * Physics.gravity.y * _fallGravity * Time.fixedDeltaTime;  //stronger force downwards potentially
             }
             if (rb3D.linearVelocity.y > 0)
             {
@@ -236,16 +238,18 @@ public class PlayerMovement : MonoBehaviour
     private void Jump()
     {
 
-        if (Input.GetButtonUp("Jump") && rb3D.linearVelocity.y > 0f)
+        if (Input.GetButtonUp("Jump") && rb3D.linearVelocity.y > 0f) //This was causing issues with input, might add back later idk
         {
             rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, rb3D.linearVelocity.y * 0.5f, 0);
         }
 
-        
+
 
         if (_jumpBufferCounter > 0 && _coyoteTimeCounter > 0f)
         {
             rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
+            _jumpBufferCounter = 0; //consume the jump buffer
+            _coyoteTimeCounter = 0;
         }
         else if (!IsGrounded() && _airJumpCounter < _maxAirJumps  && _jumpBufferCounter > 0)
         {
@@ -253,12 +257,14 @@ public class PlayerMovement : MonoBehaviour
             {
                 rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
                 _justGrappled = false;
+                _jumpBufferCounter = 0;
                 return;
             }
             _airJumpCounter++;
             _dashed = false;
             _canDash = true;
             rb3D.linearVelocity = new Vector3(rb3D.linearVelocity.x, jumpPower, 0);
+            _jumpBufferCounter = 0;
         }
     }
 
@@ -276,14 +282,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void Dash()
     {
+
+        if (IsGrounded() && !_dashing)
+        {
+            _dashed = false;
+        }
         if (_dashBufferCounter > 0 && _canDash && !_dashed)
         {
             StartCoroutine(StartDash());
             _dashed = true;
-        }
-        if (IsGrounded())
-        {
-            _dashed = false;
         }
     }
 
@@ -295,14 +302,17 @@ public class PlayerMovement : MonoBehaviour
         rb3D.linearVelocity = new Vector3(_direction * _dashSpeed, 0, 0);
         yield return new WaitForSeconds(_dashTime);
         rb3D.useGravity = true;
+        _dashBufferCounter = 0; 
         _dashing = false;
+        //_dashed = false;
         yield return new WaitForSeconds(_dashCD);
         _canDash = true;
     }
 
     public bool IsGrounded() //Technically a collision check?
     {
-        return Physics.Raycast(groundCheck.position, Vector3.down, 0.5f, groundLayer);
+        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, groundLayer);
+        return hits.Length > 0;
     }
 
     public void ResetAll()

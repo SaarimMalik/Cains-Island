@@ -7,6 +7,6 @@ public class AnimationRefferences : MonoBehaviour
     private void LedgeClimbOver()
     {
         PlayerMovement.LedgeClimbOver();
-        Debug.Log("Finished Ledge Climb");
+        //Debug.Log("Finished Ledge Climb");
     }
 }
