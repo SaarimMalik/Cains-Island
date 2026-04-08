@@ -6,6 +6,10 @@ public class Room : MonoBehaviour
 {
     public Transform debugSpawnPosition;
 
+    [HideInInspector] public Transform loadZonesParent;
+    [HideInInspector] public Transform roomCornersParent;
+    [HideInInspector] public Transform airNodesParent;
+
     [HideInInspector] public LoadZone[] loadZones;
 
     [HideInInspector] public RoomCorner[] roomCorners;
@@ -15,11 +19,18 @@ public class Room : MonoBehaviour
     [HideInInspector] public List<Vector2Int> rightEdges = new List<Vector2Int>();
     [HideInInspector] public List<Vector2Int> topEdges = new List<Vector2Int>();
 
+    public PathNode[] groundNodes;
+    public PathNode[] airNodes;
+
     private void Awake()
     {
-        loadZones = transform.GetChild(0).GetComponentsInChildren<LoadZone>();
+        loadZonesParent = transform.GetChild(0);
+        roomCornersParent = transform.GetChild(1);
+        airNodesParent = transform.GetChild(2);
 
-        roomCorners = transform.GetChild(1).GetComponentsInChildren<RoomCorner>();
+        loadZones = loadZonesParent.GetComponentsInChildren<LoadZone>();
+
+        roomCorners = roomCornersParent.GetComponentsInChildren<RoomCorner>();
 
         Corner lastCorner = Corner.None;
 
@@ -90,9 +101,34 @@ public class Room : MonoBehaviour
                 topEdges.Add(new Vector2Int(leftIndex, rightIndex));
             }
 
-            Debug.Log(lastCorner + ", " + currentCorner);
-
             lastCorner = currentCorner;
+        }
+
+        airNodes = new PathNode[airNodesParent.childCount];
+        for (int i = 0; i < airNodes.Length; i++)
+        {
+            airNodes[i] = new PathNode();
+            airNodes[i].position = airNodesParent.GetChild(i).position;
+            airNodes[i].airNode = true;
+        }
+
+        GameObject[] nodesInScene = GameObject.FindGameObjectsWithTag("Node");
+        List<Transform> groundNodeList = new List<Transform>();
+
+        for (int i = 0; i < nodesInScene.Length; i++)
+        {
+            if (nodesInScene[i].transform.parent == airNodesParent)
+                continue;
+
+            groundNodeList.Add(nodesInScene[i].transform);
+        }
+
+        groundNodes = new PathNode[groundNodeList.Count];
+        for (int i = 0; i < groundNodeList.Count; i++)
+        {
+            groundNodes[i] = new PathNode();
+            groundNodes[i].position = groundNodeList[i].position;
+            groundNodes[i].airNode = false;
         }
     }
 }

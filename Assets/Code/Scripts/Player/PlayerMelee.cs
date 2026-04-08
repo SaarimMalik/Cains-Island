@@ -38,7 +38,7 @@ public class PlayerMelee : MonoBehaviour
                 Collider[] enemiesToDamage = Physics.OverlapSphere(AttackPos.position, AttackRange, enemyLayer);
                 for(int i = 0; i< enemiesToDamage.Length; i++)
                 {
-                    enemiesToDamage[i].GetComponent<GroundEnemy1>().Hurt(damage);
+                    enemiesToDamage[i].GetComponent<Enemy>().OnHurt(damage);
                     Debug.Log("Dealt Damage ");
                 }
                 timeBtwAttack = StartTimeBtwAttack;

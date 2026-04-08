@@ -11,22 +11,38 @@ public enum E1_State
     Attacking
 }
 
-public class GroundEnemy1 : Enemy<E1_State>
+public class E1_Troll : Enemy<E1_State>
 {
-    private float enemyWidth;
-    private float enemyHeight;
+    private const float PURSUE_SPOT_RANGE = 6.5f;
+    private const float PURSUE_STAY_RANGE = 8f;
+    private const float ATTACK_SPOT_RANGE = 2f;
+    private const float ATTACK_STAY_RANGE = 3f;
 
-    private float pursueRange = 6.5f;
-    private float attackRange = 2f;
+    private const float ROAM_SPEED = 2.5f;
+    private const float PURSUE_SPEED = 5f;
 
-    private float roamSpeed = 2.5f;
-    private float pursueSpeed = 5f;
+    private const float ENRAGED_PURSUE_SPEED = 7.5f;
+
+    private float enrageValue = 0f;
+    private const float ENRAGE_MAX_VALUE = 10f;
+    private float enragedTimer = 0f;
+    private bool isEnraged = false;
+
+    [HideInInspector] public int faceDirection = 1;
+
+    private Transform footPosition;
+
+    private MeshCollider homeCollider;
+    [SerializeField] private Transform[] roamingNodes;
+    private Transform currentRoamingNode;
+
+    [SerializeField] private ParticleSystem kickDirtPS;
+    [SerializeField] private BoxCollider kickDirtCollider;
 
     // Actions:
     private EnemyAction a_roam;
 
-    private EnemyAction a_pursueWalk;
-    private EnemyAction a_pursueJump;
+    private EnemyAction a_pursue;
     private EnemyAction a_pursueKickDirt;
 
     private EnemyAction a_attack1;
@@ -50,79 +66,122 @@ public class GroundEnemy1 : Enemy<E1_State>
         // Actions:
         a_roam = new EnemyAction(this);
         a_roam.action = A_ROAM;
+
+        a_pursue = new EnemyAction(this);
+        a_pursue.action = A_PURSUE;
+
+        a_pursueKickDirt = new EnemyAction(this);
+        a_pursueKickDirt.action = A_PURSUE_KICK_DIRT;
     }
 
     private IEnumerator A_ROAM()
     {
         bool skipWalk = false;
 
-        bool walkLeft = true;
-        if (Random.Range(0, 2) == 0)
-            walkLeft = false;
-
-        float distance = Random.Range(2f, 3f);
-
-        Vector2 offset = new Vector2(distance, 0);
-        if (walkLeft)
-            offset *= -1f;
-
-        Vector2 targetPoint = (Vector2)transform.position + offset;
-
-        Vector2 checkOffset = new Vector2((enemyWidth / 2f) - 0.1f, (-enemyHeight / 2f) + 0.1f);
-        if (walkLeft)
-            checkOffset = new Vector2((-enemyWidth / 2f) + 0.1f, (-enemyHeight / 2f) + 0.1f);
-
-        if (g.math.IsObjectAtPoint(targetPoint + checkOffset, g.groundLayer))
-        {
-            walkLeft = !walkLeft;
-            offset *= -1f;
-            checkOffset = new Vector2(checkOffset.x * -1f, checkOffset.y);
-            targetPoint = (Vector2)transform.position + offset;
-
-            if (g.math.IsObjectAtPoint(targetPoint + checkOffset, g.groundLayer))
-            {
-                skipWalk = true;
-            }
-        }
+        int random = Random.Range(0, roamingNodes.Length);
+        if (roamingNodes[random] == currentRoamingNode)
+            skipWalk = true;
 
         if (!skipWalk)
         {
-            spriteRenderer.flipX = !walkLeft;
+            FoundPath path = FindPathToPoint(roamingNodes[random].position, false, 3f);
 
-            transform.DOMove((Vector3)targetPoint, 2.5f / roamSpeed).SetEase(Ease.Linear).SetId(actionTweenID);
-
-            yield return new WaitForSeconds(1f);
+            for (int i = 0; i < path.pathNodes.Count; i++)
+            {
+                yield return WalkToGroundNode(path.pathNodes[i], footPosition, ROAM_SPEED);
+            }
         }
         else
         {
             spriteRenderer.flipX = !spriteRenderer.flipX;
         }
 
-        float waitTime = Random.Range(1.5f, 3f);
+        float waitTime = Random.Range(2f, 4f);
 
         yield return new WaitForSeconds(waitTime);
     }
 
+    private IEnumerator A_PURSUE()
+    {
+        FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f);
+
+        if (path.pathNodes.Count == 0)
+            yield break;
+
+        yield return WalkToGroundNode(path.pathNodes[0], footPosition, isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
+    }
+
+    private IEnumerator A_PURSUE_KICK_DIRT()
+    {
+        yield return new WaitForSeconds(0.25f);
+
+        kickDirtPS.Play();
+        kickDirtCollider.gameObject.SetActive(true);
+        kickDirtCollider.transform.DOLocalMove(kickDirtCollider.transform.position + (new Vector3(faceDirection, 1).normalized * 2f), 0.5f);
+
+        yield return new WaitForSeconds(0.5f);
+
+        kickDirtCollider.gameObject.SetActive(false);
+    }
+
     public override void OnSpawn()
     {
-        enemyWidth = solidCollider.bounds.size.x;
-        enemyHeight = solidCollider.bounds.size.y;
+        footPosition = transform.GetChild(2);
+    }
+
+    private void OnEnrage()
+    {
+        enragedTimer = 10f;
+        enrageValue = 0;
+
+        Debug.Log("enraged");
     }
 
     public override void OnUpdate()
     {
-        
+        if (spriteRenderer.flipX)
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+
+        if (enrageValue >= ENRAGE_MAX_VALUE)
+        {
+            OnEnrage();
+        }
+
+        if (enragedTimer > 0f)
+        {
+            enragedTimer -= Time.deltaTime;
+            isEnraged = true;
+            spriteRenderer.color = Color.red;
+        }
+        else
+        {
+            isEnraged = false;
+            spriteRenderer.color = Color.white;
+        }
+    }
+
+    public override void OnFixedUpdate()
+    {
+        rb.AddForce(Vector3.down * 20f, ForceMode.Acceleration);
     }
 
     private void RoamStart()
     {
-        Debug.Log(a_roam.action);
-        //StartAction(a_roam);
+        Debug.Log("roam start");
+
+        if (isEnraged)
+        {
+            enragedTimer = 0f;
+        }
     }
 
     private void RoamUpdate()
     {
-        if (Vector2.Distance(g.player.transform.position, transform.position) <= pursueRange)
+        float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
+
+        if (playerDistance <= PURSUE_SPOT_RANGE)
         {
             ChangeState(E1_State.Pursuing);
 
@@ -139,21 +198,41 @@ public class GroundEnemy1 : Enemy<E1_State>
         {
             StartAction(a_roam);
         }
+
+        if (enrageValue > 0f && enragedTimer <= 0f)
+        {
+            enrageValue -= Time.deltaTime;
+        }
     }
 
     private void PursueStart()
     {
-
+        //StartAction(a_pursue);
     }
 
     private void PursueUpdate()
     {
-        if (Vector2.Distance(g.player.transform.position, transform.position) > pursueRange)
+        float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
+
+        if (playerDistance > PURSUE_STAY_RANGE)
         {
-            ChangeState(E1_State.Roaming);
+            QueueEventAfterAction(() => { ChangeState(E1_State.Roaming); });
 
             return;
         }
+        else if (playerDistance <= ATTACK_SPOT_RANGE)
+        {
+            QueueEventAfterAction(() => { ChangeState(E1_State.Attacking); });
+
+            return;
+        }
+
+        if (!performingAction)
+        {
+            StartAction(a_pursue);
+        }
+
+        enrageValue += Time.deltaTime * 2f;
     }
 
     private void AttackStart()
@@ -163,12 +242,19 @@ public class GroundEnemy1 : Enemy<E1_State>
 
     private void AttackUpdate()
     {
+        float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
+        if (playerDistance > ATTACK_STAY_RANGE)
+        {
+            QueueEventAfterAction(() => { ChangeState(E1_State.Pursuing); });
+
+            return;
+        }
     }
 
     public override void OnHurt(int damage)
     {
-        
+
     }
 
     public override IEnumerator OnDeath()

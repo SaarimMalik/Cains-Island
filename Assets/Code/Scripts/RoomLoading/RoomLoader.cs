@@ -13,10 +13,6 @@ public class RoomLoader : MonoBehaviour
 {
     Global g;
 
-#if UNITY_EDITOR
-    public SceneAsset[] rooms;
-#endif
-
     [HideInInspector] public bool isLoadingRoom = false;
 
     void Awake()
@@ -26,7 +22,7 @@ public class RoomLoader : MonoBehaviour
 
     void Update()
     {
-        
+
     }
 
     public IEnumerator LoadRoom(string roomName, int spawnPointIndex, RoomExitDirection exitDirection)

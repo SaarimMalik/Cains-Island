@@ -50,7 +50,35 @@ public class EnemyAction
     }
 }
 
-public abstract class Enemy<State> : MonoBehaviour where State : Enum
+public class PathNode
+{
+    public Vector2 position;
+    public bool airNode;
+
+    public bool active = true;
+}
+
+public class FoundPath
+{
+    public List<PathNode> pathNodes;
+}
+
+public abstract class Enemy : MonoBehaviour
+{
+    public abstract void DefineStatesAndActions();
+
+    public abstract void OnSpawn();
+
+    public abstract void OnUpdate();
+
+    public abstract void OnFixedUpdate();
+
+    public abstract void OnHurt(int damage);
+
+    public abstract IEnumerator OnDeath();
+}
+
+public abstract class Enemy<State> : Enemy where State : Enum
 {
     public int ID;
 
@@ -66,6 +94,9 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
 
     public EnemyType enemyType;
 
+    public float enemyWidth;
+    public float enemyHeight;
+
     public int hp;
 
     public State state;
@@ -78,6 +109,8 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
     public EnemyAction currentAction;
     private Coroutine queuedEventAfterAction;
     private int lastQueuedEventPriority;
+
+    public bool pathfinding = false;
 
     public string actionTweenID;
 
@@ -93,6 +126,9 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
         spriteRenderer = spriteObject.GetComponent<SpriteRenderer>();
 
         Physics.IgnoreCollision(solidCollider, g.player_movement.solidCollider);
+
+        enemyWidth = solidCollider.bounds.size.x;
+        enemyHeight = solidCollider.bounds.size.y;
 
         ID = g.game_manager.enemyIDCounter;
         g.game_manager.enemyIDCounter++;
@@ -126,11 +162,16 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
         if (!EqualityComparer<State>.Default.Equals(state, lastState))
         {
             stateStart[Convert.ToInt32(state)]();
+
+            lastState = state;
         }
 
         stateUpdate[Convert.ToInt32(state)]();
+    }
 
-        lastState = state;
+    void FixedUpdate()
+    {
+        OnFixedUpdate();
     }
 
     public void ChangeState(State newState)
@@ -194,13 +235,127 @@ public abstract class Enemy<State> : MonoBehaviour where State : Enum
         Destroy(gameObject);
     }
 
-    public abstract void DefineStatesAndActions();
+    public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance)
+    {
+        FoundPath path = new FoundPath();
+        path.pathNodes = new List<PathNode>();
 
-    public abstract void OnSpawn();
+        if (!enemyAirBorne)
+        {
+            int maxIterations = 10;
 
-    public abstract void OnUpdate();
+            PathNode startNode = GroundNodeClosestToPoint(enemyAirBorne ? transform.position : transform.position - new Vector3(0, enemyHeight / 2f), 10000f);
+            PathNode endNode = GroundNodeClosestToPoint(point, 10000f);
 
-    public abstract void OnHurt(int damage);
+            if (startNode == null || endNode == null)
+            {
+                return null;
+            }
 
-    public abstract IEnumerator OnDeath();
+            PathNode currentPathNode = startNode;
+
+            int iterations = 0;
+            while (currentPathNode != endNode && currentPathNode != null && iterations < maxIterations)
+            {
+                currentPathNode = GroundNodeClosestToPoint(currentPathNode.position + g.math.AToB(currentPathNode.position, endNode.position).normalized, maxNodeDistance, currentPathNode);
+
+                if (currentPathNode == null)
+                    break;
+
+                path.pathNodes.Add(currentPathNode);
+
+                iterations++;
+            }
+        }
+
+        return path;
+    }
+
+    private PathNode GroundNodeClosestToPoint(Vector2 point, float maxDistance, PathNode nodeToExclude = null)
+    {
+        float closestDistance = maxDistance;
+        int closestIndex = -1;
+        Vector3 p = (Vector3)point;
+
+        for (int i = 0; i < g.current_room.groundNodes.Length; i++)
+        {
+            if (nodeToExclude != null)
+            {
+                if (nodeToExclude == g.current_room.groundNodes[i])
+                    continue;
+            }
+
+            PathNode node = g.current_room.groundNodes[i];
+
+            float distance = Vector3.Distance(p, node.position);
+
+            if (distance < 0.5f)
+            {
+                //return node;
+            }
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestIndex = i;
+            }
+        }
+
+        if (closestIndex != -1)
+            return g.current_room.groundNodes[closestIndex];
+        else
+            return null;
+    }
+
+    public IEnumerator WalkToGroundNode(PathNode node, Transform footObject, float speed)
+    {
+        Vector2 direction = node.position.x < transform.position.x ? Vector2.left : Vector2.right;
+
+        if (direction == Vector2.left)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
+        }
+
+        while (Vector2.Distance(footObject.position, node.position) > 0.35f)
+        {
+            if (node.position.y > footObject.position.y + 0.2f)
+            {
+                transform.DOJump(node.position + new Vector2(1f * direction.x, enemyHeight / 2f), 1f, 1, 0.5f).SetEase(Ease.Linear);
+
+                yield return new WaitForSeconds(0.5f);
+
+                yield break;
+            }
+
+            if ((transform.position.x > node.position.x && direction == Vector2.left)
+                || (transform.position.x < node.position.x && direction == Vector2.right))
+            {
+                Vector3 vel = rb.linearVelocity;
+                float targetVelX = direction.x * speed;
+                vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.fixedDeltaTime);
+                rb.linearVelocity = vel;
+            }
+            else
+            {
+                rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, rb.linearVelocity.z);
+            }
+
+            /*if (Physics.Raycast(footObject.position, direction, (enemyWidth / 2f) + 0.2f, g.groundLayer))
+            {
+                transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f).SetEase(Ease.Linear);
+
+                yield return new WaitForSeconds(0.5f);
+
+                yield break;
+            }*/
+
+            yield return new WaitForSeconds(0.02f);
+        }
+
+        yield return null;
+    }
 }

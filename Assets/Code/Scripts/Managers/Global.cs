@@ -24,6 +24,8 @@ public class Global : MonoBehaviour
     public SoundManager sound_manager;
     public GameManager game_manager;
     public Math math;
+    public HitboxManager hitbox_manager;
+    public ParticleManager particle_manager;
 
     public Room current_room;
 
