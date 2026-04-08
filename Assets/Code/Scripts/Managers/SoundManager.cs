@@ -12,7 +12,8 @@ public enum Music
 
 public enum SFX
 {
-    TestSFX
+    TestSFX,
+    ButtonHover
 }
 
 [System.Serializable]
