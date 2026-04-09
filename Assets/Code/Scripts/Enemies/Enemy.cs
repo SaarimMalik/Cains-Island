@@ -67,6 +67,8 @@ public class FoundPath
 
 public abstract class Enemy : MonoBehaviour
 {
+    public int hp;
+
     public abstract void DefineStatesAndActions();
 
     public abstract void OnSpawn();
@@ -78,6 +80,27 @@ public abstract class Enemy : MonoBehaviour
     public abstract void OnHurt(int damage);
 
     public abstract IEnumerator OnDeath();
+
+    public void Hurt(int damage)
+    {
+        hp -= damage;
+
+        if (hp > 0)
+        {
+            OnHurt(damage);
+        }
+        else
+        {
+            StartCoroutine(Death());
+        }
+    }
+
+    private IEnumerator Death()
+    {
+        yield return StartCoroutine(OnDeath());
+
+        Destroy(gameObject);
+    }
 }
 
 public abstract class Enemy<State> : Enemy where State : Enum
@@ -99,8 +122,6 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
     public float enemyWidth;
     public float enemyHeight;
-
-    public int hp;
 
     public State state;
     private State lastState;
@@ -230,27 +251,6 @@ public abstract class Enemy<State> : Enemy where State : Enum
     public void KillActionTweens()
     {
         DOTween.Kill(actionTweenID);
-    }
-
-    public void Hurt(int damage)
-    {
-        hp -= damage;
-
-        if (hp > 0)
-        {
-            OnHurt(damage);
-        }
-        else
-        {
-            StartCoroutine(Death());
-        }
-    }
-
-    private IEnumerator Death()
-    {
-        yield return StartCoroutine(OnDeath());
-
-        Destroy(gameObject);
     }
 
     public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance, int maxIterations)

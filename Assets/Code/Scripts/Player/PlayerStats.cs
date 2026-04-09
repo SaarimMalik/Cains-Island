@@ -53,6 +53,8 @@ public class PlayerStats : MonoBehaviour
 
             g.player_movement.rb3D.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
 
+            g.particle_manager.PlayParticleSystem(Particle.Alvar_TakeDamage, transform.position, transform.rotation);
+
             if (iFrameVisualsRoutine != null)
                 StopCoroutine(iFrameVisualsRoutine);
 
@@ -89,8 +91,26 @@ public class PlayerStats : MonoBehaviour
         g.player_movement.spriteRenderer.color = Color.white;
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
+
+            DamagePlayer(20, damageDir);
+        }
+    }
+
     public void KillPlayer()
     {
-        // implement later with game over ui
+        g.particle_manager.PlayParticleSystem(Particle.Alvar_LethalDamage, transform.position, transform.rotation);
+
+        if (g.immortal)
+            return;
+
+        g.ui_manager.playerHPSlider.value = 0;
+
+        gameObject.SetActive(false);
+        g.player_movement.rb3D.isKinematic = true;
     }
 }

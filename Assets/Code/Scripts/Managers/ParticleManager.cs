@@ -2,7 +2,11 @@ using UnityEngine;
 
 public enum Particle
 {
-    E1_KickDirt
+    E1_KickDirt,
+    Alvar_TakeDamage,
+    Alvar_LethalDamage,
+    E1_TakeDamage,
+    E1_LethalDamage
 }
 
 public class ParticleManager : MonoBehaviour

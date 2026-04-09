@@ -41,6 +41,7 @@ public class Global : MonoBehaviour
 
     [Header("Variables:")]
     public LayerMask groundLayer;
+    public bool immortal;
 
     void Awake()
     {
