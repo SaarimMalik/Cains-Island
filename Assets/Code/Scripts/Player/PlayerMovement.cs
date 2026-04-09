@@ -100,25 +100,27 @@ public class PlayerMovement : MonoBehaviour
 
         //read input
 
-        _horizontal = Input.GetAxisRaw("Horizontal");
+        if (g.player_stats.stunTimer <= 0f) //hitstun
+        {
+            _horizontal = Input.GetAxisRaw("Horizontal");
 
-        UpdateJumpVariables();
-        DashInput();
+            UpdateJumpVariables();
+            DashInput();
 
-        if (_dashing) return;
-        Flip();
+            if (_dashing) return;
+            Flip();
 
-        Jump();
+            Jump();
 
-        Dash();
+            Dash();
 
-        CheckForLedge();
-
+            CheckForLedge();
+        }
     }
 
     private void FixedUpdate()
     {
-        if (_dashing || freeze) return;
+        if (_dashing || freeze || g.player_stats.stunTimer >0) return;
         Move();
     }
 
@@ -346,7 +348,7 @@ public class PlayerMovement : MonoBehaviour
 
             LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
 
-            //StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad.name, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+            StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
         }
     }
 }
