@@ -61,24 +61,11 @@ public class PathNode
 public class FoundPath
 {
     public List<PathNode> pathNodes;
+
+    public bool foundTarget = false;
 }
 
-public abstract class Enemy : MonoBehaviour
-{
-    public abstract void DefineStatesAndActions();
-
-    public abstract void OnSpawn();
-
-    public abstract void OnUpdate();
-
-    public abstract void OnFixedUpdate();
-
-    public abstract void OnHurt(int damage);
-
-    public abstract IEnumerator OnDeath();
-}
-
-public abstract class Enemy<State> : Enemy where State : Enum
+public abstract class Enemy<State> : MonoBehaviour where State : Enum
 {
     public int ID;
 
@@ -162,11 +149,11 @@ public abstract class Enemy<State> : Enemy where State : Enum
         if (!EqualityComparer<State>.Default.Equals(state, lastState))
         {
             stateStart[Convert.ToInt32(state)]();
-
-            lastState = state;
         }
 
         stateUpdate[Convert.ToInt32(state)]();
+
+        lastState = state;
     }
 
     void FixedUpdate()
@@ -235,15 +222,13 @@ public abstract class Enemy<State> : Enemy where State : Enum
         Destroy(gameObject);
     }
 
-    public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance)
+    public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance, int maxIterations)
     {
         FoundPath path = new FoundPath();
         path.pathNodes = new List<PathNode>();
 
         if (!enemyAirBorne)
         {
-            int maxIterations = 10;
-
             PathNode startNode = GroundNodeClosestToPoint(enemyAirBorne ? transform.position : transform.position - new Vector3(0, enemyHeight / 2f), 10000f);
             PathNode endNode = GroundNodeClosestToPoint(point, 10000f);
 
@@ -255,9 +240,17 @@ public abstract class Enemy<State> : Enemy where State : Enum
             PathNode currentPathNode = startNode;
 
             int iterations = 0;
-            while (currentPathNode != endNode && currentPathNode != null && iterations < maxIterations)
+            while (currentPathNode != null && iterations < maxIterations)
             {
                 currentPathNode = GroundNodeClosestToPoint(currentPathNode.position + g.math.AToB(currentPathNode.position, endNode.position).normalized, maxNodeDistance, currentPathNode);
+
+                if (currentPathNode == endNode)
+                {
+                    path.pathNodes.Add(currentPathNode);
+                    path.foundTarget = true;
+
+                    break;
+                }
 
                 if (currentPathNode == null)
                     break;
@@ -358,4 +351,16 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
         yield return null;
     }
+
+    public abstract void DefineStatesAndActions();
+
+    public abstract void OnSpawn();
+
+    public abstract void OnUpdate();
+
+    public abstract void OnFixedUpdate();
+
+    public abstract void OnHurt(int damage);
+
+    public abstract IEnumerator OnDeath();
 }
