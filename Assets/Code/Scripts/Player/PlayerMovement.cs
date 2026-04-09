@@ -151,9 +151,6 @@ public class PlayerMovement : MonoBehaviour
             rb3D.linearVelocity = Vector3.zero;
             transform.position = _climbStartPosition;
         }
-
-        
-            
     }
 
     public void LedgeClimbOver()    //this is called from animation event

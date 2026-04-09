@@ -68,6 +68,11 @@ public class ButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             EventSystem.current.SetSelectedGameObject(null);
         }
 
+        if (_buttonText != null)
+        {
+            _buttonText.color = _textNormalColor;
+        }
+
         var selectable = button as Selectable;
         if (selectable != null)
         {
