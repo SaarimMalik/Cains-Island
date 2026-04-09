@@ -1,8 +1,12 @@
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEditor.Experimental.GraphView;
+using static UnityEngine.ParticleSystem;
 
 public enum E1_State
 {
@@ -15,8 +19,11 @@ public class E1_Troll : Enemy<E1_State>
 {
     private const float PURSUE_SPOT_RANGE = 6.5f;
     private const float PURSUE_STAY_RANGE = 8f;
+
     private const float ATTACK_SPOT_RANGE = 2f;
     private const float ATTACK_STAY_RANGE = 3f;
+
+    private const float ENRAGED_PURSUE_STAY_RANGE = 12f;
 
     private const float ROAM_SPEED = 2.5f;
     private const float PURSUE_SPEED = 5f;
@@ -28,12 +35,14 @@ public class E1_Troll : Enemy<E1_State>
     private float enragedTimer = 0f;
     private bool isEnraged = false;
 
+    private float kickDirtCooldown = 0f;
+
     [HideInInspector] public int faceDirection = 1;
 
     private Transform footPosition;
 
-    private MeshCollider homeCollider;
-    [SerializeField] private Transform[] roamingNodes;
+    private MeshCollider homeCollider = null;
+    private Transform[] roamingNodes;
     private Transform currentRoamingNode;
 
     [SerializeField] private ParticleSystem kickDirtPS;
@@ -84,7 +93,13 @@ public class E1_Troll : Enemy<E1_State>
 
         if (!skipWalk)
         {
-            FoundPath path = FindPathToPoint(roamingNodes[random].position, false, 3f);
+            FoundPath path = FindPathToPoint(roamingNodes[random].position, false, 3f, 10);
+
+            if (!path.foundTarget)
+            {
+                homeCollider = null;
+                yield break;
+            }
 
             for (int i = 0; i < path.pathNodes.Count; i++)
             {
@@ -103,7 +118,7 @@ public class E1_Troll : Enemy<E1_State>
 
     private IEnumerator A_PURSUE()
     {
-        FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f);
+        FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f, 2);
 
         if (path.pathNodes.Count == 0)
             yield break;
@@ -113,15 +128,17 @@ public class E1_Troll : Enemy<E1_State>
 
     private IEnumerator A_PURSUE_KICK_DIRT()
     {
+        kickDirtCooldown = 5f;
+
         yield return new WaitForSeconds(0.25f);
 
-        kickDirtPS.Play();
-        kickDirtCollider.gameObject.SetActive(true);
-        kickDirtCollider.transform.DOLocalMove(kickDirtCollider.transform.position + (new Vector3(faceDirection, 1).normalized * 2f), 0.5f);
+        Vector3 dirtPos = footPosition.position + new Vector3(faceDirection, 0);
+
+        g.particle_manager.PlayParticleSystem(Particle.E1_KickDirt, dirtPos, Quaternion.Euler(-40, 90 * faceDirection, 0));
+
+        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player, $"DMG:{20}|STUN:{0.5f}", dirtPos, Quaternion.Euler(0, 0, 50), new Vector3(3, 1, 1), 0.5f);
 
         yield return new WaitForSeconds(0.5f);
-
-        kickDirtCollider.gameObject.SetActive(false);
     }
 
     public override void OnSpawn()
@@ -133,12 +150,47 @@ public class E1_Troll : Enemy<E1_State>
     {
         enragedTimer = 10f;
         enrageValue = 0;
+    }
 
-        Debug.Log("enraged");
+    private void FindHome()
+    {
+        RaycastHit hit;
+
+        if (!Physics.Raycast(footPosition.position, Vector3.down, out hit, 0.2f, g.groundLayer))
+            return;
+
+        MeshCollider hitCollider = hit.collider.GetComponent<MeshCollider>();
+
+        if (hitCollider == null)
+            return;
+
+        Transform[] colliderChildren = hitCollider.GetComponentsInChildren<Transform>();
+        List<Transform> nodesFound = new List<Transform>();
+
+        foreach (Transform t in colliderChildren)
+        {
+            if (t.CompareTag("Node"))
+            {
+                nodesFound.Add(t);
+            }
+        }
+
+        if (nodesFound.Count > 1)
+        {
+            roamingNodes = nodesFound.ToArray();
+            homeCollider = hitCollider;
+
+            Debug.Log(roamingNodes.Length);
+        }
     }
 
     public override void OnUpdate()
     {
+        if (homeCollider == null)
+        {
+            FindHome();
+        }
+
         if (spriteRenderer.flipX)
             faceDirection = 1;
         else
@@ -160,6 +212,9 @@ public class E1_Troll : Enemy<E1_State>
             isEnraged = false;
             spriteRenderer.color = Color.white;
         }
+
+        if (kickDirtCooldown > 0f)
+            kickDirtCooldown -= Time.deltaTime;
     }
 
     public override void OnFixedUpdate()
@@ -194,7 +249,7 @@ public class E1_Troll : Enemy<E1_State>
             return;
         }
 
-        if (!performingAction)
+        if (!performingAction && homeCollider != null)
         {
             StartAction(a_roam);
         }
@@ -214,8 +269,8 @@ public class E1_Troll : Enemy<E1_State>
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        if (playerDistance > PURSUE_STAY_RANGE)
-        {
+        if (playerDistance > (isEnraged ? ENRAGED_PURSUE_STAY_RANGE : PURSUE_STAY_RANGE))
+            {
             QueueEventAfterAction(() => { ChangeState(E1_State.Roaming); });
 
             return;
@@ -229,7 +284,14 @@ public class E1_Troll : Enemy<E1_State>
 
         if (!performingAction)
         {
-            StartAction(a_pursue);
+            if (isEnraged && Random.Range(0, 2) == 0 && kickDirtCooldown <= 0f)
+            {
+                StartAction(a_pursueKickDirt);
+            }
+            else
+            {
+                StartAction(a_pursue);
+            }
         }
 
         enrageValue += Time.deltaTime * 2f;

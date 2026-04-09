@@ -61,6 +61,8 @@ public class PathNode
 public class FoundPath
 {
     public List<PathNode> pathNodes;
+
+    public bool foundTarget = false;
 }
 
 public abstract class Enemy : MonoBehaviour
@@ -235,15 +237,13 @@ public abstract class Enemy<State> : Enemy where State : Enum
         Destroy(gameObject);
     }
 
-    public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance)
+    public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance, int maxIterations)
     {
         FoundPath path = new FoundPath();
         path.pathNodes = new List<PathNode>();
 
         if (!enemyAirBorne)
         {
-            int maxIterations = 10;
-
             PathNode startNode = GroundNodeClosestToPoint(enemyAirBorne ? transform.position : transform.position - new Vector3(0, enemyHeight / 2f), 10000f);
             PathNode endNode = GroundNodeClosestToPoint(point, 10000f);
 
@@ -255,9 +255,17 @@ public abstract class Enemy<State> : Enemy where State : Enum
             PathNode currentPathNode = startNode;
 
             int iterations = 0;
-            while (currentPathNode != endNode && currentPathNode != null && iterations < maxIterations)
+            while (currentPathNode != null && iterations < maxIterations)
             {
                 currentPathNode = GroundNodeClosestToPoint(currentPathNode.position + g.math.AToB(currentPathNode.position, endNode.position).normalized, maxNodeDistance, currentPathNode);
+
+                if (currentPathNode == endNode)
+                {
+                    path.pathNodes.Add(currentPathNode);
+                    path.foundTarget = true;
+
+                    break;
+                }
 
                 if (currentPathNode == null)
                     break;
