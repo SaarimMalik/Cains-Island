@@ -72,6 +72,7 @@ public class Global : MonoBehaviour
         {
             cam.gameObject.SetActive(false);
             ui_manager.ToggleHud(false);
+            ui_manager.eventSystem.gameObject.SetActive(false);
 
             player_movement.Freeze(true);
             player_shoot.Freeze(true);
@@ -86,6 +87,7 @@ public class Global : MonoBehaviour
             }
             cam.gameObject.SetActive(true);
             ui_manager.ToggleHud(true);
+            ui_manager.eventSystem.gameObject.SetActive(true);
             player_movement.Freeze(false);
             player_shoot.Freeze(false);
             player_melee.Freeze(false);
