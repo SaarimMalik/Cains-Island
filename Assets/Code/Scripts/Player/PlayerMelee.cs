@@ -4,6 +4,8 @@ public class PlayerMelee : MonoBehaviour
 {
     Global g;
 
+    private bool freeze = false;
+
     public float timeBtwAttack = 0f;
     public float StartTimeBtwAttack;
 
@@ -18,8 +20,15 @@ public class PlayerMelee : MonoBehaviour
         g = Global.Instance;
     }
 
+    public void Freeze(bool frozen)
+    {
+        freeze = frozen;
+    }
+
     private void Update()
     {
+        if (freeze) return; //in main menu
+
         if(timeBtwAttack <= 0)
         {
             if(Input.GetKeyDown(KeyCode.F))
@@ -29,7 +38,7 @@ public class PlayerMelee : MonoBehaviour
                 Collider[] enemiesToDamage = Physics.OverlapSphere(AttackPos.position, AttackRange, enemyLayer);
                 for(int i = 0; i< enemiesToDamage.Length; i++)
                 {
-                    enemiesToDamage[i].GetComponent<E1_Troll>().Hurt(damage);
+                    enemiesToDamage[i].GetComponent<Enemy>().OnHurt(damage);
                     Debug.Log("Dealt Damage ");
                 }
                 timeBtwAttack = StartTimeBtwAttack;

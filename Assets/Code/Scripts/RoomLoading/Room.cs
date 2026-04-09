@@ -101,8 +101,6 @@ public class Room : MonoBehaviour
                 topEdges.Add(new Vector2Int(leftIndex, rightIndex));
             }
 
-            Debug.Log(lastCorner + ", " + currentCorner);
-
             lastCorner = currentCorner;
         }
 
@@ -132,8 +130,5 @@ public class Room : MonoBehaviour
             groundNodes[i].position = groundNodeList[i].position;
             groundNodes[i].airNode = false;
         }
-
-        Debug.Log(airNodes.Length);
-        Debug.Log(groundNodes.Length);
     }
 }
