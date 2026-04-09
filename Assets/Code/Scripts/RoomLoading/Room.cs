@@ -132,5 +132,8 @@ public class Room : MonoBehaviour
             groundNodes[i].position = groundNodeList[i].position;
             groundNodes[i].airNode = false;
         }
+
+        Debug.Log(airNodes.Length);
+        Debug.Log(groundNodes.Length);
     }
 }
