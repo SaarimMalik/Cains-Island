@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEditor.Experimental.GraphView;
 using static UnityEngine.ParticleSystem;
+using static UnityEngine.Rendering.DebugUI;
 
 public enum E1_State
 {
@@ -17,11 +18,12 @@ public enum E1_State
 
 public class E1_Troll : Enemy<E1_State>
 {
-    private const float PURSUE_SPOT_RANGE = 6.5f;
-    private const float PURSUE_STAY_RANGE = 8f;
+    private const float PURSUE_SPOT_RANGE = 7.5f;
+    private const float PURSUE_STAY_RANGE = 9f;
 
-    private const float ATTACK_SPOT_RANGE = 2f;
-    private const float ATTACK_STAY_RANGE = 3f;
+    private const float ATTACK_SPOT_RANGE = 3f;
+    private const float ATTACK_INIT_RANGE = 6f;
+    private const float ATTACK_STAY_RANGE = 7.5f;
 
     private const float ENRAGED_PURSUE_STAY_RANGE = 12f;
 
@@ -29,6 +31,10 @@ public class E1_Troll : Enemy<E1_State>
     private const float PURSUE_SPEED = 5f;
 
     private const float ENRAGED_PURSUE_SPEED = 7.5f;
+
+    private float attackSpeedMultiplier = 1f;
+    private const float ENRAGED_ATTACK_SPEED_MULTIPLIER = 1.5f;
+    private const float REGULAR_ATTACK_SPEED_MULTIPLIER = 1f;
 
     private float enrageValue = 0f;
     private const float ENRAGE_MAX_VALUE = 10f;
@@ -40,6 +46,8 @@ public class E1_Troll : Enemy<E1_State>
     private bool doneAttack1 = false;
     private bool doneLunge = false;
 
+    private Coroutine groundWalkRoutine;
+
     [HideInInspector] public int faceDirection = 1;
 
     private Transform footPosition;
@@ -47,9 +55,6 @@ public class E1_Troll : Enemy<E1_State>
     private MeshCollider homeCollider = null;
     private Transform[] roamingNodes;
     private Transform currentRoamingNode;
-
-    [SerializeField] private ParticleSystem kickDirtPS;
-    [SerializeField] private BoxCollider kickDirtCollider;
 
     // Actions:
     private EnemyAction a_roam;
@@ -87,6 +92,12 @@ public class E1_Troll : Enemy<E1_State>
 
         a_attack1 = new EnemyAction(this);
         a_attack1.action = A_ATTACK1;
+
+        a_attack2 = new EnemyAction(this);
+        a_attack2.action = A_ATTACK2;
+
+        a_attackLunge = new EnemyAction(this);
+        a_attackLunge.action = A_ATTACK_LUNGE;
     }
 
     private IEnumerator A_ROAM()
@@ -150,17 +161,17 @@ public class E1_Troll : Enemy<E1_State>
 
         Vector3 dirtPos = footPosition.position + new Vector3(faceDirection, 0);
 
-        g.particle_manager.PlayParticleSystem(Particle.E1_KickDirt, dirtPos, Quaternion.Euler(-40, 90 * faceDirection, 0));
+        g.particle_manager.PlayParticleSystem(Particle.E1_KickDirt, dirtPos, Quaternion.Euler(-30, 90 * faceDirection, 0));
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 1f, true, faceDirection == 1 ? Vector2.right : Vector2.left),
             dirtPos,
-            Quaternion.Euler(0, 0, (faceDirection * 40) + 90),
+            Quaternion.Euler(0, 0, (faceDirection * 30) + 90),
             new Vector3(1, 1, 1),
             0.5f);
 
-        Vector3 hitboxMoveDir = g.math.ConvertZRotDegToDirection((-40 * faceDirection) + 90);
+        Vector3 hitboxMoveDir = g.math.ConvertZRotDegToDirection((-60 * faceDirection) + 90);
         hitbox.transform.DOMove(dirtPos + (hitboxMoveDir * 5f), 0.5f).SetEase(Ease.Linear);
         hitbox.transform.DOScaleX(4f, 0.5f).SetEase(Ease.Linear);
 
@@ -181,19 +192,109 @@ public class E1_Troll : Enemy<E1_State>
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
-        g.hitbox_manager.SpawnBoxHitbox(
+        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, currentNode);
+
+        if (node != null)
+        {
+            if (groundWalkRoutine != null)
+                StopCoroutine(groundWalkRoutine);
+
+            groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, footPosition, 15f * attackSpeedMultiplier));
+        }
+
+        yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
+
+        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
-            transform.position + (dir * 1f),
+            transform.position + (dir),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(2, 2, 1),
-            0.1f);
+            new Vector3(3, 2, 1),
+        0.1f);
 
-        yield return new WaitForSeconds(0.3f);
+        if (node != null)
+            hitbox.transform.DOMoveX(hitbox.transform.position.x + (dir.x * 2f), 0.1f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(0.1f);
 
         doneAttack1 = true;
+    }
+
+    private IEnumerator A_ATTACK2()
+    {
+        if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
+            spriteRenderer.flipX = true;
+        else
+            spriteRenderer.flipX = false;
+
+        if (spriteRenderer.flipX)
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+
+        Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+
+        yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
+
+        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, currentNode);
+
+        if (node != null)
+        {
+            if (groundWalkRoutine != null)
+                StopCoroutine(groundWalkRoutine);
+
+            groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, footPosition, 15f * attackSpeedMultiplier));
+        }
+
+        yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
+
+        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            transform.position + (dir),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(4, 2, 1),
+            0.1f);
+
+        if (node != null)
+            hitbox.transform.DOMoveX(hitbox.transform.position.x + (dir.x * 1.5f), 0.1f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(1f);
+
+        doneAttack1 = false;
+        doneLunge = false;
+    }
+
+    private IEnumerator A_ATTACK_LUNGE()
+    {
+        doneLunge = true;
+
+        if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
+            spriteRenderer.flipX = true;
+        else
+            spriteRenderer.flipX = false;
+
+        if (spriteRenderer.flipX)
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+
+        Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+
+        PathNode jumpNode = GroundNodeClosestToPoint(footPosition.position + (dir * 6.5f), 2f);
+
+        if (jumpNode == null)
+        {
+            yield break;
+        }
+
+        yield return new WaitForSeconds(0.3f / attackSpeedMultiplier);
+
+        transform.DOJump(jumpNode.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f / attackSpeedMultiplier).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(0.5f);
     }
 
     public override void OnSpawn()
@@ -317,7 +418,8 @@ public class E1_Troll : Enemy<E1_State>
 
     private void PursueStart()
     {
-        //StartAction(a_pursue);
+        if (groundWalkRoutine != null)
+            StopCoroutine(groundWalkRoutine);
     }
 
     private void PursueUpdate()
@@ -354,7 +456,8 @@ public class E1_Troll : Enemy<E1_State>
 
     private void AttackStart()
     {
-
+        doneAttack1 = false;
+        doneLunge = false;
     }
 
     private void AttackUpdate()
@@ -366,6 +469,28 @@ public class E1_Troll : Enemy<E1_State>
             QueueEventAfterAction(() => { ChangeState(E1_State.Pursuing); });
 
             return;
+        }
+
+        attackSpeedMultiplier = isEnraged ? ENRAGED_ATTACK_SPEED_MULTIPLIER : REGULAR_ATTACK_SPEED_MULTIPLIER;
+
+        if (!performingAction)
+        {
+            if (playerDistance > ATTACK_INIT_RANGE)
+            {
+                StartAction(a_pursue);
+            }
+            else if (!doneAttack1)
+            {
+                StartAction(a_attack1);
+            }
+            else if (!doneLunge && Random.Range(0, 2) == 0)
+            {
+                StartAction(a_attackLunge);
+            }
+            else
+            {
+                StartAction(a_attack2);
+            }
         }
     }
 

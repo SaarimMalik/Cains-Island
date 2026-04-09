@@ -95,6 +95,7 @@ public abstract class Enemy<State> : Enemy where State : Enum
     [HideInInspector] public MonoBehaviour monoBehaviour;
 
     public EnemyType enemyType;
+    public bool airEnemy;
 
     public float enemyWidth;
     public float enemyHeight;
@@ -113,6 +114,7 @@ public abstract class Enemy<State> : Enemy where State : Enum
     private int lastQueuedEventPriority;
 
     public bool pathfinding = false;
+    public PathNode currentNode;
 
     public string actionTweenID;
 
@@ -135,11 +137,25 @@ public abstract class Enemy<State> : Enemy where State : Enum
         ID = g.game_manager.enemyIDCounter;
         g.game_manager.enemyIDCounter++;
 
+        switch (enemyType)
+        {
+            case EnemyType.GroundEnemy1:
+                {
+                    airEnemy = false;
+                    break;
+                }
+        }
+
         actionTweenID = $"ACTION_TWEEN_{ID}";
     }
 
     private void Start()
     {
+        if (!airEnemy)
+            currentNode = GroundNodeClosestToPoint((Vector2)transform.position + new Vector2(0, -enemyHeight / 2f), 1f);
+        else
+            currentNode = AirNodeClosestToPoint((Vector2)transform.position, 1f);
+
         DefineStatesAndActions();
 
         OnSpawn();
@@ -279,7 +295,7 @@ public abstract class Enemy<State> : Enemy where State : Enum
         return path;
     }
 
-    private PathNode GroundNodeClosestToPoint(Vector2 point, float maxDistance, PathNode nodeToExclude = null)
+    public PathNode GroundNodeClosestToPoint(Vector2 point, float maxDistance, PathNode nodeToExclude = null)
     {
         float closestDistance = maxDistance;
         int closestIndex = -1;
@@ -297,11 +313,6 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
             float distance = Vector3.Distance(p, node.position);
 
-            if (distance < 0.5f)
-            {
-                //return node;
-            }
-
             if (distance < closestDistance)
             {
                 closestDistance = distance;
@@ -311,6 +322,37 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
         if (closestIndex != -1)
             return g.current_room.groundNodes[closestIndex];
+        else
+            return null;
+    }
+
+    public PathNode AirNodeClosestToPoint(Vector2 point, float maxDistance, PathNode nodeToExclude = null)
+    {
+        float closestDistance = maxDistance;
+        int closestIndex = -1;
+        Vector3 p = (Vector3)point;
+
+        for (int i = 0; i < g.current_room.airNodes.Length; i++)
+        {
+            if (nodeToExclude != null)
+            {
+                if (nodeToExclude == g.current_room.airNodes[i])
+                    continue;
+            }
+
+            PathNode node = g.current_room.airNodes[i];
+
+            float distance = Vector3.Distance(p, node.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestIndex = i;
+            }
+        }
+
+        if (closestIndex != -1)
+            return g.current_room.airNodes[closestIndex];
         else
             return null;
     }
@@ -336,7 +378,7 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
                 yield return new WaitForSeconds(0.5f);
 
-                yield break;
+                break;
             }
 
             if ((transform.position.x > node.position.x && direction == Vector2.left)
@@ -352,18 +394,9 @@ public abstract class Enemy<State> : Enemy where State : Enum
                 rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, rb.linearVelocity.z);
             }
 
-            /*if (Physics.Raycast(footObject.position, direction, (enemyWidth / 2f) + 0.2f, g.groundLayer))
-            {
-                transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f).SetEase(Ease.Linear);
-
-                yield return new WaitForSeconds(0.5f);
-
-                yield break;
-            }*/
-
             yield return new WaitForSeconds(0.02f);
         }
 
-        yield return null;
+        currentNode = node;
     }
 }
