@@ -37,6 +37,9 @@ public class E1_Troll : Enemy<E1_State>
 
     private float kickDirtCooldown = 0f;
 
+    private bool doneAttack1 = false;
+    private bool doneLunge = false;
+
     [HideInInspector] public int faceDirection = 1;
 
     private Transform footPosition;
@@ -81,6 +84,9 @@ public class E1_Troll : Enemy<E1_State>
 
         a_pursueKickDirt = new EnemyAction(this);
         a_pursueKickDirt.action = A_PURSUE_KICK_DIRT;
+
+        a_attack1 = new EnemyAction(this);
+        a_attack1.action = A_ATTACK1;
     }
 
     private IEnumerator A_ROAM()
@@ -130,15 +136,64 @@ public class E1_Troll : Enemy<E1_State>
     {
         kickDirtCooldown = 5f;
 
+        if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
+            spriteRenderer.flipX = true;
+        else
+            spriteRenderer.flipX = false;
+
+        if (spriteRenderer.flipX)
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+
         yield return new WaitForSeconds(0.25f);
 
         Vector3 dirtPos = footPosition.position + new Vector3(faceDirection, 0);
 
         g.particle_manager.PlayParticleSystem(Particle.E1_KickDirt, dirtPos, Quaternion.Euler(-40, 90 * faceDirection, 0));
 
-        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player, $"DMG:{20}|STUN:{0.5f}", dirtPos, Quaternion.Euler(0, 0, 50), new Vector3(3, 1, 1), 0.5f);
+        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 1f, true, faceDirection == 1 ? Vector2.right : Vector2.left),
+            dirtPos,
+            Quaternion.Euler(0, 0, (faceDirection * 40) + 90),
+            new Vector3(1, 1, 1),
+            0.5f);
+
+        Vector3 hitboxMoveDir = g.math.ConvertZRotDegToDirection((-40 * faceDirection) + 90);
+        hitbox.transform.DOMove(dirtPos + (hitboxMoveDir * 5f), 0.5f).SetEase(Ease.Linear);
+        hitbox.transform.DOScaleX(4f, 0.5f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(0.5f);
+    }
+
+    private IEnumerator A_ATTACK1()
+    {
+        if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
+            spriteRenderer.flipX = true;
+        else
+            spriteRenderer.flipX = false;
+
+        if (spriteRenderer.flipX)
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+
+        Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+
+        yield return new WaitForSeconds(0.5f);
+
+        g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            transform.position + (dir * 1f),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(2, 2, 1),
+            0.1f);
+
+        yield return new WaitForSeconds(0.3f);
+
+        doneAttack1 = true;
     }
 
     public override void OnSpawn()

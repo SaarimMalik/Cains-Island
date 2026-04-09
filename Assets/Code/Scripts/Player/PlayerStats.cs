@@ -7,6 +7,7 @@ public class PlayerStats : MonoBehaviour
     Global g;
 
     public int hp = 100;
+    public float stunTimer = 0f;
 
     private float iFrames = 0;
 
@@ -24,10 +25,13 @@ public class PlayerStats : MonoBehaviour
         if (iFrames > 0)
             iFrames -= Time.deltaTime;
 
+        if (stunTimer > 0f)
+            stunTimer -= Time.deltaTime;
+
         g.ui_manager.playerHPSlider.value = hp;
     }
 
-    public void DamagePlayer(int damage)
+    public void DamagePlayer(int damage, Vector2 damageDirection)
     {
         if (iFrames > 0)
             return;
@@ -46,6 +50,8 @@ public class PlayerStats : MonoBehaviour
         else
         {
             g.game_manager.hitStun += 0.1f;
+
+            g.player_movement.rb3D.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
 
             if (iFrameVisualsRoutine != null)
                 StopCoroutine(iFrameVisualsRoutine);

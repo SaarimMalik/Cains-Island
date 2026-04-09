@@ -43,6 +43,16 @@ public class Math : MonoBehaviour
         return (a + b) / 2f;
     }
 
+    public Vector2 ConvertZRotDegToDirection(float zRotation)
+    {
+        float rad = zRotation * Mathf.Deg2Rad;
+
+        float x = Mathf.Cos(rad);
+        float y = Mathf.Sin(rad);
+
+        return new Vector2(x, y).normalized;
+    }
+
     public int CapInteger(int val, int min, int max)
     {
         if (val < min)
