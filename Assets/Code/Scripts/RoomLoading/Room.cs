@@ -22,6 +22,8 @@ public class Room : MonoBehaviour
     public PathNode[] groundNodes;
     public PathNode[] airNodes;
 
+    public Enemy[] enemiesInRoom;
+
     private void Awake()
     {
         loadZonesParent = transform.GetChild(0);
@@ -31,6 +33,14 @@ public class Room : MonoBehaviour
         loadZones = loadZonesParent.GetComponentsInChildren<LoadZone>();
 
         roomCorners = roomCornersParent.GetComponentsInChildren<RoomCorner>();
+
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        enemiesInRoom = new Enemy[enemies.Length];
+
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            enemiesInRoom[i] = enemies[i].GetComponent<Enemy>();
+        }
 
         Corner lastCorner = Corner.None;
 

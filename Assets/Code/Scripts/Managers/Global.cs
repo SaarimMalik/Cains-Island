@@ -34,7 +34,6 @@ public class Global : MonoBehaviour
     [HideInInspector] public PlayerMelee player_melee;
     [HideInInspector] public PlayerStats player_stats;
 
-
     [Header("Objects:")]
     public Camera cam;
     public GameObject player;

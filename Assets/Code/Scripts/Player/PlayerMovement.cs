@@ -70,7 +70,6 @@ public class PlayerMovement : MonoBehaviour
     {
         g = Global.Instance;
 
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         rb3D = GetComponent<Rigidbody>();
     }
 

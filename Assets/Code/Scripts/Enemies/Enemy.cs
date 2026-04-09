@@ -65,45 +65,8 @@ public class FoundPath
     public bool foundTarget = false;
 }
 
+// The generic enemy class you reference in other scripts. Includes almost all generic behavior, with the exception being the custom states logic.
 public abstract class Enemy : MonoBehaviour
-{
-    public int hp;
-
-    public abstract void DefineStatesAndActions();
-
-    public abstract void OnSpawn();
-
-    public abstract void OnUpdate();
-
-    public abstract void OnFixedUpdate();
-
-    public abstract void OnHurt(int damage);
-
-    public abstract IEnumerator OnDeath();
-
-    public void Hurt(int damage)
-    {
-        hp -= damage;
-
-        if (hp > 0)
-        {
-            OnHurt(damage);
-        }
-        else
-        {
-            StartCoroutine(Death());
-        }
-    }
-
-    private IEnumerator Death()
-    {
-        yield return StartCoroutine(OnDeath());
-
-        Destroy(gameObject);
-    }
-}
-
-public abstract class Enemy<State> : Enemy where State : Enum
 {
     public int ID;
 
@@ -115,31 +78,25 @@ public abstract class Enemy<State> : Enemy where State : Enum
     [HideInInspector] public SpriteRenderer spriteRenderer;
     [HideInInspector] public Transform spriteObject;
 
-    [HideInInspector] public MonoBehaviour monoBehaviour;
-
     public EnemyType enemyType;
     public bool airEnemy;
+
+    public int hp;
 
     public float enemyWidth;
     public float enemyHeight;
 
-    public State state;
-    private State lastState;
-
-    public UnityAction[] stateStart;
-    public UnityAction[] stateUpdate;
-
-    public bool performingAction { get; private set; }
+    public bool performingAction;
     public EnemyAction currentAction;
-    private Coroutine queuedEventAfterAction;
-    private int lastQueuedEventPriority;
+    public Coroutine queuedEventAfterAction;
+    public int lastQueuedEventPriority;
 
     public bool pathfinding = false;
     public PathNode currentNode;
 
     public string actionTweenID;
 
-    void Awake()
+    private void Awake()
     {
         g = Global.Instance;
 
@@ -177,35 +134,14 @@ public abstract class Enemy<State> : Enemy where State : Enum
         else
             currentNode = AirNodeClosestToPoint((Vector2)transform.position, 1f);
 
+        foreach (Enemy e in g.current_room.enemiesInRoom)
+        {
+            Physics.IgnoreCollision(solidCollider, e.solidCollider);
+        }
+
         DefineStatesAndActions();
 
         OnSpawn();
-    }
-
-    void Update()
-    {
-        if (currentAction != null)
-        {
-            if (currentAction.playing)
-                performingAction = true;
-            else
-                performingAction = false;
-        }
-        else
-        {
-            performingAction = false;
-        }
-
-        OnUpdate();
-
-        if (!EqualityComparer<State>.Default.Equals(state, lastState))
-        {
-            stateStart[Convert.ToInt32(state)]();
-
-            lastState = state;
-        }
-
-        stateUpdate[Convert.ToInt32(state)]();
     }
 
     void FixedUpdate()
@@ -213,9 +149,37 @@ public abstract class Enemy<State> : Enemy where State : Enum
         OnFixedUpdate();
     }
 
-    public void ChangeState(State newState)
+    public abstract void DefineStatesAndActions();
+
+    public abstract void OnSpawn();
+
+    public abstract void OnUpdate();
+
+    public abstract void OnFixedUpdate();
+
+    public abstract void OnHurt(int damage);
+
+    public abstract IEnumerator OnDeath();
+
+    public void Hurt(int damage)
     {
-        state = newState;
+        hp -= damage;
+
+        if (hp > 0)
+        {
+            OnHurt(damage);
+        }
+        else
+        {
+            StartCoroutine(Death());
+        }
+    }
+
+    private IEnumerator Death()
+    {
+        yield return StartCoroutine(OnDeath());
+
+        Destroy(gameObject);
     }
 
     public void StartAction(EnemyAction action)
@@ -398,5 +362,46 @@ public abstract class Enemy<State> : Enemy where State : Enum
         }
 
         currentNode = node;
+    }
+}
+
+// This only handles the custom state logic.
+public abstract class Enemy<State> : Enemy where State : Enum
+{
+    public State state;
+    private State lastState;
+
+    public UnityAction[] stateStart;
+    public UnityAction[] stateUpdate;
+
+    void Update()
+    {
+        if (currentAction != null)
+        {
+            if (currentAction.playing)
+                performingAction = true;
+            else
+                performingAction = false;
+        }
+        else
+        {
+            performingAction = false;
+        }
+
+        OnUpdate();
+
+        if (!EqualityComparer<State>.Default.Equals(state, lastState))
+        {
+            stateStart[Convert.ToInt32(state)]();
+
+            lastState = state;
+        }
+
+        stateUpdate[Convert.ToInt32(state)]();
+    }
+
+    public void ChangeState(State newState)
+    {
+        state = newState;
     }
 }

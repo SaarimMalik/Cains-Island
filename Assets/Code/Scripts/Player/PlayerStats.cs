@@ -9,7 +9,7 @@ public class PlayerStats : MonoBehaviour
     public int hp = 100;
     public float stunTimer = 0f;
 
-    private float iFrames = 0;
+    public float iFrames = 0;
 
     private Coroutine iFrameVisualsRoutine;
 
@@ -96,6 +96,15 @@ public class PlayerStats : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
+
+            if (g.player_shoot._isGrappling && g.player_shoot._grappleTargetTransform.GetComponent<Enemy>().ID == other.transform.GetComponent<Enemy>().ID)
+            {
+                g.player_shoot.EndGrapple();
+                g.player_movement.rb3D.AddForce(((Vector3)damageDir + Vector3.up).normalized * 1500f);
+                other.transform.GetComponent<Enemy>().Hurt(50);
+
+                return;
+            }
 
             DamagePlayer(20, damageDir);
         }
