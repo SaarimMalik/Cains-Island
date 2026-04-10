@@ -7,7 +7,8 @@ using UnityEngine.Rendering;
 public enum Music
 {
     TestTrack1,
-    TestTrack2
+    TestTrack2,
+    MenuMusic
 }
 
 public enum SFX
