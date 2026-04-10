@@ -12,11 +12,15 @@ public class MainMenu : MonoBehaviour
     private void Start()
     {
         g = Global.Instance;
+
+        g.sound_manager.PlayMusic(Music.MenuMusic, 1f, true);
     }
 
     public void StartGame()
     {
         SceneManager.LoadScene(2);  //Initialize is 0, MainMenu is 1 and so the first playable level should be 2
+
+        g.sound_manager.StopMusic();
     }
 
     public void OpenSettings(bool toggle)
