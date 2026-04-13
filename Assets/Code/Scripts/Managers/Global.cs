@@ -1,3 +1,4 @@
+using System;
 using System.Net;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -120,5 +121,16 @@ public class Global : MonoBehaviour
     public bool IsDontDestroyOnLoad(GameObject obj)
     {
         return obj.scene.name == "DontDestroyOnLoad";
+    }
+
+    public bool ArrayContainsObject(Array array, object obj)
+    {
+        foreach (object o in array)
+        {
+            if (Equals(obj, o))
+                return true;
+        }
+
+        return false;
     }
 }
