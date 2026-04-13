@@ -8,6 +8,7 @@ using UnityEngine.Events;
 using UnityEditor.Experimental.GraphView;
 using static UnityEngine.ParticleSystem;
 using static UnityEngine.Rendering.DebugUI;
+using Unity.VisualScripting;
 
 public enum E1_State
 {
@@ -65,6 +66,8 @@ public class E1_Troll : Enemy<E1_State>
     private EnemyAction a_attack1;
     private EnemyAction a_attack2;
     private EnemyAction a_attackLunge;
+
+    bool registered = false;
 
     public override void DefineStatesAndActions()
     {
@@ -387,7 +390,11 @@ public class E1_Troll : Enemy<E1_State>
 
         if(lastState == E1_State.Pursuing || lastState == E1_State.Attacking)
         {
-            g.combat_tracker.UnregisterEnemy(this);
+            if(registered)
+            {
+                g.combat_tracker.UnregisterEnemy(this);
+                registered = false;
+            }
         }
 
         if (isEnraged)
@@ -429,7 +436,11 @@ public class E1_Troll : Enemy<E1_State>
         if (groundWalkRoutine != null)
             StopCoroutine(groundWalkRoutine);
 
-        g.combat_tracker.RegisterEnemy(this);
+        if (!registered)
+        {
+            g.combat_tracker.RegisterEnemy(this);
+            registered = true;
+        }
     }
 
     private void PursueUpdate()

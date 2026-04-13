@@ -5,7 +5,7 @@ using UnityEngine;
 public class CombatTracker : MonoBehaviour
 {
     Global g;
-    private List<Enemy> enemiesInCombat = new List<Enemy>();
+    [SerializeField] private List<Enemy> enemiesInCombat = new List<Enemy>();
 
     private void Start()
     {
@@ -27,6 +27,7 @@ public class CombatTracker : MonoBehaviour
     public void RegisterEnemy(Enemy enemy)
     {
         enemiesInCombat.Add(enemy);
+        Debug.Log("Registered Enemy: " + enemy.name);
     }
 
     public void UnregisterEnemy(Enemy enemy)
