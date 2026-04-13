@@ -369,7 +369,7 @@ public abstract class Enemy : MonoBehaviour
 public abstract class Enemy<State> : Enemy where State : Enum
 {
     public State state;
-    private State lastState;
+    public State lastState;
 
     public UnityAction[] stateStart;
     public UnityAction[] stateUpdate;
