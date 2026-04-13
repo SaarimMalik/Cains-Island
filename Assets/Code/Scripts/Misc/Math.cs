@@ -33,6 +33,11 @@ public class Math : MonoBehaviour
         return false;
     }
 
+    public bool IsPointInRect(Vector2 point, Rect rect)
+    {
+        return rect.Contains(point);
+    }
+
     public Vector2 AToB(Vector2 a, Vector2 b)
     {
         return b - a;

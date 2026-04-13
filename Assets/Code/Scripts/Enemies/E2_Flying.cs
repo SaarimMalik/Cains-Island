@@ -13,15 +13,15 @@ public enum E2_State
 
 public class E2_Flying : Enemy<E2_State>
 {
-    private const float PURSUE_SPOT_RANGE = 7.5f;
-    private const float PURSUE_STAY_RANGE = 9f;
+    private const float PURSUE_SPOT_RANGE = 9f;
+    private const float PURSUE_STAY_RANGE = 12f;
 
-    private const float ATTACK_SPOT_RANGE = 3f;
-    private const float ATTACK_INIT_RANGE = 6f;
-    private const float ATTACK_STAY_RANGE = 7.5f;
+    private const float ATTACK_SPOT_RANGE = 6f;
+    private const float ATTACK_INIT_RANGE = 6.5f;
+    private const float ATTACK_STAY_RANGE = 8f;
 
-    private const float ROAM_SPEED = 2.5f;
-    private const float PURSUE_SPEED = 5f;
+    private const float ROAM_SPEED = 3.5f;
+    private const float PURSUE_SPEED = 7f;
 
     private PathNode[] roamingNodes;
     private PathNode currentRoamingNode;
@@ -29,6 +29,8 @@ public class E2_Flying : Enemy<E2_State>
     private int faceDirection = 1;
 
     private Coroutine flyRoamRoutine;
+
+    private float sinTimer = 0f;
 
     // Actions:
     EnemyAction a_roam;
@@ -84,17 +86,16 @@ public class E2_Flying : Enemy<E2_State>
                 yield break;
             }
 
-            for (int i = 0; i < path.pathNodes.Count; i++)
-            {
-               // yield return FlyToAirNode(path.pathNodes[i], ROAM_SPEED);
-            }
+            yield return FlyThroughPath(path, ROAM_SPEED);
         }
         else
         {
             spriteRenderer.flipX = !spriteRenderer.flipX;
         }
 
-        yield return null;
+        float waitTime = Random.Range(0.5f, 0.85f);
+
+        yield return new WaitForSeconds(waitTime);
     }
 
     private IEnumerator A_PURSUE()
@@ -144,6 +145,8 @@ public class E2_Flying : Enemy<E2_State>
 
     public override void OnUpdate()
     {
+        sinTimer += Time.deltaTime;
+
         if (roamingNodes == null)
         {
             FindHome();
@@ -153,6 +156,8 @@ public class E2_Flying : Enemy<E2_State>
             faceDirection = 1;
         else
             faceDirection = -1;
+
+        spriteObject.transform.localPosition = new Vector3(0, 0.2f * Mathf.Sin(sinTimer * 3f));
     }
 
     private void RoamStart()
@@ -164,7 +169,7 @@ public class E2_Flying : Enemy<E2_State>
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        if (playerDistance <= PURSUE_SPOT_RANGE)
+        /*if (playerDistance <= PURSUE_SPOT_RANGE)
         {
             ChangeState(E2_State.Pursuing);
 
@@ -175,7 +180,7 @@ public class E2_Flying : Enemy<E2_State>
             }
 
             return;
-        }
+        }*/
 
         if (!performingAction && roamingNodes != null)
         {
@@ -193,7 +198,13 @@ public class E2_Flying : Enemy<E2_State>
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        if (playerDistance <= ATTACK_SPOT_RANGE)
+        if (playerDistance > PURSUE_STAY_RANGE)
+        {
+            QueueEventAfterAction(() => { ChangeState(E2_State.Roaming); });
+
+            return;
+        }
+        else if (playerDistance <= ATTACK_SPOT_RANGE)
         {
             QueueEventAfterAction(() => { ChangeState(E2_State.Attacking); });
 
@@ -213,7 +224,26 @@ public class E2_Flying : Enemy<E2_State>
 
     private void AttackUpdate()
     {
+        float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
+        if (playerDistance > ATTACK_STAY_RANGE)
+        {
+            QueueEventAfterAction(() => { ChangeState(E2_State.Pursuing); });
+
+            return;
+        }
+
+        if (!performingAction)
+        {
+            if (playerDistance > ATTACK_INIT_RANGE)
+            {
+                StartAction(a_pursue);
+            }
+            else
+            {
+                StartAction(a_attack);
+            }
+        }
     }
 
     public override void OnFixedUpdate()

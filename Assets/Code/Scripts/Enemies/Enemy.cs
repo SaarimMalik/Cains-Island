@@ -8,7 +8,8 @@ using UnityEngine.Events;
 
 public enum EnemyType
 {
-    GroundEnemy1
+    E1Troll,
+    E2Flying
 }
 
 public class EnemyAction
@@ -117,9 +118,14 @@ public abstract class Enemy : MonoBehaviour
 
         switch (enemyType)
         {
-            case EnemyType.GroundEnemy1:
+            case EnemyType.E1Troll:
                 {
                     airEnemy = false;
+                    break;
+                }
+            case EnemyType.E2Flying:
+                {
+                    airEnemy = true;
                     break;
                 }
         }
@@ -224,7 +230,7 @@ public abstract class Enemy : MonoBehaviour
 
         if (!enemyAirBorne)
         {
-            PathNode startNode = GroundNodeClosestToPoint(enemyAirBorne ? transform.position : transform.position - new Vector3(0, enemyHeight / 2f), 10000f);
+            PathNode startNode = GroundNodeClosestToPoint(transform.position - new Vector3(0, enemyHeight / 2f), 10000f);
             PathNode endNode = GroundNodeClosestToPoint(point, 10000f);
 
             if (startNode == null || endNode == null)
@@ -238,6 +244,39 @@ public abstract class Enemy : MonoBehaviour
             while (currentPathNode != null && iterations < maxIterations)
             {
                 currentPathNode = GroundNodeClosestToPoint(currentPathNode.position + g.math.AToB(currentPathNode.position, endNode.position).normalized, maxNodeDistance, currentPathNode);
+
+                if (currentPathNode == endNode)
+                {
+                    path.pathNodes.Add(currentPathNode);
+                    path.foundTarget = true;
+
+                    break;
+                }
+
+                if (currentPathNode == null)
+                    break;
+
+                path.pathNodes.Add(currentPathNode);
+
+                iterations++;
+            }
+        }
+        else
+        {
+            PathNode startNode = AirNodeClosestToPoint(transform.position, 10000f);
+            PathNode endNode = AirNodeClosestToPoint(point, 10000f);
+
+            if (startNode == null || endNode == null)
+            {
+                return null;
+            }
+
+            PathNode currentPathNode = startNode;
+
+            int iterations = 0;
+            while (currentPathNode != null && iterations < maxIterations)
+            {
+                currentPathNode = AirNodeClosestToPoint(currentPathNode.position + g.math.AToB(currentPathNode.position, endNode.position).normalized, maxNodeDistance, currentPathNode);
 
                 if (currentPathNode == endNode)
                 {
@@ -294,29 +333,48 @@ public abstract class Enemy : MonoBehaviour
     {
         float closestDistance = maxDistance;
         int closestIndex = -1;
-        Vector3 p = (Vector3)point;
 
-        for (int i = 0; i < g.current_room.airNodes.Length; i++)
+        int firstLayerIndex = -1;
+        int secondLayerIndex = -1;
+
+        for (int i = 0; i < g.current_room.airNodesGroupedUp.Length; i++)
         {
-            if (nodeToExclude != null)
+            if (g.math.IsPointInRect(point, g.current_room.airNodeFirstLayerRects[i]))
             {
-                if (nodeToExclude == g.current_room.airNodes[i])
-                    continue;
-            }
+                firstLayerIndex = i;
 
-            PathNode node = g.current_room.airNodes[i];
+                for (int j = 0; j < g.current_room.airNodesGroupedUp[i].Length; j++)
+                {
+                    if (g.math.IsPointInRect(point, g.current_room.airNodeSecondLayerRects[i][j]))
+                    {
+                        secondLayerIndex = j;
 
-            float distance = Vector3.Distance(p, node.position);
+                        for (int k = 0; k < g.current_room.airNodesGroupedUp[i][j].Length; k++)
+                        {
+                            PathNode node = g.current_room.airNodesGroupedUp[i][j][k];
 
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestIndex = i;
+                            if (node == nodeToExclude)
+                                continue;
+
+                            float distance = Vector3.Distance(point, node.position);
+
+                            if (distance < closestDistance)
+                            {
+                                closestDistance = distance;
+                                closestIndex = k;
+                            }
+                        }
+
+                        break;
+                    }
+                }
+
+                break;
             }
         }
 
         if (closestIndex != -1)
-            return g.current_room.airNodes[closestIndex];
+            return g.current_room.airNodesGroupedUp[firstLayerIndex][secondLayerIndex][closestIndex];
         else
             return null;
     }
@@ -358,8 +416,74 @@ public abstract class Enemy : MonoBehaviour
                 rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, rb.linearVelocity.z);
             }
 
-            yield return new WaitForSeconds(0.02f);
+            yield return new WaitForFixedUpdate();
         }
+
+        currentNode = node;
+    }
+
+    public IEnumerator FlyThroughPath(FoundPath path, float speed)
+    {
+        if (path == null || path.pathNodes.Count == 0)
+            yield break;
+
+        Vector2 velocityReference = Vector2.zero;
+        int index = 0;
+
+        while (index < path.pathNodes.Count)
+        {
+            Vector2 point = path.pathNodes[index].position;
+
+            Vector2 toPoint = g.math.AToB(transform.position, point);
+
+            Vector2 desiredVelocity = toPoint.normalized * speed;
+
+            rb.linearVelocity = Vector2.SmoothDamp(rb.linearVelocity, desiredVelocity, ref velocityReference, 0.4f);
+
+            if (toPoint.normalized.x > 0)
+                spriteRenderer.flipX = true;
+            else
+                spriteRenderer.flipX = false;
+
+            if (toPoint.magnitude < 1.35f)
+                index++;
+
+            yield return new WaitForFixedUpdate();
+        }
+
+        while (rb.linearVelocity.magnitude > 0.05f)
+        {
+            rb.linearVelocity *= 0.92f;
+            yield return new WaitForFixedUpdate();
+        }
+
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    public IEnumerator FlyToAirNode(PathNode node,  float speed)
+    {
+        Vector2 direction = g.math.AToB(transform.position, node.position).normalized;
+
+        if (direction.x < 0)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
+        }
+
+        while (Vector2.Distance(transform.position, node.position) > 0.35f)
+        {
+            Vector3 vel = rb.linearVelocity;
+            Vector2 targetVel = direction * speed;
+            vel = Vector2.MoveTowards(vel, targetVel, 80f * Time.fixedDeltaTime);
+            rb.linearVelocity = vel;
+
+            yield return new WaitForFixedUpdate();
+        }
+
+        rb.linearVelocity = Vector3.zero;
 
         currentNode = node;
     }
