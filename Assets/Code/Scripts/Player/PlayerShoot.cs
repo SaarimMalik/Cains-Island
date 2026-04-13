@@ -11,6 +11,8 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private Transform _shootPoint;
     private float _shootAngle;
 
+    public SoundEffect magnetLoop;
+
     [Header("Bullet Variables")]
     [SerializeField] private GameObject _bullet;
     [SerializeField] private float _bulletLifeTime;
@@ -87,12 +89,17 @@ public class PlayerShoot : MonoBehaviour
         {
             Push();
         }
+
+        
     }
 
     private void FixedUpdate()
     {
         if (_isGrappling)
         {
+
+            
+
             g.player_movement.canMove = false;
             Vector3 direction = (_grapplePoint - transform.position).normalized;
             _rb.linearVelocity = direction * _grappleSpeed;
@@ -171,11 +178,16 @@ public class PlayerShoot : MonoBehaviour
         canShoot = false;
         //_rb.isKinematic = true;
         _rb.useGravity = false;
+        g.sound_manager.PlaySFX(SFX.MagnetPull, false, 1f, 1f);
+        magnetLoop = g.sound_manager.PlaySFX(SFX.MagnetLoop, true, 1f, 1f);
     }
 
     public void EndGrapple()
     {
         _isGrappling = false;
+        if(magnetLoop != null)
+            magnetLoop.audioSource.Stop();
+        g.sound_manager.PlaySFX(SFX.ImpactDirt, false, 1f, 1f);
         if (_bulletCopy != null)
         {
             Destroy(_bulletCopy);

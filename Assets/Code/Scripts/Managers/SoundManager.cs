@@ -17,7 +17,11 @@ public enum SFX
 {
     TestSFX,
     ButtonHover,
-    GunShoot
+    GunShoot,
+    MagnetPull,
+    MagnetLoop,
+    ImpactWood,
+    ImpactDirt
 }
 
 [System.Serializable]
