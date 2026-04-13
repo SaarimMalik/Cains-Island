@@ -31,7 +31,8 @@ public class PlayerMovement : MonoBehaviour
     public bool ledgeDetected = false;
     private GameObject _ledgeCheck;
 
-    private CinemachineFollow camFollow;
+    private CinemachinePositionComposer camFollow;
+    public bool inCombat = false;
 
 
     [Header("Jumping")]
@@ -83,7 +84,7 @@ public class PlayerMovement : MonoBehaviour
         _ownCollider = GetComponent<BoxCollider>();
         _ledgeCheck = GetComponentInChildren<LedgeDetection>().gameObject;
 
-        camFollow = g.followCam.GetComponent<CinemachineFollow>();
+        camFollow = g.followCam.GetComponent<CinemachinePositionComposer>();
     }
 
     public void Freeze(bool frozen)
@@ -107,18 +108,11 @@ public class PlayerMovement : MonoBehaviour
         if (g.player_stats.stunTimer <= 0f) //hitstun
         {
             _horizontal = Input.GetAxisRaw("Horizontal");
-            //if(_horizontal > 0)
-            //{
-            //    camFollow.FollowOffset.x = Mathf.Lerp(camFollow.FollowOffset.x, 5f, 10f * Time.deltaTime);
-            //}
-            //else if(_horizontal < 0)
-            //{
-            //    camFollow.FollowOffset.x = Mathf.Lerp(camFollow.FollowOffset.x, -5f, 10f * Time.deltaTime);
-            //}
-            //else if(_horizontal == 0)
-            //{
-            //    camFollow.FollowOffset.x = Mathf.Lerp(camFollow.FollowOffset.x, 0f, 10f * Time.deltaTime);
-            //}
+            
+            if(inCombat)
+            {
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -20f, Time.deltaTime * 5f);
+            }
 
             UpdateJumpVariables();
             DashInput();
