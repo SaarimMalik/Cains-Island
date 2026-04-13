@@ -350,10 +350,7 @@ public class E1_Troll : Enemy<E1_State>
             FindHome();
         }
 
-        
-
-
-            if (spriteRenderer.flipX)
+        if (spriteRenderer.flipX)
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -388,9 +385,9 @@ public class E1_Troll : Enemy<E1_State>
     {
         Debug.Log("roam start");
 
-        if(lastState == E1_State.Pursuing || lastState == E1_State.Attacking)
+        if (lastState == E1_State.Pursuing || lastState == E1_State.Attacking)
         {
-            if(registered)
+            if (registered)
             {
                 g.combat_tracker.UnregisterEnemy(this);
                 registered = false;
@@ -448,7 +445,7 @@ public class E1_Troll : Enemy<E1_State>
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
         if (playerDistance > (isEnraged ? ENRAGED_PURSUE_STAY_RANGE : PURSUE_STAY_RANGE))
-            {
+        {
             QueueEventAfterAction(() => { ChangeState(E1_State.Roaming); });
 
             return;
