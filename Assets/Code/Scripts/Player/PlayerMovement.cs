@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
+using Unity.Cinemachine;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -29,6 +30,9 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public bool canMove = true;
     public bool ledgeDetected = false;
     private GameObject _ledgeCheck;
+
+    private CinemachinePositionComposer camFollow;
+    public bool inCombat = false;
 
 
     [Header("Jumping")]
@@ -79,6 +83,8 @@ public class PlayerMovement : MonoBehaviour
         _dashBufferFrames = _jumpBufferFrames;
         _ownCollider = GetComponent<BoxCollider>();
         _ledgeCheck = GetComponentInChildren<LedgeDetection>().gameObject;
+
+        camFollow = g.followCam.GetComponent<CinemachinePositionComposer>();
     }
 
     public void Freeze(bool frozen)
@@ -102,8 +108,19 @@ public class PlayerMovement : MonoBehaviour
         if (g.player_stats.stunTimer <= 0f) //hitstun
         {
             _horizontal = Input.GetAxisRaw("Horizontal");
+            
+            if(inCombat)
+            {
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -20f, Time.deltaTime * 5f);
+                g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+            }
+            else
+            {
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12.5f, Time.deltaTime * 5f);
+                g.sound_manager.StopMusic();
+            }
 
-            UpdateJumpVariables();
+                UpdateJumpVariables();
             DashInput();
 
             if (_dashing) return;

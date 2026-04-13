@@ -8,7 +8,9 @@ public enum Music
 {
     TestTrack1,
     TestTrack2,
-    MenuMusic
+    MenuMusic,
+    CombatMusic1,
+    CombatMusic2
 }
 
 public enum SFX
