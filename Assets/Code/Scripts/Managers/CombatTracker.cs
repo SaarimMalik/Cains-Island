@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CombatTracker : MonoBehaviour
 {
@@ -11,12 +13,18 @@ public class CombatTracker : MonoBehaviour
     private void Start()
     {
         g = Global.Instance;
-        g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+        if(SceneManager.GetActiveScene().name != "TestLevel")
+        {
+            g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+        }
     }
+
+    
 
     private void Update()
     {
-        if(enemiesInCombat.Count > 0)
+
+        if (enemiesInCombat.Count > 0)
         {
             g.player_movement.inCombat = true;
             if(!playingCombatMusic)

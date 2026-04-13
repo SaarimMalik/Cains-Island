@@ -148,6 +148,7 @@ public class PlayerShoot : MonoBehaviour
         _bulletCopy = Instantiate(_bullet, _shootPoint.position, Quaternion.identity); //make bullet
         _bulletScript = _bulletCopy.GetComponent<Bullet>();
         _bulletScript.bulletDirection = _shootPoint.right;
+        g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         yield return new WaitForSeconds(_bulletLifeTime);
         if( !_bulletScript.HitValidTarget()) //only destroy if it didn't hit something
         {
