@@ -347,7 +347,10 @@ public class E1_Troll : Enemy<E1_State>
             FindHome();
         }
 
-        if (spriteRenderer.flipX)
+        
+
+
+            if (spriteRenderer.flipX)
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -381,6 +384,11 @@ public class E1_Troll : Enemy<E1_State>
     private void RoamStart()
     {
         Debug.Log("roam start");
+
+        if(lastState == E1_State.Pursuing || lastState == E1_State.Attacking)
+        {
+            g.combat_tracker.UnregisterEnemy(this);
+        }
 
         if (isEnraged)
         {
@@ -420,6 +428,8 @@ public class E1_Troll : Enemy<E1_State>
     {
         if (groundWalkRoutine != null)
             StopCoroutine(groundWalkRoutine);
+
+        g.combat_tracker.RegisterEnemy(this);
     }
 
     private void PursueUpdate()

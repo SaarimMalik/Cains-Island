@@ -112,9 +112,15 @@ public class PlayerMovement : MonoBehaviour
             if(inCombat)
             {
                 camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -20f, Time.deltaTime * 5f);
+                g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+            }
+            else
+            {
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12.5f, Time.deltaTime * 5f);
+                g.sound_manager.StopMusic();
             }
 
-            UpdateJumpVariables();
+                UpdateJumpVariables();
             DashInput();
 
             if (_dashing) return;
