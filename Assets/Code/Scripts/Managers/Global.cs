@@ -18,7 +18,7 @@ public class Global : MonoBehaviour
     }
 
     [Header("Scripts:")]
-    public CameraManager camera_manager;
+    //public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
@@ -36,7 +36,10 @@ public class Global : MonoBehaviour
 
     [Header("Objects:")]
     public Camera cam;
+    public GameObject followCam;
     public GameObject player;
+
+
 
     [Header("Variables:")]
     public LayerMask groundLayer;
@@ -49,6 +52,7 @@ public class Global : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(player);
         DontDestroyOnLoad(cam.gameObject);
+        DontDestroyOnLoad(followCam);
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
 
