@@ -5395,7 +5395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &742831354
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5446,6 +5446,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d40d9fabd03a4a44692c8105edcca8fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::E2_Flying
+  ID: 0
+  g: {fileID: 0}
+  rb: {fileID: 0}
+  solidCollider: {fileID: 0}
+  triggerCollider: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  spriteObject: {fileID: 0}
+  enemyType: 0
+  airEnemy: 0
+  hp: 0
+  enemyWidth: 0
+  enemyHeight: 0
+  performingAction: 0
+  lastQueuedEventPriority: 0
+  pathfinding: 0
+  actionTweenID: 
+  state: 0
+  lastState: 0
 --- !u!1001 &759824995
 PrefabInstance:
   m_ObjectHideFlags: 0

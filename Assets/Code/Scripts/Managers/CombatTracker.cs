@@ -6,10 +6,12 @@ public class CombatTracker : MonoBehaviour
 {
     Global g;
     [SerializeField] private List<Enemy> enemiesInCombat = new List<Enemy>();
+    bool playingCombatMusic = false;    
 
     private void Start()
     {
-        g = Global.Instance;    
+        g = Global.Instance;
+        g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
     }
 
     private void Update()
@@ -17,10 +19,20 @@ public class CombatTracker : MonoBehaviour
         if(enemiesInCombat.Count > 0)
         {
             g.player_movement.inCombat = true;
+            if(!playingCombatMusic)
+            {
+                    g.sound_manager.PlayMusic(Music.CombatMusic2, 1f, true);
+                    playingCombatMusic = true;
+            }
         }
         else
         {
             g.player_movement.inCombat = false;
+            if(playingCombatMusic)
+            {
+                g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+                playingCombatMusic = false;
+            }
         }
     }
 

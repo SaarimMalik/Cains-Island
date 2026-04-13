@@ -86,7 +86,7 @@ public class E2_Flying : Enemy<E2_State>
 
             for (int i = 0; i < path.pathNodes.Count; i++)
             {
-                yield return FlyToAirNode(path.pathNodes[i], ROAM_SPEED);
+               // yield return FlyToAirNode(path.pathNodes[i], ROAM_SPEED);
             }
         }
         else

@@ -527,6 +527,7 @@ public class E1_Troll : Enemy<E1_State>
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.2f;
+        g.combat_tracker.UnregisterEnemy(this);
 
         yield return null;
     }
