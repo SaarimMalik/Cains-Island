@@ -33,6 +33,11 @@ public class Math : MonoBehaviour
         return false;
     }
 
+    public bool IsPointInRect(Vector2 point, Rect rect)
+    {
+        return rect.Contains(point);
+    }
+
     public Vector2 AToB(Vector2 a, Vector2 b)
     {
         return b - a;
@@ -41,6 +46,16 @@ public class Math : MonoBehaviour
     public Vector2 MidPoint(Vector2 a, Vector2 b)
     {
         return (a + b) / 2f;
+    }
+
+    public Vector2 ConvertZRotDegToDirection(float zRotation)
+    {
+        float rad = zRotation * Mathf.Deg2Rad;
+
+        float x = Mathf.Cos(rad);
+        float y = Mathf.Sin(rad);
+
+        return new Vector2(x, y).normalized;
     }
 
     public int CapInteger(int val, int min, int max)

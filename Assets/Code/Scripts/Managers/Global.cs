@@ -1,3 +1,4 @@
+using System;
 using System.Net;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -18,12 +19,15 @@ public class Global : MonoBehaviour
     }
 
     [Header("Scripts:")]
-    public CameraManager camera_manager;
+    //public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
     public GameManager game_manager;
+    public CombatTracker combat_tracker;
     public Math math;
+    public HitboxManager hitbox_manager;
+    public ParticleManager particle_manager;
 
     public Room current_room;
 
@@ -32,13 +36,16 @@ public class Global : MonoBehaviour
     [HideInInspector] public PlayerMelee player_melee;
     [HideInInspector] public PlayerStats player_stats;
 
-
     [Header("Objects:")]
     public Camera cam;
+    public GameObject followCam;
     public GameObject player;
+
+
 
     [Header("Variables:")]
     public LayerMask groundLayer;
+    public bool immortal;
 
     void Awake()
     {
@@ -47,6 +54,7 @@ public class Global : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(player);
         DontDestroyOnLoad(cam.gameObject);
+        DontDestroyOnLoad(followCam);
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
 
@@ -70,7 +78,9 @@ public class Global : MonoBehaviour
         {
             cam.gameObject.SetActive(false);
             ui_manager.ToggleHud(false);
+            ui_manager.eventSystem.gameObject.SetActive(false);
 
+           
             player_movement.Freeze(true);
             player_shoot.Freeze(true);
             player_melee.Freeze(true);
@@ -84,6 +94,8 @@ public class Global : MonoBehaviour
             }
             cam.gameObject.SetActive(true);
             ui_manager.ToggleHud(true);
+            ui_manager.eventSystem.gameObject.SetActive(true);
+            
             player_movement.Freeze(false);
             player_shoot.Freeze(false);
             player_melee.Freeze(false);
@@ -116,5 +128,16 @@ public class Global : MonoBehaviour
     public bool IsDontDestroyOnLoad(GameObject obj)
     {
         return obj.scene.name == "DontDestroyOnLoad";
+    }
+
+    public bool ArrayContainsObject(Array array, object obj)
+    {
+        foreach (object o in array)
+        {
+            if (Equals(obj, o))
+                return true;
+        }
+
+        return false;
     }
 }

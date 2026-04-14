@@ -7,12 +7,21 @@ using UnityEngine.Rendering;
 public enum Music
 {
     TestTrack1,
-    TestTrack2
+    TestTrack2,
+    MenuMusic,
+    CombatMusic1,
+    CombatMusic2
 }
 
 public enum SFX
 {
-    TestSFX
+    TestSFX,
+    ButtonHover,
+    GunShoot,
+    MagnetPull,
+    MagnetLoop,
+    ImpactWood,
+    ImpactDirt
 }
 
 [System.Serializable]

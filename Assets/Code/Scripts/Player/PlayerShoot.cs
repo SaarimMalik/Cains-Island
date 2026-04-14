@@ -11,6 +11,8 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private Transform _shootPoint;
     private float _shootAngle;
 
+    public SoundEffect magnetLoop;
+
     [Header("Bullet Variables")]
     [SerializeField] private GameObject _bullet;
     [SerializeField] private float _bulletLifeTime;
@@ -23,8 +25,8 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private float _grappleSpeed;
     private bool canGrapple = false;
     private Vector3 _grapplePoint;
-    private Transform _grappleTargetTransform;
-    private bool _isGrappling = false;
+    public Transform _grappleTargetTransform { get; private set; }
+    public bool _isGrappling { get; private set; }
 
     [Header("Pushing Variables")]
     [SerializeField] private float _pushPower;
@@ -87,17 +89,22 @@ public class PlayerShoot : MonoBehaviour
         {
             Push();
         }
+
+        
     }
 
     private void FixedUpdate()
     {
         if (_isGrappling)
         {
+
+            
+
             g.player_movement.canMove = false;
             Vector3 direction = (_grapplePoint - transform.position).normalized;
             _rb.linearVelocity = direction * _grappleSpeed;
 
-            if (Vector3.Distance(transform.position, _grapplePoint) < 1.2f)
+            if (Vector3.Distance(transform.position, _grapplePoint) < 1.2f && _grappleTargetTransform.GetComponent<Enemy>() == null)
             {
                 EndGrapple();
             }
@@ -107,6 +114,8 @@ public class PlayerShoot : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         if (!_isGrappling) return;
+
+        if (_grappleTargetTransform.GetComponent<Enemy>() != null) return;
 
         Vector3 direction = (_grapplePoint - transform.position).normalized;
 
@@ -146,6 +155,7 @@ public class PlayerShoot : MonoBehaviour
         _bulletCopy = Instantiate(_bullet, _shootPoint.position, Quaternion.identity); //make bullet
         _bulletScript = _bulletCopy.GetComponent<Bullet>();
         _bulletScript.bulletDirection = _shootPoint.right;
+        g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         yield return new WaitForSeconds(_bulletLifeTime);
         if( !_bulletScript.HitValidTarget()) //only destroy if it didn't hit something
         {
@@ -168,11 +178,16 @@ public class PlayerShoot : MonoBehaviour
         canShoot = false;
         //_rb.isKinematic = true;
         _rb.useGravity = false;
+        g.sound_manager.PlaySFX(SFX.MagnetPull, false, 1f, 1f);
+        magnetLoop = g.sound_manager.PlaySFX(SFX.MagnetLoop, true, 1f, 1f);
     }
 
-    private void EndGrapple()
+    public void EndGrapple()
     {
         _isGrappling = false;
+        if(magnetLoop != null)
+            magnetLoop.audioSource.Stop();
+        g.sound_manager.PlaySFX(SFX.ImpactDirt, false, 1f, 1f);
         if (_bulletCopy != null)
         {
             Destroy(_bulletCopy);
@@ -184,6 +199,8 @@ public class PlayerShoot : MonoBehaviour
         _rb.useGravity = true;
         g.player_movement.SetJustGrappled(true);
         g.player_movement.canMove = true;
+
+        g.player_stats.iFrames = 0.25f;
     }
 
     private void Push()

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
+using Unity.Cinemachine;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -29,6 +30,9 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public bool canMove = true;
     public bool ledgeDetected = false;
     private GameObject _ledgeCheck;
+
+    private CinemachinePositionComposer camFollow;
+    public bool inCombat = false;
 
 
     [Header("Jumping")]
@@ -70,7 +74,6 @@ public class PlayerMovement : MonoBehaviour
     {
         g = Global.Instance;
 
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         rb3D = GetComponent<Rigidbody>();
     }
 
@@ -80,6 +83,8 @@ public class PlayerMovement : MonoBehaviour
         _dashBufferFrames = _jumpBufferFrames;
         _ownCollider = GetComponent<BoxCollider>();
         _ledgeCheck = GetComponentInChildren<LedgeDetection>().gameObject;
+
+        camFollow = g.followCam.GetComponent<CinemachinePositionComposer>();
     }
 
     public void Freeze(bool frozen)
@@ -100,25 +105,39 @@ public class PlayerMovement : MonoBehaviour
 
         //read input
 
-        _horizontal = Input.GetAxisRaw("Horizontal");
+        if (g.player_stats.stunTimer <= 0f) //hitstun
+        {
+            _horizontal = Input.GetAxisRaw("Horizontal");
+            
+            if(inCombat)
+            {
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -20f, Time.deltaTime * 5f);
+                
+            }
+            else
+            {
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12.5f, Time.deltaTime * 5f);
+               
 
-        UpdateJumpVariables();
-        DashInput();
+            }
 
-        if (_dashing) return;
-        Flip();
+                UpdateJumpVariables();
+            DashInput();
 
-        Jump();
+            if (_dashing) return;
+            Flip();
 
-        Dash();
+            Jump();
 
-        CheckForLedge();
+            Dash();
 
+            CheckForLedge();
+        }
     }
 
     private void FixedUpdate()
     {
-        if (_dashing || freeze) return;
+        if (_dashing || freeze || g.player_stats.stunTimer >0) return;
         Move();
     }
 
@@ -149,9 +168,6 @@ public class PlayerMovement : MonoBehaviour
             rb3D.linearVelocity = Vector3.zero;
             transform.position = _climbStartPosition;
         }
-
-        
-            
     }
 
     public void LedgeClimbOver()    //this is called from animation event
@@ -346,7 +362,7 @@ public class PlayerMovement : MonoBehaviour
 
             LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
 
-            //StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad.name, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+            StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
         }
     }
 }
