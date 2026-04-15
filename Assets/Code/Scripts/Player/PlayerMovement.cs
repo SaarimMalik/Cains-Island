@@ -111,12 +111,12 @@ public class PlayerMovement : MonoBehaviour
             
             if(inCombat)
             {
-                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -20f, Time.deltaTime * 5f);
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, 5f, Time.deltaTime * 5f);
                 
             }
             else
             {
-                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12.5f, Time.deltaTime * 5f);
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, 7f, Time.deltaTime * 5f);
                
 
             }
