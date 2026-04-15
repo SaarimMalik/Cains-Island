@@ -140,10 +140,10 @@ public class E1_Troll : Enemy<E1_State>
     {
         FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f, 2);
 
-        if (path.pathNodes.Count == 0)
+        if (path.pathNodes.Count < 2)
             yield break;
 
-        yield return WalkToGroundNode(path.pathNodes[0], footPosition, isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
+        yield return WalkToGroundNode(path.pathNodes[1], footPosition, isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
     }
 
     private IEnumerator A_PURSUE_KICK_DIRT()
@@ -197,7 +197,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
-        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, currentNode);
+        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -241,7 +241,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
 
-        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, currentNode);
+        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -338,8 +338,6 @@ public class E1_Troll : Enemy<E1_State>
         {
             roamingNodes = nodesFound.ToArray();
             homeCollider = hitCollider;
-
-            Debug.Log(roamingNodes.Length);
         }
     }
 

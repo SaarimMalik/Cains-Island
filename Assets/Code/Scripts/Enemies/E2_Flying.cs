@@ -86,7 +86,7 @@ public class E2_Flying : Enemy<E2_State>
                 yield break;
             }
 
-            yield return FlyThroughPath(path, ROAM_SPEED);
+            yield return FlyThroughPath(path, ROAM_SPEED, true);
         }
         else
         {
@@ -100,7 +100,27 @@ public class E2_Flying : Enemy<E2_State>
 
     private IEnumerator A_PURSUE()
     {
-        yield return null;
+        Vector2 toPlayer = g.math.AToB(transform.position, g.player.transform.position).normalized;
+        if (toPlayer.x < 0)
+        {
+            spriteRenderer.flipX = false;
+            faceDirection = -1;
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
+            faceDirection = 1;
+        }
+
+        FoundPath path = FindPathToPoint(g.player.transform.position + new Vector3(0, 4f), true, 4f, 2);
+
+        if (path == null)
+            yield break;
+
+        if (path.pathNodes.Count < 2)
+            yield break;
+
+        yield return FlyThroughPath(path, PURSUE_SPEED, false);
     }
 
     private IEnumerator A_THROW_BONE()
@@ -145,7 +165,8 @@ public class E2_Flying : Enemy<E2_State>
 
     public override void OnUpdate()
     {
-        sinTimer += Time.deltaTime;
+        if (!pathfinding)
+            sinTimer += Time.deltaTime;
 
         if (roamingNodes == null)
         {
@@ -162,14 +183,16 @@ public class E2_Flying : Enemy<E2_State>
 
     private void RoamStart()
     {
+        rb.linearVelocity = Vector3.zero;
 
+        pathfinding = false;
     }
 
     private void RoamUpdate()
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        /*if (playerDistance <= PURSUE_SPOT_RANGE)
+        if (playerDistance <= PURSUE_SPOT_RANGE)
         {
             ChangeState(E2_State.Pursuing);
 
@@ -177,10 +200,12 @@ public class E2_Flying : Enemy<E2_State>
             {
                 currentAction.Stop();
                 KillActionTweens();
+
+                rb.linearVelocity = Vector3.zero;
             }
 
             return;
-        }*/
+        }
 
         if (!performingAction && roamingNodes != null)
         {
@@ -190,8 +215,7 @@ public class E2_Flying : Enemy<E2_State>
 
     private void PursueStart()
     {
-        if (flyRoamRoutine != null)
-            StopCoroutine(flyRoamRoutine);
+        pathfinding = false;
     }
 
     private void PursueUpdate()
@@ -200,13 +224,15 @@ public class E2_Flying : Enemy<E2_State>
 
         if (playerDistance > PURSUE_STAY_RANGE)
         {
-            QueueEventAfterAction(() => { ChangeState(E2_State.Roaming); });
+            ChangeState(E2_State.Roaming);
+            rb.linearVelocity = Vector3.zero;
 
             return;
         }
         else if (playerDistance <= ATTACK_SPOT_RANGE)
         {
-            QueueEventAfterAction(() => { ChangeState(E2_State.Attacking); });
+            ChangeState(E2_State.Attacking);
+            rb.linearVelocity = Vector3.zero;
 
             return;
         }
@@ -219,11 +245,15 @@ public class E2_Flying : Enemy<E2_State>
 
     private void AttackStart()
     {
+        rb.linearVelocity = Vector3.zero;
 
+        pathfinding = false;
     }
 
     private void AttackUpdate()
     {
+        rb.linearVelocity = Vector3.zero;
+
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
         if (playerDistance > ATTACK_STAY_RANGE)
