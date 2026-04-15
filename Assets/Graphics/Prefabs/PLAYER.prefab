@@ -153,7 +153,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 11.02, y: 18.32}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -170,6 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f8868c24c2a4524fab091bec8ecd70f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationRefferences
+  PlayerMovement: {fileID: 0}
 --- !u!95 &8323158304023997712
 Animator:
   serializedVersion: 7
@@ -419,6 +420,8 @@ MonoBehaviour:
   speed: 8
   canMove: 1
   ledgeDetected: 0
+  inCombat: 0
+  _groundCheckRadius: 0
   _fallGravity: 3.7
   jumpPower: 16
   _jumpBufferFrames: 20
@@ -432,6 +435,9 @@ MonoBehaviour:
   _dashSpeed: 35
   _dashTime: 0.2
   _dashCD: 0.35
+  _canDash: 1
+  _dashing: 0
+  _dashed: 0
   offset1: {x: -1.12, y: -1}
   offset2: {x: 2, y: 2.03}
 --- !u!114 &6498617045226421771
@@ -447,6 +453,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _shootPoint: {fileID: 4089287905284145667}
+  magnetLoop:
+    sfx: 0
+    audioSource: {fileID: 0}
+    baseVolume: 1
+    location: {x: 0, y: 0}
+    playRange: 100
+    stopOnSceneUnload: 1
   _bullet: {fileID: 1286089616213545711, guid: a59090c621e8bca46b60c6a5dc7446be, type: 3}
   _bulletLifeTime: 1.5
   _shootCooldown: 1.5
@@ -466,6 +479,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   hp: 100
+  stunTimer: 0
+  iFrames: 0
 --- !u!114 &5002637903132430443
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,7 +551,6 @@ MonoBehaviour:
   _whatIsLedge:
     serializedVersion: 2
     m_Bits: 64
-  _canDetect: 1
 --- !u!65 &3605349656857275589
 BoxCollider:
   m_ObjectHideFlags: 0
