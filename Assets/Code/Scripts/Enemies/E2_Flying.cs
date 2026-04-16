@@ -1,3 +1,4 @@
+using DG.Tweening;
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,6 +32,8 @@ public class E2_Flying : Enemy<E2_State>
     private Coroutine flyRoamRoutine;
 
     private float sinTimer = 0f;
+
+    private float attackDelayTimer = 0f;
 
     // Actions:
     EnemyAction a_roam;
@@ -112,7 +115,7 @@ public class E2_Flying : Enemy<E2_State>
             faceDirection = 1;
         }
 
-        FoundPath path = FindPathToPoint(g.player.transform.position + new Vector3(0, 4f), true, 4f, 2);
+        FoundPath path = FindPathToPoint(g.player.transform.position + new Vector3(0, 5f), true, 4f, 2);
 
         if (path == null)
             yield break;
@@ -130,7 +133,63 @@ public class E2_Flying : Enemy<E2_State>
 
     private IEnumerator A_ATTACK()
     {
-        yield return null;
+        float chargeTimer = 0.5f;
+        float startChargeTime = chargeTimer;
+
+        while (chargeTimer > 0)
+        {
+            float t = 1f - (chargeTimer / startChargeTime);
+
+            float ease = Mathf.Pow(t, 3f);
+
+            Vector2 oppositeDir = g.math.AToB(g.player.transform.position, transform.position).normalized;
+
+            Vector3 vel = rb.linearVelocity;
+
+            float speed = Mathf.Lerp(0f, 5f, ease);
+            Vector2 targetVel = oppositeDir * speed;
+
+            vel = Vector3.MoveTowards(vel, targetVel, 80f * Time.fixedDeltaTime);
+            rb.linearVelocity = vel;
+
+            if (-oppositeDir.x < 0)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else
+            {
+                spriteRenderer.flipX = true;
+            }
+
+            yield return new WaitForFixedUpdate();
+            chargeTimer -= Time.fixedDeltaTime;
+        }
+
+        Vector2 target = g.player.transform.position;
+        Vector2 dir = g.math.AToB(transform.position, g.player.transform.position).normalized;
+
+        float maxTimer = 1f;
+        float startMaxTimer = maxTimer;
+
+        while (Vector3.Distance(transform.position, target) > 0.25f && maxTimer > 0)
+        {
+            float t = 1f - (maxTimer / startMaxTimer);
+
+            float ease = 1f - Mathf.Pow(1f - t, 3f);
+
+            Vector3 vel = rb.linearVelocity;
+
+            float speed = Mathf.Lerp(0f, 20f, ease);
+            Vector2 targetVel = dir * speed;
+
+            vel = Vector3.MoveTowards(vel, targetVel, 80f * Time.fixedDeltaTime);
+            rb.linearVelocity = vel;
+
+            yield return new WaitForFixedUpdate();
+            maxTimer -= Time.fixedDeltaTime;
+        }
+
+        attackDelayTimer = 1f;
     }
 
     public override void OnSpawn()
@@ -165,7 +224,7 @@ public class E2_Flying : Enemy<E2_State>
 
     public override void OnUpdate()
     {
-        if (!pathfinding)
+        if (state == E2_State.Roaming)
             sinTimer += Time.deltaTime;
 
         if (roamingNodes == null)
@@ -232,7 +291,7 @@ public class E2_Flying : Enemy<E2_State>
         else if (playerDistance <= ATTACK_SPOT_RANGE)
         {
             ChangeState(E2_State.Attacking);
-            rb.linearVelocity = Vector3.zero;
+            //rb.linearVelocity = Vector3.zero;
 
             return;
         }
@@ -245,14 +304,18 @@ public class E2_Flying : Enemy<E2_State>
 
     private void AttackStart()
     {
-        rb.linearVelocity = Vector3.zero;
+        //rb.linearVelocity = Vector3.zero;
 
         pathfinding = false;
     }
 
     private void AttackUpdate()
     {
-        rb.linearVelocity = Vector3.zero;
+        /*if (!performingAction)
+            rb.linearVelocity = Vector3.zero;*/
+
+        if (attackDelayTimer > 0)
+            attackDelayTimer -= Time.deltaTime;
 
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
@@ -265,7 +328,7 @@ public class E2_Flying : Enemy<E2_State>
 
         if (!performingAction)
         {
-            if (playerDistance > ATTACK_INIT_RANGE)
+            if (playerDistance > ATTACK_INIT_RANGE || g.player.transform.position.y - 4f > transform.position.y || attackDelayTimer > 0)
             {
                 StartAction(a_pursue);
             }
@@ -283,11 +346,17 @@ public class E2_Flying : Enemy<E2_State>
 
     public override void OnHurt(int damage)
     {
+        g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
+        g.game_manager.hitStun += 0.1f;
 
+        rb.AddForce(Vector3.up * 500f);
     }
 
     public override IEnumerator OnDeath()
     {
+        g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
+        g.game_manager.hitStun += 0.2f;
+
         yield return null;
     }
 }
