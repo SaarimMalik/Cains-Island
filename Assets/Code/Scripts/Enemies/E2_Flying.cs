@@ -35,6 +35,8 @@ public class E2_Flying : Enemy<E2_State>
 
     private float attackDelayTimer = 0f;
 
+    bool registered = false;
+
     // Actions:
     EnemyAction a_roam;
 
@@ -245,6 +247,15 @@ public class E2_Flying : Enemy<E2_State>
         rb.linearVelocity = Vector3.zero;
 
         pathfinding = false;
+
+        if (lastState == E2_State.Pursuing || lastState == E2_State.Attacking)
+        {
+            if (registered)
+            {
+                g.combat_tracker.UnregisterEnemy(this);
+                registered = false;
+            }
+        }
     }
 
     private void RoamUpdate()
