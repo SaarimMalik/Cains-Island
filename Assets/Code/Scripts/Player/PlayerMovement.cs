@@ -64,8 +64,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Ledging Info")]
     [SerializeField] private Vector2 offset1;
     [SerializeField] private Vector2 offset2;
-    private Vector2 _climbStartPosition;
-    private Vector2 _climbEndPosition;
+    private Vector3 _climbStartPosition;
+    private Vector3 _climbEndPosition;
 
     private bool _canGrabLedge = true;
     private bool _canClimb;
@@ -147,18 +147,18 @@ public class PlayerMovement : MonoBehaviour
         {
             _canGrabLedge = false;
 
-            Vector2 ledgePosition = GetComponentInChildren<LedgeDetection>().transform.position;
+            Vector3 ledgePosition = GetComponentInChildren<LedgeDetection>().transform.position;
 
             
             if(!_isFacingRight)
             {
-                _climbStartPosition = ledgePosition + new Vector2(-offset1.x, offset1.y);
-                _climbEndPosition = ledgePosition + new Vector2(-offset2.x, offset2.y);
+                _climbStartPosition = ledgePosition + new Vector3(-offset1.x, offset1.y, 0f);
+                _climbEndPosition = ledgePosition + new Vector3(-offset2.x, offset2.y, 0f);
             }
             else
             {
-                _climbStartPosition = ledgePosition + offset1;
-                _climbEndPosition = ledgePosition + offset2;
+                _climbStartPosition = ledgePosition + new Vector3 (offset1.x, offset1.y, 0f);
+                _climbEndPosition = ledgePosition + new Vector3(offset2.x, offset2.y, 0f);
             }
             
 
