@@ -67,5 +67,13 @@ public class CustomHitbox : MonoBehaviour
             if (inactivateAfterFirstHit)
                 inactive = true;
         }
+        else if (other.CompareTag("Enemy") && target == HitboxTarget.Enemy)
+        {
+            Enemy enemy = other.GetComponent<Enemy>();
+            enemy.Hurt(damage);
+
+            if (inactivateAfterFirstHit)
+                inactive = true;
+        }
     }
 }
