@@ -131,7 +131,7 @@ public class PlayerMovement : MonoBehaviour
 
             Dash();
 
-            CheckForLedge();
+            //CheckForLedge();
         }
     }
 
