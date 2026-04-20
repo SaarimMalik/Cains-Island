@@ -62,6 +62,11 @@ public class Math : MonoBehaviour
         return (a + b) / 2f;
     }
 
+    public Vector2 RandomDir()
+    {
+        return new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
+    }
+
     public Vector2 ConvertZRotDegToDirection(float zRotation)
     {
         float rad = zRotation * Mathf.Deg2Rad;

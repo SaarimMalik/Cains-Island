@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8875383559239295904}
   - component: {fileID: 8671926820380354115}
   - component: {fileID: 7560335330723273651}
+  - component: {fileID: -5223390908044355987}
   m_Layer: 8
   m_Name: E1 Troll
   m_TagString: Enemy
@@ -85,6 +86,7 @@ MonoBehaviour:
   performingAction: 0
   lastQueuedEventPriority: 0
   pathfinding: 0
+  velocityReference: {x: 0, y: 0}
   actionTweenID: 
   state: 0
   lastState: 0
@@ -116,6 +118,19 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 120
   m_CollisionDetection: 1
+--- !u!114 &-5223390908044355987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 208655821391894272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fdbac06d7e5a2b43bf4dedd654110ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RBGravityScale
+  gravityScale: 2
 --- !u!1 &389717480503015637
 GameObject:
   m_ObjectHideFlags: 0

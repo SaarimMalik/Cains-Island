@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -12,6 +13,10 @@ public class GameManager : MonoBehaviour
 
     public float hitStun = 0;
     public float timeScale = 1f;
+
+    public GameObject enemy2BonePrefab;
+
+    public GameObject healthPickupPrefab;
 
     public int enemyIDCounter = 0;
 
@@ -68,5 +73,18 @@ public class GameManager : MonoBehaviour
     private void ResetPlayer()
     {
        g.player.transform.position = _playerStartPos;
+    }
+
+    public void SpawnHealthPickup(Vector2 spawnPos, Vector2 initialDir)
+    {
+        HealthPickup p = Instantiate(healthPickupPrefab, spawnPos, healthPickupPrefab.transform.localRotation).GetComponent<HealthPickup>();
+
+        p.initialDirection = initialDir;
+
+        p.topSpeed = Random.Range(15f, 20f);
+        p.decelDuration = 0.15f;
+        p.accelDuration = 0.4f;
+
+        p.transform.localScale *= Random.Range(1f, 1.4f);
     }
 }

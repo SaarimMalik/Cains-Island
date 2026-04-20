@@ -62,6 +62,11 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
+    public void HealPlayer(int health)
+    {
+        hp = g.math.CapInteger(hp + health, 0, 100);
+    }
+
     private IEnumerator IFrameVisuals(float duration)
     {
         float elapsedTime = 0f;
@@ -107,6 +112,14 @@ public class PlayerStats : MonoBehaviour
             }
 
             DamagePlayer(20, damageDir);
+        }
+        else if (other.CompareTag("Bone"))
+        {
+            Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
+
+            DamagePlayer(20, damageDir);
+
+            Destroy(other.gameObject);
         }
     }
 

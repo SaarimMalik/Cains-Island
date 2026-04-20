@@ -372,7 +372,7 @@ public class E1_Troll : Enemy<E1_State>
 
     public override void OnFixedUpdate()
     {
-        rb.AddForce(Vector3.down * 20f, ForceMode.Acceleration);
+        
     }
 
     private void RoamStart()
@@ -509,7 +509,7 @@ public class E1_Troll : Enemy<E1_State>
     public override void OnHurt(int damage)
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.1f;
+        g.game_manager.hitStun += 0.05f;
 
         rb.AddForce(Vector3.up * 500f);
     }
@@ -517,8 +517,13 @@ public class E1_Troll : Enemy<E1_State>
     public override IEnumerator OnDeath()
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.2f;
+        g.game_manager.hitStun += 0.1f;
         g.combat_tracker.UnregisterEnemy(this);
+
+        for (int i = 0; i < 20; i++)
+        {
+            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+        }
 
         yield return null;
     }
