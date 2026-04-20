@@ -215,10 +215,8 @@ public class E1_Troll : Enemy<E1_State>
             transform.position + (dir),
             Quaternion.Euler(0, 0, 0),
             new Vector3(3, 2, 1),
-        0.1f);
-
-        if (node != null)
-            hitbox.transform.DOMoveX(hitbox.transform.position.x + (dir.x * 2f), 0.1f).SetEase(Ease.Linear);
+            0.1f,
+            gameObject);
 
         yield return new WaitForSeconds(0.1f);
 
@@ -259,10 +257,8 @@ public class E1_Troll : Enemy<E1_State>
             transform.position + (dir),
             Quaternion.Euler(0, 0, 0),
             new Vector3(4, 2, 1),
-            0.1f);
-
-        if (node != null)
-            hitbox.transform.DOMoveX(hitbox.transform.position.x + (dir.x * 1.5f), 0.1f).SetEase(Ease.Linear);
+            0.1f,
+            gameObject);
 
         yield return new WaitForSeconds(1f);
 
