@@ -1,0 +1,36 @@
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class PlayerRunningState : PlayerBaseState
+{
+    
+    public override void EnterState(PlayerStateManager stateManager)
+    {
+    }
+
+    public override void UpdateState(PlayerStateManager stateManager)
+    {
+        float moveInput = stateManager.inputHandler.CheckMove();
+
+        //-------CHECK FOR TRANSITIONS---------
+
+        if (moveInput == 0)  
+            stateManager.SwitchState(stateManager.idleState);
+
+        //-------STATE BEHAVIOUR---------------
+        Vector3 vel = stateManager.rb.linearVelocity;
+        float targetVelX = moveInput * stateManager.speed;
+        vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
+        stateManager.rb.linearVelocity = vel;
+    }
+
+    public override void ExitState(PlayerStateManager stateManager)
+    {
+        
+    }
+
+    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    {
+
+    }
+}

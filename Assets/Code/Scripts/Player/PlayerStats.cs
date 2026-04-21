@@ -8,6 +8,7 @@ public class PlayerStats : MonoBehaviour
 
     public int hp = 100;
     public float stunTimer = 0f;
+    public float speed = 10f;
 
     public float iFrames = 0;
 
