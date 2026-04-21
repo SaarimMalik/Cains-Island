@@ -10,7 +10,8 @@ using UnityEngine.Events;
 public enum EnemyType
 {
     E1Troll,
-    E2Flying
+    E2Flying,
+    E3Boss
 }
 
 public class EnemyAction
@@ -85,6 +86,7 @@ public abstract class Enemy : MonoBehaviour
     public bool airEnemy;
 
     public int hp;
+    [HideInInspector] public int maxHp;
 
     public float enemyWidth;
     public float enemyHeight;
@@ -132,7 +134,14 @@ public abstract class Enemy : MonoBehaviour
                     airEnemy = true;
                     break;
                 }
+            case EnemyType.E3Boss:
+                {
+                    airEnemy = false;
+                    break;
+                }
         }
+
+        maxHp = hp;
 
         actionTweenID = $"ACTION_TWEEN_{ID}";
     }
@@ -489,6 +498,8 @@ public abstract class Enemy<State> : Enemy where State : Enum
     public UnityAction[] stateStart;
     public UnityAction[] stateUpdate;
 
+    private bool firstFrame = true;
+
     void Update()
     {
         if (currentAction != null)
@@ -505,11 +516,13 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
         OnUpdate();
 
-        if (!EqualityComparer<State>.Default.Equals(state, lastState))
+        if (!EqualityComparer<State>.Default.Equals(state, lastState) || firstFrame)
         {
             stateStart[Convert.ToInt32(state)]();
 
             lastState = state;
+
+            firstFrame = false;
         }
 
         stateUpdate[Convert.ToInt32(state)]();

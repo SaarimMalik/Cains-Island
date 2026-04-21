@@ -11,11 +11,24 @@ public class CustomHitbox : MonoBehaviour
     public bool inactivateAfterFirstHit;
     public Vector2 damageDirection;
 
+    public Transform followPoint;
+    private Vector3 positionOffset;
+    private Quaternion rotationOffset;
+
     public bool inactive = false;
 
     void Awake()
     {
         g = Global.Instance;
+    }
+
+    private void Update()
+    {
+        if (followPoint != null)
+        {
+            transform.position = followPoint.position + followPoint.rotation * positionOffset;
+            transform.rotation = followPoint.rotation * rotationOffset;
+        }
     }
 
     public void Init()
@@ -37,6 +50,12 @@ public class CustomHitbox : MonoBehaviour
         stun = float.Parse(stunStr, CultureInfo.InvariantCulture);
         inactivateAfterFirstHit = inactivateAfterFirstHitStr == "true";
         damageDirection = new Vector2(float.Parse(damageDirectionStr.Split(';')[0]), float.Parse(damageDirectionStr.Split(';')[1]));
+
+        if (followPoint != null)
+        {
+            positionOffset = transform.position - followPoint.position;
+            rotationOffset = Quaternion.Inverse(followPoint.rotation) * transform.rotation;
+        }
     }
 
     private HitboxTarget GetTargetFromString(string str)
