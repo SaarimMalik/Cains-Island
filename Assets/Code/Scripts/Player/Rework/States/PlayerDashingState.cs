@@ -1,16 +1,52 @@
+using System.Collections;
 using UnityEngine;
 
-public class PlayerDashingState : MonoBehaviour
+public class PlayerDashingState : PlayerBaseState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private float timeElapsed = 0;  
+    public override void EnterState(PlayerStateManager stateManager)
     {
-        
+        timeElapsed = 0f;
+        stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.dashSpeed, 0, 0);
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void UpdateState(PlayerStateManager stateManager)
     {
-        
+        timeElapsed += Time.deltaTime;
+
+        if(timeElapsed > stateManager.dashTime)
+        {
+            if(!stateManager.GroundCheck())
+            {
+                stateManager.SwitchState(stateManager.airborneState);
+                return;
+            }
+            else
+            {
+                if(stateManager.inputHandler.CheckMove() != 0)
+                {
+                    stateManager.SwitchState(stateManager.runningState);
+                    return;
+                }
+                else
+                {
+                    stateManager.SwitchState(stateManager.idleState);
+                    return;
+                }
+            }
+        }
     }
+
+    public override void ExitState(PlayerStateManager stateManager)
+    {
+        timeElapsed = 0f;
+        stateManager.StartDashCD();
+    }
+
+    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    {
+
+    }
+
+    
 }

@@ -4,6 +4,9 @@ public class PlayerIdleState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.airJumpCounter = 0;
+        stateManager.animator.SetInteger("Index", 0);   //play idle animation
+
         Rigidbody rb = stateManager.rb;
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, rb.linearVelocity.z);
         rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.fallGravity * Time.fixedDeltaTime;
@@ -12,11 +15,27 @@ public class PlayerIdleState : PlayerBaseState
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //-------CHECK FOR TRANSITIONS---------
-        if (!stateManager.GroundCheck())
+        if (!stateManager.GroundCheck())    //to airborne
+        {
             stateManager.SwitchState(stateManager.airborneState);
+            return;
+        }
+        if(stateManager.canDash)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
 
-        if (stateManager.inputHandler.CheckMove() != 0)
+        if (stateManager.inputHandler.CheckMove() != 0) //to running
+        {
             stateManager.SwitchState(stateManager.runningState);
+            return;
+        }
+
+        //-------STATE BEHAVIOUR---------
 
         if (stateManager.GroundCheck())
         {

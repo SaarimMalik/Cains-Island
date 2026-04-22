@@ -6,6 +6,8 @@ public class PlayerRunningState : PlayerBaseState
     
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.animator.SetInteger("Index", 1); //play running animation
+        stateManager.airJumpCounter = 0;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -14,13 +16,30 @@ public class PlayerRunningState : PlayerBaseState
 
         //-------CHECK FOR TRANSITIONS---------
 
-        if (!stateManager.GroundCheck())
-            stateManager.SwitchState(stateManager.airborneState);
+        if (stateManager.canDash)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
 
-        if (moveInput == 0)  
+        if (!stateManager.GroundCheck())
+        {
+            stateManager.SwitchState(stateManager.airborneState);
+            return;
+        }
+
+        if (moveInput == 0)
+        {
             stateManager.SwitchState(stateManager.idleState);
+            return;
+        }
 
         //-------STATE BEHAVIOUR---------------
+        stateManager.CheckFlip(moveInput);
+
         Vector3 vel = stateManager.rb.linearVelocity;
         float targetVelX = moveInput * stateManager.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);

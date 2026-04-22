@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class PlayerStateManager : MonoBehaviour
@@ -9,16 +11,24 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerIdleState idleState = new PlayerIdleState();
     public PlayerRunningState runningState = new PlayerRunningState();
     public PlayerAirborneState airborneState = new PlayerAirborneState();
+    public PlayerDashingState dashingState = new PlayerDashingState();
 
     [HideInInspector] public Rigidbody rb;
 
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
 
+    public Animator animator;
     public float speed;
+    public float dashSpeed;
+    public float dashTime;
+    public float dashCD;
+    public bool canDash = true;
     public float jumpPower;
     public int airJumpCounter;
     public float fallGravity;
+    public bool facingRight = true;
+    public int direction = 1;
 
     private void Start()
     {
@@ -31,6 +41,7 @@ public class PlayerStateManager : MonoBehaviour
 
     private void Update()
     {
+        
         currentState.UpdateState(this);
     }
 
@@ -46,14 +57,60 @@ public class PlayerStateManager : MonoBehaviour
         nextState.EnterState(this);   
     }
 
+    public void CheckFlip(float moveInput)
+    {
+        if(facingRight && moveInput < 0 || !facingRight && moveInput > 0)
+        {
+            facingRight = !facingRight;
+            direction *= -1;
+        }
+
+        if (facingRight)
+        {
+            transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
+        else
+        {
+            transform.rotation = Quaternion.Euler(0, 180, 0);
+        }
+    }
+
+    public void FlipDir()
+    {
+        facingRight = !facingRight;
+    }
+
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower, 0f);
+        if((currentState == dashingState || currentState == airborneState) && airJumpCounter < 1)
+        {
+            StopCoroutine(DashCD());
+            canDash = true;
+        }
     }
 
     public bool GroundCheck()
     {
         Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, groundLayer);
         return hits.Length > 0;
+    }
+
+    //----------HELPERS-------------
+    public void ApplyJumpVel()
+    {
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower, 0f);
+    }
+
+    private IEnumerator DashCD()
+    {
+        canDash = false;
+        yield return new WaitForSeconds(dashCD);
+        canDash = true;
+    }
+
+    public void StartDashCD()
+    {
+        StartCoroutine(DashCD());
     }
 }
