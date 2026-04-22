@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class InputHandler : MonoBehaviour
@@ -7,13 +8,12 @@ public class InputHandler : MonoBehaviour
     {
         None,
         Move,
+        Aiming,
         Jump,
         Dash,
         Attack,
-        Shoot,
         Push,
-        Grapple,
-
+        Grapple
     }
 
     private float horizontal;
@@ -30,7 +30,6 @@ public class InputHandler : MonoBehaviour
 
     void Update()
     {
-
         ReadContinuousInput();
         ReadBufferedInput();
         ExpireBuffer();
@@ -42,19 +41,25 @@ public class InputHandler : MonoBehaviour
        
         horizontal = Input.GetAxisRaw("Horizontal");
         
-        aiming = Input.GetMouseButton(1);
+        aiming = Input.GetButtonDown("Aim");
     }
 
     private void ReadBufferedInput()
     {
-        if(Input.GetButtonDown("Jump"))
+        if (Input.GetButtonDown("Jump"))
             _inputBuffer[InputAction.Jump] = Time.time;
 
         if(Input.GetButtonDown("Dash"))
             _inputBuffer[InputAction.Dash] = Time.time;
         
-        if(Input.GetMouseButtonDown(0)) //left click to attack
+        if(Input.GetButtonDown("Attack")) //left click to attack
             _inputBuffer[InputAction.Attack] = Time.time;
+
+        if(Input.GetButtonDown("Push"))
+            _inputBuffer[InputAction.Push] = Time.time;
+
+        if(Input.GetButtonDown("Grapple"))
+            _inputBuffer[InputAction.Grapple] = Time.time;
     }
 
     //--------HELPER METHODS--------
@@ -93,7 +98,7 @@ public class InputHandler : MonoBehaviour
         return horizontal;
     }
 
-    public bool CheckAim()
+    public bool CheckAiming()
     {
         return aiming;
     }
@@ -113,8 +118,14 @@ public class InputHandler : MonoBehaviour
         return ConsumeInput(InputAction.Attack);
     }
 
-    public bool CheckShoot()
+    public bool CheckPush()
     {
-        return ConsumeInput(InputAction.Shoot);
+        return ConsumeInput(InputAction.Push);
     }
+
+    public bool CheckGrapple()
+    {
+        return ConsumeInput(InputAction.Grapple);
+    }
+
 }

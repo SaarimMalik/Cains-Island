@@ -14,6 +14,9 @@ public class PlayerRunningState : PlayerBaseState
 
         //-------CHECK FOR TRANSITIONS---------
 
+        if (!stateManager.GroundCheck())
+            stateManager.SwitchState(stateManager.airborneState);
+
         if (moveInput == 0)  
             stateManager.SwitchState(stateManager.idleState);
 
@@ -22,6 +25,15 @@ public class PlayerRunningState : PlayerBaseState
         float targetVelX = moveInput * stateManager.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
         stateManager.rb.linearVelocity = vel;
+
+        if (stateManager.GroundCheck())
+        {
+            //checking inputhandler's jump will consume the jump buffer, so it must only be called when a jump is actually valid
+            if (stateManager.inputHandler.CheckJump())
+            {
+                stateManager.Jump();
+            }
+        }
     }
 
     public override void ExitState(PlayerStateManager stateManager)
