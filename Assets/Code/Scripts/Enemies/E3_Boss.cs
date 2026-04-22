@@ -21,14 +21,14 @@ public class E3_Boss : Enemy<E3_State>
     private bool updateHealthbar = false;
     private bool shielded = false;
 
-    private const float ATTACK_SPOT_RANGE = 10f;
-    private const float ATTACK_STAY_RANGE = 10f;
+    private const float ATTACK_SPOT_RANGE = 9f;
+    private const float ATTACK_STAY_RANGE = 9f;
 
     private const float WALK_SPEED = 7.5f;
     private const float RUSH_SPEED = 20f;
     private const float ATTACK_MOVE_SPEED = 10f;
 
-    private const float JUMP_Y = 7.5f;
+    private const float JUMP_Y = 5.3f;
     private const float GROUND_Y = 1.15f;
 
     private const float LEFTMOST_X = -11.45f;
@@ -128,8 +128,9 @@ public class E3_Boss : Enemy<E3_State>
         FacePlayer();
 
         rb.useGravity = false;
+        rb.linearVelocity = Vector3.zero;
 
-        Vector3 jumpTargetPos = new Vector3(g.player.transform.position.x, JUMP_Y);
+        Vector3 jumpTargetPos = new Vector3(g.math.CapFloat(g.player.transform.position.x, LEFTMOST_X, RIGHTMOST_X), JUMP_Y);
 
         transform.DOJump(jumpTargetPos, 0f, 1, 0.5f).SetEase(Ease.Linear);
 
@@ -174,16 +175,24 @@ public class E3_Boss : Enemy<E3_State>
 
         FacePlayer();
 
-        yield return new WaitForSeconds(1f);
+        spriteRenderer.DOColor(Color.red, 2f).SetEase(Ease.InQuad);
+
+        yield return new WaitForSeconds(2f);
 
         yield return WalkToGroundNode(node, footPosition, RUSH_SPEED);
+
+        rb.linearVelocity = Vector3.zero;
 
         transform.DOJump(transform.position, 1f, 1, 0.3f);
         shieldVulnerable = true;
 
-        yield return new WaitForSeconds(3);
+        spriteRenderer.color = Color.limeGreen;
+
+        yield return new WaitForSeconds(3f);
 
         shieldVulnerable = false;
+
+        spriteRenderer.color = Color.white;
 
         rushCooldown = 12f;
     }
@@ -461,6 +470,7 @@ public class E3_Boss : Enemy<E3_State>
         {
             shields--;
             shieldVulnerable = false;
+            spriteRenderer.color = Color.white;
 
             g.ui_manager.bossBarFill.DOColor(vulnerableHealthbarColor, 0.5f).OnComplete(() =>
             {
