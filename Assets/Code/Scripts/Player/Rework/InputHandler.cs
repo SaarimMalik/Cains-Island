@@ -41,7 +41,7 @@ public class InputHandler : MonoBehaviour
        
         horizontal = Input.GetAxisRaw("Horizontal");
         
-        aiming = Input.GetButtonDown("Aim");
+        aiming = Input.GetButton("Aim");
     }
 
     private void ReadBufferedInput()

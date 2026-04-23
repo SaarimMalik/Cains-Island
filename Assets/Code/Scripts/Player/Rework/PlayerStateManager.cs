@@ -18,6 +18,9 @@ public class PlayerStateManager : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
 
+    public Transform IKtarget;
+    public Transform hintTarget;
+
     public Animator animator;
     public float speed;
     public float dashSpeed;
@@ -43,6 +46,8 @@ public class PlayerStateManager : MonoBehaviour
     {
         
         currentState.UpdateState(this);
+
+        CheckAiming();
     }
 
     public PlayerBaseState GetCurrentState()
@@ -74,6 +79,34 @@ public class PlayerStateManager : MonoBehaviour
             transform.rotation = Quaternion.Euler(0, 180, 0);
         }
     }
+
+    void CheckAiming()
+    {
+        if(inputHandler.CheckAiming())
+        {
+            animator.SetLayerWeight(1, 1);
+        }
+        else
+        {
+            //animator.SetLayerWeight(1, 0);
+        }
+        
+    }
+
+    //private void OnAnimatorIK(int layerIndex)
+    //{
+
+        
+    //    animator.SetIKHintPositionWeight(AvatarIKHint.RightElbow, 1f);
+    //    animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 1f);
+
+    //    animator.SetIKRotationWeight(AvatarIKGoal.RightHand, 0.5f);
+
+
+    //    animator.SetIKHintPosition(AvatarIKHint.RightElbow, hintTarget.position);
+    //    animator.SetIKRotation(AvatarIKGoal.RightHand, IKtarget.rotation);
+    //    animator.SetIKPosition(AvatarIKGoal.RightHand, IKtarget.position);
+    //}
 
     public void FlipDir()
     {
