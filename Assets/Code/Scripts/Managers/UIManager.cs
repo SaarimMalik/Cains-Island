@@ -31,6 +31,9 @@ public class UIManager : MonoBehaviour
     public TMP_Text bossName;
     public TMP_Text bossIntroName;
 
+    [Header("Quest UI:")]
+    public TMP_Text interactPopup;
+
     [Header("Debug:")]
     public Button playTrack1Test;
     public Button playTrack2Test;

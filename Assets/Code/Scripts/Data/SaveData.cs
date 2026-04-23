@@ -23,6 +23,15 @@ public enum QuestName
     ENUM_MAX_VALUE
 }
 
+// Individual quest enums:
+public enum Q_TestQuest
+{
+    NotStartedQuest,
+    StartedQuest,
+    PickedFlower,
+    CompletedQuest
+}
+
 public class SaveData : MonoBehaviour
 {
     Global g;
@@ -119,6 +128,11 @@ public class SaveData : MonoBehaviour
     public void AdvanceQuest(QuestName quest)
     {
         slots[activeSlot].quests[(int)quest].eventsExperienced++;
+    }
+
+    public void SetQuestEventsExperiencedValue(QuestName quest, int value)
+    {
+        slots[activeSlot].quests[(int)quest].eventsExperienced = value;
     }
 
     public void CompleteQuest(QuestName quest)
