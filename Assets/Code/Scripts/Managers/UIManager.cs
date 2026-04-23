@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -21,6 +22,14 @@ public class UIManager : MonoBehaviour
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
+
+    [Header("Boss UI:")]
+    public Image bossBarParent;
+    public Slider bossBar;
+    public Image bossBarBG;
+    public Image bossBarFill;
+    public TMP_Text bossName;
+    public TMP_Text bossIntroName;
 
     [Header("Debug:")]
     public Button playTrack1Test;
@@ -52,6 +61,28 @@ public class UIManager : MonoBehaviour
     private void PlaySFXTest()
     {
         g.sound_manager.PlaySFX(SFX.TestSFX, false, 1f, 1f);
+    }
+
+    public void FadeInBossBar()
+    {
+        float fadeDuration = 1f;
+
+        bossBar.value = 0f;
+
+        DOTween.To(() => bossBar.value, x => bossBar.value = x, 1f, fadeDuration);
+
+        bossBarBG.DOFade(1f, fadeDuration);
+        bossBarFill.DOFade(1f, fadeDuration);
+
+        bossName.DOFade(1f, fadeDuration);
+    }
+
+    public void FadeInBossName()
+    {
+        bossIntroName.DOFade(1f, 1f).OnComplete(() =>
+        {
+            bossIntroName.DOFade(0f, 1f).SetDelay(3f);
+        });
     }
 
     void Update()

@@ -48,7 +48,7 @@ public class GenerateNodes : EditorWindow
     {
         ClearNodes();
 
-        airNodeParent = GameObject.FindGameObjectWithTag("Room").transform.GetChild(2);
+        airNodeParent = GameObject.FindGameObjectWithTag("Room").transform.GetChild(1);
         FindTerrain();
 
         Debug.Log(terrain.Length);
