@@ -132,7 +132,7 @@ public class PlayerMovement : MonoBehaviour
                
             }
 
-                UpdateJumpVariables();
+            UpdateJumpVariables();
             DashInput();
 
             if (_dashing) return;

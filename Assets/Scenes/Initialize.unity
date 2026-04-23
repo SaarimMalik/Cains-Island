@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf68d1e2c13d644478fb0dc4545cbd0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  camera_manager: {fileID: 0}
   room_loader: {fileID: 768726140}
   ui_manager: {fileID: 510602965}
   sound_manager: {fileID: 2055450910}
@@ -13170,7 +13171,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1282533972
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30895,7 +30896,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2006489477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31708,6 +31709,10 @@ PrefabInstance:
     - target: {fileID: 4741497995990645446, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
       propertyPath: m_Name
       value: PLAYER
+      objectReference: {fileID: 0}
+    - target: {fileID: 4741497995990645446, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4748540067237210763, guid: 0d24b52b518e7e94786e7393f60f5be0, type: 3}
       propertyPath: m_LocalPosition.x

@@ -19,7 +19,7 @@ public class Global : MonoBehaviour
     }
 
     [Header("Scripts:")]
-    //public CameraManager camera_manager;
+    public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
@@ -78,22 +78,22 @@ public class Global : MonoBehaviour
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
 
-           
+
             player_movement.Freeze(true);
             player_shoot.Freeze(true);
             player_melee.Freeze(true);
         }
         else
         {
-            foreach (GameObject cam in mainCameras)
-            {
-                if (!IsDontDestroyOnLoad(cam))
-                    Destroy(cam);
-            }
-            cam.gameObject.SetActive(true);
+            //foreach (GameObject cam in mainCameras)
+            //{
+            //    if (!IsDontDestroyOnLoad(cam))
+            //        Destroy(cam);
+            //}
+            //cam.gameObject.SetActive(true);
             ui_manager.ToggleHud(true);
             ui_manager.eventSystem.gameObject.SetActive(true);
-            
+
             player_movement.Freeze(false);
             player_shoot.Freeze(false);
             player_melee.Freeze(false);
