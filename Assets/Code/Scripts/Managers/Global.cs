@@ -138,4 +138,21 @@ public class Global : MonoBehaviour
 
         return false;
     }
+
+    public T GetEnumFromString<T>(string value) where T : struct
+    {
+        if (Enum.TryParse(value, true, out T result))
+        {
+            return result;
+        }
+
+        throw new ArgumentException("Enum value does not exist.");
+    }
+
+    public T GetEnumFromIndex<T>(int index) where T : struct
+    {
+        T[] values = (T[])Enum.GetValues(typeof(T));
+
+        return values[index];
+    }
 }
