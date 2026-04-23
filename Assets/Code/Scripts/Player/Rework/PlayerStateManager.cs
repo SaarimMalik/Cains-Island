@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq.Expressions;
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -18,8 +19,10 @@ public class PlayerStateManager : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
 
-    public Transform IKtarget;
-    public Transform hintTarget;
+    public Transform gunAimPoint;
+    public MultiAimConstraint aimIK;
+
+    public Transform aimTarget;
 
     public Animator animator;
     public float speed;
@@ -32,6 +35,9 @@ public class PlayerStateManager : MonoBehaviour
     public float fallGravity;
     public bool facingRight = true;
     public int direction = 1;
+    public bool aiming = false;
+
+    public float ikWeight = 1f;
 
     private void Start()
     {
@@ -48,6 +54,7 @@ public class PlayerStateManager : MonoBehaviour
         currentState.UpdateState(this);
 
         CheckAiming();
+
     }
 
     public PlayerBaseState GetCurrentState()
@@ -64,7 +71,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void CheckFlip(float moveInput)
     {
-        if(facingRight && moveInput < 0 || !facingRight && moveInput > 0)
+        if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
         {
             facingRight = !facingRight;
             direction *= -1;
@@ -72,40 +79,85 @@ public class PlayerStateManager : MonoBehaviour
 
         if (facingRight)
         {
-            transform.rotation = Quaternion.Euler(0, 0, 0);
+            transform.rotation = Quaternion.Euler(0, 270, 0);
         }
         else
         {
-            transform.rotation = Quaternion.Euler(0, 180, 0);
+            transform.rotation = Quaternion.Euler(0, 90, 0);
         }
     }
 
     void CheckAiming()
     {
-        if(inputHandler.CheckAiming())
+
+        aiming = inputHandler.CheckAiming();
+
+        if (aiming)
         {
             animator.SetLayerWeight(1, 1);
+            aimIK.weight = 1;
         }
         else
         {
-            //animator.SetLayerWeight(1, 0);
+            animator.SetLayerWeight(1, 0);
+            aimIK.weight = 0;
         }
+
+        Plane aimPlane = new Plane(Vector3.forward, transform.position);
+        Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+        float distance;
+        Vector3 mouseWorldPos = transform.position; // fallback
+        if (aimPlane.Raycast(mouseRay, out distance))
+        {
+            mouseWorldPos = mouseRay.GetPoint(distance);
+        }
+
+        aimTarget.position = mouseWorldPos;
+
         
+
+        
+
+        
+
     }
 
     //private void OnAnimatorIK(int layerIndex)
     //{
+    //    if (layerIndex != 1) return;   // only run on Aim Layer
 
-        
-    //    animator.SetIKHintPositionWeight(AvatarIKHint.RightElbow, 1f);
-    //    animator.SetIKPositionWeight(AvatarIKGoal.RightHand, 1f);
+    //     calculate mouse world position on a plane at the player's Z depth
+    //    Plane aimPlane = new Plane(Vector3.forward, transform.position);
+    //    Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+    //    float distance;
+    //    Vector3 mouseWorldPos = transform.position; // fallback
+    //    if (aimPlane.Raycast(mouseRay, out distance))
+    //    {
+    //        mouseWorldPos = mouseRay.GetPoint(distance);
+    //    }
 
-    //    animator.SetIKRotationWeight(AvatarIKGoal.RightHand, 0.5f);
+    //     direction from gun to mouse in world space
+    //    Vector3 aimDirection = (mouseWorldPos - gunAimPoint.position).normalized;
 
+    //     calculate the rotation offset between gunAimPoint's forward and hand bone's forward
+    //     this corrects for the gun not being aligned with the hand bone
+    //    Quaternion gunToHandOffset = Quaternion.Inverse(gunAimPoint.rotation) *
+    //                                  animator.GetBoneTransform(HumanBodyBones.RightHand).rotation;
 
+    //     final hand rotation: look along aim direction, corrected by offset
+    //    Quaternion targetRotation = Quaternion.LookRotation(aimDirection) * gunToHandOffset;
+
+    //     elbow hint
+    //    animator.SetIKHintPositionWeight(AvatarIKHint.RightElbow, ikWeight);
     //    animator.SetIKHintPosition(AvatarIKHint.RightElbow, hintTarget.position);
-    //    animator.SetIKRotation(AvatarIKGoal.RightHand, IKtarget.rotation);
-    //    animator.SetIKPosition(AvatarIKGoal.RightHand, IKtarget.position);
+
+    //     right hand IK - rotation only, position driven by animation
+    //    animator.SetIKPositionWeight(AvatarIKGoal.RightHand, ikWeight);
+    //    animator.SetIKRotationWeight(AvatarIKGoal.RightHand, ikWeight);
+    //    animator.SetIKRotation(AvatarIKGoal.RightHand, targetRotation);
+
+    //    Vector3 handTargetPosition = gunAimPoint.position + aimDirection * 0.5f;
+    //    animator.SetIKPosition(AvatarIKGoal.RightHand, handTargetPosition);
     //}
 
     public void FlipDir()
