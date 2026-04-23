@@ -1,0 +1,30 @@
+using System.Collections;
+using UnityEngine;
+
+public class IT_Flower : InteractibleObject
+{
+    public override void OnInteract()
+    {
+        SetInteractible(false);
+
+        if (g.save_data.QuestProgress(QuestName.TestQuest) < (int)Q_TestQuest.PickedFlower)
+        {
+            StartCoroutine(PickUp());
+        }
+    }
+
+    private IEnumerator PickUp()
+    {
+        GetComponent<SpriteRenderer>().enabled = false;
+
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "You got the Flower!\n\n ", null, false, 40, true));
+
+        while (!g.ui_manager.skipDialogue)
+            yield return null;
+
+        g.ui_manager.skipDialogue = false;
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, false, 1, false, true));
+
+        g.save_data.SetQuestEventsExperiencedValue(QuestName.TestQuest, (int)Q_TestQuest.PickedFlower);
+    }
+}
