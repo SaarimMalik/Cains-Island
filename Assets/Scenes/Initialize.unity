@@ -12929,7 +12929,7 @@ Transform:
   m_GameObject: {fileID: 1282533971}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.20418, y: -0.101059385, z: -13}
+  m_LocalPosition: {x: -0.20418, y: -0.1051449, z: -19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12947,7 +12947,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886251e9a18ece04ea8e61686c173e1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePositionComposer
-  CameraDistance: 20
+  CameraDistance: 26
   DeadZoneDepth: 0
   Composition:
     ScreenPosition: {x: 0, y: -0.0011135936}
@@ -29601,8 +29601,6 @@ MonoBehaviour:
   _isGamePaused: 0
   hitStun: 0
   timeScale: 1
-  enemy2BonePrefab: {fileID: 2900917246106368875, guid: ff277d790a8dff14faef2ac8ee7311d2, type: 3}
-  healthPickupPrefab: {fileID: 8561286111761371612, guid: 1c1b60f7182eea1438b9547a37a21500, type: 3}
   enemyIDCounter: 0
 --- !u!4 &1881495652
 Transform:
@@ -30408,7 +30406,7 @@ Transform:
   m_GameObject: {fileID: 2006489475}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.20418, y: -0.101059385, z: -13}
+  m_LocalPosition: {x: -0.20418, y: -0.1051449, z: -19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
