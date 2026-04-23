@@ -1,9 +1,31 @@
 using DG.Tweening;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+[System.Serializable]
+public class DialogueArgs
+{
+    public string name;
+    public string message;
+    public Sprite sprite;
+    public bool newCharacterTalking;
+    public bool init;
+
+    public DialogueArgs(string name, string message, Sprite sprite, bool newCharacterTalking, bool init = false)
+    {
+        this.name = name;
+        this.message = message;
+        this.sprite = sprite;
+        this.newCharacterTalking = newCharacterTalking;
+        this.init = init;
+    }
+}
 
 public class UIManager : MonoBehaviour
 {
@@ -39,6 +61,25 @@ public class UIManager : MonoBehaviour
     public Button playTrack2Test;
     public Button playSFXTest;
 
+    [Header("Dialogue:")]
+    public Image dialogueBoxBG;
+    public TMP_Text dialogueText;
+    public TMP_Text alvarNameText;
+    public TMP_Text npcNameText;
+    public Image alvarImage;
+    public Image npcImage;
+
+    public bool typingDialogue = false;
+    public bool canSkipDialogue = false;
+    public bool skipDialogue = false;
+
+    private const float dialogueAnimationTime = 0.25f;
+    private float dialogueSkipTypingTimer;
+
+    public Coroutine dialogueRoutine;
+    public DialogueArgs dialogueArgs;
+    private string currentDialogueTweenId = null;
+
     void Awake()
     {
         g = Global.Instance;
@@ -49,6 +90,287 @@ public class UIManager : MonoBehaviour
         playTrack1Test.onClick.AddListener(PlayTrack1Test);
         playTrack2Test.onClick.AddListener(PlayTrack2Test);
         playSFXTest.onClick.AddListener(PlaySFXTest);
+    }
+
+    private void Update()
+    {
+        if (typingDialogue && dialogueSkipTypingTimer > 0)
+        {
+            dialogueSkipTypingTimer -= Time.deltaTime;
+        }
+
+        if (dialogueArgs != null)
+        {
+            if (dialogueArgs.name != "")
+            {
+                if (Input.GetMouseButtonDown(0) && typingDialogue && dialogueSkipTypingTimer <= 0f && !canSkipDialogue)
+                {
+                    StopCoroutine(dialogueRoutine);
+                    SkipDialogueAnimation();
+                }
+                else if (Input.GetMouseButtonDown(0) && canSkipDialogue)
+                {
+                    skipDialogue = true;
+                }
+            }
+        }
+    }
+
+    public IEnumerator DialogueBox(string name, string message, Sprite sprite, bool newCharacterTalking, int cps, bool init = false, bool close = false, bool reset = false)
+    {
+        if (reset)
+        {
+            DOTween.Kill("DialogueCloseAnimation");
+            DOTween.Kill("DialogueAnimation");
+
+            alvarImage.color = new Color(1, 1, 1, 0);
+            npcImage.color = new Color(1, 1, 1, 0);
+            alvarNameText.color = new Color(1, 1, 1, 0);
+            npcNameText.color = new Color(1, 1, 1, 0);
+            dialogueBoxBG.color = new Color(0, 0, 0, 0);
+
+            alvarImage.transform.DOScale(0.85f, 0).SetUpdate(true);
+            npcImage.transform.DOScale(0.85f, 0).SetUpdate(true);
+
+            dialogueText.text = "";
+
+            skipDialogue = false;
+
+            yield break;
+        }
+
+        float animationTime = dialogueAnimationTime;
+
+        dialogueArgs = new DialogueArgs(name, message, sprite, newCharacterTalking, init);
+
+        typingDialogue = true; canSkipDialogue = false;
+        dialogueSkipTypingTimer = dialogueAnimationTime;
+
+        bool isAlvar = name == "ALVAR";
+        bool isPopup = name == "POPUP";
+
+        dialogueText.text = "";
+
+        if (init)
+        {
+            dialogueBoxBG.DOFade(0.85f, animationTime).SetUpdate(true);
+            dialogueBoxBG.gameObject.SetActive(true);
+        }
+        else if (close)
+        {
+            alvarImage.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+            alvarImage.transform.DOScale(0.85f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+
+            npcImage.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+            npcImage.transform.DOScale(0.85f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+
+            alvarNameText.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+            npcNameText.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+
+            dialogueBoxBG.DOFade(0f, animationTime).SetUpdate(true).OnComplete(() =>
+            {
+                dialogueBoxBG.gameObject.SetActive(false);
+            }).SetId("DialogueCloseAnimation");
+
+            yield break;
+        }
+
+        dialogueText.alignment = isPopup ? TextAlignmentOptions.Center : TextAlignmentOptions.TopLeft;
+
+        if (!isPopup)
+        {
+            if (isAlvar)
+            {
+                alvarImage.sprite = sprite;
+
+                if (!init && newCharacterTalking)
+                {
+                    npcImage.DOFade(0.5f, animationTime).SetUpdate(true);
+                    npcImage.transform.DOScale(0.85f, animationTime).SetUpdate(true);
+
+                    alvarImage.DOFade(1f, animationTime).SetUpdate(true);
+                    alvarImage.transform.DOScale(1f, animationTime).SetUpdate(true);
+
+                    npcNameText.DOFade(0.5f, animationTime).SetUpdate(true);
+                    alvarNameText.DOFade(1f, animationTime).SetUpdate(true);
+                }
+                else if (init)
+                {
+                    alvarImage.DOFade(1f, animationTime).SetUpdate(true);
+                    alvarImage.transform.DOScale(1f, animationTime).SetUpdate(true);
+
+                    alvarNameText.DOFade(1f, animationTime).SetUpdate(true);
+                }
+            }
+            else
+            {
+                npcImage.sprite = sprite;
+
+                if (!isPopup)
+                    npcNameText.text = name;
+
+                if (!init && newCharacterTalking)
+                {
+                    npcImage.DOFade(1f, animationTime).SetUpdate(true);
+                    npcImage.transform.DOScale(1f, animationTime).SetUpdate(true);
+
+                    alvarImage.DOFade(0.5f, animationTime).SetUpdate(true);
+                    alvarImage.transform.DOScale(0.85f, animationTime).SetUpdate(true);
+
+                    npcNameText.DOFade(1f, animationTime).SetUpdate(true);
+                    alvarNameText.DOFade(0.5f, animationTime).SetUpdate(true);
+                }
+                else if (init)
+                {
+                    npcImage.DOFade(1f, animationTime).SetUpdate(true);
+                    npcImage.transform.DOScale(1f, animationTime).SetUpdate(true);
+
+                    npcNameText.DOFade(1f, animationTime).SetUpdate(true);
+                }
+            }
+        }
+
+        List<int> cpsForEachCharacter = new List<int>();
+        List<float> waitTimesForEachCharacter = new List<float>();
+
+        string newMessage = "";
+
+        bool inHTML = false;
+        string htmlType = "";
+        string htmlVar = "";
+        bool reachedHTMLVar = false;
+
+        int currentCPS = cps;
+        float pendingWait = 0f;
+
+        for (int i = 0; i < message.Length; i++)
+        {
+            char c = message[i];
+
+            if (inHTML)
+            {
+                if (c == '=')
+                {
+                    reachedHTMLVar = true;
+                }
+                else if (c == '>')
+                {
+                    inHTML = false;
+                    reachedHTMLVar = false;
+
+                    if (htmlType == "cps")
+                    {
+                        currentCPS = int.Parse(htmlVar);
+                    }
+                    else if (htmlType == "wait")
+                    {
+                        pendingWait = float.Parse(htmlVar, CultureInfo.InvariantCulture);
+                    }
+                    else
+                    {
+                        newMessage += $"<{htmlType}={htmlVar}>";
+                    }
+
+                    htmlType = "";
+                    htmlVar = "";
+                }
+                else
+                {
+                    if (reachedHTMLVar)
+                        htmlVar += c;
+                    else
+                        htmlType += c;
+                }
+
+                continue;
+            }
+
+            if (c == '<')
+            {
+                inHTML = true;
+                continue;
+            }
+
+            cpsForEachCharacter.Add(currentCPS);
+            waitTimesForEachCharacter.Add(pendingWait);
+            pendingWait = 0f;
+
+            newMessage += c;
+        }
+
+        message = newMessage;
+
+        dialogueText.text = message;
+        dialogueText.ForceMeshUpdate();
+
+        TMP_TextInfo textInfo = dialogueText.textInfo;
+
+        Color32[] newVertexColors;
+        for (int i = 0; i < textInfo.characterCount; i++)
+        {
+            TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
+            if (!charInfo.isVisible) continue;
+
+            int vertexIndex = charInfo.vertexIndex;
+            newVertexColors = textInfo.meshInfo[charInfo.materialReferenceIndex].colors32;
+
+            for (int j = 0; j < 4; j++)
+                newVertexColors[vertexIndex + j].a = 0;
+        }
+
+        dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+
+        for (int i = 0; i < textInfo.characterCount; i++)
+        {
+            float characterDelay = 1f / cpsForEachCharacter[i];
+            float waitTime = waitTimesForEachCharacter[i];
+
+            yield return new WaitForSecondsRealtime(waitTime);
+
+            TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
+
+            if (!charInfo.isVisible) continue;
+
+            int materialIndex = charInfo.materialReferenceIndex;
+            int vertexIndex = charInfo.vertexIndex;
+            newVertexColors = textInfo.meshInfo[materialIndex].colors32;
+
+            DOTween.ToAlpha(() => newVertexColors[vertexIndex], x =>
+            {
+                for (int j = 0; j < 4; j++)
+                    newVertexColors[vertexIndex + j] = x;
+                dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+            }, 1f, characterDelay * 0.8f).SetId("DialogueAnimation").SetUpdate(true);
+
+            yield return new WaitForSecondsRealtime(characterDelay);
+        }
+
+        typingDialogue = false;
+        canSkipDialogue = true;
+    }
+
+    private void SkipDialogueAnimation()
+    {
+        DOTween.Kill("DialogueAnimation", true);
+
+        dialogueText.ForceMeshUpdate();
+        var textInfo = dialogueText.textInfo;
+
+        for (int i = 0; i < textInfo.characterCount; i++)
+        {
+            var ci = textInfo.characterInfo[i];
+            if (!ci.isVisible) continue;
+
+            var colors = textInfo.meshInfo[ci.materialReferenceIndex].colors32;
+            int vIndex = ci.vertexIndex;
+            for (int j = 0; j < 4; j++)
+                colors[vIndex + j].a = 255;
+        }
+
+        dialogueText.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+
+        typingDialogue = false;
+        canSkipDialogue = true;
     }
 
     private void PlayTrack1Test()
@@ -86,11 +408,6 @@ public class UIManager : MonoBehaviour
         {
             bossIntroName.DOFade(0f, 1f).SetDelay(3f);
         });
-    }
-
-    void Update()
-    {
-        
     }
 
     public void ToggleHud(bool toggleValue)

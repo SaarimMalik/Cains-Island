@@ -3,7 +3,7 @@ using UnityEngine;
 
 public abstract class InteractibleObject : MonoBehaviour
 {
-    Global g;
+    public Global g;
 
     private bool withinCollider = false;
     public bool interactible = true;

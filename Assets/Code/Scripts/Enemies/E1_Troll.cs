@@ -128,7 +128,7 @@ public class E1_Troll : Enemy<E1_State>
         }
         else
         {
-            spriteRenderer.flipX = !spriteRenderer.flipX;
+            FlipX(!HasFlippedX());
         }
 
         float waitTime = Random.Range(2f, 4f);
@@ -151,11 +151,11 @@ public class E1_Troll : Enemy<E1_State>
         kickDirtCooldown = 5f;
 
         if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
-            spriteRenderer.flipX = true;
+            FlipX(true);
         else
-            spriteRenderer.flipX = false;
+            FlipX(false);
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -184,11 +184,11 @@ public class E1_Troll : Enemy<E1_State>
     private IEnumerator A_ATTACK1()
     {
         if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
-            spriteRenderer.flipX = true;
+            FlipX(true);
         else
-            spriteRenderer.flipX = false;
+            FlipX(false);
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -226,11 +226,11 @@ public class E1_Troll : Enemy<E1_State>
     private IEnumerator A_ATTACK2()
     {
         if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
-            spriteRenderer.flipX = true;
+            FlipX(true);
         else
-            spriteRenderer.flipX = false;
+            FlipX(false);
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -271,11 +271,11 @@ public class E1_Troll : Enemy<E1_State>
         doneLunge = true;
 
         if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
-            spriteRenderer.flipX = true;
+            FlipX(true);
         else
-            spriteRenderer.flipX = false;
+            FlipX(false);
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -344,7 +344,7 @@ public class E1_Troll : Enemy<E1_State>
             FindHome();
         }
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -358,12 +358,12 @@ public class E1_Troll : Enemy<E1_State>
         {
             enragedTimer -= Time.deltaTime;
             isEnraged = true;
-            spriteRenderer.color = Color.red;
+            //spriteRenderer.color = Color.red;
         }
         else
         {
             isEnraged = false;
-            spriteRenderer.color = Color.white;
+            //spriteRenderer.color = Color.white;
         }
 
         if (kickDirtCooldown > 0f)

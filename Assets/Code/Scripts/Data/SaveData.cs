@@ -57,7 +57,8 @@ public class SaveData : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        WriteQuestData(activeSlot);
+        //WriteQuestData(activeSlot);
+        ResetQuestData(activeSlot);
     }
 
     public void LoadQuestData(int slot)
