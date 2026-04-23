@@ -118,6 +118,9 @@ public class GenerateNodes : EditorWindow
         foreach (MeshCollider meshCollider in terrain)
         {
             Mesh mesh = meshCollider.sharedMesh;
+            //if(mesh == null)
+            //    continue; 
+            Debug.Log(mesh.name);
             Vector3[] vertices = mesh.vertices;
             int[] triangles = mesh.triangles;
 
@@ -314,13 +317,14 @@ public class GenerateNodes : EditorWindow
     private void FindTerrain()
     {
         int groundLayer = LayerMask.NameToLayer("Ground");
+        int foregroundLayer = LayerMask.NameToLayer("Foreground");
 
         MeshCollider[] initialColliders = FindObjectsByType<MeshCollider>(FindObjectsSortMode.None);
         List<MeshCollider> colliders = new List<MeshCollider>();
 
         foreach (MeshCollider collider in initialColliders)
         {
-            if (collider.gameObject.layer == groundLayer && collider.enabled && !collider.isTrigger)
+            if ((collider.gameObject.layer == groundLayer || collider.gameObject.layer == foregroundLayer)  && collider.enabled && !collider.isTrigger)
             {
                 colliders.Add(collider);
             }

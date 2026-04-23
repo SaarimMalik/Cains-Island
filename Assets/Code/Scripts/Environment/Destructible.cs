@@ -11,6 +11,8 @@ public class Destructible : MonoBehaviour
     [SerializeField] private Vector3 m_offset;
     private Rigidbody m_rigidBody;
 
+    public bool destroyOnContact;
+
     [Header("Explosion Force")]
     [SerializeField] private float m_explosionForce;
     [SerializeField] private float m_explosionRadius;
@@ -20,15 +22,23 @@ public class Destructible : MonoBehaviour
     [SerializeField] private float m_destroyDelay;
     [SerializeField] private float m_SleepCheckDelay;
 
+
+
     private void Start()
     {
         m_rigidBody = GetComponent<Rigidbody>();
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player"))
+        if(other.CompareTag("Player") && destroyOnContact)
         {
             DestroyObject();
+        }
+
+        if(!destroyOnContact && other.CompareTag("Bullet"))
+        {
+            DestroyObject();
+
         }
     }
 
@@ -37,6 +47,7 @@ public class Destructible : MonoBehaviour
         if(m_rigidBody != null)
         {
             Destroy(m_rigidBody);
+
         }
         
         if(TryGetComponent<Collider> (out Collider collider))
@@ -62,7 +73,15 @@ public class Destructible : MonoBehaviour
                 rb.angularVelocity = m_rigidBody.angularVelocity;
             }
 
-            rb.AddExplosionForce(m_explosionForce, transform.position, m_explosionRadius);
+            if(!destroyOnContact)
+            {
+                rb.AddExplosionForce(m_explosionForce, transform.position - new Vector3(10f, transform.position.y, transform.position.z), m_explosionRadius);
+            }
+            else
+            {
+                rb.AddExplosionForce(m_explosionForce, transform.position, m_explosionRadius);
+            }
+            
         }
 
         StartCoroutine(FadeOutRB(rigidbodies));
