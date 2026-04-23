@@ -114,51 +114,7 @@ public class PlayerStateManager : MonoBehaviour
 
         aimTarget.position = mouseWorldPos;
 
-        
-
-        
-
-        
-
     }
-
-    //private void OnAnimatorIK(int layerIndex)
-    //{
-    //    if (layerIndex != 1) return;   // only run on Aim Layer
-
-    //     calculate mouse world position on a plane at the player's Z depth
-    //    Plane aimPlane = new Plane(Vector3.forward, transform.position);
-    //    Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-    //    float distance;
-    //    Vector3 mouseWorldPos = transform.position; // fallback
-    //    if (aimPlane.Raycast(mouseRay, out distance))
-    //    {
-    //        mouseWorldPos = mouseRay.GetPoint(distance);
-    //    }
-
-    //     direction from gun to mouse in world space
-    //    Vector3 aimDirection = (mouseWorldPos - gunAimPoint.position).normalized;
-
-    //     calculate the rotation offset between gunAimPoint's forward and hand bone's forward
-    //     this corrects for the gun not being aligned with the hand bone
-    //    Quaternion gunToHandOffset = Quaternion.Inverse(gunAimPoint.rotation) *
-    //                                  animator.GetBoneTransform(HumanBodyBones.RightHand).rotation;
-
-    //     final hand rotation: look along aim direction, corrected by offset
-    //    Quaternion targetRotation = Quaternion.LookRotation(aimDirection) * gunToHandOffset;
-
-    //     elbow hint
-    //    animator.SetIKHintPositionWeight(AvatarIKHint.RightElbow, ikWeight);
-    //    animator.SetIKHintPosition(AvatarIKHint.RightElbow, hintTarget.position);
-
-    //     right hand IK - rotation only, position driven by animation
-    //    animator.SetIKPositionWeight(AvatarIKGoal.RightHand, ikWeight);
-    //    animator.SetIKRotationWeight(AvatarIKGoal.RightHand, ikWeight);
-    //    animator.SetIKRotation(AvatarIKGoal.RightHand, targetRotation);
-
-    //    Vector3 handTargetPosition = gunAimPoint.position + aimDirection * 0.5f;
-    //    animator.SetIKPosition(AvatarIKGoal.RightHand, handTargetPosition);
-    //}
 
     public void FlipDir()
     {
