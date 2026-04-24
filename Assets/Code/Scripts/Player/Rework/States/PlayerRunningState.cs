@@ -16,6 +16,12 @@ public class PlayerRunningState : PlayerBaseState
 
         //-------CHECK FOR TRANSITIONS---------
 
+        if (stateManager.canGrapple)
+        {
+            if (stateManager.inputHandler.CheckGrapple())
+                stateManager.SwitchState(stateManager.grapplingState);
+        }
+
         if (stateManager.canDash)
         {
             if (stateManager.inputHandler.CheckDash())
@@ -53,6 +59,11 @@ public class PlayerRunningState : PlayerBaseState
                 stateManager.Jump();
             }
         }
+    }
+
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
     }
 
     public override void ExitState(PlayerStateManager stateManager)

@@ -14,7 +14,13 @@ public class PlayerDashingState : PlayerBaseState
     {
         timeElapsed += Time.deltaTime;
 
-        if(timeElapsed > stateManager.dashTime)
+        if (stateManager.canGrapple)
+        {
+            if (stateManager.inputHandler.CheckGrapple())
+                stateManager.SwitchState(stateManager.grapplingState);
+        }
+
+        if (timeElapsed > stateManager.dashTime)
         {
             if(!stateManager.GroundCheck())
             {
@@ -35,6 +41,11 @@ public class PlayerDashingState : PlayerBaseState
                 }
             }
         }
+    }
+
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
     }
 
     public override void ExitState(PlayerStateManager stateManager)

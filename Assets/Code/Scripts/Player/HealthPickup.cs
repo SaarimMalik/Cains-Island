@@ -45,7 +45,7 @@ public class HealthPickup : MonoBehaviour
 
         if (g.math.AToB(transform.position, g.player.transform.position).magnitude <= reachThreshold)
         {
-            g.player_stats.HealPlayer(2);
+            g.player_stateManager.HealPlayer(2);
 
             Destroy(gameObject);
         }

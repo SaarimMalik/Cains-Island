@@ -112,7 +112,7 @@ public abstract class Enemy : MonoBehaviour
 
         meshObject = transform.GetChild(1).transform;
 
-        Physics.IgnoreCollision(solidCollider, g.player_movement.solidCollider);
+        Physics.IgnoreCollision(solidCollider, g.player_stateManager.playerCollider);
 
         enemyWidth = solidCollider.bounds.size.x;
         enemyHeight = solidCollider.bounds.size.y;
@@ -188,6 +188,7 @@ public abstract class Enemy : MonoBehaviour
         }
         else
         {
+            Debug.Log("I died");
             StartCoroutine(Death());
         }
     }
