@@ -37,10 +37,15 @@ public class Global : MonoBehaviour
     [HideInInspector] public PlayerMelee player_melee;
     [HideInInspector] public PlayerStats player_stats;
 
+    [HideInInspector] public PlayerStateManager player_stateManager;
+    [HideInInspector] public InputHandler player_inputHandler;
+
+
     [Header("Objects:")]
     public Camera cam;
     public GameObject followCam;
     public GameObject player;
+    public GameObject aimIKTarget;
 
     [Header("Variables:")]
     public LayerMask groundLayer;
@@ -52,15 +57,19 @@ public class Global : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(player);
+        DontDestroyOnLoad(aimIKTarget);
         DontDestroyOnLoad(cam.gameObject);
         DontDestroyOnLoad(followCam);
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
 
-        player_shoot = player.GetComponent<PlayerShoot>();
-        player_movement = player.GetComponent<PlayerMovement>();
-        player_melee = player.GetComponent<PlayerMelee>();
-        player_stats = player.GetComponent<PlayerStats>();
+        player_stateManager = player.GetComponent<PlayerStateManager>();
+        player_inputHandler = player.GetComponent<InputHandler>();
+
+        //player_shoot = player.GetComponent<PlayerShoot>();
+        //player_movement = player.GetComponent<PlayerMovement>();
+        //player_melee = player.GetComponent<PlayerMelee>();
+        //player_stats = player.GetComponent<PlayerStats>();
 
         SceneManager.sceneLoaded += OnSceneLoad;
 
@@ -86,18 +95,14 @@ public class Global : MonoBehaviour
         }
         else
         {
-            //foreach (GameObject cam in mainCameras)
-            //{
-            //    if (!IsDontDestroyOnLoad(cam))
-            //        Destroy(cam);
-            //}
-            //cam.gameObject.SetActive(true);
+            foreach (GameObject cam in mainCameras)
+            {
+                if (!IsDontDestroyOnLoad(cam))
+                    Destroy(cam);
+            }
+            cam.gameObject.SetActive(true);
             ui_manager.ToggleHud(true);
             ui_manager.eventSystem.gameObject.SetActive(true);
-
-            player_movement.Freeze(false);
-            player_shoot.Freeze(false);
-            player_melee.Freeze(false);
         }
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
@@ -111,8 +116,8 @@ public class Global : MonoBehaviour
 
             if (room.debugSpawnPosition != null)
             {
-                player_movement.rb3D.position = room.debugSpawnPosition.position;
-                player_movement.rb3D.linearVelocity = Vector3.zero;
+                player_stateManager.rb.position = room.debugSpawnPosition.position;
+                player_stateManager.rb.linearVelocity = Vector3.zero;
             }
 
             Init.trueIfFirstInit = false;

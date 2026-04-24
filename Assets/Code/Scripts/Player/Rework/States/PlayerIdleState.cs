@@ -15,6 +15,12 @@ public class PlayerIdleState : PlayerBaseState
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //-------CHECK FOR TRANSITIONS---------
+        if(stateManager.canGrapple)
+        {
+            if(stateManager.inputHandler.CheckGrapple())
+                stateManager.SwitchState(stateManager.grapplingState);
+        }
+
         if (!stateManager.GroundCheck())    //to airborne
         {
             stateManager.SwitchState(stateManager.airborneState);
@@ -46,6 +52,11 @@ public class PlayerIdleState : PlayerBaseState
             }
         }
             
+    }
+
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
     }
 
     public override void ExitState(PlayerStateManager stateManager)

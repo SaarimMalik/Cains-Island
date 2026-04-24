@@ -51,7 +51,7 @@ public class E1_Troll : Enemy<E1_State>
 
     [HideInInspector] public int faceDirection = 1;
 
-    private Transform footPosition;
+   private Transform footPosition;
 
     private MeshCollider homeCollider = null;
     private Transform[] roamingNodes;

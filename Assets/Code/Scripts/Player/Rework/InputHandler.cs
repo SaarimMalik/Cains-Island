@@ -13,7 +13,8 @@ public class InputHandler : MonoBehaviour
         Dash,
         Attack,
         Push,
-        Grapple
+        Grapple,
+        ToggleFireMode
     }
 
     private float horizontal;
@@ -60,6 +61,9 @@ public class InputHandler : MonoBehaviour
 
         if(Input.GetButtonDown("Grapple"))
             _inputBuffer[InputAction.Grapple] = Time.time;
+
+        if(Input.GetButtonDown("ToggleFireMode"))
+            _inputBuffer[InputAction.ToggleFireMode] = Time.time;
     }
 
     //--------HELPER METHODS--------
@@ -126,6 +130,11 @@ public class InputHandler : MonoBehaviour
     public bool CheckGrapple()
     {
         return ConsumeInput(InputAction.Grapple);
+    }
+
+    public bool CheckFireMode()
+    {
+        return ConsumeInput(InputAction.ToggleFireMode);
     }
 
 }

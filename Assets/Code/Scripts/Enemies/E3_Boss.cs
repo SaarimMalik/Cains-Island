@@ -175,7 +175,7 @@ public class E3_Boss : Enemy<E3_State>
 
         FacePlayer();
 
-        spriteRenderer.DOColor(Color.red, 2f).SetEase(Ease.InQuad);
+        
 
         yield return new WaitForSeconds(2f);
 
@@ -186,13 +186,13 @@ public class E3_Boss : Enemy<E3_State>
         transform.DOJump(transform.position, 1f, 1, 0.3f);
         shieldVulnerable = true;
 
-        spriteRenderer.color = Color.limeGreen;
+        
 
         yield return new WaitForSeconds(3f);
 
         shieldVulnerable = false;
 
-        spriteRenderer.color = Color.white;
+        
 
         rushCooldown = 12f;
     }
@@ -310,11 +310,11 @@ public class E3_Boss : Enemy<E3_State>
     private void FacePlayer()
     {
         if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
-            spriteRenderer.flipX = true;
+            FlipX(true);
         else
-            spriteRenderer.flipX = false;
+            FlipX(false);
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -349,7 +349,7 @@ public class E3_Boss : Enemy<E3_State>
         if (rushCooldown > 0)
             rushCooldown -= Time.deltaTime;
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
@@ -470,7 +470,7 @@ public class E3_Boss : Enemy<E3_State>
         {
             shields--;
             shieldVulnerable = false;
-            spriteRenderer.color = Color.white;
+            
 
             g.ui_manager.bossBarFill.DOColor(vulnerableHealthbarColor, 0.5f).OnComplete(() =>
             {

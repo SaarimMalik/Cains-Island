@@ -80,8 +80,8 @@ public class CustomHitbox : MonoBehaviour
 
         if (other.CompareTag("Player") && target == HitboxTarget.Player)
         {
-            g.player_stats.DamagePlayer(damage, damageDirection);
-            g.player_stats.stunTimer = stun;
+            g.player_stateManager.DamagePlayer(damage, damageDirection);
+            g.player_stateManager.stunTimer = stun;
 
             if (inactivateAfterFirstHit)
                 inactive = true;
