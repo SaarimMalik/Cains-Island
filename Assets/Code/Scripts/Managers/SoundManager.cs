@@ -21,7 +21,10 @@ public enum SFX
     MagnetPull,
     MagnetLoop,
     ImpactWood,
-    ImpactDirt
+    ImpactDirt,
+    Footsteps,
+    Dash
+    
 }
 
 [System.Serializable]

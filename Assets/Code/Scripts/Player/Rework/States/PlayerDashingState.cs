@@ -6,6 +6,9 @@ public class PlayerDashingState : PlayerBaseState
     private float timeElapsed = 0;  
     public override void EnterState(PlayerStateManager stateManager)
     {
+        //--SOUNDS--
+        stateManager.g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);
+
         timeElapsed = 0f;
         stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.dashSpeed, 0, 0);
     }
