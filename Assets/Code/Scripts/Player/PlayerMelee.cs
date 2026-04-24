@@ -31,14 +31,22 @@ public class PlayerMelee : MonoBehaviour
 
         if(timeBtwAttack <= 0)
         {
-            if(Input.GetKeyDown(KeyCode.F))
+            if(Input.GetMouseButtonDown(1))
             {
                 playerAnim.Play("PlayerMelee");
-                //Debug.Log("Tried Melee");
+
+                g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
+                    g.hitbox_manager.HitboxAdditionalDataString(50, 1f, true, Vector2.right * g.player_movement._direction),
+                    AttackPos.position,
+                    Quaternion.identity,
+                    new Vector3(3.5f, 2.5f, 1f),
+                    0.3f,
+                    gameObject);
+
                 Collider[] enemiesToDamage = Physics.OverlapSphere(AttackPos.position, AttackRange, enemyLayer);
                 for(int i = 0; i< enemiesToDamage.Length; i++)
                 {
-                    enemiesToDamage[i].GetComponent<Enemy>().Hurt(damage);
+                    //enemiesToDamage[i].GetComponent<Enemy>().Hurt(damage);
                     Debug.Log("Dealt Damage ");
                 }
                 timeBtwAttack = StartTimeBtwAttack;

@@ -41,8 +41,6 @@ public class Global : MonoBehaviour
     public GameObject followCam;
     public GameObject player;
 
-
-
     [Header("Variables:")]
     public LayerMask groundLayer;
     public bool immortal;

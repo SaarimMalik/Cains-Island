@@ -140,10 +140,10 @@ public class E1_Troll : Enemy<E1_State>
     {
         FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f, 2);
 
-        if (path.pathNodes.Count == 0)
+        if (path.pathNodes.Count < 2)
             yield break;
 
-        yield return WalkToGroundNode(path.pathNodes[0], footPosition, isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
+        yield return WalkToGroundNode(path.pathNodes[1], footPosition, isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
     }
 
     private IEnumerator A_PURSUE_KICK_DIRT()
@@ -197,7 +197,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
-        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, currentNode);
+        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -215,10 +215,8 @@ public class E1_Troll : Enemy<E1_State>
             transform.position + (dir),
             Quaternion.Euler(0, 0, 0),
             new Vector3(3, 2, 1),
-        0.1f);
-
-        if (node != null)
-            hitbox.transform.DOMoveX(hitbox.transform.position.x + (dir.x * 2f), 0.1f).SetEase(Ease.Linear);
+            0.1f,
+            gameObject);
 
         yield return new WaitForSeconds(0.1f);
 
@@ -241,7 +239,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
 
-        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, currentNode);
+        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -259,10 +257,8 @@ public class E1_Troll : Enemy<E1_State>
             transform.position + (dir),
             Quaternion.Euler(0, 0, 0),
             new Vector3(4, 2, 1),
-            0.1f);
-
-        if (node != null)
-            hitbox.transform.DOMoveX(hitbox.transform.position.x + (dir.x * 1.5f), 0.1f).SetEase(Ease.Linear);
+            0.1f,
+            gameObject);
 
         yield return new WaitForSeconds(1f);
 
@@ -338,8 +334,6 @@ public class E1_Troll : Enemy<E1_State>
         {
             roamingNodes = nodesFound.ToArray();
             homeCollider = hitCollider;
-
-            Debug.Log(roamingNodes.Length);
         }
     }
 
@@ -378,7 +372,7 @@ public class E1_Troll : Enemy<E1_State>
 
     public override void OnFixedUpdate()
     {
-        rb.AddForce(Vector3.down * 20f, ForceMode.Acceleration);
+        
     }
 
     private void RoamStart()
@@ -515,7 +509,7 @@ public class E1_Troll : Enemy<E1_State>
     public override void OnHurt(int damage)
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.1f;
+        g.game_manager.hitStun += 0.05f;
 
         rb.AddForce(Vector3.up * 500f);
     }
@@ -523,8 +517,13 @@ public class E1_Troll : Enemy<E1_State>
     public override IEnumerator OnDeath()
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.2f;
+        g.game_manager.hitStun += 0.1f;
         g.combat_tracker.UnregisterEnemy(this);
+
+        for (int i = 0; i < 20; i++)
+        {
+            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+        }
 
         yield return null;
     }

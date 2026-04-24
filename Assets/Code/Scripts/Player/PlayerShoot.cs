@@ -25,6 +25,7 @@ public class PlayerShoot : MonoBehaviour
     [SerializeField] private float _grappleSpeed;
     private bool canGrapple = false;
     private Vector3 _grapplePoint;
+    private bool grapplingToEnemy = false;
     public Transform _grappleTargetTransform { get; private set; }
     public bool _isGrappling { get; private set; }
 
@@ -69,6 +70,11 @@ public class PlayerShoot : MonoBehaviour
                 _grapplePoint = _bulletScript.GetGrapplePoint();
                 _grappleTargetTransform = _bulletScript.GetHitTransform();
                 canGrapple = true;
+
+                if (_grappleTargetTransform.GetComponent<Enemy>() != null)
+                    grapplingToEnemy = true;
+                else
+                    grapplingToEnemy = false;
             }
         }
 
@@ -97,14 +103,12 @@ public class PlayerShoot : MonoBehaviour
     {
         if (_isGrappling)
         {
-
-            
-
             g.player_movement.canMove = false;
             Vector3 direction = (_grapplePoint - transform.position).normalized;
             _rb.linearVelocity = direction * _grappleSpeed;
 
-            if (Vector3.Distance(transform.position, _grapplePoint) < 1.2f && _grappleTargetTransform.GetComponent<Enemy>() == null)
+            if ((!grapplingToEnemy && Vector3.Distance(transform.position, _grapplePoint) < 1.2f && _grappleTargetTransform.GetComponent<Enemy>() == null)
+                || (grapplingToEnemy && _grappleTargetTransform.GetComponent<Enemy>() == null))
             {
                 EndGrapple();
             }
@@ -201,6 +205,8 @@ public class PlayerShoot : MonoBehaviour
         g.player_movement.canMove = true;
 
         g.player_stats.iFrames = 0.25f;
+
+        grapplingToEnemy = false;
     }
 
     private void Push()
