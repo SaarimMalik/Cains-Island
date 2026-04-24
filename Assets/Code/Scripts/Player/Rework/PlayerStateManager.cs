@@ -238,12 +238,9 @@ public class PlayerStateManager : MonoBehaviour
             LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
 
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+            canGrapple = false;
         }
 
-        //if (collision.CompareTag("CameraZoom"))
-        //{
-        //    cameraZoomed = true;
-        //    camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12f, Time.deltaTime * 5f);
-        //}
+        
     }
 }
