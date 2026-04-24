@@ -100,8 +100,15 @@ public class Weapon : MonoBehaviour
         yield return new WaitForSeconds(1f);
     }
 
-    
-
+    public void DestroyGrappleBullet()
+    {
+        if(grappleBulletCopy != null)
+        {
+            Destroy(grappleBulletCopy);
+            grappleScript = null;
+            grappleBulletCopy = null;
+        }
+    }
     private IEnumerator ShootCD()
     {
         canShoot= false;
