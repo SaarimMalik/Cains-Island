@@ -51,8 +51,8 @@ public class PlayerAirborneState : PlayerBaseState
         {
             if (stateManager.inputHandler.CheckJump())
             {
-                stateManager.Jump();
                 stateManager.airJumpCounter++;
+                stateManager.Jump();
             }
         }
         

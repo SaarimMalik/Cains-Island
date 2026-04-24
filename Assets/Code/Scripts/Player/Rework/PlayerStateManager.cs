@@ -2,9 +2,11 @@ using System.Collections;
 using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class PlayerStateManager : MonoBehaviour
 {
+    Global g;
     public InputHandler inputHandler;
 
     //State Initialization
@@ -14,7 +16,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAirborneState airborneState = new PlayerAirborneState();
     public PlayerDashingState dashingState = new PlayerDashingState();
 
-    [HideInInspector] public Rigidbody rb;
+    public Rigidbody rb;
 
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
@@ -37,12 +39,19 @@ public class PlayerStateManager : MonoBehaviour
     public int direction = 1;
     public bool aiming = false;
 
-    public float ikWeight = 1f;
+    public int hp = 100;
+    public float stunTimer = 0f;
 
+    private float iFrames = 0;
+
+    public float ikWeight = 1f;
+    public CapsuleCollider playerCollider;
+ 
     private void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        //rb = GetComponent<Rigidbody>();
 
+        g = Global.Instance;
         //Set start state
         currentState = idleState;
         currentState.EnterState(this);
@@ -50,12 +59,55 @@ public class PlayerStateManager : MonoBehaviour
 
     private void Update()
     {
-        
-        currentState.UpdateState(this);
+        if (iFrames > 0)
+            iFrames -= Time.deltaTime;
+
+        if (stunTimer > 0f)
+            stunTimer -= Time.deltaTime;
 
         CheckAiming();
 
+        currentState.UpdateState(this);
+
+        g.ui_manager.playerHPSlider.value = hp;
+
     }
+
+    public void HealPlayer(int health)
+    {
+        hp = g.math.CapInteger(hp + health, 0, 100);
+    }
+    public void DamagePlayer(int damage, Vector2 damageDirection)
+    {
+        if (iFrames > 0)
+            return;
+
+        hp -= damage;
+        iFrames = 1f;
+
+
+        if (hp <= 0)
+        {
+            g.game_manager.hitStun += 0.2f;
+
+            hp = 0;
+            //KillPlayer();
+        }
+        else
+        {
+            g.game_manager.hitStun += 0.1f;
+
+            g.player_stateManager.rb.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
+
+            g.particle_manager.PlayParticleSystem(Particle.Alvar_TakeDamage, transform.position, transform.rotation);
+
+            //if (iFrameVisualsRoutine != null)
+              //  StopCoroutine(iFrameVisualsRoutine);
+
+            //iFrameVisualsRoutine = StartCoroutine(IFrameVisuals(iFrames));
+        }
+    }
+
 
     public PlayerBaseState GetCurrentState()
     {
@@ -124,7 +176,7 @@ public class PlayerStateManager : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower, 0f);
-        if((currentState == dashingState || currentState == airborneState) && airJumpCounter < 1)
+        if((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
             StopCoroutine(DashCD());
             canDash = true;
@@ -153,5 +205,24 @@ public class PlayerStateManager : MonoBehaviour
     public void StartDashCD()
     {
         StartCoroutine(DashCD());
+    }
+
+    private void OnTriggerEnter(Collider collision)
+    {
+        if (collision.CompareTag("LoadZone"))
+        {
+            if (g.room_loader.isLoadingRoom)
+                return;
+
+            LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
+
+            StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+        }
+
+        //if (collision.CompareTag("CameraZoom"))
+        //{
+        //    cameraZoomed = true;
+        //    camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12f, Time.deltaTime * 5f);
+        //}
     }
 }

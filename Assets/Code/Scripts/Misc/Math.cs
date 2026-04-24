@@ -41,6 +41,8 @@ public class Math : MonoBehaviour
     // (i did not make ts)
     public Vector2 GetCatmullRomPosition(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)
     {
+        //FIRST WE CAT
+        // THEN WE MULL
         float t2 = t * t;
         float t3 = t2 * t;
 

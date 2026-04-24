@@ -22,7 +22,7 @@ public class ThrowableBone : MonoBehaviour
 
     private void Start()
     {
-        Physics.IgnoreCollision(solidCollider, g.player_movement.solidCollider);
+        Physics.IgnoreCollision(solidCollider, g.player_stateManager.playerCollider);
 
         foreach (Enemy e in g.current_room.enemiesInRoom)
         {
