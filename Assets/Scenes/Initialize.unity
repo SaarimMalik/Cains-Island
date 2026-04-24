@@ -5517,7 +5517,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: a44e9428a60416049924d5bae72aebc4, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0ce0a925ddf91df42aa4e5a60e7f74c0, type: 3}
+  m_Resource: {fileID: 8300000, guid: 715c4106e8cb96642b3e6f0f9b21c617, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -16200,6 +16200,7 @@ MonoBehaviour:
   grappleLayer:
     serializedVersion: 2
     m_Bits: 384
+  grapplePoint: {x: 0, y: 0, z: 0}
 --- !u!54 &1380070551
 Rigidbody:
   m_ObjectHideFlags: 0
