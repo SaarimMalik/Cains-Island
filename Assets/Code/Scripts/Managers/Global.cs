@@ -19,7 +19,7 @@ public class Global : MonoBehaviour
     }
 
     [Header("Scripts:")]
-    //public CameraManager camera_manager;
+    public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
@@ -28,6 +28,7 @@ public class Global : MonoBehaviour
     public Math math;
     public HitboxManager hitbox_manager;
     public ParticleManager particle_manager;
+    public SaveData save_data;
 
     public Room current_room;
 
@@ -36,10 +37,15 @@ public class Global : MonoBehaviour
     [HideInInspector] public PlayerMelee player_melee;
     [HideInInspector] public PlayerStats player_stats;
 
+    [HideInInspector] public PlayerStateManager player_stateManager;
+    [HideInInspector] public InputHandler player_inputHandler;
+
+
     [Header("Objects:")]
     public Camera cam;
     public GameObject followCam;
     public GameObject player;
+    public GameObject aimIKTarget;
 
     [Header("Variables:")]
     public LayerMask groundLayer;
@@ -51,15 +57,19 @@ public class Global : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
         DontDestroyOnLoad(player);
+        DontDestroyOnLoad(aimIKTarget);
         DontDestroyOnLoad(cam.gameObject);
         DontDestroyOnLoad(followCam);
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
 
-        player_shoot = player.GetComponent<PlayerShoot>();
-        player_movement = player.GetComponent<PlayerMovement>();
-        player_melee = player.GetComponent<PlayerMelee>();
-        player_stats = player.GetComponent<PlayerStats>();
+        player_stateManager = player.GetComponent<PlayerStateManager>();
+        player_inputHandler = player.GetComponent<InputHandler>();
+
+        //player_shoot = player.GetComponent<PlayerShoot>();
+        //player_movement = player.GetComponent<PlayerMovement>();
+        //player_melee = player.GetComponent<PlayerMelee>();
+        //player_stats = player.GetComponent<PlayerStats>();
 
         SceneManager.sceneLoaded += OnSceneLoad;
 
@@ -78,7 +88,7 @@ public class Global : MonoBehaviour
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
 
-           
+
             player_movement.Freeze(true);
             player_shoot.Freeze(true);
             player_melee.Freeze(true);
@@ -93,10 +103,6 @@ public class Global : MonoBehaviour
             cam.gameObject.SetActive(true);
             ui_manager.ToggleHud(true);
             ui_manager.eventSystem.gameObject.SetActive(true);
-            
-            player_movement.Freeze(false);
-            player_shoot.Freeze(false);
-            player_melee.Freeze(false);
         }
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
@@ -110,8 +116,8 @@ public class Global : MonoBehaviour
 
             if (room.debugSpawnPosition != null)
             {
-                player_movement.rb3D.position = room.debugSpawnPosition.position;
-                player_movement.rb3D.linearVelocity = Vector3.zero;
+                player_stateManager.rb.position = room.debugSpawnPosition.position;
+                player_stateManager.rb.linearVelocity = Vector3.zero;
             }
 
             Init.trueIfFirstInit = false;
@@ -137,5 +143,22 @@ public class Global : MonoBehaviour
         }
 
         return false;
+    }
+
+    public T GetEnumFromString<T>(string value) where T : struct
+    {
+        if (Enum.TryParse(value, true, out T result))
+        {
+            return result;
+        }
+
+        throw new ArgumentException("Enum value does not exist.");
+    }
+
+    public T GetEnumFromIndex<T>(int index) where T : struct
+    {
+        T[] values = (T[])Enum.GetValues(typeof(T));
+
+        return values[index];
     }
 }

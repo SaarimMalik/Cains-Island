@@ -97,7 +97,7 @@ public class E2_Flying : Enemy<E2_State>
         }
         else
         {
-            spriteRenderer.flipX = !spriteRenderer.flipX;
+            FlipX(!HasFlippedX());
         }
 
         float waitTime = Random.Range(0.5f, 0.85f);
@@ -110,12 +110,12 @@ public class E2_Flying : Enemy<E2_State>
         Vector2 toPlayer = g.math.AToB(transform.position, g.player.transform.position).normalized;
         if (toPlayer.x < 0)
         {
-            spriteRenderer.flipX = false;
+            FlipX(false);
             faceDirection = -1;
         }
         else
         {
-            spriteRenderer.flipX = true;
+            FlipX(true);
             faceDirection = 1;
         }
 
@@ -174,11 +174,11 @@ public class E2_Flying : Enemy<E2_State>
 
             if (-oppositeDir.x < 0)
             {
-                spriteRenderer.flipX = false;
+                FlipX(false);
             }
             else
             {
-                spriteRenderer.flipX = true;
+                FlipX(true);
             }
 
             yield return new WaitForFixedUpdate();
@@ -255,12 +255,12 @@ public class E2_Flying : Enemy<E2_State>
             FindHome();
         }
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
 
-        spriteObject.transform.localPosition = new Vector3(0, 0.2f * Mathf.Sin(sinTimer * 3f));
+        meshObject.transform.localPosition = new Vector3(0, 0.2f * Mathf.Sin(sinTimer * 3f));
     }
 
     private void RoamStart()

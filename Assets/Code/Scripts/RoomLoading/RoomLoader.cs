@@ -32,7 +32,7 @@ public class RoomLoader : MonoBehaviour
 
         isLoadingRoom = true;
 
-        g.player_movement.enabled = false;
+        g.player_stateManager.enabled = false;
 
         float moveForce = 100f;
 
@@ -53,7 +53,7 @@ public class RoomLoader : MonoBehaviour
                 break;
         }
 
-        g.player_movement.rb3D.AddForce(moveDirection);
+        g.player_stateManager.rb.AddForce(moveDirection);
 
         g.ui_manager.blackFadeImage.DOFade(1f, 0.5f).SetEase(Ease.Linear);
 
@@ -66,16 +66,16 @@ public class RoomLoader : MonoBehaviour
 
         newRoom = GameObject.FindGameObjectWithTag("Room").GetComponent<Room>();
 
-        g.player_movement.transform.position = newRoom.loadZones[spawnPointIndex].transform.position;
+        g.player_stateManager.transform.position = newRoom.loadZones[spawnPointIndex].transform.position;
 
         RaycastHit groundSearch;
         if (Physics.Raycast(g.player.transform.position, Vector3.down, out groundSearch, 5f, LayerMask.GetMask("Ground")))
         {
-            g.player_movement.transform.position = groundSearch.point + (Vector3.up * g.player_movement.solidCollider.bounds.extents.y) + new Vector3(0, 0.05f);
+            g.player_stateManager.transform.position = groundSearch.point + (Vector3.up * g.player_stateManager.playerCollider.bounds.extents.y) + new Vector3(0, 0.05f);
         }
 
-        g.player_movement.rb3D.linearVelocity = Vector3.zero;
-        g.player_movement.rb3D.AddForce(moveDirection * 4f);
+        g.player_stateManager.rb.linearVelocity = Vector3.zero;
+        g.player_stateManager.rb.AddForce(moveDirection * 4f);
 
         g.ui_manager.blackFadeImage.DOFade(0f, 0.3f).SetEase(Ease.Linear);
 
@@ -83,7 +83,7 @@ public class RoomLoader : MonoBehaviour
 
         yield return new WaitForSeconds(0.35f);
 
-        g.player_movement.enabled = true;
+        g.player_stateManager.enabled = true;
         //g.player_movement.rb2D.bodyType = RigidbodyType2D.Dynamic;
 
         isLoadingRoom = false;

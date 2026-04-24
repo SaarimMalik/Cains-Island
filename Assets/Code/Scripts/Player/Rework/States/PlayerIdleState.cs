@@ -1,0 +1,71 @@
+using UnityEngine;
+
+public class PlayerIdleState : PlayerBaseState
+{
+    public override void EnterState(PlayerStateManager stateManager)
+    {
+        stateManager.airJumpCounter = 0;
+        stateManager.animator.SetInteger("Index", 0);   //play idle animation
+
+        Rigidbody rb = stateManager.rb;
+        rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, rb.linearVelocity.z);
+        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.fallGravity * Time.fixedDeltaTime;
+    }
+
+    public override void UpdateState(PlayerStateManager stateManager)
+    {
+        //-------CHECK FOR TRANSITIONS---------
+        if(stateManager.canGrapple)
+        {
+            if(stateManager.inputHandler.CheckGrapple())
+                stateManager.SwitchState(stateManager.grapplingState);
+        }
+
+        if (!stateManager.GroundCheck())    //to airborne
+        {
+            stateManager.SwitchState(stateManager.airborneState);
+            return;
+        }
+        if(stateManager.canDash)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
+
+        if (stateManager.inputHandler.CheckMove() != 0) //to running
+        {
+            stateManager.SwitchState(stateManager.runningState);
+            return;
+        }
+
+        //-------STATE BEHAVIOUR---------
+
+        if (stateManager.GroundCheck())
+        {
+            //checking inputhandler's jump will consume the jump buffer, so it must only be called when a jump is actually valid
+            if(stateManager.inputHandler.CheckJump())   
+            {
+                stateManager.Jump();
+            }
+        }
+            
+    }
+
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
+    }
+
+    public override void ExitState(PlayerStateManager stateManager)
+    {
+
+    }
+
+    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    {
+
+    }
+}

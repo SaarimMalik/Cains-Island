@@ -1,0 +1,125 @@
+using UnityEngine;
+using System.Collections;
+public class Weapon : MonoBehaviour
+{
+    public GameObject hurtBullet;
+    public GameObject grappleBullet;
+    public PlayerStateManager stateManager;
+    public Material normalMaterial;
+    public Material grappleMaterial;
+    public float shootCooldown;
+    public float grappleCooldown;
+    private GameObject hurtBulletCopy = null;
+    private GameObject grappleBulletCopy = null;
+
+
+    public Transform shootPoint;
+    private Bullets bulletScript;
+    private Bullets grappleScript;
+    private bool canShoot;
+    private bool canShootGrapple;
+    private MeshRenderer meshRenderer;
+    public bool grappleMode = false;
+
+    void Start()
+    {
+        meshRenderer = GetComponent<MeshRenderer>();
+        canShoot = true;
+        canShootGrapple = true;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(stateManager.inputHandler.CheckFireMode())
+        {
+            grappleMode = !grappleMode;
+
+        }
+
+        //MATERIAL RENDER
+        if(grappleMode)
+        {
+            meshRenderer.material = grappleMaterial;
+        }
+        else
+        {
+            meshRenderer.material = normalMaterial;
+        }
+
+        if(grappleScript != null)
+        {
+            stateManager.canGrapple = grappleScript.HitValidTarget();
+        }
+        
+
+        if (stateManager.aiming)
+        {
+            if (!grappleMode && canShoot)
+            {
+                if (stateManager.inputHandler.CheckAttack())
+                    StartCoroutine(ShootBullet());
+            }
+            else if (grappleMode && canShootGrapple)
+            {
+                if (stateManager.inputHandler.CheckAttack())
+                    StartCoroutine(ShootGrapple());
+            }
+        }
+    }
+
+    private IEnumerator ShootBullet()
+    {
+        StartCoroutine(ShootCD());
+        if (hurtBulletCopy != null) //destroy existing bullet
+        {
+            //Destroy(hurtBulletCopy);
+            hurtBulletCopy = null;
+        }
+        hurtBulletCopy = Instantiate(hurtBullet, shootPoint.position, Quaternion.identity); //make bullet
+        bulletScript = hurtBulletCopy.GetComponent<Bullets>();
+        bulletScript.bulletDirection = shootPoint.forward;
+        //g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
+        yield return new WaitForSeconds(1f);
+      
+    }
+
+    private IEnumerator ShootGrapple()
+    {
+        StartCoroutine(GrappleCD());
+        if(grappleBulletCopy != null)
+        {
+            Destroy(grappleBulletCopy);
+            grappleScript = null;
+            grappleBulletCopy = null;
+        }
+        grappleBulletCopy = Instantiate(grappleBullet, shootPoint.position, Quaternion.identity);
+        grappleScript = grappleBulletCopy.GetComponent<Bullets>();
+        grappleScript.bulletDirection = shootPoint.forward;
+        grappleScript.isGrapple = true;
+        yield return new WaitForSeconds(1f);
+    }
+
+    public void DestroyGrappleBullet()
+    {
+        if(grappleBulletCopy != null)
+        {
+            Destroy(grappleBulletCopy);
+            grappleScript = null;
+            grappleBulletCopy = null;
+        }
+    }
+    private IEnumerator ShootCD()
+    {
+        canShoot= false;
+        yield return new WaitForSeconds(shootCooldown);
+        canShoot = true;
+    }
+
+    private IEnumerator GrappleCD()
+    {
+        canShootGrapple = false;
+        yield return new WaitForSeconds(shootCooldown);
+        canShootGrapple = true;
+    }
+}

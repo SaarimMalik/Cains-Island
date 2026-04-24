@@ -26,7 +26,7 @@ public class CombatTracker : MonoBehaviour
 
         if (enemiesInCombat.Count > 0)
         {
-            g.player_movement.inCombat = true;
+            
             if(!playingCombatMusic)
             {
                     g.sound_manager.PlayMusic(Music.CombatMusic2, 1f, true);
@@ -35,7 +35,7 @@ public class CombatTracker : MonoBehaviour
         }
         else
         {
-            g.player_movement.inCombat = false;
+            
             if(playingCombatMusic)
             {
                 g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
