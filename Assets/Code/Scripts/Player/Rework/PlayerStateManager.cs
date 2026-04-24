@@ -53,7 +53,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public LayerMask grappleLayer;
 
-    public Vector3 grapplePoint;
+    [HideInInspector] public Vector3 grapplePoint;
  
     private void Start()
     {
@@ -191,6 +191,18 @@ public class PlayerStateManager : MonoBehaviour
             canDash = true;
         }
     }
+
+    public void superJump()
+    {
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower * 2, 0f);
+        if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
+        {
+            StopCoroutine(DashCD());
+            canDash = true;
+        }
+    }
+
+
 
     public bool GroundCheck()
     {
