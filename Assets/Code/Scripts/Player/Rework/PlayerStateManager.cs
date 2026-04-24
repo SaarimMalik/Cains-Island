@@ -6,7 +6,7 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class PlayerStateManager : MonoBehaviour
 {
-    Global g;
+    [HideInInspector] public Global g;
     public InputHandler inputHandler;
 
     //State Initialization

@@ -70,6 +70,7 @@ public class Weapon : MonoBehaviour
 
     private IEnumerator ShootBullet()
     {
+        stateManager.g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         StartCoroutine(ShootCD());
         if (hurtBulletCopy != null) //destroy existing bullet
         {
