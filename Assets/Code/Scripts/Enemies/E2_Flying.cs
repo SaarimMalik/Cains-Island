@@ -1,3 +1,4 @@
+using DG.Tweening;
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,6 +32,12 @@ public class E2_Flying : Enemy<E2_State>
     private Coroutine flyRoamRoutine;
 
     private float sinTimer = 0f;
+
+    private float attackDelayTimer = 0f;
+
+    private float throwBoneDelayTimer = 0f;
+
+    bool registered = false;
 
     // Actions:
     EnemyAction a_roam;
@@ -86,11 +93,11 @@ public class E2_Flying : Enemy<E2_State>
                 yield break;
             }
 
-            yield return FlyThroughPath(path, ROAM_SPEED);
+            yield return FlyThroughPath(path, ROAM_SPEED, true);
         }
         else
         {
-            spriteRenderer.flipX = !spriteRenderer.flipX;
+            FlipX(!HasFlippedX());
         }
 
         float waitTime = Random.Range(0.5f, 0.85f);
@@ -100,17 +107,109 @@ public class E2_Flying : Enemy<E2_State>
 
     private IEnumerator A_PURSUE()
     {
-        yield return null;
+        Vector2 toPlayer = g.math.AToB(transform.position, g.player.transform.position).normalized;
+        if (toPlayer.x < 0)
+        {
+            FlipX(false);
+            faceDirection = -1;
+        }
+        else
+        {
+            FlipX(true);
+            faceDirection = 1;
+        }
+
+        FoundPath path = FindPathToPoint(g.player.transform.position + new Vector3(0, 5f), true, 4f, 2);
+
+        if (path == null)
+            yield break;
+
+        if (path.pathNodes.Count < 2)
+            yield break;
+
+        yield return FlyThroughPath(path, PURSUE_SPEED, false);
     }
 
     private IEnumerator A_THROW_BONE()
     {
-        yield return null;
+        rb.linearVelocity = Vector3.zero;
+        throwBoneDelayTimer = 5f;
+
+        yield return new WaitForSeconds(0.35f);
+
+        GameObject bone = Instantiate(g.game_manager.enemy2BonePrefab, transform.position, Quaternion.identity);
+        Rigidbody boneRB = bone.GetComponent<Rigidbody>();
+
+        Vector3 dir = g.math.AToB(transform.position, g.player.transform.position).normalized;
+        dir += Vector3.up;
+        dir.Normalize();
+
+        float xDistanceMagnitude = g.math.CapFloat(Mathf.Abs(g.math.AToB(transform.position, g.player.transform.position).x), 1f, 100f);
+
+        boneRB.AddForce(dir * 105f * xDistanceMagnitude, ForceMode.Force);
+
+        yield return new WaitForSeconds(0.35f);
     }
 
     private IEnumerator A_ATTACK()
     {
-        yield return null;
+        float chargeTimer = 0.5f;
+        float startChargeTime = chargeTimer;
+
+        while (chargeTimer > 0)
+        {
+            float t = 1f - (chargeTimer / startChargeTime);
+
+            float ease = Mathf.Pow(t, 3f);
+
+            Vector2 oppositeDir = g.math.AToB(g.player.transform.position, transform.position).normalized;
+
+            Vector3 vel = rb.linearVelocity;
+
+            float speed = Mathf.Lerp(0f, 5f, ease);
+            Vector2 targetVel = oppositeDir * speed;
+
+            vel = Vector3.MoveTowards(vel, targetVel, 80f * Time.fixedDeltaTime);
+            rb.linearVelocity = vel;
+
+            if (-oppositeDir.x < 0)
+            {
+                FlipX(false);
+            }
+            else
+            {
+                FlipX(true);
+            }
+
+            yield return new WaitForFixedUpdate();
+            chargeTimer -= Time.fixedDeltaTime;
+        }
+
+        Vector2 target = g.player.transform.position;
+        Vector2 dir = g.math.AToB(transform.position, g.player.transform.position).normalized;
+
+        float maxTimer = 1f;
+        float startMaxTimer = maxTimer;
+
+        while (Vector3.Distance(transform.position, target) > 0.25f && maxTimer > 0)
+        {
+            float t = 1f - (maxTimer / startMaxTimer);
+
+            float ease = 1f - Mathf.Pow(1f - t, 3f);
+
+            Vector3 vel = rb.linearVelocity;
+
+            float speed = Mathf.Lerp(0f, 20f, ease);
+            Vector2 targetVel = dir * speed;
+
+            vel = Vector3.MoveTowards(vel, targetVel, 80f * Time.fixedDeltaTime);
+            rb.linearVelocity = vel;
+
+            yield return new WaitForFixedUpdate();
+            maxTimer -= Time.fixedDeltaTime;
+        }
+
+        attackDelayTimer = 1f;
     }
 
     public override void OnSpawn()
@@ -145,31 +244,46 @@ public class E2_Flying : Enemy<E2_State>
 
     public override void OnUpdate()
     {
-        sinTimer += Time.deltaTime;
+        if (state == E2_State.Roaming)
+            sinTimer += Time.deltaTime;
+
+        if (throwBoneDelayTimer > 0)
+            throwBoneDelayTimer -= Time.deltaTime;
 
         if (roamingNodes == null)
         {
             FindHome();
         }
 
-        if (spriteRenderer.flipX)
+        if (HasFlippedX())
             faceDirection = 1;
         else
             faceDirection = -1;
 
-        spriteObject.transform.localPosition = new Vector3(0, 0.2f * Mathf.Sin(sinTimer * 3f));
+        meshObject.transform.localPosition = new Vector3(0, 0.2f * Mathf.Sin(sinTimer * 3f));
     }
 
     private void RoamStart()
     {
+        rb.linearVelocity = Vector3.zero;
 
+        pathfinding = false;
+
+        if (lastState == E2_State.Pursuing || lastState == E2_State.Attacking)
+        {
+            if (registered)
+            {
+                g.combat_tracker.UnregisterEnemy(this);
+                registered = false;
+            }
+        }
     }
 
     private void RoamUpdate()
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        /*if (playerDistance <= PURSUE_SPOT_RANGE)
+        if (playerDistance <= PURSUE_SPOT_RANGE)
         {
             ChangeState(E2_State.Pursuing);
 
@@ -177,10 +291,12 @@ public class E2_Flying : Enemy<E2_State>
             {
                 currentAction.Stop();
                 KillActionTweens();
+
+                rb.linearVelocity = Vector3.zero;
             }
 
             return;
-        }*/
+        }
 
         if (!performingAction && roamingNodes != null)
         {
@@ -190,8 +306,13 @@ public class E2_Flying : Enemy<E2_State>
 
     private void PursueStart()
     {
-        if (flyRoamRoutine != null)
-            StopCoroutine(flyRoamRoutine);
+        pathfinding = false;
+
+        if (!registered)
+        {
+            g.combat_tracker.RegisterEnemy(this);
+            registered = true;
+        }
     }
 
     private void PursueUpdate()
@@ -200,30 +321,46 @@ public class E2_Flying : Enemy<E2_State>
 
         if (playerDistance > PURSUE_STAY_RANGE)
         {
-            QueueEventAfterAction(() => { ChangeState(E2_State.Roaming); });
+            ChangeState(E2_State.Roaming);
+            rb.linearVelocity = Vector3.zero;
 
             return;
         }
         else if (playerDistance <= ATTACK_SPOT_RANGE)
         {
-            QueueEventAfterAction(() => { ChangeState(E2_State.Attacking); });
+            ChangeState(E2_State.Attacking);
 
             return;
         }
 
         if (!performingAction)
         {
-            StartAction(a_pursue);
+            if (Random.Range(0, 3) == 0 && throwBoneDelayTimer <= 0)
+            {
+                StartAction(a_throwBone);
+            }
+            else
+            {
+                StartAction(a_pursue);
+            }
         }
     }
 
     private void AttackStart()
     {
+        //rb.linearVelocity = Vector3.zero;
 
+        pathfinding = false;
     }
 
     private void AttackUpdate()
     {
+        /*if (!performingAction)
+            rb.linearVelocity = Vector3.zero;*/
+
+        if (attackDelayTimer > 0)
+            attackDelayTimer -= Time.deltaTime;
+
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
         if (playerDistance > ATTACK_STAY_RANGE)
@@ -235,9 +372,16 @@ public class E2_Flying : Enemy<E2_State>
 
         if (!performingAction)
         {
-            if (playerDistance > ATTACK_INIT_RANGE)
+            if (playerDistance > ATTACK_INIT_RANGE || g.player.transform.position.y - 4f > transform.position.y || attackDelayTimer > 0)
             {
-                StartAction(a_pursue);
+                if (Random.Range(0, 3) == 0 && throwBoneDelayTimer <= 0)
+                {
+                    StartAction(a_throwBone);
+                }
+                else
+                {
+                    StartAction(a_pursue);
+                }
             }
             else
             {
@@ -253,11 +397,23 @@ public class E2_Flying : Enemy<E2_State>
 
     public override void OnHurt(int damage)
     {
+        g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
+        g.game_manager.hitStun += 0.05f;
 
+        rb.AddForce(Vector3.up * 500f);
     }
 
     public override IEnumerator OnDeath()
     {
+        g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
+        g.game_manager.hitStun += 0.1f;
+        g.combat_tracker.UnregisterEnemy(this);
+
+        for (int i = 0; i < 15; i++)
+        {
+            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+        }
+
         yield return null;
     }
 }

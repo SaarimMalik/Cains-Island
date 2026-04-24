@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem.LowLevel;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float speed = 8f;
     private bool _isFacingRight = true;
-    private int _direction = 1;
+    [HideInInspector] public int _direction = 1;
     private float _horizontal;
     private Vector3 _startPosition;
     [HideInInspector] public bool canMove = true;
@@ -70,6 +71,8 @@ public class PlayerMovement : MonoBehaviour
     private bool _canGrabLedge = true;
     private bool _canClimb;
 
+    private bool cameraZoomed = false;
+
     void Awake()
     {
         g = Global.Instance;
@@ -92,6 +95,15 @@ public class PlayerMovement : MonoBehaviour
         freeze = frozen;
     }
 
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("CameraZoom"))
+        {
+            camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, 7f, Time.deltaTime * 5f);
+            cameraZoomed = false;
+        }
+    }
+
     void Update()
     {
         if(freeze)
@@ -109,19 +121,18 @@ public class PlayerMovement : MonoBehaviour
         {
             _horizontal = Input.GetAxisRaw("Horizontal");
             
-            if(inCombat)
+            if(inCombat && !cameraZoomed)
             {
-                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, 5f, Time.deltaTime * 5f);
+                camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, 0f, Time.deltaTime * 5f);
                 
             }
-            else
+            else if(!inCombat && !cameraZoomed)
             {
                 camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, 7f, Time.deltaTime * 5f);
                
-
             }
 
-                UpdateJumpVariables();
+            UpdateJumpVariables();
             DashInput();
 
             if (_dashing) return;
@@ -363,6 +374,12 @@ public class PlayerMovement : MonoBehaviour
             LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
 
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+        }
+
+        if (collision.CompareTag("CameraZoom"))
+        {
+            cameraZoomed = true;
+            camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12f, Time.deltaTime * 5f);
         }
     }
 }

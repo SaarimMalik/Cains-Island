@@ -19,7 +19,7 @@ public class Global : MonoBehaviour
     }
 
     [Header("Scripts:")]
-    //public CameraManager camera_manager;
+    public CameraManager camera_manager;
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
@@ -28,6 +28,7 @@ public class Global : MonoBehaviour
     public Math math;
     public HitboxManager hitbox_manager;
     public ParticleManager particle_manager;
+    public SaveData save_data;
 
     public Room current_room;
 
@@ -40,8 +41,6 @@ public class Global : MonoBehaviour
     public Camera cam;
     public GameObject followCam;
     public GameObject player;
-
-
 
     [Header("Variables:")]
     public LayerMask groundLayer;
@@ -80,22 +79,22 @@ public class Global : MonoBehaviour
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
 
-           
+
             player_movement.Freeze(true);
             player_shoot.Freeze(true);
             player_melee.Freeze(true);
         }
         else
         {
-            foreach (GameObject cam in mainCameras)
-            {
-                if (!IsDontDestroyOnLoad(cam))
-                    Destroy(cam);
-            }
-            cam.gameObject.SetActive(true);
+            //foreach (GameObject cam in mainCameras)
+            //{
+            //    if (!IsDontDestroyOnLoad(cam))
+            //        Destroy(cam);
+            //}
+            //cam.gameObject.SetActive(true);
             ui_manager.ToggleHud(true);
             ui_manager.eventSystem.gameObject.SetActive(true);
-            
+
             player_movement.Freeze(false);
             player_shoot.Freeze(false);
             player_melee.Freeze(false);
@@ -139,5 +138,22 @@ public class Global : MonoBehaviour
         }
 
         return false;
+    }
+
+    public T GetEnumFromString<T>(string value) where T : struct
+    {
+        if (Enum.TryParse(value, true, out T result))
+        {
+            return result;
+        }
+
+        throw new ArgumentException("Enum value does not exist.");
+    }
+
+    public T GetEnumFromIndex<T>(int index) where T : struct
+    {
+        T[] values = (T[])Enum.GetValues(typeof(T));
+
+        return values[index];
     }
 }
