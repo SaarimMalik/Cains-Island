@@ -15,11 +15,14 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerRunningState runningState = new PlayerRunningState();
     public PlayerAirborneState airborneState = new PlayerAirborneState();
     public PlayerDashingState dashingState = new PlayerDashingState();
+    public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
 
     public Rigidbody rb;
 
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
+
+    public Weapon weapon;
 
     public Transform gunAimPoint;
     public MultiAimConstraint aimIK;
@@ -38,6 +41,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool facingRight = true;
     public int direction = 1;
     public bool aiming = false;
+    public bool canGrapple = false;
 
     public int hp = 100;
     public float stunTimer = 0f;
@@ -46,6 +50,8 @@ public class PlayerStateManager : MonoBehaviour
 
     public float ikWeight = 1f;
     public CapsuleCollider playerCollider;
+
+    public LayerMask grappleLayer;
  
     private void Start()
     {

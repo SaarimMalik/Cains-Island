@@ -12,7 +12,7 @@ public class Weapon : MonoBehaviour
     private GameObject hurtBulletCopy = null;
     private GameObject grappleBulletCopy = null;
 
-
+    [HideInInspector] public Transform grapplePoint;
 
     public Transform shootPoint;
     private Bullets bulletScript;
@@ -21,6 +21,7 @@ public class Weapon : MonoBehaviour
     private bool canShootGrapple;
     private MeshRenderer meshRenderer;
     public bool grappleMode = false;
+
     void Start()
     {
         meshRenderer = GetComponent<MeshRenderer>();
@@ -37,6 +38,7 @@ public class Weapon : MonoBehaviour
 
         }
 
+        //MATERIAL RENDER
         if(grappleMode)
         {
             meshRenderer.material = grappleMaterial;
@@ -46,6 +48,11 @@ public class Weapon : MonoBehaviour
             meshRenderer.material = normalMaterial;
         }
 
+        if(grappleScript != null)
+        {
+            stateManager.canGrapple = grappleScript.HitValidTarget();
+            grapplePoint = grappleScript.GetHitTransform();
+        }
 
         if(stateManager.aiming)
         {
@@ -75,11 +82,7 @@ public class Weapon : MonoBehaviour
         bulletScript.bulletDirection = shootPoint.forward;
         //g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         yield return new WaitForSeconds(1f);
-        //if (!_bulletScript.HitValidTarget()) //only destroy if it didn't hit something
-        //{
-        //    Destroy(_bulletCopy);
-        //    _bulletCopy = null;
-        //}
+      
     }
 
     private IEnumerator ShootGrapple()
@@ -88,6 +91,7 @@ public class Weapon : MonoBehaviour
         if(grappleBulletCopy != null)
         {
             Destroy(grappleBulletCopy);
+            grappleScript = null;
             grappleBulletCopy = null;
         }
         grappleBulletCopy = Instantiate(grappleBullet, shootPoint.position, Quaternion.identity);
@@ -96,6 +100,8 @@ public class Weapon : MonoBehaviour
         grappleScript.isGrapple = true;
         yield return new WaitForSeconds(1f);
     }
+
+    
 
     private IEnumerator ShootCD()
     {

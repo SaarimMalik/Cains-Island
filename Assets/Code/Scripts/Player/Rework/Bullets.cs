@@ -17,6 +17,11 @@ public class Bullets : MonoBehaviour
 
     private Enemy enemyScript = null;
 
+    [HideInInspector] public Vector3 hitPosition;
+    
+    private bool hitValid = false;
+    private Transform hitTransform;
+
     private void Start()
     {
         g = Global.Instance;
@@ -28,12 +33,19 @@ public class Bullets : MonoBehaviour
 
     private void Update()
     {
-        
+        if(hitValid)
+        {
+            rb.isKinematic = true;
+        }
     }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = bulletDirection.normalized * speed * Time.deltaTime;
+        if(!hitValid)
+        {
+            rb.linearVelocity = bulletDirection.normalized * speed * Time.deltaTime;
+        }
+        
     }
 
     private IEnumerator BulletLife()
@@ -50,10 +62,32 @@ public class Bullets : MonoBehaviour
             {
                 enemyScript = collision.gameObject.GetComponent<Enemy>();
                 enemyScript.Hurt(damage);
+            }
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            if (((1 << collision.gameObject.layer) & g.player_stateManager.grappleLayer) != 0)
+            {
+                hitValid = true;
+                this.transform.parent = collision.transform;
+                hitTransform = collision.transform;
+            }
+            else
+            {
                 Destroy(this.gameObject);
-
             }
         }
+    }
+
+    public Transform GetHitTransform()
+    {
+        return hitTransform;
+    }
+
+    public bool HitValidTarget()
+    {
+        return hitValid;
     }
 
 }

@@ -16175,7 +16175,8 @@ MonoBehaviour:
   groundCheck: {fileID: 319534721}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 192
+  weapon: {fileID: 798272858}
   gunAimPoint: {fileID: 1843984168}
   aimIK: {fileID: 776683139}
   aimTarget: {fileID: 1180109132}
@@ -16191,10 +16192,14 @@ MonoBehaviour:
   facingRight: 1
   direction: 1
   aiming: 0
+  canGrapple: 0
   hp: 100
   stunTimer: 0
   ikWeight: 1
   playerCollider: {fileID: 1380070552}
+  grappleLayer:
+    serializedVersion: 2
+    m_Bits: 384
 --- !u!54 &1380070551
 Rigidbody:
   m_ObjectHideFlags: 0

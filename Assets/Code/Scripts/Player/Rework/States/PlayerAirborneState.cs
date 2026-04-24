@@ -14,6 +14,12 @@ public class PlayerAirborneState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
+        if (stateManager.canGrapple)
+        {
+            if (stateManager.inputHandler.CheckGrapple())
+                stateManager.SwitchState(stateManager.grapplingState);
+        }
+
         if (stateManager.canDash)
         {
             if (stateManager.inputHandler.CheckDash())
@@ -56,6 +62,11 @@ public class PlayerAirborneState : PlayerBaseState
             }
         }
         
+    }
+
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
     }
 
     public override void ExitState(PlayerStateManager stateManager)
