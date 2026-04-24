@@ -52,6 +52,8 @@ public class PlayerStateManager : MonoBehaviour
     public CapsuleCollider playerCollider;
 
     public LayerMask grappleLayer;
+
+    public Vector3 grapplePoint;
  
     private void Start()
     {
@@ -74,6 +76,7 @@ public class PlayerStateManager : MonoBehaviour
         CheckAiming();
 
         currentState.UpdateState(this);
+        currentState.FixedUpdateState(this);
 
         g.ui_manager.playerHPSlider.value = hp;
 

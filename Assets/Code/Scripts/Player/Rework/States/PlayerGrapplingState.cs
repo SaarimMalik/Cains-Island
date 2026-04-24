@@ -6,12 +6,16 @@ public class PlayerGrapplingState : PlayerBaseState
     Vector3 grapplePoint;
     public override void EnterState(PlayerStateManager stateManager)
     {
-        grapplePoint = stateManager.weapon.grapplePoint.position;
-        stateManager.rb.useGravity = false;
+        grapplePoint = stateManager.grapplePoint;
+        Debug.Log("Grapple Position at: " + grapplePoint);  
+
+        if(grapplePoint != Vector3.zero)
+            stateManager.rb.useGravity = false;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
+        
         if ((Vector3.Distance(stateManager.transform.position, grapplePoint) < 1.2f))
         {
             stateManager.SwitchState(stateManager.airborneState);

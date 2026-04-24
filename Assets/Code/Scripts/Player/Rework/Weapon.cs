@@ -12,7 +12,6 @@ public class Weapon : MonoBehaviour
     private GameObject hurtBulletCopy = null;
     private GameObject grappleBulletCopy = null;
 
-    [HideInInspector] public Transform grapplePoint;
 
     public Transform shootPoint;
     private Bullets bulletScript;
@@ -51,19 +50,19 @@ public class Weapon : MonoBehaviour
         if(grappleScript != null)
         {
             stateManager.canGrapple = grappleScript.HitValidTarget();
-            grapplePoint = grappleScript.GetHitTransform();
         }
+        
 
-        if(stateManager.aiming)
+        if (stateManager.aiming)
         {
-            if(!grappleMode && canShoot)
+            if (!grappleMode && canShoot)
             {
                 if (stateManager.inputHandler.CheckAttack())
                     StartCoroutine(ShootBullet());
             }
-            else if(grappleMode && canShootGrapple)
+            else if (grappleMode && canShootGrapple)
             {
-                if(stateManager.inputHandler.CheckAttack())
+                if (stateManager.inputHandler.CheckAttack())
                     StartCoroutine(ShootGrapple());
             }
         }
