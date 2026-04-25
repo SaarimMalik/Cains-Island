@@ -21,6 +21,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAirborneState airborneState = new PlayerAirborneState();
     public PlayerDashingState dashingState = new PlayerDashingState();
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
+    public PlayerLedgingState ledgingState = new PlayerLedgingState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
@@ -35,6 +36,8 @@ public class PlayerStateManager : MonoBehaviour
     public Transform gunAimPoint;
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
+    [SerializeField] private Transform ledgeDetectPos;
+    [SerializeField] private Transform wallDetectPos;
 
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
@@ -50,7 +53,11 @@ public class PlayerStateManager : MonoBehaviour
     public bool hookDisabled = false;
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
-    
+
+   
+
+    public bool ledgeDetected = false;
+
     //------UNITY BUILT-IN METHODS-----------
     private void Start()
     {
@@ -71,12 +78,17 @@ public class PlayerStateManager : MonoBehaviour
             stunTimer -= Time.deltaTime;
 
         CheckAiming();
-
+        DetectLedge();
         currentState.UpdateState(this);
-        currentState.FixedUpdateState(this);
+        
 
         g.ui_manager.playerHPSlider.value = currentHealth;
 
+    }
+
+    private void FixedUpdate()
+    {
+        currentState.FixedUpdateState(this);
     }
 
     private void OnTriggerEnter(Collider collision)
@@ -205,6 +217,7 @@ public class PlayerStateManager : MonoBehaviour
             transform.rotation = Quaternion.Euler(0, 90, 0);
         }
     }
+
     public void FlipDir()
     {
         facingRight = !facingRight;
@@ -227,6 +240,43 @@ public class PlayerStateManager : MonoBehaviour
         {
             StopCoroutine(DashCD());
             canDash = true;
+        }
+    }
+
+    private void DetectLedge()
+    {
+        bool hitwall = false;
+        bool hitLedge = false;
+
+        if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
+        {
+            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.green);
+            hitwall = true;
+        }
+        else
+        {
+            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.red);
+            hitwall = false;
+        }
+
+        if (!Physics.Raycast(ledgeDetectPos.position, Vector3.right * direction, 1.5f, stats.whatIsWalkable))
+        {
+            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.green);
+            hitLedge = true;
+        }
+        else
+        {
+            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.red);
+            hitLedge = false;
+        }
+
+        if(hitwall && hitLedge)
+        {
+            ledgeDetected = true;
+        }
+        else
+        {
+            ledgeDetected = false;
         }
     }
 

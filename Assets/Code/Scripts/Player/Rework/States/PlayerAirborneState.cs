@@ -14,6 +14,11 @@ public class PlayerAirborneState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
+        if(stateManager.ledgeDetected)
+        {
+            stateManager.SwitchState(stateManager.ledgingState);
+        }
+
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())

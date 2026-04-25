@@ -7,6 +7,8 @@ public class PlayerDebugger : MonoBehaviour
 
     [SerializeField] private TextMeshPro stateText;
 
+    [SerializeField] private Transform ledgeDetectPos;
+
     private void Start()
     {
     }
@@ -18,5 +20,7 @@ public class PlayerDebugger : MonoBehaviour
         stateText.text = currentStateText.Remove(currentStateText.Length - 5).Remove(0, 6);
 
         transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+
+        
     }
 }

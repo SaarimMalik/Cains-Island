@@ -19,6 +19,10 @@ public class PlayerRunningState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
+        if (stateManager.ledgeDetected)
+        {
+            stateManager.SwitchState(stateManager.ledgingState);
+        }
 
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
