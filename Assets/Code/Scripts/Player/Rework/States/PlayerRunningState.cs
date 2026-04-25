@@ -26,7 +26,7 @@ public class PlayerRunningState : PlayerBaseState
                 stateManager.SwitchState(stateManager.grapplingState);
         }
 
-        if (stateManager.canDash)
+        if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
             {

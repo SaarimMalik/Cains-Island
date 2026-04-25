@@ -48,6 +48,7 @@ public class PlayerStateManager : MonoBehaviour
     public float stunTimer = 0f;
     private float iFrames = 0;
     public bool hookDisabled = false;
+    public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
     
     //------UNITY BUILT-IN METHODS-----------

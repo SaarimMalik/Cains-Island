@@ -26,7 +26,7 @@ public class PlayerIdleState : PlayerBaseState
             stateManager.SwitchState(stateManager.airborneState);
             return;
         }
-        if(stateManager.canDash)
+        if(stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
             {
