@@ -159,10 +159,6 @@ MonoBehaviour:
   particle_manager: {fileID: 2021258051}
   save_data: {fileID: 1834867222}
   current_room: {fileID: 0}
-  player_shoot: {fileID: 0}
-  player_movement: {fileID: 0}
-  player_melee: {fileID: 0}
-  player_stats: {fileID: 0}
   player_stateManager: {fileID: 0}
   player_inputHandler: {fileID: 0}
   cam: {fileID: 2006489479}
@@ -16419,36 +16415,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateManager
   g: {fileID: 0}
   inputHandler: {fileID: 1380070549}
-  rb: {fileID: 1380070551}
-  groundCheck: {fileID: 319534721}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 192
+  stats: {fileID: 11400000, guid: 9da1e244974c03240b168689935eddec, type: 2}
   weapon: {fileID: 798272858}
-  gunAimPoint: {fileID: 1843984168}
+  rb: {fileID: 1380070551}
+  playerCollider: {fileID: 1380070552}
   aimIK: {fileID: 776683139}
-  aimTarget: {fileID: 1180109132}
   animator: {fileID: 1380070545}
-  speed: 8
-  dashSpeed: 35
-  dashTime: 0.2
-  dashCD: 2
+  aimTarget: {fileID: 1180109132}
+  gunAimPoint: {fileID: 1843984168}
+  grapplePoint: {x: 0, y: 0, z: 0}
+  groundCheck: {fileID: 319534721}
+  currentHealth: 0
   canDash: 1
-  jumpPower: 5.8
   airJumpCounter: 0
-  fallGravity: 0.13
   facingRight: 1
   direction: 1
   aiming: 0
   canGrapple: 0
-  hp: 100
   stunTimer: 0
-  ikWeight: 1
-  playerCollider: {fileID: 1380070552}
-  grappleLayer:
-    serializedVersion: 2
-    m_Bits: 384
-  grapplePoint: {x: 0, y: 0, z: 0}
 --- !u!54 &1380070551
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -51,7 +51,7 @@ public class PlayerRunningState : PlayerBaseState
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;
-        float targetVelX = moveInput * stateManager.speed;
+        float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
         stateManager.rb.linearVelocity = vel;
 

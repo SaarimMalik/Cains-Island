@@ -9,7 +9,7 @@ public class PlayerIdleState : PlayerBaseState
 
         Rigidbody rb = stateManager.rb;
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, rb.linearVelocity.z);
-        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.fallGravity * Time.fixedDeltaTime;
+        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)

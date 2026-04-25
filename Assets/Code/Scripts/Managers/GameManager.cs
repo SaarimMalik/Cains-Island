@@ -54,8 +54,7 @@ public class GameManager : MonoBehaviour
     {
         _isGamePaused = !_isGamePaused;
         Time.timeScale = _isGamePaused ? 0f :1f;    
-        g.player_movement.enabled = !_isGamePaused;
-        g.player_shoot.enabled = !_isGamePaused;
+        
         g.sound_manager.PauseAllSFX(_isGamePaused);
         g.sound_manager.PauseMusic(_isGamePaused);
         g.ui_manager.TogglePauseMenu(_isGamePaused);
@@ -65,8 +64,7 @@ public class GameManager : MonoBehaviour
     {
         
         TogglePauseGame();
-        g.player_movement.ResetAll();
-        g.player_shoot.ResetAll();
+        
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
