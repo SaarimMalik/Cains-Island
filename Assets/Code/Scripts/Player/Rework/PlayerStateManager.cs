@@ -21,6 +21,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAirborneState airborneState = new PlayerAirborneState();
     public PlayerDashingState dashingState = new PlayerDashingState();
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
+    public PlayerLedgingState ledgingState = new PlayerLedgingState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
@@ -35,12 +36,14 @@ public class PlayerStateManager : MonoBehaviour
     public Transform gunAimPoint;
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
+    [SerializeField] private Transform ledgeDetectPos;
+    [SerializeField] private Transform wallDetectPos;
 
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
     public int currentHealth;
     public bool canDash = true;
-    public int airJumpCounter;
+    public int airJumpCounter = 0;
     public bool facingRight = true;
     public int direction = 1;
     public bool aiming = false;
@@ -48,7 +51,13 @@ public class PlayerStateManager : MonoBehaviour
     public float stunTimer = 0f;
     private float iFrames = 0;
     public bool hookDisabled = false;
-    
+    public bool dashDisabled = false;
+    private Coroutine dashCDRoutine = null;
+
+   
+
+    public bool ledgeDetected = false;
+
     //------UNITY BUILT-IN METHODS-----------
     private void Start()
     {
@@ -69,12 +78,17 @@ public class PlayerStateManager : MonoBehaviour
             stunTimer -= Time.deltaTime;
 
         CheckAiming();
-
+        DetectLedge();
         currentState.UpdateState(this);
-        currentState.FixedUpdateState(this);
+        
 
         g.ui_manager.playerHPSlider.value = currentHealth;
 
+    }
+
+    private void FixedUpdate()
+    {
+        currentState.FixedUpdateState(this);
     }
 
     private void OnTriggerEnter(Collider collision)
@@ -89,6 +103,11 @@ public class PlayerStateManager : MonoBehaviour
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
             canGrapple = false;
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        currentState.OnCollisionEnter(this, collision);
     }
 
     //------HEALTH RELATED METHODS-------
@@ -198,6 +217,7 @@ public class PlayerStateManager : MonoBehaviour
             transform.rotation = Quaternion.Euler(0, 90, 0);
         }
     }
+
     public void FlipDir()
     {
         facingRight = !facingRight;
@@ -206,9 +226,9 @@ public class PlayerStateManager : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
-        if((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
+        if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
-            StopCoroutine(DashCD());
+            StopCoroutine(dashCDRoutine);
             canDash = true;
         }
     }
@@ -223,10 +243,47 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
+    private void DetectLedge()
+    {
+        bool hitwall = false;
+        bool hitLedge = false;
+
+        if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
+        {
+            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.green);
+            hitwall = true;
+        }
+        else
+        {
+            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.red);
+            hitwall = false;
+        }
+
+        if (!Physics.Raycast(ledgeDetectPos.position, Vector3.right * direction, 1.5f, stats.whatIsWalkable))
+        {
+            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.green);
+            hitLedge = true;
+        }
+        else
+        {
+            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.red);
+            hitLedge = false;
+        }
+
+        if(hitwall && hitLedge)
+        {
+            ledgeDetected = true;
+        }
+        else
+        {
+            ledgeDetected = false;
+        }
+    }
+
     //----------HELPER METHODS-------------
     public bool GroundCheck()
     {
-        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, stats.whatIsWalkable);
+        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.2f, stats.whatIsWalkable);
         return hits.Length > 0;
     }
     public void ApplyJumpVel()
@@ -243,6 +300,6 @@ public class PlayerStateManager : MonoBehaviour
 
     public void StartDashCD()
     {
-        StartCoroutine(DashCD());
+        dashCDRoutine = StartCoroutine(DashCD());
     }
 }

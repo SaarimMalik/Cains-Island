@@ -14,13 +14,18 @@ public class PlayerAirborneState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
+        if(stateManager.ledgeDetected)
+        {
+            stateManager.SwitchState(stateManager.ledgingState);
+        }
+
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
         }
 
-        if (stateManager.canDash)
+        if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
             {
@@ -44,7 +49,7 @@ public class PlayerAirborneState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards potentially
+        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards 
 
         stateManager.CheckFlip(moveInput);
 
@@ -74,7 +79,7 @@ public class PlayerAirborneState : PlayerBaseState
         
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
 
     }

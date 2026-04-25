@@ -19,6 +19,10 @@ public class PlayerRunningState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
+        if (stateManager.ledgeDetected)
+        {
+            stateManager.SwitchState(stateManager.ledgingState);
+        }
 
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
@@ -26,7 +30,7 @@ public class PlayerRunningState : PlayerBaseState
                 stateManager.SwitchState(stateManager.grapplingState);
         }
 
-        if (stateManager.canDash)
+        if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
             {
@@ -75,7 +79,7 @@ public class PlayerRunningState : PlayerBaseState
         runningSound.audioSource.Stop();
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
 
     }
