@@ -3,9 +3,13 @@ using UnityEngine;
 
 public class PlayerRunningState : PlayerBaseState
 {
-    
+    SoundEffect runningSound;
     public override void EnterState(PlayerStateManager stateManager)
     {
+        //---SOUND---
+        runningSound = stateManager.g.sound_manager.PlaySFX(SFX.Footsteps, true, 1f, 1f);
+        runningSound.audioSource.Play();
+
         stateManager.animator.SetInteger("Index", 1); //play running animation
         stateManager.airJumpCounter = 0;
     }
@@ -68,7 +72,7 @@ public class PlayerRunningState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager stateManager)
     {
-        
+        runningSound.audioSource.Stop();
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager)

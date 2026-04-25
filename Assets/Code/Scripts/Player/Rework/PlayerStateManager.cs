@@ -6,7 +6,7 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class PlayerStateManager : MonoBehaviour
 {
-    Global g;
+    [HideInInspector] public Global g;
     public InputHandler inputHandler;
 
     //State Initialization
@@ -53,7 +53,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public LayerMask grappleLayer;
 
-    public Vector3 grapplePoint;
+    [HideInInspector] public Vector3 grapplePoint;
  
     private void Start()
     {
@@ -192,6 +192,18 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
+    public void superJump()
+    {
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower * 2, 0f);
+        if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
+        {
+            StopCoroutine(DashCD());
+            canDash = true;
+        }
+    }
+
+
+
     public bool GroundCheck()
     {
         Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, groundLayer);
@@ -226,12 +238,9 @@ public class PlayerStateManager : MonoBehaviour
             LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
 
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+            canGrapple = false;
         }
 
-        //if (collision.CompareTag("CameraZoom"))
-        //{
-        //    cameraZoomed = true;
-        //    camFollow.TargetOffset.z = Mathf.Lerp(camFollow.TargetOffset.z, -12f, Time.deltaTime * 5f);
-        //}
+        
     }
 }

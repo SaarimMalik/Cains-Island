@@ -29,6 +29,8 @@ public class Bullets : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         StartCoroutine(BulletLife());
+
+         
     }
 
     private void Update()
@@ -43,9 +45,8 @@ public class Bullets : MonoBehaviour
     {
         if(!hitValid)
         {
-            rb.linearVelocity = bulletDirection.normalized * speed * Time.deltaTime;
+            rb.linearVelocity = bulletDirection.normalized * speed * Time.fixedDeltaTime;
         }
-        
     }
 
     private IEnumerator BulletLife()
@@ -73,7 +74,6 @@ public class Bullets : MonoBehaviour
                 this.transform.parent = collision.transform;
                 hitTransform = collision.transform;
                 g.player_stateManager.grapplePoint = transform.position;
-                Debug.Log("Set grapple point at: " + g.player_stateManager.grapplePoint);
             }
             else
             {
