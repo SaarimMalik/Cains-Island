@@ -57,10 +57,15 @@ public class PlayerDashingState : PlayerBaseState
         stateManager.StartDashCD();
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
-
+        Vector3 direction = new Vector3(stateManager.direction, 0f, 0f);
+        foreach(ContactPoint contact in other.contacts)
+        {
+            if(Vector3.Dot(direction, contact.normal) < 0)
+            {
+                stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, -20f, 0f);
+            }
+        }
     }
-
-    
 }

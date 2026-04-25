@@ -74,7 +74,7 @@ public class PlayerAirborneState : PlayerBaseState
         
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
 
     }

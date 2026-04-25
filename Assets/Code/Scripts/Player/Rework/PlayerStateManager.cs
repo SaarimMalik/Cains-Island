@@ -91,6 +91,11 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
+    private void OnCollisionEnter(Collision collision)
+    {
+        currentState.OnCollisionEnter(this, collision);
+    }
+
     //------HEALTH RELATED METHODS-------
     public void HealPlayer(int health)
     {
@@ -226,7 +231,7 @@ public class PlayerStateManager : MonoBehaviour
     //----------HELPER METHODS-------------
     public bool GroundCheck()
     {
-        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, stats.whatIsWalkable);
+        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.2f, stats.whatIsWalkable);
         return hits.Length > 0;
     }
     public void ApplyJumpVel()

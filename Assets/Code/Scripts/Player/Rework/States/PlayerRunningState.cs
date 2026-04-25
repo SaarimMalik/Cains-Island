@@ -75,7 +75,7 @@ public class PlayerRunningState : PlayerBaseState
         runningSound.audioSource.Stop();
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
 
     }
