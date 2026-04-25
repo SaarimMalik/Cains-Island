@@ -15,7 +15,7 @@ public class PlayerIdleState : PlayerBaseState
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //-------CHECK FOR TRANSITIONS---------
-        if(stateManager.canGrapple)
+        if(stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if(stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);

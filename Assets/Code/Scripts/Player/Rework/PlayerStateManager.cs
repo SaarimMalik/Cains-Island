@@ -47,6 +47,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool canGrapple = false;
     public float stunTimer = 0f;
     private float iFrames = 0;
+    public bool hookDisabled = false;
     
     //------UNITY BUILT-IN METHODS-----------
     private void Start()
@@ -88,8 +89,6 @@ public class PlayerStateManager : MonoBehaviour
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
             canGrapple = false;
         }
-
-
     }
 
     //------HEALTH RELATED METHODS-------

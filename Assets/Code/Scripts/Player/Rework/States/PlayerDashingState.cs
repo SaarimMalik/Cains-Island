@@ -17,7 +17,7 @@ public class PlayerDashingState : PlayerBaseState
     {
         timeElapsed += Time.deltaTime;
 
-        if (stateManager.canGrapple)
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);

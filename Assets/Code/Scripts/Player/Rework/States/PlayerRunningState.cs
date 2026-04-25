@@ -20,7 +20,7 @@ public class PlayerRunningState : PlayerBaseState
 
         //-------CHECK FOR TRANSITIONS---------
 
-        if (stateManager.canGrapple)
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
