@@ -40,7 +40,7 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Debug Stats")]
     public int currentHealth;
     public bool canDash = true;
-    public int airJumpCounter;
+    public int airJumpCounter = 0;
     public bool facingRight = true;
     public int direction = 1;
     public bool aiming = false;
@@ -48,6 +48,7 @@ public class PlayerStateManager : MonoBehaviour
     public float stunTimer = 0f;
     private float iFrames = 0;
     public bool hookDisabled = false;
+    private Coroutine dashCDRoutine = null;
     
     //------UNITY BUILT-IN METHODS-----------
     private void Start()
@@ -211,9 +212,9 @@ public class PlayerStateManager : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
-        if((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
+        if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
-            StopCoroutine(DashCD());
+            StopCoroutine(dashCDRoutine);
             canDash = true;
         }
     }
@@ -248,6 +249,6 @@ public class PlayerStateManager : MonoBehaviour
 
     public void StartDashCD()
     {
-        StartCoroutine(DashCD());
+        dashCDRoutine = StartCoroutine(DashCD());
     }
 }

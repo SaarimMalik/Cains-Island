@@ -44,7 +44,7 @@ public class PlayerAirborneState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards potentially
+        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards 
 
         stateManager.CheckFlip(moveInput);
 
