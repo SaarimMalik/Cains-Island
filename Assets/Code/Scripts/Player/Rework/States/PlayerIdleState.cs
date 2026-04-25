@@ -9,13 +9,13 @@ public class PlayerIdleState : PlayerBaseState
 
         Rigidbody rb = stateManager.rb;
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, rb.linearVelocity.z);
-        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.fallGravity * Time.fixedDeltaTime;
+        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //-------CHECK FOR TRANSITIONS---------
-        if(stateManager.canGrapple)
+        if(stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if(stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
@@ -45,7 +45,7 @@ public class PlayerIdleState : PlayerBaseState
 
         if (stateManager.GroundCheck())
         {
-            stateManager.rb.linearVelocity = Vector3.zero;
+            //stateManager.rb.linearVelocity = Vector3.zero;
             //checking inputhandler's jump will consume the jump buffer, so it must only be called when a jump is actually valid
             if(stateManager.inputHandler.CheckJump())   
             {

@@ -7,9 +7,14 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 public class PlayerStateManager : MonoBehaviour
 {
     [HideInInspector] public Global g;
-    public InputHandler inputHandler;
 
-    //State Initialization
+    //--------OTHER SCRIPTS-------------------------
+    [Header("Reference Scripts")]
+    public InputHandler inputHandler;
+    public PlayerStats stats;
+    public Weapon weapon;
+
+    //--------STATE VARIABLES----------------------
     private PlayerBaseState currentState;
     public PlayerIdleState idleState = new PlayerIdleState();
     public PlayerRunningState runningState = new PlayerRunningState();
@@ -17,47 +22,37 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerDashingState dashingState = new PlayerDashingState();
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
 
+    //--------COMPONENTS---------------------------
+    [Header("Reference Components")]
     public Rigidbody rb;
-
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private LayerMask groundLayer;
-
-    public Weapon weapon;
-
-    public Transform gunAimPoint;
+    public CapsuleCollider playerCollider;
     public MultiAimConstraint aimIK;
-
-    public Transform aimTarget;
-
     public Animator animator;
-    public float speed;
-    public float dashSpeed;
-    public float dashTime;
-    public float dashCD;
+
+    //--------GAMEOBJECTS--------------------------
+    [Header("Referemce Transforms")]
+    public Transform aimTarget;
+    public Transform gunAimPoint;
+    [HideInInspector] public Vector3 grapplePoint;
+    [SerializeField] private Transform groundCheck;
+
+    //--------TRACKER VARIABLES-------------------
+    [Header("Debug Stats")]
+    public int currentHealth;
     public bool canDash = true;
-    public float jumpPower;
     public int airJumpCounter;
-    public float fallGravity;
     public bool facingRight = true;
     public int direction = 1;
     public bool aiming = false;
     public bool canGrapple = false;
-
-    public int hp = 100;
     public float stunTimer = 0f;
-
     private float iFrames = 0;
-
-    public float ikWeight = 1f;
-    public CapsuleCollider playerCollider;
-
-    public LayerMask grappleLayer;
-
-    [HideInInspector] public Vector3 grapplePoint;
- 
+    public bool hookDisabled = false;
+    
+    //------UNITY BUILT-IN METHODS-----------
     private void Start()
     {
-        //rb = GetComponent<Rigidbody>();
+        currentHealth = stats.maxHealth;
 
         g = Global.Instance;
         //Set start state
@@ -78,28 +73,43 @@ public class PlayerStateManager : MonoBehaviour
         currentState.UpdateState(this);
         currentState.FixedUpdateState(this);
 
-        g.ui_manager.playerHPSlider.value = hp;
+        g.ui_manager.playerHPSlider.value = currentHealth;
 
     }
 
+    private void OnTriggerEnter(Collider collision)
+    {
+        if (collision.CompareTag("LoadZone"))
+        {
+            if (g.room_loader.isLoadingRoom)
+                return;
+
+            LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
+
+            StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
+            canGrapple = false;
+        }
+    }
+
+    //------HEALTH RELATED METHODS-------
     public void HealPlayer(int health)
     {
-        hp = g.math.CapInteger(hp + health, 0, 100);
+        currentHealth = g.math.CapInteger(currentHealth + health, 0, stats.maxHealth);
     }
     public void DamagePlayer(int damage, Vector2 damageDirection)
     {
         if (iFrames > 0)
             return;
 
-        hp -= damage;
+        currentHealth -= damage;
         iFrames = 1f;
 
 
-        if (hp <= 0)
+        if (currentHealth <= 0)
         {
             g.game_manager.hitStun += 0.2f;
 
-            hp = 0;
+            currentHealth = 0;
             //KillPlayer();
         }
         else
@@ -116,8 +126,20 @@ public class PlayerStateManager : MonoBehaviour
             //iFrameVisualsRoutine = StartCoroutine(IFrameVisuals(iFrames));
         }
     }
+    public void KillPlayer()
+    {
+        g.particle_manager.PlayParticleSystem(Particle.Alvar_LethalDamage, transform.position, transform.rotation);
 
+        if (g.immortal)
+            return;
 
+        g.ui_manager.playerHPSlider.value = 0;
+
+        gameObject.SetActive(false);
+        rb.isKinematic = true;
+    }
+
+    //------STATE METHODS--------
     public PlayerBaseState GetCurrentState()
     {
         return currentState;
@@ -129,25 +151,6 @@ public class PlayerStateManager : MonoBehaviour
         currentState = nextState;     
         nextState.EnterState(this);   
     }
-
-    public void CheckFlip(float moveInput)
-    {
-        if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
-        {
-            facingRight = !facingRight;
-            direction *= -1;
-        }
-
-        if (facingRight)
-        {
-            transform.rotation = Quaternion.Euler(0, 270, 0);
-        }
-        else
-        {
-            transform.rotation = Quaternion.Euler(0, 90, 0);
-        }
-    }
-
     void CheckAiming()
     {
 
@@ -177,6 +180,24 @@ public class PlayerStateManager : MonoBehaviour
 
     }
 
+    //------BASIC MOVEMENT METHODS------
+    public void CheckFlip(float moveInput)
+    {
+        if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
+        {
+            facingRight = !facingRight;
+            direction *= -1;
+        }
+
+        if (facingRight)
+        {
+            transform.rotation = Quaternion.Euler(0, 270, 0);
+        }
+        else
+        {
+            transform.rotation = Quaternion.Euler(0, 90, 0);
+        }
+    }
     public void FlipDir()
     {
         facingRight = !facingRight;
@@ -184,7 +205,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void Jump()
     {
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower, 0f);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
         if((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
             StopCoroutine(DashCD());
@@ -194,7 +215,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void superJump()
     {
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower * 2, 0f);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats. jumpPower * 2, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
             StopCoroutine(DashCD());
@@ -202,45 +223,26 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-
-
+    //----------HELPER METHODS-------------
     public bool GroundCheck()
     {
-        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, groundLayer);
+        Collider[] hits = Physics.OverlapSphere(groundCheck.position, 0.5f, stats.whatIsWalkable);
         return hits.Length > 0;
     }
-
-    //----------HELPERS-------------
     public void ApplyJumpVel()
     {
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpPower, 0f);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
     }
 
     private IEnumerator DashCD()
     {
         canDash = false;
-        yield return new WaitForSeconds(dashCD);
+        yield return new WaitForSeconds(stats.dashCooldown);
         canDash = true;
     }
 
     public void StartDashCD()
     {
         StartCoroutine(DashCD());
-    }
-
-    private void OnTriggerEnter(Collider collision)
-    {
-        if (collision.CompareTag("LoadZone"))
-        {
-            if (g.room_loader.isLoadingRoom)
-                return;
-
-            LoadZone loadZone = collision.gameObject.GetComponent<LoadZone>();
-
-            StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
-            canGrapple = false;
-        }
-
-        
     }
 }

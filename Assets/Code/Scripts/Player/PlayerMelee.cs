@@ -36,7 +36,7 @@ public class PlayerMelee : MonoBehaviour
                 playerAnim.Play("PlayerMelee");
 
                 g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
-                    g.hitbox_manager.HitboxAdditionalDataString(50, 1f, true, Vector2.right * g.player_movement._direction),
+                    g.hitbox_manager.HitboxAdditionalDataString(50, 1f, true, Vector2.right /** g.player_movement._direction*/),
                     AttackPos.position,
                     Quaternion.identity,
                     new Vector3(3.5f, 2.5f, 1f),

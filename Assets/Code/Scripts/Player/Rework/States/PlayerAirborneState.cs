@@ -14,7 +14,7 @@ public class PlayerAirborneState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
-        if (stateManager.canGrapple)
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
@@ -44,12 +44,12 @@ public class PlayerAirborneState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.fallGravity * Time.fixedDeltaTime;  //stronger force downwards potentially
+        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards potentially
 
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;
-        float targetVelX = moveInput * stateManager.speed;
+        float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
         stateManager.rb.linearVelocity = vel;
 

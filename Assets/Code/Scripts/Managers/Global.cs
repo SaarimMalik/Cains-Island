@@ -32,11 +32,6 @@ public class Global : MonoBehaviour
 
     public Room current_room;
 
-    [HideInInspector] public PlayerShoot player_shoot;
-    [HideInInspector] public PlayerMovement player_movement;
-    [HideInInspector] public PlayerMelee player_melee;
-    [HideInInspector] public PlayerStats player_stats;
-
     [HideInInspector] public PlayerStateManager player_stateManager;
     [HideInInspector] public InputHandler player_inputHandler;
 
@@ -88,10 +83,6 @@ public class Global : MonoBehaviour
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
 
-
-            player_movement.Freeze(true);
-            player_shoot.Freeze(true);
-            player_melee.Freeze(true);
         }
         else
         {

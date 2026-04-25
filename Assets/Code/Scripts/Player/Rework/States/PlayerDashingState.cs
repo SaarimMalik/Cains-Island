@@ -10,20 +10,20 @@ public class PlayerDashingState : PlayerBaseState
         stateManager.g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);
 
         timeElapsed = 0f;
-        stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.dashSpeed, 0, 0);
+        stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.stats.dashSpeed, 0, 0);
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
         timeElapsed += Time.deltaTime;
 
-        if (stateManager.canGrapple)
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
         }
 
-        if (timeElapsed > stateManager.dashTime)
+        if (timeElapsed > stateManager.stats.dashTime)
         {
             if(!stateManager.GroundCheck())
             {

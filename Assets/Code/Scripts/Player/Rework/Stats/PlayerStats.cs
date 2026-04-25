@@ -1,0 +1,25 @@
+using UnityEngine;
+
+[CreateAssetMenu(menuName = "ScriptableObjects/PlayerStats")]
+public class PlayerStats :ScriptableObject
+{
+    [Header("Basic Stats")]
+    public int maxHealth;
+    public float speed;
+    public LayerMask whatIsWalkable;
+
+    [Header("Jumping")]
+    public float jumpPower;
+    public float fallGravity;
+
+    [Header("Dashing")]
+    public float dashSpeed;
+    public float dashTime;
+    public float dashCooldown;
+
+    [Header("HitStun")]
+    public float stunnnedTime;
+
+    [Header("Grappling")]
+    public LayerMask whatIsGrapplable;
+}
