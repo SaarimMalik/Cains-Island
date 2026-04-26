@@ -18,11 +18,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   jumpPower: 10
-  fallGravity: 0.13
+  fallGravity: 0.2
   dashSpeed: 35
   dashTime: 0.2
   dashCooldown: 2
+  bulletDamage: 50
+  Attack1Damage: 10
+  Attack2Damage: 20
+  Attack3Damage: 30
   stunnnedTime: 0.5
   whatIsGrapplable:
     serializedVersion: 2
     m_Bits: 384
+  pushDamage: 10
+  pushPower: 800
+  pushDecay: 20000
+  pushRadius: 20

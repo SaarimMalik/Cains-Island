@@ -72,9 +72,9 @@ public class Weapon : MonoBehaviour
     {
         stateManager.g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         StartCoroutine(ShootCD());
-        if (hurtBulletCopy != null) //destroy existing bullet
+        if (hurtBulletCopy != null) 
         {
-            //Destroy(hurtBulletCopy);
+            Destroy(hurtBulletCopy);
             hurtBulletCopy = null;
         }
         hurtBulletCopy = Instantiate(hurtBullet, shootPoint.position, Quaternion.identity); //make bullet
@@ -122,5 +122,22 @@ public class Weapon : MonoBehaviour
         canShootGrapple = false;
         yield return new WaitForSeconds(shootCooldown);
         canShootGrapple = true;
+    }
+
+    public void Push()
+    {
+        
+        if(hurtBulletCopy !=null)
+        {
+            Vector3 knockbackDir = (stateManager.transform.position - hurtBulletCopy.transform.position).normalized;
+
+            if (Vector3.Distance(stateManager.transform.position, hurtBulletCopy.transform.position) <= stateManager.stats.pushRadius)
+            {
+                stateManager.pushVelocity = new Vector3(knockbackDir.x, knockbackDir.y, 0f) * stateManager.stats.pushPower;
+            }
+
+            Destroy(hurtBulletCopy);
+            hurtBulletCopy = null;
+        }
     }
 }

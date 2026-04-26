@@ -4,10 +4,22 @@ using static UnityEngine.RuleTile.TilingRuleOutput;
 public class PlayerGrapplingState : PlayerBaseState
 {
     Vector3 grapplePoint;
+    int grappleDirection; //1 is right, -1 is left
     public override void EnterState(PlayerStateManager stateManager)
     {
         grapplePoint = stateManager.grapplePoint;
         stateManager.weapon.DestroyGrappleBullet();
+
+        if(grapplePoint.x < stateManager.transform.position.x)
+        {
+            grappleDirection = -1;
+        }
+        else
+        {
+            grappleDirection = 1;
+        }
+
+        stateManager.animator.SetInteger("Index", 4);
 
         if(grapplePoint != Vector3.zero)
             stateManager.rb.useGravity = false;
@@ -18,14 +30,25 @@ public class PlayerGrapplingState : PlayerBaseState
         //------CHECK FOR TRANSTITIONS------
         if(stateManager.inputHandler.CheckJump())   
         {
-            stateManager.superJump();
+            stateManager.SuperJump();
             stateManager.SwitchState(stateManager.airborneState);
         }
 
-        if ((Vector3.Distance(stateManager.transform.position, grapplePoint) < 1.2f))
+        if (!stateManager.aiming)
+        {
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
+
+        if ((Vector3.Distance(stateManager.transform.position, grapplePoint) < 2f))
         {
             stateManager.SwitchState(stateManager.airborneState);
         }
+
+        //----STATE BEHAVIOUR----
+        stateManager.CheckFlip(grappleDirection);
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
@@ -36,6 +59,7 @@ public class PlayerGrapplingState : PlayerBaseState
     public override void ExitState(PlayerStateManager stateManager)
     {
         stateManager.rb.useGravity = true;
+        stateManager.canGrapple = false;
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)

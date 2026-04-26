@@ -22,6 +22,10 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerDashingState dashingState = new PlayerDashingState();
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
     public PlayerLedgingState ledgingState = new PlayerLedgingState();
+    public PlayerHitStunnedState hitStunnedState = new PlayerHitStunnedState();
+    public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
+    public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
+    public PlayerAttackThreeState attackThreeState = new PlayerAttackThreeState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
@@ -34,10 +38,15 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Referemce Transforms")]
     public Transform aimTarget;
     public Transform gunAimPoint;
+    public Transform meleePoint;
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
     [SerializeField] private Transform wallDetectPos;
+    [HideInInspector] public Vector3 pushVelocity;
+
+    public Transform weaponAttackTransform;
+    public Transform weaponOriginalTransform;
 
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
@@ -48,7 +57,8 @@ public class PlayerStateManager : MonoBehaviour
     public int direction = 1;
     public bool aiming = false;
     public bool canGrapple = false;
-    public float stunTimer = 0f;
+    //public float stunTimer = 0f;
+    public bool hitStunned = false;
     private float iFrames = 0;
     public bool hookDisabled = false;
     public bool dashDisabled = false;
@@ -74,13 +84,14 @@ public class PlayerStateManager : MonoBehaviour
         if (iFrames > 0)
             iFrames -= Time.deltaTime;
 
-        if (stunTimer > 0f)
-            stunTimer -= Time.deltaTime;
+        //if (stunTimer > 0f)
+        //    stunTimer -= Time.deltaTime;
+
+        pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, stats.pushDecay * Time.deltaTime);
 
         CheckAiming();
         DetectLedge();
         currentState.UpdateState(this);
-        
 
         g.ui_manager.playerHPSlider.value = currentHealth;
 
@@ -102,6 +113,14 @@ public class PlayerStateManager : MonoBehaviour
 
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
             canGrapple = false;
+        }
+        else if(collision.CompareTag("Bone"))
+        {
+            Vector2 damageDir = transform.position.x < collision.transform.position.x? Vector2.left: Vector2.right;
+
+            DamagePlayer(20, damageDir);
+
+            Destroy(collision.gameObject);
         }
     }
 
@@ -166,6 +185,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void SwitchState(PlayerBaseState nextState)
     {
+        rb.angularVelocity = Vector3.zero;
         currentState.ExitState(this); //order of priority: perform cleanups of currentstate, change to the next state and then call the enterstate for that nextstate
         currentState = nextState;     
         nextState.EnterState(this);   
@@ -228,45 +248,51 @@ public class PlayerStateManager : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
-            StopCoroutine(dashCDRoutine);
+            if (dashCDRoutine != null)
+            {
+                StopCoroutine(dashCDRoutine);
+            }
             canDash = true;
         }
     }
 
-    public void superJump()
+    public void SuperJump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats. jumpPower * 2, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
-            StopCoroutine(DashCD());
+            if (dashCDRoutine != null)
+            {
+                StopCoroutine(dashCDRoutine);
+            }
             canDash = true;
         }
     }
 
     private void DetectLedge()
     {
-        bool hitwall = false;
-        bool hitLedge = false;
+        bool hitwall;
+        bool hitLedge;
 
         if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
         {
-            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.green);
+            Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.green);
             hitwall = true;
         }
         else
         {
-            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.red);
+            Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.red);
             hitwall = false;
         }
 
         if (!Physics.Raycast(ledgeDetectPos.position, Vector3.right * direction, 1.5f, stats.whatIsWalkable))
         {
-            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.green);
+            Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.green);
             hitLedge = true;
         }
         else
         {
-            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.red);
+            Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.red);
             hitLedge = false;
         }
 
@@ -289,6 +315,17 @@ public class PlayerStateManager : MonoBehaviour
     public void ApplyJumpVel()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+    }
+
+    public void DealMeleeDamage(int damage)
+    {
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
+            g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction), 
+            meleePoint.position,
+            Quaternion.identity,
+            new Vector3(1f,1f,2f), 
+            0.25f,
+            meleePoint.gameObject);
     }
 
     private IEnumerator DashCD()

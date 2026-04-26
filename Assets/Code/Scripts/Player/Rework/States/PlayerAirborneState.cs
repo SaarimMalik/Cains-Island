@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 public class PlayerAirborneState : PlayerBaseState
@@ -14,7 +15,12 @@ public class PlayerAirborneState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
-        if(stateManager.ledgeDetected)
+        if (stateManager.hitStunned)
+        {
+            stateManager.SwitchState(stateManager.hitStunnedState);
+        }
+
+        if (stateManager.ledgeDetected)
         {
             stateManager.SwitchState(stateManager.ledgingState);
         }
@@ -49,14 +55,16 @@ public class PlayerAirborneState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards 
+        stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards 
 
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;
         float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
-        stateManager.rb.linearVelocity = vel;
+
+        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * Time.deltaTime * 2.5f, stateManager.pushVelocity.y * Time.deltaTime, 0f);
+        stateManager.rb.linearVelocity = finalVelocity;
 
         if(stateManager.airJumpCounter < 1)
         {
@@ -66,7 +74,12 @@ public class PlayerAirborneState : PlayerBaseState
                 stateManager.Jump();
             }
         }
-        
+
+        if (stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
+        }
+
     }
 
     public override void FixedUpdateState(PlayerStateManager stateManager)
@@ -81,6 +94,17 @@ public class PlayerAirborneState : PlayerBaseState
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
-
+        Vector3 direction = new Vector3(stateManager.direction, 0f, 0f);
+        foreach (ContactPoint contact in other.contacts)
+        {
+            if (Vector3.Dot(direction, contact.normal) < -0.1)
+            {
+                if(Mathf.Abs(stateManager.rb.linearVelocity.x) > stateManager.stats.speed + 1f)
+                {
+                    stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, -20f, 0f);
+                }
+                
+            }
+        }
     }
 }

@@ -5,6 +5,10 @@ public class PlayerIdleState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.airJumpCounter = 0;
+        stateManager.weapon.transform.position = stateManager.weaponOriginalTransform.position;
+        stateManager.weapon.transform.rotation = stateManager.weaponOriginalTransform.rotation;
+
+        stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetInteger("Index", 0);   //play idle animation
 
         Rigidbody rb = stateManager.rb;
@@ -15,7 +19,20 @@ public class PlayerIdleState : PlayerBaseState
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //-------CHECK FOR TRANSITIONS---------
-        if(stateManager.canGrapple && !stateManager.hookDisabled)
+        if (stateManager.hitStunned)
+        {
+            stateManager.SwitchState(stateManager.hitStunnedState);
+        }   
+
+        if(!stateManager.aiming)
+        {
+            if(stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
+
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if(stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
@@ -42,11 +59,12 @@ public class PlayerIdleState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------
-        if(stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
+
+        if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
         {
             stateManager.rb.linearVelocity = Vector3.zero;
         }
-        
+
 
         if (stateManager.GroundCheck())
         {
@@ -57,7 +75,12 @@ public class PlayerIdleState : PlayerBaseState
                 stateManager.Jump();
             }
         }
-            
+
+        if (stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
+        }
+
     }
 
     public override void FixedUpdateState(PlayerStateManager stateManager)

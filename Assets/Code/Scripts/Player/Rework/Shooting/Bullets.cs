@@ -51,7 +51,7 @@ public class Bullets : MonoBehaviour
 
     private IEnumerator BulletLife()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(10f);
         Destroy(this.gameObject);
     }
 
