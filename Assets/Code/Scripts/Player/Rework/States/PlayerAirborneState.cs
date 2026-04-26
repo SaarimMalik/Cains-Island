@@ -1,3 +1,4 @@
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 public class PlayerAirborneState : PlayerBaseState
@@ -86,6 +87,17 @@ public class PlayerAirborneState : PlayerBaseState
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
-
+        Vector3 direction = new Vector3(stateManager.direction, 0f, 0f);
+        foreach (ContactPoint contact in other.contacts)
+        {
+            if (Vector3.Dot(direction, contact.normal) < -0.1)
+            {
+                if(Mathf.Abs(stateManager.rb.linearVelocity.x) > stateManager.stats.speed + 1f)
+                {
+                    stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, -20f, 0f);
+                }
+                
+            }
+        }
     }
 }

@@ -89,7 +89,6 @@ public class PlayerStateManager : MonoBehaviour
         CheckAiming();
         DetectLedge();
         currentState.UpdateState(this);
-        
 
         g.ui_manager.playerHPSlider.value = currentHealth;
 
@@ -111,6 +110,14 @@ public class PlayerStateManager : MonoBehaviour
 
             StartCoroutine(g.room_loader.LoadRoom(loadZone.roomToLoad, loadZone.newRoomSpawnPointIndex, loadZone.exitDirection));
             canGrapple = false;
+        }
+        else if(collision.CompareTag("Bone"))
+        {
+            Vector2 damageDir = transform.position.x < collision.transform.position.x? Vector2.left: Vector2.right;
+
+            DamagePlayer(20, damageDir);
+
+            Destroy(collision.gameObject);
         }
     }
 

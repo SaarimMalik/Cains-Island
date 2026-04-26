@@ -72,6 +72,7 @@ public class PlayerRunningState : PlayerBaseState
         float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
         stateManager.rb.linearVelocity = vel;
+        
 
         if (stateManager.GroundCheck())
         {
