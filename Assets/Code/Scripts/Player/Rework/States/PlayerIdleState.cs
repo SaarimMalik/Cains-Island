@@ -59,12 +59,12 @@ public class PlayerIdleState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------
-        
+
         if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
         {
             stateManager.rb.linearVelocity = Vector3.zero;
         }
-        
+
 
         if (stateManager.GroundCheck())
         {
@@ -75,7 +75,12 @@ public class PlayerIdleState : PlayerBaseState
                 stateManager.Jump();
             }
         }
-            
+
+        if (stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
+        }
+
     }
 
     public override void FixedUpdateState(PlayerStateManager stateManager)

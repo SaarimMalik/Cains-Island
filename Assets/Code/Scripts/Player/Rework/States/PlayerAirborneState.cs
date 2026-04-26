@@ -55,14 +55,16 @@ public class PlayerAirborneState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;  //stronger force downwards 
+        stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards 
 
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;
         float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
-        stateManager.rb.linearVelocity = vel;
+
+        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * Time.deltaTime * 2.5f, stateManager.pushVelocity.y * Time.deltaTime, 0f);
+        stateManager.rb.linearVelocity = finalVelocity;
 
         if(stateManager.airJumpCounter < 1)
         {
@@ -72,7 +74,12 @@ public class PlayerAirborneState : PlayerBaseState
                 stateManager.Jump();
             }
         }
-        
+
+        if (stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
+        }
+
     }
 
     public override void FixedUpdateState(PlayerStateManager stateManager)

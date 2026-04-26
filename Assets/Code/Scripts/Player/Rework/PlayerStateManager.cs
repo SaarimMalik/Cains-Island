@@ -43,6 +43,7 @@ public class PlayerStateManager : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
     [SerializeField] private Transform wallDetectPos;
+    [HideInInspector] public Vector3 pushVelocity;
 
     public Transform weaponAttackTransform;
     public Transform weaponOriginalTransform;
@@ -85,6 +86,8 @@ public class PlayerStateManager : MonoBehaviour
 
         //if (stunTimer > 0f)
         //    stunTimer -= Time.deltaTime;
+
+        pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, stats.pushDecay * Time.deltaTime);
 
         CheckAiming();
         DetectLedge();
@@ -182,6 +185,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void SwitchState(PlayerBaseState nextState)
     {
+        rb.angularVelocity = Vector3.zero;
         currentState.ExitState(this); //order of priority: perform cleanups of currentstate, change to the next state and then call the enterstate for that nextstate
         currentState = nextState;     
         nextState.EnterState(this);   
@@ -244,7 +248,10 @@ public class PlayerStateManager : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
-            StopCoroutine(dashCDRoutine);
+            if (dashCDRoutine != null)
+            {
+                StopCoroutine(dashCDRoutine);
+            }
             canDash = true;
         }
     }
@@ -254,7 +261,10 @@ public class PlayerStateManager : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats. jumpPower * 2, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
-            StopCoroutine(DashCD());
+            if (dashCDRoutine != null)
+            {
+                StopCoroutine(dashCDRoutine);
+            }
             canDash = true;
         }
     }

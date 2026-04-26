@@ -28,4 +28,11 @@ public class PlayerStats :ScriptableObject
 
     [Header("Grappling")]
     public LayerMask whatIsGrapplable;
+
+    [Header("Pushing")]
+    public int pushDamage;
+    public float pushPower;
+    public float pushDecay;
+    public float pushRadius;
+
 }

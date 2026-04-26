@@ -71,7 +71,9 @@ public class PlayerRunningState : PlayerBaseState
         Vector3 vel = stateManager.rb.linearVelocity;
         float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
-        stateManager.rb.linearVelocity = vel;
+
+        Vector3 finalVelocity = vel + stateManager.pushVelocity * Time.deltaTime;
+        stateManager.rb.linearVelocity = finalVelocity;
         
 
         if (stateManager.GroundCheck())
@@ -81,6 +83,11 @@ public class PlayerRunningState : PlayerBaseState
             {
                 stateManager.Jump();
             }
+        }
+
+        if(stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
         }
     }
 
