@@ -1,0 +1,58 @@
+using UnityEngine;
+
+public class PlayerAttackOneState : PlayerBaseState
+{
+    public override void EnterState(PlayerStateManager stateManager)
+    {
+        stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
+        stateManager.animator.applyRootMotion = true;
+
+        stateManager.weapon.transform.localPosition = stateManager.weaponAttackTransform.localPosition;
+        stateManager.weapon.transform.localRotation = stateManager.weaponAttackTransform.localRotation;
+        stateManager.animator.SetInteger("Index", 5);
+    }
+
+    public override void UpdateState(PlayerStateManager stateManager)
+    {
+        var stateInfo = stateManager.animator.GetCurrentAnimatorStateInfo(0);
+        if (!stateInfo.IsName("Attack1")) return;
+        float animationProgress = stateInfo.normalizedTime;
+
+        //-----CHECK FOR TRANSITIONS
+        if (animationProgress > 0.22f && animationProgress < 0.9f)
+        {
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackTwoState);
+            }
+        }
+
+        if (animationProgress > 0.9f)
+        {
+            if (stateManager.GroundCheck())
+            {
+                stateManager.SwitchState(stateManager.idleState);
+            }
+            else
+            {
+                stateManager.SwitchState(stateManager.airborneState);
+            }
+            stateManager.animator.applyRootMotion = false;
+            
+        }
+    }
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
+    }
+
+    public override void ExitState(PlayerStateManager stateManager)
+    {
+        
+    }
+
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
+    {
+
+    }
+}

@@ -5,6 +5,10 @@ public class PlayerIdleState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.airJumpCounter = 0;
+        stateManager.weapon.transform.position = stateManager.weaponOriginalTransform.position;
+        stateManager.weapon.transform.rotation = stateManager.weaponOriginalTransform.rotation;
+
+        stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetInteger("Index", 0);   //play idle animation
 
         Rigidbody rb = stateManager.rb;
@@ -19,6 +23,14 @@ public class PlayerIdleState : PlayerBaseState
         {
             stateManager.SwitchState(stateManager.hitStunnedState);
         }   
+
+        if(!stateManager.aiming)
+        {
+            if(stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
 
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
@@ -47,7 +59,8 @@ public class PlayerIdleState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------
-        if(stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
+        
+        if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
         {
             stateManager.rb.linearVelocity = Vector3.zero;
         }

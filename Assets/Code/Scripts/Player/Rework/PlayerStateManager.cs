@@ -23,6 +23,9 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
     public PlayerLedgingState ledgingState = new PlayerLedgingState();
     public PlayerHitStunnedState hitStunnedState = new PlayerHitStunnedState();
+    public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
+    public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
+    public PlayerAttackThreeState attackThreeState = new PlayerAttackThreeState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
@@ -39,6 +42,9 @@ public class PlayerStateManager : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
     [SerializeField] private Transform wallDetectPos;
+
+    public Transform weaponAttackTransform;
+    public Transform weaponOriginalTransform;
 
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
@@ -235,7 +241,7 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-    public void superJump()
+    public void SuperJump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats. jumpPower * 2, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
@@ -252,23 +258,23 @@ public class PlayerStateManager : MonoBehaviour
 
         if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
         {
-            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.green);
+            Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.green);
             hitwall = true;
         }
         else
         {
-            Debug.DrawRay(wallDetectPos.position, Vector3.right * direction * 0.5f, Color.red);
+            Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.red);
             hitwall = false;
         }
 
         if (!Physics.Raycast(ledgeDetectPos.position, Vector3.right * direction, 1.5f, stats.whatIsWalkable))
         {
-            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.green);
+            Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.green);
             hitLedge = true;
         }
         else
         {
-            Debug.DrawRay(ledgeDetectPos.position, Vector3.right * direction * 1.5f, Color.red);
+            Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.red);
             hitLedge = false;
         }
 

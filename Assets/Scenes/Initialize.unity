@@ -5089,6 +5089,37 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &165957372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 165957373}
+  m_Layer: 0
+  m_Name: WeaponOGTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &165957373
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165957372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09438941, y: -0.5092522, z: 0.14883994, w: 0.8423774}
+  m_LocalPosition: {x: -0.005191, y: 0.011461, z: 0.000184}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1380070497}
+  m_LocalEulerAnglesHint: {x: -198.09601, y: 119.185, z: -170.638}
 --- !u!1 &167115999
 GameObject:
   m_ObjectHideFlags: 0
@@ -5156,6 +5187,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &216891221
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 216891222}
+  m_Layer: 0
+  m_Name: AttackTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &216891222
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 216891221}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.311685, y: -0.47301665, z: 0.41332582, w: 0.7129302}
+  m_LocalPosition: {x: -0.01207, y: 0.005157, z: 0.000872}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1380070497}
+  m_LocalEulerAnglesHint: {x: -236.662, y: 130.677, z: -147.6}
 --- !u!1 &297249872
 GameObject:
   m_ObjectHideFlags: 0
@@ -11465,27 +11527,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.003691
+      value: -0.005191
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.007581
+      value: 0.011461
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.000034
+      value: 0.000184
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11514,6 +11576,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -170.638
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 331da240cff427f49b3246e5df9de074, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 331da240cff427f49b3246e5df9de074, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -15670,7 +15736,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: f18a86eb345400c4cbd3140e68947ce7, type: 2}
     - target: {fileID: 5866666021909216657, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform
+        'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform
+        'DEF_Chest'"
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -15815,6 +15885,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3695035731957016919, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       insertIndex: -1
       addedObject: {fileID: 798272856}
+    - targetCorrespondingSourceObject: {fileID: 3695035731957016919, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 216891222}
+    - targetCorrespondingSourceObject: {fileID: 3695035731957016919, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 165957373}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       insertIndex: -1
@@ -16435,6 +16511,8 @@ MonoBehaviour:
   groundCheck: {fileID: 319534721}
   ledgeDetectPos: {fileID: 1470005060}
   wallDetectPos: {fileID: 1944849862}
+  weaponAttackTransform: {fileID: 216891222}
+  weaponOriginalTransform: {fileID: 165957373}
   currentHealth: 0
   canDash: 1
   airJumpCounter: 0

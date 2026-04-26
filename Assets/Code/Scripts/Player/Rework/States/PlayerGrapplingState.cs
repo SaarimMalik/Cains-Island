@@ -30,7 +30,7 @@ public class PlayerGrapplingState : PlayerBaseState
         //------CHECK FOR TRANSTITIONS------
         if(stateManager.inputHandler.CheckJump())   
         {
-            stateManager.superJump();
+            stateManager.SuperJump();
             stateManager.SwitchState(stateManager.airborneState);
         }
 
