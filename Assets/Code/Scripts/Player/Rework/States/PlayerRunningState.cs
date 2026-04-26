@@ -10,6 +10,7 @@ public class PlayerRunningState : PlayerBaseState
         runningSound = stateManager.g.sound_manager.PlaySFX(SFX.Footsteps, true, 1f, 1f);
         runningSound.audioSource.Play();
 
+        stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetInteger("Index", 1); //play running animation
         stateManager.airJumpCounter = 0;
     }
@@ -22,6 +23,14 @@ public class PlayerRunningState : PlayerBaseState
         if (stateManager.hitStunned)
         {
             stateManager.SwitchState(stateManager.hitStunnedState);
+        }
+
+        if (!stateManager.aiming)
+        {
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
         }
 
         if (stateManager.ledgeDetected)

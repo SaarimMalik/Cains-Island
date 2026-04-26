@@ -34,6 +34,14 @@ public class PlayerGrapplingState : PlayerBaseState
             stateManager.SwitchState(stateManager.airborneState);
         }
 
+        if (!stateManager.aiming)
+        {
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
+
         if ((Vector3.Distance(stateManager.transform.position, grapplePoint) < 2f))
         {
             stateManager.SwitchState(stateManager.airborneState);

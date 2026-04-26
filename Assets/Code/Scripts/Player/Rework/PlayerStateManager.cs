@@ -38,6 +38,7 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Referemce Transforms")]
     public Transform aimTarget;
     public Transform gunAimPoint;
+    public Transform meleePoint;
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
@@ -297,6 +298,17 @@ public class PlayerStateManager : MonoBehaviour
     public void ApplyJumpVel()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+    }
+
+    public void DealMeleeDamage(int damage)
+    {
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
+            g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction), 
+            meleePoint.position,
+            Quaternion.identity,
+            new Vector3(1f,1f,2f), 
+            0.25f,
+            meleePoint.gameObject);
     }
 
     private IEnumerator DashCD()

@@ -20,6 +20,11 @@ public class PlayerAttackThreeState : PlayerBaseState
             {
                 stateManager.SwitchState(stateManager.attackOneState);
             }
+
+            if (stateManager.inputHandler.CheckMove() != 0)
+            {
+                stateManager.SwitchState(stateManager.runningState);
+            }
         }
 
         if (animationProgress > 0.9f)

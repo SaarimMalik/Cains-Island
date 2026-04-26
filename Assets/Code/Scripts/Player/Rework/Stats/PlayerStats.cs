@@ -17,6 +17,12 @@ public class PlayerStats :ScriptableObject
     public float dashTime;
     public float dashCooldown;
 
+    [Header("Damage")]
+    public int bulletDamage;
+    public int Attack1Damage;
+    public int Attack2Damage;
+    public int Attack3Damage;
+
     [Header("HitStun")]
     public float stunnnedTime;
 
