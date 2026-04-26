@@ -22,6 +22,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerDashingState dashingState = new PlayerDashingState();
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
     public PlayerLedgingState ledgingState = new PlayerLedgingState();
+    public PlayerHitStunnedState hitStunnedState = new PlayerHitStunnedState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]

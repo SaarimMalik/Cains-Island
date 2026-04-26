@@ -62,7 +62,7 @@ public class PlayerDashingState : PlayerBaseState
         Vector3 direction = new Vector3(stateManager.direction, 0f, 0f);
         foreach(ContactPoint contact in other.contacts)
         {
-            if(Vector3.Dot(direction, contact.normal) < 0)
+            if(Vector3.Dot(direction, contact.normal) < -0.1)
             {
                 stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, -20f, 0f);
             }

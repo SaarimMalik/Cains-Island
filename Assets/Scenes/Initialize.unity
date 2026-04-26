@@ -11413,7 +11413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3c430f382484144e925c097c2d33cfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.MultiAimConstraint
-  m_Weight: 1
+  m_Weight: 0
   m_Data:
     m_ConstrainedObject: {fileID: 1380070469}
     m_SourceObjects:
@@ -13861,7 +13861,7 @@ Transform:
   m_GameObject: {fileID: 1180109131}
   serializedVersion: 2
   m_LocalRotation: {x: 0.023745338, y: -0.01758233, z: -0.047773298, w: 0.99842113}
-  m_LocalPosition: {x: 2.417, y: 0.299, z: 0}
+  m_LocalPosition: {x: 0.731, y: 0.698, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15670,7 +15670,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: f18a86eb345400c4cbd3140e68947ce7, type: 2}
     - target: {fileID: 5866666021909216657, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform
+        'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform
+        'DEF_Chest'"
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -16407,6 +16411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9515802e2058db9429aa9c74ee6bc9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
+  inputDisabled: 0
   BUFFERWINDOW: 0.5
 --- !u!114 &1380070550
 MonoBehaviour:
@@ -16444,6 +16449,7 @@ MonoBehaviour:
   stunTimer: 0
   hookDisabled: 0
   dashDisabled: 0
+  ledgeDetected: 0
 --- !u!54 &1380070551
 Rigidbody:
   m_ObjectHideFlags: 0

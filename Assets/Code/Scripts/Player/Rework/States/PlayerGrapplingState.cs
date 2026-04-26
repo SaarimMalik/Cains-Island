@@ -36,6 +36,7 @@ public class PlayerGrapplingState : PlayerBaseState
     public override void ExitState(PlayerStateManager stateManager)
     {
         stateManager.rb.useGravity = true;
+        stateManager.canGrapple = false;
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
