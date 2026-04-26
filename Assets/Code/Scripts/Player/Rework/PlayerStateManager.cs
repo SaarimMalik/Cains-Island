@@ -49,7 +49,8 @@ public class PlayerStateManager : MonoBehaviour
     public int direction = 1;
     public bool aiming = false;
     public bool canGrapple = false;
-    public float stunTimer = 0f;
+    //public float stunTimer = 0f;
+    public bool hitStunned = false;
     private float iFrames = 0;
     public bool hookDisabled = false;
     public bool dashDisabled = false;
@@ -75,8 +76,8 @@ public class PlayerStateManager : MonoBehaviour
         if (iFrames > 0)
             iFrames -= Time.deltaTime;
 
-        if (stunTimer > 0f)
-            stunTimer -= Time.deltaTime;
+        //if (stunTimer > 0f)
+        //    stunTimer -= Time.deltaTime;
 
         CheckAiming();
         DetectLedge();
@@ -246,8 +247,8 @@ public class PlayerStateManager : MonoBehaviour
 
     private void DetectLedge()
     {
-        bool hitwall = false;
-        bool hitLedge = false;
+        bool hitwall;
+        bool hitLedge;
 
         if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
         {

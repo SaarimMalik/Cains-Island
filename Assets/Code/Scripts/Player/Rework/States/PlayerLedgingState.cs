@@ -12,7 +12,12 @@ public class PlayerLedgingState : PlayerBaseState
     }
     public override void UpdateState(PlayerStateManager stateManager)
     {
-        
+        //------CHECK FOR TRANSITIONS
+        if(stateManager.hitStunned)
+        {
+            stateManager.SwitchState(stateManager.hitStunnedState);
+        }
+
         if(stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime >=0.9) //animation complete
         {
             stateManager.SwitchState(stateManager.idleState);

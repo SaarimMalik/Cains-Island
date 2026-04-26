@@ -4,11 +4,13 @@ using UnityEngine;
 public class PlayerDashingState : PlayerBaseState
 {
     private float timeElapsed = 0;  
+
     public override void EnterState(PlayerStateManager stateManager)
     {
         //--SOUNDS--
         stateManager.g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);
 
+        stateManager.animator.SetInteger("Index", 3);
         timeElapsed = 0f;
         stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.stats.dashSpeed, 0, 0);
     }
