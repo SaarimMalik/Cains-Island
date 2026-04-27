@@ -18,6 +18,7 @@ public class InputHandler : MonoBehaviour
     }
 
     private float horizontal;
+    private float vertical;
     private bool aiming = false;
     public bool inputDisabled = false;
 
@@ -45,7 +46,9 @@ public class InputHandler : MonoBehaviour
     {
        
         horizontal = Input.GetAxisRaw("Horizontal");
-        
+
+        vertical = Input.GetAxisRaw("Vertical");
+
         aiming = Input.GetButton("Aim");
     }
 
@@ -103,12 +106,19 @@ public class InputHandler : MonoBehaviour
 
     public float CheckMove()
     {
+        
         return horizontal;
+        
     }
 
     public bool CheckAiming()
     {
         return aiming;
+    }
+
+    public float CheckTownMoveVertical()
+    {
+        return vertical;
     }
 
     public bool CheckJump()

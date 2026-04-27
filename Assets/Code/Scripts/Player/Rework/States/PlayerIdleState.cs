@@ -9,6 +9,7 @@ public class PlayerIdleState : PlayerBaseState
         stateManager.weapon.transform.rotation = stateManager.weaponOriginalTransform.rotation;
 
         stateManager.animator.applyRootMotion = false;
+        stateManager.animator.SetLayerWeight(1, 1f);
         stateManager.animator.SetInteger("Index", 0);   //play idle animation
 
         Rigidbody rb = stateManager.rb;
