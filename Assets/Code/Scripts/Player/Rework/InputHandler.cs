@@ -18,7 +18,9 @@ public class InputHandler : MonoBehaviour
     }
 
     private float horizontal;
+    private float vertical;
     private bool aiming = false;
+    public bool inputDisabled = false;
 
     Dictionary<InputAction, float> _inputBuffer = new Dictionary<InputAction, float>();
 
@@ -31,9 +33,12 @@ public class InputHandler : MonoBehaviour
 
     void Update()
     {
-        ReadContinuousInput();
-        ReadBufferedInput();
-        ExpireBuffer();
+        if(!inputDisabled)
+        {
+            ReadContinuousInput();
+            ReadBufferedInput();
+            ExpireBuffer();
+        }
     }
 
     //-------READ INPUTS---------
@@ -41,7 +46,9 @@ public class InputHandler : MonoBehaviour
     {
        
         horizontal = Input.GetAxisRaw("Horizontal");
-        
+
+        vertical = Input.GetAxisRaw("Vertical");
+
         aiming = Input.GetButton("Aim");
     }
 
@@ -99,12 +106,19 @@ public class InputHandler : MonoBehaviour
 
     public float CheckMove()
     {
+        
         return horizontal;
+        
     }
 
     public bool CheckAiming()
     {
         return aiming;
+    }
+
+    public float CheckTownMoveVertical()
+    {
+        return vertical;
     }
 
     public bool CheckJump()

@@ -1,0 +1,42 @@
+using UnityEngine;
+
+public class PlayerHitStunnedState : PlayerBaseState
+{
+    public override void EnterState(PlayerStateManager stateManager)
+    {
+        stateManager.animator.SetInteger("Index", 8);
+        stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //kill horizontal velocity
+        stateManager.inputHandler.inputDisabled = true;
+    }
+
+    public override void UpdateState(PlayerStateManager stateManager)
+    {
+        if(stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f) //animation over
+        {
+            
+            if (stateManager.GroundCheck())
+            {
+                stateManager.SwitchState(stateManager.idleState);
+            }
+            else
+            {
+                stateManager.SwitchState(stateManager.airborneState);
+            }
+        }
+    }
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+        
+    }
+
+    public override void ExitState(PlayerStateManager stateManager)
+    {
+        stateManager.hitStunned = false;
+        stateManager.inputHandler.inputDisabled = false;
+    }
+
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
+    {
+
+    }
+}

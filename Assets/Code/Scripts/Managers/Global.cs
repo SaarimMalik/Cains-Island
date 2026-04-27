@@ -32,11 +32,6 @@ public class Global : MonoBehaviour
 
     public Room current_room;
 
-    [HideInInspector] public PlayerShoot player_shoot;
-    [HideInInspector] public PlayerMovement player_movement;
-    [HideInInspector] public PlayerMelee player_melee;
-    [HideInInspector] public PlayerStats player_stats;
-
     [HideInInspector] public PlayerStateManager player_stateManager;
     [HideInInspector] public InputHandler player_inputHandler;
 
@@ -44,6 +39,7 @@ public class Global : MonoBehaviour
     [Header("Objects:")]
     public Camera cam;
     public GameObject followCam;
+    public GameObject townCam;
     public GameObject player;
     public GameObject aimIKTarget;
 
@@ -60,16 +56,13 @@ public class Global : MonoBehaviour
         DontDestroyOnLoad(aimIKTarget);
         DontDestroyOnLoad(cam.gameObject);
         DontDestroyOnLoad(followCam);
+        DontDestroyOnLoad(townCam);
         DontDestroyOnLoad(ui_manager.playerUICanvas);
         DontDestroyOnLoad(ui_manager.eventSystem);
 
         player_stateManager = player.GetComponent<PlayerStateManager>();
         player_inputHandler = player.GetComponent<InputHandler>();
 
-        //player_shoot = player.GetComponent<PlayerShoot>();
-        //player_movement = player.GetComponent<PlayerMovement>();
-        //player_melee = player.GetComponent<PlayerMelee>();
-        //player_stats = player.GetComponent<PlayerStats>();
 
         SceneManager.sceneLoaded += OnSceneLoad;
 
@@ -88,10 +81,17 @@ public class Global : MonoBehaviour
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
 
+            player_stateManager.PlayerInMenu();
 
-            player_movement.Freeze(true);
-            player_shoot.Freeze(true);
-            player_melee.Freeze(true);
+        }
+        else if(SceneManager.GetActiveScene().name =="TownScene")
+        {
+            cam.gameObject.SetActive(false);
+            cam.gameObject.SetActive(true);
+            
+            townCam.gameObject.SetActive(true);
+            followCam.SetActive(false);
+            player_stateManager.PlayerInTown();
         }
         else
         {
@@ -101,8 +101,13 @@ public class Global : MonoBehaviour
                     Destroy(cam);
             }
             cam.gameObject.SetActive(true);
+            
+            townCam.gameObject.SetActive(false);
+            followCam.SetActive(true);
             ui_manager.ToggleHud(true);
             ui_manager.eventSystem.gameObject.SetActive(true);
+
+            player_stateManager.PlayerOutOfTown();
         }
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
