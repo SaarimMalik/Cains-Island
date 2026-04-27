@@ -5,7 +5,8 @@ public class PlayerIdleState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.airJumpCounter = 0;
-       
+        stateManager.weapon.transform.position = stateManager.weaponOriginalTransform.position;
+        stateManager.weapon.transform.rotation = stateManager.weaponOriginalTransform.rotation;
 
         stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetLayerWeight(1, 1f);
@@ -59,8 +60,7 @@ public class PlayerIdleState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------
-        stateManager.CheckAiming();
-        stateManager.CheckFlip(0f);
+
         if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
         {
             stateManager.rb.linearVelocity = Vector3.zero;

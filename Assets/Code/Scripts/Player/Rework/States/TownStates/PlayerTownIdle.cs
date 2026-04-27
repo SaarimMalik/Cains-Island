@@ -4,8 +4,6 @@ public class PlayerTownIdle : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
-        stateManager.weapon.transform.position = stateManager.weaponAttackTransform.position;
-        stateManager.weapon.transform.rotation = stateManager.weaponAttackTransform.rotation;
         stateManager.animator.applyRootMotion = false;
         stateManager.aimIK.weight = 0f;
         stateManager.animator.SetLayerWeight(1, 0f);

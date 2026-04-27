@@ -6,7 +6,7 @@ public class PlayerAirborneState : PlayerBaseState
 
     public override void EnterState(PlayerStateManager stateManager)
     {
-        stateManager.rb.isKinematic = false;
+        
         stateManager.animator.SetInteger("Index", 0);   //play idle animation
     }
 
@@ -57,7 +57,6 @@ public class PlayerAirborneState : PlayerBaseState
         //-------STATE BEHAVIOUR---------------
         stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards 
 
-        stateManager.CheckAiming();
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;

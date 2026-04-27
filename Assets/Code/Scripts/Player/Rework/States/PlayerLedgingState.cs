@@ -7,8 +7,6 @@ public class PlayerLedgingState : PlayerBaseState
         stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 2);
 
-        stateManager.rb.linearVelocity = Vector3.zero;
-        stateManager.rb.angularVelocity = Vector3.zero; 
         stateManager.rb.isKinematic = true;
         stateManager.rb.position = new Vector3(stateManager.rb.position.x, stateManager.rb.position.y + 1f, 0f); //offset upwards
     }

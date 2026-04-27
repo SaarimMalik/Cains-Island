@@ -66,7 +66,6 @@ public class PlayerRunningState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.CheckAiming();
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;
