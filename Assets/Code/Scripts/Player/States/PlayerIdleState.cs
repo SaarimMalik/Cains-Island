@@ -59,7 +59,8 @@ public class PlayerIdleState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------
-
+        stateManager.CheckAiming();
+        stateManager.CheckFlip(0f);
         if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
         {
             stateManager.rb.linearVelocity = Vector3.zero;
