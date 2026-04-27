@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 using UnityEngine.SceneManagement;
+using TreeEditor;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -52,7 +53,7 @@ public class PlayerStateManager : MonoBehaviour
     [HideInInspector] public Vector3 pushVelocity;
 
     public Transform weaponAttackTransform;
-    public Transform weaponOriginalTransform;
+    public Transform weaponAimTransform;
 
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
@@ -70,8 +71,8 @@ public class PlayerStateManager : MonoBehaviour
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
     public bool inTown = false;
-   
 
+    private Vector3 mouseWorldposition;
     public bool ledgeDetected = false;
 
     //------UNITY BUILT-IN METHODS-----------
@@ -101,7 +102,6 @@ public class PlayerStateManager : MonoBehaviour
 
             pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, stats.pushDecay * Time.deltaTime);
 
-            CheckAiming();
             DetectLedge();
             currentState.UpdateState(this);
 
@@ -210,7 +210,7 @@ public class PlayerStateManager : MonoBehaviour
     {
         if(!inTown)
         {
-            rb.angularVelocity = Vector3.zero;
+            
             currentState.ExitState(this); //order of priority: perform cleanups of currentstate, change to the next state and then call the enterstate for that nextstate
             currentState = nextState;
             nextState.EnterState(this);
@@ -223,18 +223,22 @@ public class PlayerStateManager : MonoBehaviour
         }
           
     }
-    void CheckAiming()
+    public void CheckAiming()
     {
 
         aiming = inputHandler.CheckAiming();
 
         if (aiming)
         {
+            weapon.transform.position = weaponAimTransform.position;
+            weapon.transform.rotation = weaponAimTransform.rotation;
             animator.SetLayerWeight(1, 1);
             aimIK.weight = 1;
         }
         else
         {
+            weapon.transform.position = weaponAttackTransform.position;
+            weapon.transform.rotation = weaponAttackTransform.rotation;
             animator.SetLayerWeight(1, 0);
             aimIK.weight = 0;
         }
@@ -248,17 +252,39 @@ public class PlayerStateManager : MonoBehaviour
             mouseWorldPos = mouseRay.GetPoint(distance);
         }
 
-        aimTarget.position = mouseWorldPos;
+        mouseWorldposition = mouseWorldPos;
+
+        aimTarget.position = mouseWorldposition;
 
     }
 
     //------BASIC MOVEMENT METHODS------
     public void CheckFlip(float moveInput)
     {
-        if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
+        if (aiming)
         {
-            facingRight = !facingRight;
-            direction *= -1;
+            if ((mouseWorldposition.x > transform.position.x))  //cursor to your right
+            {   
+                transform.rotation = Quaternion.Euler(0, 270, 0);
+                direction = 1;
+            }
+            else
+            {
+                transform.rotation = Quaternion.Euler(0, 90, 0);
+                direction = -1;
+            }
+            return;
+        }
+            
+        if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
+        { 
+            if (!aiming)
+            {
+                facingRight = !facingRight;
+                direction *= -1;
+            }
+            
+            
         }
 
         if (facingRight)
