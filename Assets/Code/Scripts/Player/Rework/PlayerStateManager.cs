@@ -69,7 +69,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool hookDisabled = false;
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
-    [HideInInspector] public bool inTown = false;
+    public bool inTown = false;
    
 
     public bool ledgeDetected = false;
@@ -89,14 +89,7 @@ public class PlayerStateManager : MonoBehaviour
 
     private void Update()
     {
-        if(SceneManager.GetActiveScene().name == "TownScene")
-        {
-            inTown = true;
-        }
-        else
-        {
-            inTown = false;
-        }
+        
 
         if(!inTown)
         {
@@ -370,17 +363,24 @@ public class PlayerStateManager : MonoBehaviour
 
     public void PlayerInTown()
     {
+        inTown = true;
         rb.isKinematic = false;
         inputHandler.inputDisabled = false;
         rb.constraints &= ~RigidbodyConstraints.FreezePositionZ; //unfreeze z position in town
+        currentTownState = townIdleState;
+        currentTownState.EnterState(this);
         playerCollider.material = playerTownMaterial;
     }
 
     public void PlayerOutOfTown()
     {
+        inTown = false;
         rb.isKinematic = false;
         inputHandler.inputDisabled = false;
-        rb.constraints.Equals(RigidbodyConstraints.FreezePositionZ); //freeze z position outside of town
+        rb.constraints |= RigidbodyConstraints.FreezePositionZ;//freeze z position outside of town
+        rb.linearVelocity = Vector3.zero;
+        currentState = idleState;
+        currentState.EnterState(this);
         playerCollider.material = playerMaterial;
     }
 

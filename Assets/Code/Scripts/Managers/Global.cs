@@ -88,6 +88,7 @@ public class Global : MonoBehaviour
         {
             cam.gameObject.SetActive(false);
             cam.gameObject.SetActive(true);
+            
             townCam.gameObject.SetActive(true);
             followCam.SetActive(false);
             player_stateManager.PlayerInTown();
@@ -100,6 +101,7 @@ public class Global : MonoBehaviour
                     Destroy(cam);
             }
             cam.gameObject.SetActive(true);
+            
             townCam.gameObject.SetActive(false);
             followCam.SetActive(true);
             ui_manager.ToggleHud(true);
