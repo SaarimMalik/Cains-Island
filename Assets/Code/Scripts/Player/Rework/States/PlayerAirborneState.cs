@@ -63,7 +63,7 @@ public class PlayerAirborneState : PlayerBaseState
         float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
 
-        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * Time.deltaTime * 2.5f, stateManager.pushVelocity.y * Time.deltaTime, 0f);
+        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * 5f * Time.deltaTime, stateManager.pushVelocity.y * Time.deltaTime, 0f);
         stateManager.rb.linearVelocity = finalVelocity;
 
         if(stateManager.airJumpCounter < 1)
