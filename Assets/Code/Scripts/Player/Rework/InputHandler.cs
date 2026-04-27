@@ -19,6 +19,7 @@ public class InputHandler : MonoBehaviour
 
     private float horizontal;
     private bool aiming = false;
+    public bool inputDisabled = false;
 
     Dictionary<InputAction, float> _inputBuffer = new Dictionary<InputAction, float>();
 
@@ -31,9 +32,12 @@ public class InputHandler : MonoBehaviour
 
     void Update()
     {
-        ReadContinuousInput();
-        ReadBufferedInput();
-        ExpireBuffer();
+        if(!inputDisabled)
+        {
+            ReadContinuousInput();
+            ReadBufferedInput();
+            ExpireBuffer();
+        }
     }
 
     //-------READ INPUTS---------

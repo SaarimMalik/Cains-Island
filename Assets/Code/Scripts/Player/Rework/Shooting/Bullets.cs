@@ -51,7 +51,7 @@ public class Bullets : MonoBehaviour
 
     private IEnumerator BulletLife()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(10f);
         Destroy(this.gameObject);
     }
 
@@ -68,7 +68,7 @@ public class Bullets : MonoBehaviour
         }
         else //for grappleBullet
         {
-            if (((1 << collision.gameObject.layer) & g.player_stateManager.grappleLayer) != 0)
+            if (((1 << collision.gameObject.layer) & g.player_stateManager.stats.whatIsGrapplable) != 0)
             {
                 hitValid = true;
                 this.transform.parent = collision.transform;

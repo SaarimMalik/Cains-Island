@@ -5,17 +5,34 @@ public class PlayerIdleState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.airJumpCounter = 0;
+        stateManager.weapon.transform.position = stateManager.weaponOriginalTransform.position;
+        stateManager.weapon.transform.rotation = stateManager.weaponOriginalTransform.rotation;
+
+        stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetInteger("Index", 0);   //play idle animation
 
         Rigidbody rb = stateManager.rb;
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, rb.linearVelocity.z);
-        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.fallGravity * Time.fixedDeltaTime;
+        rb.linearVelocity += Vector3.up * Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //-------CHECK FOR TRANSITIONS---------
-        if(stateManager.canGrapple)
+        if (stateManager.hitStunned)
+        {
+            stateManager.SwitchState(stateManager.hitStunnedState);
+        }   
+
+        if(!stateManager.aiming)
+        {
+            if(stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
+
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if(stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
@@ -26,7 +43,7 @@ public class PlayerIdleState : PlayerBaseState
             stateManager.SwitchState(stateManager.airborneState);
             return;
         }
-        if(stateManager.canDash)
+        if(stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
             {
@@ -43,6 +60,12 @@ public class PlayerIdleState : PlayerBaseState
 
         //-------STATE BEHAVIOUR---------
 
+        if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
+        {
+            stateManager.rb.linearVelocity = Vector3.zero;
+        }
+
+
         if (stateManager.GroundCheck())
         {
             //stateManager.rb.linearVelocity = Vector3.zero;
@@ -52,7 +75,12 @@ public class PlayerIdleState : PlayerBaseState
                 stateManager.Jump();
             }
         }
-            
+
+        if (stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
+        }
+
     }
 
     public override void FixedUpdateState(PlayerStateManager stateManager)
@@ -65,7 +93,7 @@ public class PlayerIdleState : PlayerBaseState
 
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
 
     }

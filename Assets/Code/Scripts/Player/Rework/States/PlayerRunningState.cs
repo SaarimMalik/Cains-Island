@@ -10,6 +10,7 @@ public class PlayerRunningState : PlayerBaseState
         runningSound = stateManager.g.sound_manager.PlaySFX(SFX.Footsteps, true, 1f, 1f);
         runningSound.audioSource.Play();
 
+        stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetInteger("Index", 1); //play running animation
         stateManager.airJumpCounter = 0;
     }
@@ -19,14 +20,31 @@ public class PlayerRunningState : PlayerBaseState
         float moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
+        if (stateManager.hitStunned)
+        {
+            stateManager.SwitchState(stateManager.hitStunnedState);
+        }
 
-        if (stateManager.canGrapple)
+        if (!stateManager.aiming)
+        {
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
+
+        if (stateManager.ledgeDetected)
+        {
+            stateManager.SwitchState(stateManager.ledgingState);
+        }
+
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
                 stateManager.SwitchState(stateManager.grapplingState);
         }
 
-        if (stateManager.canDash)
+        if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
             {
@@ -51,9 +69,12 @@ public class PlayerRunningState : PlayerBaseState
         stateManager.CheckFlip(moveInput);
 
         Vector3 vel = stateManager.rb.linearVelocity;
-        float targetVelX = moveInput * stateManager.speed;
+        float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
-        stateManager.rb.linearVelocity = vel;
+
+        Vector3 finalVelocity = vel + stateManager.pushVelocity * Time.deltaTime;
+        stateManager.rb.linearVelocity = finalVelocity;
+        
 
         if (stateManager.GroundCheck())
         {
@@ -62,6 +83,11 @@ public class PlayerRunningState : PlayerBaseState
             {
                 stateManager.Jump();
             }
+        }
+
+        if(stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
         }
     }
 
@@ -75,7 +101,7 @@ public class PlayerRunningState : PlayerBaseState
         runningSound.audioSource.Stop();
     }
 
-    public override void OnCollisionEnter(PlayerStateManager stateManager)
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
 
     }
