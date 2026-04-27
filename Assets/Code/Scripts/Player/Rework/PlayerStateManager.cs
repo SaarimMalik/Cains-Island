@@ -3,6 +3,7 @@ using System.Linq.Expressions;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
+using UnityEngine.SceneManagement;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class PlayerStateManager : MonoBehaviour
 
     //--------STATE VARIABLES----------------------
     private PlayerBaseState currentState;
+    private PlayerBaseState currentTownState;
     public PlayerIdleState idleState = new PlayerIdleState();
     public PlayerRunningState runningState = new PlayerRunningState();
     public PlayerAirborneState airborneState = new PlayerAirborneState();
@@ -26,6 +28,8 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
     public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
     public PlayerAttackThreeState attackThreeState = new PlayerAttackThreeState();
+    public PlayerTownIdle townIdleState = new PlayerTownIdle(); 
+    public PlayerTownMove townMoveState = new PlayerTownMove();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
@@ -33,6 +37,8 @@ public class PlayerStateManager : MonoBehaviour
     public CapsuleCollider playerCollider;
     public MultiAimConstraint aimIK;
     public Animator animator;
+    public PhysicsMaterial playerMaterial;
+    public PhysicsMaterial playerTownMaterial;
 
     //--------GAMEOBJECTS--------------------------
     [Header("Referemce Transforms")]
@@ -63,7 +69,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool hookDisabled = false;
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
-
+    [HideInInspector] public bool inTown = false;
    
 
     public bool ledgeDetected = false;
@@ -77,29 +83,54 @@ public class PlayerStateManager : MonoBehaviour
         //Set start state
         currentState = idleState;
         currentState.EnterState(this);
+        currentTownState = townIdleState;
+        currentTownState.EnterState(this);
     }
 
     private void Update()
     {
-        if (iFrames > 0)
-            iFrames -= Time.deltaTime;
+        if(SceneManager.GetActiveScene().name == "TownScene")
+        {
+            inTown = true;
+        }
+        else
+        {
+            inTown = false;
+        }
 
-        //if (stunTimer > 0f)
-        //    stunTimer -= Time.deltaTime;
+        if(!inTown)
+        {
+            if (iFrames > 0)
+                iFrames -= Time.deltaTime;
 
-        pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, stats.pushDecay * Time.deltaTime);
+            //if (stunTimer > 0f)
+            //    stunTimer -= Time.deltaTime;
 
-        CheckAiming();
-        DetectLedge();
-        currentState.UpdateState(this);
+            pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, stats.pushDecay * Time.deltaTime);
 
-        g.ui_manager.playerHPSlider.value = currentHealth;
+            CheckAiming();
+            DetectLedge();
+            currentState.UpdateState(this);
 
+            g.ui_manager.playerHPSlider.value = currentHealth;
+        }
+        else
+        {
+            currentTownState.UpdateState(this);
+        }
     }
 
     private void FixedUpdate()
     {
-        currentState.FixedUpdateState(this);
+        if(!inTown)
+        {
+            currentState.FixedUpdateState(this);
+        }
+        else
+        {
+            currentTownState.FixedUpdateState(this);
+        }
+        
     }
 
     private void OnTriggerEnter(Collider collision)
@@ -157,11 +188,6 @@ public class PlayerStateManager : MonoBehaviour
             g.player_stateManager.rb.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
 
             g.particle_manager.PlayParticleSystem(Particle.Alvar_TakeDamage, transform.position, transform.rotation);
-
-            //if (iFrameVisualsRoutine != null)
-              //  StopCoroutine(iFrameVisualsRoutine);
-
-            //iFrameVisualsRoutine = StartCoroutine(IFrameVisuals(iFrames));
         }
     }
     public void KillPlayer()
@@ -180,15 +206,29 @@ public class PlayerStateManager : MonoBehaviour
     //------STATE METHODS--------
     public PlayerBaseState GetCurrentState()
     {
-        return currentState;
+        if(!inTown)
+        {
+                       return currentState;
+        }
+        return currentTownState;
     }
 
     public void SwitchState(PlayerBaseState nextState)
     {
-        rb.angularVelocity = Vector3.zero;
-        currentState.ExitState(this); //order of priority: perform cleanups of currentstate, change to the next state and then call the enterstate for that nextstate
-        currentState = nextState;     
-        nextState.EnterState(this);   
+        if(!inTown)
+        {
+            rb.angularVelocity = Vector3.zero;
+            currentState.ExitState(this); //order of priority: perform cleanups of currentstate, change to the next state and then call the enterstate for that nextstate
+            currentState = nextState;
+            nextState.EnterState(this);
+        }
+        else
+        {
+            currentTownState.ExitState(this);
+            currentTownState = nextState;
+            nextState.EnterState(this);
+        }
+          
     }
     void CheckAiming()
     {
@@ -328,6 +368,27 @@ public class PlayerStateManager : MonoBehaviour
             meleePoint.gameObject);
     }
 
+    public void PlayerInTown()
+    {
+        rb.isKinematic = false;
+        inputHandler.inputDisabled = false;
+        rb.constraints &= ~RigidbodyConstraints.FreezePositionZ; //unfreeze z position in town
+        playerCollider.material = playerTownMaterial;
+    }
+
+    public void PlayerOutOfTown()
+    {
+        rb.isKinematic = false;
+        inputHandler.inputDisabled = false;
+        rb.constraints.Equals(RigidbodyConstraints.FreezePositionZ); //freeze z position outside of town
+        playerCollider.material = playerMaterial;
+    }
+
+    public void PlayerInMenu()
+    {
+        rb.isKinematic = true;
+        inputHandler.inputDisabled = true;
+    }
     private IEnumerator DashCD()
     {
         canDash = false;

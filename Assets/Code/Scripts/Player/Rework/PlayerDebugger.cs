@@ -17,7 +17,7 @@ public class PlayerDebugger : MonoBehaviour
     {
         //Current State display
         string currentStateText = playerStateManager.GetCurrentState().ToString();
-        stateText.text = currentStateText.Remove(currentStateText.Length - 5).Remove(0, 6);
+        stateText.text = currentStateText/*.Remove(currentStateText.Length - 5)*/.Remove(0, 6);
 
         transform.rotation = Quaternion.Euler(0f, 0f, 0f);
 
