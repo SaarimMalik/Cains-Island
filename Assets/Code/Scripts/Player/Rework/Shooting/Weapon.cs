@@ -70,7 +70,7 @@ public class Weapon : MonoBehaviour
 
     private IEnumerator ShootBullet()
     {
-        stateManager.g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
+        stateManager.playerAudio.PlayShoot();
         StartCoroutine(ShootCD());
         if (hurtBulletCopy != null) 
         {
@@ -87,6 +87,7 @@ public class Weapon : MonoBehaviour
 
     private IEnumerator ShootGrapple()
     {
+        stateManager.playerAudio.PlayGrappleShoot();
         StartCoroutine(GrappleCD());
         if(grappleBulletCopy != null)
         {
@@ -126,9 +127,9 @@ public class Weapon : MonoBehaviour
 
     public void Push()
     {
-        
         if(hurtBulletCopy !=null)
         {
+            stateManager.playerAudio.PlayerPush();
             Vector3 knockbackDir = (stateManager.transform.position - hurtBulletCopy.transform.position).normalized;
 
             if (Vector3.Distance(stateManager.transform.position, hurtBulletCopy.transform.position) <= stateManager.stats.pushRadius)

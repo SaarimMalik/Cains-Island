@@ -8,7 +8,7 @@ public class PlayerDashingState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         //--SOUNDS--
-        stateManager.g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);
+        stateManager.playerAudio.PlayDash();
 
         stateManager.animator.SetInteger("Index", 3);
         timeElapsed = 0f;

@@ -18,7 +18,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   jumpPower: 10
-  fallGravity: 1
+  fallGravity: 0.2
   dashSpeed: 35
   dashTime: 0.2
   dashCooldown: 2
@@ -32,5 +32,5 @@ MonoBehaviour:
     m_Bits: 384
   pushDamage: 10
   pushPower: 250
-  pushDecay: 2500
+  pushDecay: 2445
   pushRadius: 50
