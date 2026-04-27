@@ -7,6 +7,8 @@ public class PlayerGrapplingState : PlayerBaseState
     int grappleDirection; //1 is right, -1 is left
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.playerAudio.PlayPullStart();
+
         grapplePoint = stateManager.grapplePoint;
         stateManager.weapon.DestroyGrappleBullet();
 
@@ -58,6 +60,8 @@ public class PlayerGrapplingState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager stateManager)
     {
+        stateManager.playerAudio.PlayerPullEnd();
+
         stateManager.rb.useGravity = true;
         stateManager.canGrapple = false;
     }

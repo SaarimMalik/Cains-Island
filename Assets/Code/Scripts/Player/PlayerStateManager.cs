@@ -15,6 +15,7 @@ public class PlayerStateManager : MonoBehaviour
     public InputHandler inputHandler;
     public PlayerStats stats;
     public Weapon weapon;
+    public PlayerAudio playerAudio;
 
     //--------STATE VARIABLES----------------------
     private PlayerBaseState currentState;

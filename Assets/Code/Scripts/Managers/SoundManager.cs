@@ -10,7 +10,9 @@ public enum Music
     TestTrack2,
     MenuMusic,
     CombatMusic1,
-    CombatMusic2
+    ExplorationMusic,
+    Ambience1,
+    Ambience2
 }
 
 public enum SFX
@@ -18,13 +20,18 @@ public enum SFX
     TestSFX,
     ButtonHover,
     GunShoot,
-    MagnetPull,
-    MagnetLoop,
-    ImpactWood,
-    ImpactDirt,
+    GrappleShoot,
+    PullStart,
+    PullLoop,
+    PullEnd,
+    Push,
+    Dash,
     Footsteps,
-    Dash
-    
+    Attack1,
+    Attck2,
+    Attack3,
+    ImpactWood,
+    ImpactDirt
 }
 
 [System.Serializable]

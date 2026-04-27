@@ -7,8 +7,7 @@ public class PlayerRunningState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         //---SOUND---
-        runningSound = stateManager.g.sound_manager.PlaySFX(SFX.Footsteps, true, 1f, 1f);
-        runningSound.audioSource.Play();
+        stateManager.playerAudio.PlayRunning();
 
         stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetInteger("Index", 1); //play running animation
@@ -99,7 +98,7 @@ public class PlayerRunningState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager stateManager)
     {
-        runningSound.audioSource.Stop();
+        stateManager.playerAudio.StopRunning();
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
