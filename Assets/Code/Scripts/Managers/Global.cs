@@ -45,6 +45,7 @@ public class Global : MonoBehaviour
 
     [Header("Variables:")]
     public LayerMask groundLayer;
+    public static bool initialized = false;
     public bool immortal;
 
     void Awake()
@@ -66,6 +67,7 @@ public class Global : MonoBehaviour
 
         SceneManager.sceneLoaded += OnSceneLoad;
 
+        initialized = true;
         SceneManager.LoadScene(Init.startSceneName);
     }
 

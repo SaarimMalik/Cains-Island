@@ -10,7 +10,15 @@ public abstract class InteractibleObject : MonoBehaviour
 
     void Awake()
     {
-        g = Global.Instance;
+        if (Global.initialized)
+        {
+            g = Global.Instance;
+        }
+        else
+        {
+            this.enabled = false;
+            return;
+        }
     }
 
     void Update()

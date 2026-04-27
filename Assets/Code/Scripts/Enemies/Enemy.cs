@@ -104,7 +104,15 @@ public abstract class Enemy : MonoBehaviour
 
     private void Awake()
     {
-        g = Global.Instance;
+        if (Global.initialized)
+        {
+            g = Global.Instance;
+        }
+        else
+        {
+            this.enabled = false;
+            return;
+        }
 
         rb = GetComponent<Rigidbody>();
         solidCollider = transform.GetChild(0).GetComponent<Collider>();
