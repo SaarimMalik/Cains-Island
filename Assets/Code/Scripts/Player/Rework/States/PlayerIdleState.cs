@@ -5,8 +5,7 @@ public class PlayerIdleState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.airJumpCounter = 0;
-        stateManager.weapon.transform.position = stateManager.weaponOriginalTransform.position;
-        stateManager.weapon.transform.rotation = stateManager.weaponOriginalTransform.rotation;
+       
 
         stateManager.animator.applyRootMotion = false;
         stateManager.animator.SetLayerWeight(1, 1f);

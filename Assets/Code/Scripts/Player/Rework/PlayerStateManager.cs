@@ -52,7 +52,7 @@ public class PlayerStateManager : MonoBehaviour
     [HideInInspector] public Vector3 pushVelocity;
 
     public Transform weaponAttackTransform;
-    public Transform weaponOriginalTransform;
+    public Transform weaponAimTransform;
 
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
@@ -230,11 +230,15 @@ public class PlayerStateManager : MonoBehaviour
 
         if (aiming)
         {
+            weapon.transform.position = weaponAimTransform.position;
+            weapon.transform.rotation = weaponAimTransform.rotation;
             animator.SetLayerWeight(1, 1);
             aimIK.weight = 1;
         }
         else
         {
+            weapon.transform.position = weaponAttackTransform.position;
+            weapon.transform.rotation = weaponAttackTransform.rotation;
             animator.SetLayerWeight(1, 0);
             aimIK.weight = 0;
         }
@@ -256,9 +260,14 @@ public class PlayerStateManager : MonoBehaviour
     public void CheckFlip(float moveInput)
     {
         if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
-        {
-            facingRight = !facingRight;
-            direction *= -1;
+        { 
+            if (!aiming)
+            {
+                facingRight = !facingRight;
+                direction *= -1;
+            }
+            
+            
         }
 
         if (facingRight)
