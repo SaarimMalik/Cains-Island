@@ -111,7 +111,7 @@ public class E3_Boss : Enemy<E3_State>
 
     private IEnumerator A_REPOSITION()
     {
-        FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f, 2);
+        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position, false, 3f, 2, enemyHeight);
 
         if (path.pathNodes.Count < 2)
             yield break;
@@ -171,7 +171,7 @@ public class E3_Boss : Enemy<E3_State>
     private IEnumerator A_RUSH()
     {
         bool rushLeft = transform.position.x > g.player.transform.position.x;
-        PathNode node = GroundNodeClosestToPoint(new Vector2(rushLeft ? LEFTMOST_X : RIGHTMOST_X, footPosition.position.y), 4f);
+        PathNode node = g.path_finding.GroundNodeClosestToPoint(new Vector2(rushLeft ? LEFTMOST_X : RIGHTMOST_X, footPosition.position.y), 4f);
 
         FacePlayer();
 
@@ -234,7 +234,7 @@ public class E3_Boss : Enemy<E3_State>
             0.2f,
             gameObject);
 
-        PathNode node1 = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
+        PathNode node1 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
         //node1 = null;
 
         if (node1 != null)
@@ -257,7 +257,7 @@ public class E3_Boss : Enemy<E3_State>
             0.2f,
             gameObject);
 
-        PathNode node2 = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
+        PathNode node2 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
         node2 = null;
 
         if (node2!= null)
@@ -280,7 +280,7 @@ public class E3_Boss : Enemy<E3_State>
             0.2f,
             gameObject);
 
-        PathNode node3 = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 2f, edgeNodes);
+        PathNode node3 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 2f, edgeNodes);
         //node3 = null;
 
         if (node3 != null)
@@ -297,7 +297,7 @@ public class E3_Boss : Enemy<E3_State>
     {
         FacePlayer();
 
-        PathNode node = GroundNodeClosestToPoint((Vector2)footPosition.position - new Vector2(faceDirection * 7f, 0), 3f);
+        PathNode node = g.path_finding.GroundNodeClosestToPoint((Vector2)footPosition.position - new Vector2(faceDirection * 7f, 0), 3f);
 
         if (node == null)
             yield break;
@@ -327,7 +327,7 @@ public class E3_Boss : Enemy<E3_State>
         edgeNodes = new PathNode[edgeNodePositions.Length];
         for (int i = 0; i < edgeNodePositions.Length; i++)
         {
-            edgeNodes[i] = GroundNodeClosestToPoint(edgeNodePositions[i].position, 1f);
+            edgeNodes[i] = g.path_finding.GroundNodeClosestToPoint(edgeNodePositions[i].position, 1f);
         }
 
         g.combat_tracker.RegisterEnemy(this);
