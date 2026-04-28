@@ -85,7 +85,7 @@ public class E2_Flying : Enemy<E2_State>
 
         if (!skipWalk)
         {
-            FoundPath path = g.path_finding.FindPathToPoint(roamingNodes[random].position, true, 3f, 10, enemyHeight);
+            FoundPath path = g.path_finding.FindPathToPoint(roamingNodes[random].position, transform.position, true, 3f, 10, enemyHeight);
 
             if (!path.foundTarget)
             {
@@ -119,7 +119,7 @@ public class E2_Flying : Enemy<E2_State>
             faceDirection = 1;
         }
 
-        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position + new Vector3(0, 5f), true, 4f, 2, enemyHeight);
+        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position + new Vector3(0, 5f), transform.position, true, 4f, 2, enemyHeight);
 
         if (path == null)
             yield break;

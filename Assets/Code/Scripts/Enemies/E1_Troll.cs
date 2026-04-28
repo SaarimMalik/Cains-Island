@@ -113,7 +113,7 @@ public class E1_Troll : Enemy<E1_State>
 
         if (!skipWalk)
         {
-            FoundPath path = g.path_finding.FindPathToPoint(roamingNodes[random].position, false, 3f, 10, enemyHeight);
+            FoundPath path = g.path_finding.FindPathToPoint(roamingNodes[random].position, transform.position, false, 3f, 10, enemyHeight);
 
             if (!path.foundTarget)
             {
@@ -138,7 +138,7 @@ public class E1_Troll : Enemy<E1_State>
 
     private IEnumerator A_PURSUE()
     {
-        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position, false, 3f, 2, enemyHeight);
+        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position, transform.position, false, 3f, 2, enemyHeight);
 
         if (path.pathNodes.Count < 2)
             yield break;

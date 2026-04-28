@@ -16,7 +16,7 @@ public class Pathfinding : MonoBehaviour
         
     }
 
-    public FoundPath FindPathToPoint(Vector2 point, bool enemyAirBorne, float maxNodeDistance, int maxIterations, float height)
+    public FoundPath FindPathToPoint(Vector2 point, Vector2 currentPos, bool enemyAirBorne, float maxNodeDistance, int maxIterations, float height)
     {
         FoundPath path = new FoundPath();
         path.pathNodes = new List<PathNode>();
@@ -26,12 +26,12 @@ public class Pathfinding : MonoBehaviour
 
         if (enemyAirBorne)
         {
-            startNode = AirNodeClosestToPoint(transform.position, 10000f);
+            startNode = AirNodeClosestToPoint(currentPos, 10000f);
             endNode = AirNodeClosestToPoint(point, 10000f);
         }
         else
         {
-            startNode = GroundNodeClosestToPoint(transform.position - new Vector3(0, height / 2f), 10000f);
+            startNode = GroundNodeClosestToPoint(currentPos - new Vector2(0, height / 2f), 10000f);
             endNode = GroundNodeClosestToPoint(point, 10000f);
         }
 

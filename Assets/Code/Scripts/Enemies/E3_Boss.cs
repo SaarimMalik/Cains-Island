@@ -111,7 +111,7 @@ public class E3_Boss : Enemy<E3_State>
 
     private IEnumerator A_REPOSITION()
     {
-        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position, false, 3f, 2, enemyHeight);
+        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position, transform.position, false, 3f, 2, enemyHeight);
 
         if (path.pathNodes.Count < 2)
             yield break;
