@@ -117,8 +117,8 @@ public class PlayerMovement : MonoBehaviour
 
         //read input
 
-        if (g.player_stats.stunTimer <= 0f) //hitstun
-        {
+        
+        
             _horizontal = Input.GetAxisRaw("Horizontal");
             
             if(inCombat && !cameraZoomed)
@@ -132,7 +132,7 @@ public class PlayerMovement : MonoBehaviour
                
             }
 
-                UpdateJumpVariables();
+            UpdateJumpVariables();
             DashInput();
 
             if (_dashing) return;
@@ -143,12 +143,12 @@ public class PlayerMovement : MonoBehaviour
             Dash();
 
             //CheckForLedge();
-        }
+        
     }
 
     private void FixedUpdate()
     {
-        if (_dashing || freeze || g.player_stats.stunTimer >0) return;
+        if (_dashing || freeze ) return;
         Move();
     }
 

@@ -10,7 +10,8 @@ using UnityEngine.Events;
 public enum EnemyType
 {
     E1Troll,
-    E2Flying
+    E2Flying,
+    E3Boss
 }
 
 public class EnemyAction
@@ -78,13 +79,13 @@ public abstract class Enemy : MonoBehaviour
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public Collider solidCollider;
     [HideInInspector] public Collider triggerCollider;
-    [HideInInspector] public SpriteRenderer spriteRenderer;
-    [HideInInspector] public Transform spriteObject;
+    [HideInInspector] public Transform meshObject;
 
     public EnemyType enemyType;
     public bool airEnemy;
 
     public int hp;
+    [HideInInspector] public int maxHp;
 
     public float enemyWidth;
     public float enemyHeight;
@@ -103,16 +104,23 @@ public abstract class Enemy : MonoBehaviour
 
     private void Awake()
     {
-        g = Global.Instance;
+        if (Global.initialized)
+        {
+            g = Global.Instance;
+        }
+        else
+        {
+            this.enabled = false;
+            return;
+        }
 
         rb = GetComponent<Rigidbody>();
         solidCollider = transform.GetChild(0).GetComponent<Collider>();
         triggerCollider = GetComponent<Collider>();
 
-        spriteObject = transform.GetChild(1).transform;
-        spriteRenderer = spriteObject.GetComponent<SpriteRenderer>();
+        meshObject = transform.GetChild(1).transform;
 
-        Physics.IgnoreCollision(solidCollider, g.player_movement.solidCollider);
+        Physics.IgnoreCollision(solidCollider, g.player_stateManager.playerCollider);
 
         enemyWidth = solidCollider.bounds.size.x;
         enemyHeight = solidCollider.bounds.size.y;
@@ -132,7 +140,14 @@ public abstract class Enemy : MonoBehaviour
                     airEnemy = true;
                     break;
                 }
+            case EnemyType.E3Boss:
+                {
+                    airEnemy = false;
+                    break;
+                }
         }
+
+        maxHp = hp;
 
         actionTweenID = $"ACTION_TWEEN_{ID}";
     }
@@ -181,6 +196,7 @@ public abstract class Enemy : MonoBehaviour
         }
         else
         {
+            Debug.Log("I died");
             StartCoroutine(Death());
         }
     }
@@ -378,11 +394,11 @@ public abstract class Enemy : MonoBehaviour
 
         if (direction == Vector2.left)
         {
-            spriteRenderer.flipX = false;
+            FlipX(false);
         }
         else
         {
-            spriteRenderer.flipX = true;
+            FlipX(true);
         }
 
         while (Vector2.Distance(footObject.position, node.position) > 0.35f)
@@ -430,7 +446,7 @@ public abstract class Enemy : MonoBehaviour
         int segment = 0;
         float t = 0f;
 
-        spriteRenderer.flipX = path.pathNodes[path.pathNodes.Count - 1].position.x > transform.position.x;
+        FlipX(path.pathNodes[path.pathNodes.Count - 1].position.x > transform.position.x);
 
         while (segment < points.Count - 1)
         {
@@ -478,6 +494,23 @@ public abstract class Enemy : MonoBehaviour
 
         pathfinding = false;
     }
+
+    public void FlipX(bool flipX)
+    {
+        if (flipX)
+        {
+            meshObject.transform.localRotation = Quaternion.Euler(0, 180, 0);
+        }
+        else
+        {
+            meshObject.transform.localRotation = Quaternion.Euler(0, 0, 0);
+        }
+    }
+
+    public bool HasFlippedX()
+    {
+        return meshObject.transform.localRotation == Quaternion.Euler(0, 180, 0);
+    }
 }
 
 // This only handles the custom state logic.
@@ -488,6 +521,8 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
     public UnityAction[] stateStart;
     public UnityAction[] stateUpdate;
+
+    private bool firstFrame = true;
 
     void Update()
     {
@@ -505,11 +540,13 @@ public abstract class Enemy<State> : Enemy where State : Enum
 
         OnUpdate();
 
-        if (!EqualityComparer<State>.Default.Equals(state, lastState))
+        if (!EqualityComparer<State>.Default.Equals(state, lastState) || firstFrame)
         {
             stateStart[Convert.ToInt32(state)]();
 
             lastState = state;
+
+            firstFrame = false;
         }
 
         stateUpdate[Convert.ToInt32(state)]();

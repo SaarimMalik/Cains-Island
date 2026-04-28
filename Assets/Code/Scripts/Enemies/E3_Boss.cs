@@ -1,0 +1,508 @@
+using DG.Tweening;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Events;
+
+public enum E3_State
+{
+    Scream,
+    Reposition,
+    Attack,
+}
+
+public class E3_Boss : Enemy<E3_State>
+{
+    public int shields = 3;
+
+    private float groundSlamCooldown = 0f;
+    private float rushCooldown = 0f;
+
+    private bool shieldVulnerable = false;
+    private bool updateHealthbar = false;
+    private bool shielded = false;
+
+    private const float ATTACK_SPOT_RANGE = 9f;
+    private const float ATTACK_STAY_RANGE = 9f;
+
+    private const float WALK_SPEED = 7.5f;
+    private const float RUSH_SPEED = 20f;
+    private const float ATTACK_MOVE_SPEED = 10f;
+
+    private const float JUMP_Y = 5.3f;
+    private const float GROUND_Y = 1.15f;
+
+    private const float LEFTMOST_X = -11.45f;
+    private const float RIGHTMOST_X = 9.33f;
+
+    private bool doneHeavy = false;
+
+    private int faceDirection = -1;
+
+    private Transform footPosition;
+
+    [SerializeField] private Transform[] edgeNodePositions;
+    private PathNode[] edgeNodes;
+
+    private Color vulnerableHealthbarColor;
+    private Color shieldedHealthbarColor;
+    private Color vulnerableHealthbarBGColor;
+    private Color shieldedHealthbarBGColor;
+
+    // Actions:
+    private EnemyAction a_scream;
+
+    private EnemyAction a_reposition;
+    private EnemyAction a_groundSlam;
+    private EnemyAction a_rush;
+
+    private EnemyAction a_heavyPunch;
+    private EnemyAction a_attackString;
+    private EnemyAction a_retreat;
+
+    public override void DefineStatesAndActions()
+    {
+        // States:
+        stateStart = new UnityAction[3];
+        stateUpdate = new UnityAction[3];
+
+        stateStart[(int)E3_State.Scream] = ScreamStart;
+        stateStart[(int)E3_State.Reposition] = RepositionStart;
+        stateStart[(int)E3_State.Attack] = AttackStart;
+
+        stateUpdate[(int)E3_State.Scream] = ScreamUpdate;
+        stateUpdate[(int)E3_State.Reposition] = RepositionUpdate;
+        stateUpdate[(int)E3_State.Attack] = AttackUpdate;
+
+        // Actions:
+        a_scream = new EnemyAction(this);
+        a_scream.action = A_SCREAM;
+
+        a_reposition = new EnemyAction(this);
+        a_reposition.action = A_REPOSITION;
+
+        a_groundSlam = new EnemyAction(this);
+        a_groundSlam.action = A_GROUND_SLAM;
+
+        a_rush = new EnemyAction(this);
+        a_rush.action = A_RUSH;
+
+        a_heavyPunch = new EnemyAction(this);
+        a_heavyPunch.action = A_HEAVY_PUNCH;
+
+        a_attackString = new EnemyAction(this);
+        a_attackString.action = A_ATTACK_STRING;
+
+        a_retreat = new EnemyAction(this);
+        a_retreat.action = A_RETREAT;
+    }
+
+    private IEnumerator A_SCREAM()
+    {
+        g.ui_manager.FadeInBossName();
+
+        yield return new WaitForSeconds(5);
+
+        g.ui_manager.FadeInBossBar();
+
+        yield return new WaitForSeconds(1);
+
+        updateHealthbar = true;
+    }
+
+    private IEnumerator A_REPOSITION()
+    {
+        FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f, 2);
+
+        if (path.pathNodes.Count < 2)
+            yield break;
+
+        yield return WalkToGroundNode(path.pathNodes[1], footPosition, WALK_SPEED);
+    }
+
+    private IEnumerator A_GROUND_SLAM()
+    {
+        FacePlayer();
+
+        yield return new WaitForSeconds(0.25f);
+
+        FacePlayer();
+
+        rb.useGravity = false;
+        rb.linearVelocity = Vector3.zero;
+
+        Vector3 jumpTargetPos = new Vector3(g.math.CapFloat(g.player.transform.position.x, LEFTMOST_X, RIGHTMOST_X), JUMP_Y);
+
+        transform.DOJump(jumpTargetPos, 0f, 1, 0.5f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(0.85f);
+
+        Vector3 slamTargetPos = new Vector3(jumpTargetPos.x, GROUND_Y);
+
+        transform.DOMove(slamTargetPos, 0.2f).SetEase(Ease.Linear);
+
+        rb.useGravity = true;
+
+        yield return new WaitForSeconds(0.2f);
+
+        BoxCollider leftShockwave = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.left),
+            footPosition.position,
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(1, 1, 1),
+            3f);
+
+        BoxCollider rightShockwave = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.right),
+            footPosition.position,
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(1, 1, 1),
+            3f);
+
+        leftShockwave.transform.DOMoveX(transform.position.x - 50f, 3f).SetEase(Ease.Linear);
+        rightShockwave.transform.DOMoveX(transform.position.x + 50f, 3f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(0.8f);
+
+        groundSlamCooldown = 12f;
+    }
+
+    private IEnumerator A_RUSH()
+    {
+        bool rushLeft = transform.position.x > g.player.transform.position.x;
+        PathNode node = GroundNodeClosestToPoint(new Vector2(rushLeft ? LEFTMOST_X : RIGHTMOST_X, footPosition.position.y), 4f);
+
+        FacePlayer();
+
+        
+
+        yield return new WaitForSeconds(2f);
+
+        yield return WalkToGroundNode(node, footPosition, RUSH_SPEED);
+
+        rb.linearVelocity = Vector3.zero;
+
+        transform.DOJump(transform.position, 1f, 1, 0.3f);
+        shieldVulnerable = true;
+
+        
+
+        yield return new WaitForSeconds(3f);
+
+        shieldVulnerable = false;
+
+        
+
+        rushCooldown = 12f;
+    }
+
+    private IEnumerator A_HEAVY_PUNCH()
+    {
+        FacePlayer();
+
+        Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+
+        yield return new WaitForSeconds(0.7f);
+
+        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(40, 1f, true, dir),
+            transform.position + new Vector3(dir.x * 3f, -1f),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(6f, 3.5f, 1),
+            0.1f,
+            gameObject);
+
+        yield return new WaitForSeconds(1.5f);
+    }
+
+    private IEnumerator A_ATTACK_STRING()
+    {
+        FacePlayer();
+
+        Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+
+        yield return new WaitForSeconds(0.5f);
+
+        BoxCollider hitbox1 = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            transform.position + new Vector3(dir.x * 2.5f, -1f),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(4f, 3f, 1),
+            0.2f,
+            gameObject);
+
+        PathNode node1 = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
+        //node1 = null;
+
+        if (node1 != null)
+            yield return WalkToGroundNode(node1, footPosition, ATTACK_MOVE_SPEED);
+        else
+            yield return new WaitForSeconds(0.35f);
+
+        FacePlayer();
+        dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+        rb.linearVelocity = Vector3.zero;
+
+        yield return new WaitForSeconds(0.35f);
+
+        BoxCollider hitbox2 = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            transform.position + new Vector3(dir.x * 2.5f, -1f),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(4f, 3f, 1),
+            0.2f,
+            gameObject);
+
+        PathNode node2 = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
+        node2 = null;
+
+        if (node2!= null)
+            yield return WalkToGroundNode(node2, footPosition, ATTACK_MOVE_SPEED);
+        else
+            yield return new WaitForSeconds(0.35f);
+
+        FacePlayer();
+        dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+        rb.linearVelocity = Vector3.zero;
+
+        yield return new WaitForSeconds(0.45f);
+
+        BoxCollider hitbox3 = g.hitbox_manager.SpawnBoxHitbox(
+            HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            transform.position + new Vector3(dir.x * 2.5f, -1f),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(5f, 3f, 1),
+            0.2f,
+            gameObject);
+
+        PathNode node3 = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 2f, edgeNodes);
+        //node3 = null;
+
+        if (node3 != null)
+            yield return WalkToGroundNode(node3, footPosition, ATTACK_MOVE_SPEED);
+        else
+            yield return new WaitForSeconds(0.45f);
+
+        rb.linearVelocity = Vector3.zero;
+
+        yield return new WaitForSeconds(1.5f);
+    }
+
+    private IEnumerator A_RETREAT()
+    {
+        FacePlayer();
+
+        PathNode node = GroundNodeClosestToPoint((Vector2)footPosition.position - new Vector2(faceDirection * 7f, 0), 3f);
+
+        if (node == null)
+            yield break;
+
+        transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.35f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(0.75f);
+    }
+
+    private void FacePlayer()
+    {
+        if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
+            FlipX(true);
+        else
+            FlipX(false);
+
+        if (HasFlippedX())
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+    }
+
+    public override void OnSpawn()
+    {
+        footPosition = transform.GetChild(2);
+
+        edgeNodes = new PathNode[edgeNodePositions.Length];
+        for (int i = 0; i < edgeNodePositions.Length; i++)
+        {
+            edgeNodes[i] = GroundNodeClosestToPoint(edgeNodePositions[i].position, 1f);
+        }
+
+        g.combat_tracker.RegisterEnemy(this);
+
+        vulnerableHealthbarColor = g.ui_manager.bossBarFill.color;
+        shieldedHealthbarColor = new Color(0, 0.75f, 1f);
+        vulnerableHealthbarBGColor = g.ui_manager.bossBarBG.color;
+        shieldedHealthbarBGColor = new Color(0, 0.25f, 0.45f);
+
+        vulnerableHealthbarBGColor += new Color(0, 0, 0, 1);
+        vulnerableHealthbarColor += new Color(0, 0, 0, 1);
+    }
+
+    public override void OnUpdate()
+    {
+        if (groundSlamCooldown > 0)
+            groundSlamCooldown -= Time.deltaTime;
+
+        if (rushCooldown > 0)
+            rushCooldown -= Time.deltaTime;
+
+        if (HasFlippedX())
+            faceDirection = 1;
+        else
+            faceDirection = -1;
+    }
+
+    private void ScreamStart()
+    {
+        StartAction(a_scream);
+    }
+
+    private void ScreamUpdate()
+    {
+        if (!performingAction)
+        {
+            ChangeState(E3_State.Reposition);
+        }
+    }
+
+    private void RepositionStart()
+    {
+        doneHeavy = Random.Range(0, 2) == 0;
+    }
+
+    private void RepositionUpdate()
+    {
+        float playerXDistance = Mathf.Abs(transform.position.x - g.player.transform.position.x);
+
+        if (playerXDistance < ATTACK_SPOT_RANGE)
+        {
+            QueueEventAfterAction(() => { ChangeState(E3_State.Attack); });
+
+            return;
+        }
+        
+        if (!performingAction)
+        {
+            if (groundSlamCooldown <= 0 && Random.Range(0, 4) == 0)
+            {
+                StartAction(a_groundSlam);
+            }
+            else if (rushCooldown <= 0 && Random.Range(0, 4) == 0 && shielded)
+            {
+                StartAction(a_rush);
+            }
+            else
+            {
+                StartAction(a_reposition);
+            }
+        }
+    }
+
+    private void AttackStart()
+    {
+
+    }
+
+    private void AttackUpdate()
+    {
+        float playerXDistance = Mathf.Abs(transform.position.x - g.player.transform.position.x);
+
+        if (playerXDistance > ATTACK_STAY_RANGE)
+        {
+            QueueEventAfterAction(() => { ChangeState(E3_State.Reposition); });
+
+            return;
+        }
+
+        if (!performingAction)
+        {
+            int random = Random.Range(0, 100);
+
+            if (random > 66)
+            {
+                StartAction(a_retreat);
+            }
+            else if (doneHeavy)
+            {
+                StartAction(a_attackString);
+                doneHeavy = false;
+            }
+            else
+            {
+                StartAction(a_heavyPunch);
+                doneHeavy = true;
+            }
+        }
+    }
+
+    public override void OnFixedUpdate()
+    {
+
+    }
+
+    public override void OnHurt(int damage)
+    {
+        Debug.Log(hp < (maxHp / 4) * shields);
+
+        if (hp < (maxHp / 4) * shields)
+        {
+            hp = (maxHp / 4) * shields;
+
+            if (g.ui_manager.bossBarFill.color != shieldedHealthbarColor && !shieldVulnerable)
+            {
+                g.ui_manager.bossBarFill.DOColor(shieldedHealthbarColor, 0.5f).OnComplete(() =>
+                {
+                    g.ui_manager.bossBarFill.color = shieldedHealthbarColor;
+                });
+                g.ui_manager.bossBarBG.DOColor(shieldedHealthbarBGColor, 0.5f).OnComplete(() =>
+                {
+                    g.ui_manager.bossBarBG.color = shieldedHealthbarBGColor;
+                });
+
+                shielded = true;
+            }
+        }
+
+        if (shieldVulnerable && shields > 0)
+        {
+            shields--;
+            shieldVulnerable = false;
+            
+
+            g.ui_manager.bossBarFill.DOColor(vulnerableHealthbarColor, 0.5f).OnComplete(() =>
+            {
+                g.ui_manager.bossBarFill.color = vulnerableHealthbarColor;
+            });
+            g.ui_manager.bossBarBG.DOColor(vulnerableHealthbarBGColor, 0.5f).OnComplete(() =>
+            {
+                g.ui_manager.bossBarBG.color = vulnerableHealthbarBGColor;
+            });
+
+            shielded = false;
+        }
+
+        if (updateHealthbar)
+            g.ui_manager.bossBar.value = (float)hp / maxHp;
+
+        g.game_manager.hitStun += 0.05f;
+    }
+
+    public override IEnumerator OnDeath()
+    {
+        g.ui_manager.bossBar.value = 0f;
+
+        g.game_manager.hitStun += 0.2f;
+
+        for (int i = 0; i < 50; i++)
+        {
+            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+        }
+
+        yield return null;
+
+        g.combat_tracker.UnregisterEnemy(this);
+    }
+}

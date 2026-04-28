@@ -1,0 +1,107 @@
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class PlayerRunningState : PlayerBaseState
+{
+    SoundEffect runningSound;
+    public override void EnterState(PlayerStateManager stateManager)
+    {
+        //---SOUND---
+        stateManager.playerAudio.PlayRunning();
+
+        stateManager.animator.applyRootMotion = false;
+        stateManager.animator.SetInteger("Index", 1); //play running animation
+        stateManager.airJumpCounter = 0;
+    }
+
+    public override void UpdateState(PlayerStateManager stateManager)
+    {
+        float moveInput = stateManager.inputHandler.CheckMove();
+
+        //-------CHECK FOR TRANSITIONS---------
+        if (stateManager.hitStunned)
+        {
+            stateManager.SwitchState(stateManager.hitStunnedState);
+        }
+
+        if (!stateManager.aiming)
+        {
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.attackOneState);
+            }
+        }
+
+        if (stateManager.ledgeDetected)
+        {
+            stateManager.SwitchState(stateManager.ledgingState);
+        }
+
+        if (stateManager.canGrapple && !stateManager.hookDisabled)
+        {
+            if (stateManager.inputHandler.CheckGrapple())
+                stateManager.SwitchState(stateManager.grapplingState);
+        }
+
+        if (stateManager.canDash && !stateManager.dashDisabled)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
+
+        if (!stateManager.GroundCheck())
+        {
+            stateManager.SwitchState(stateManager.airborneState);
+            return;
+        }
+
+        if (moveInput == 0)
+        {
+            stateManager.SwitchState(stateManager.idleState);
+            return;
+        }
+
+        //-------STATE BEHAVIOUR---------------
+        stateManager.CheckFlip(moveInput);
+
+        Vector3 vel = stateManager.rb.linearVelocity;
+        float targetVelX = moveInput * stateManager.stats.speed;
+        vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
+
+        Vector3 finalVelocity = vel + stateManager.pushVelocity * Time.deltaTime;
+        stateManager.rb.linearVelocity = finalVelocity;
+        
+
+        if (stateManager.GroundCheck())
+        {
+            //checking inputhandler's jump will consume the jump buffer, so it must only be called when a jump is actually valid
+            if (stateManager.inputHandler.CheckJump())
+            {
+                stateManager.Jump();
+            }
+        }
+
+        if(stateManager.inputHandler.CheckPush())
+        {
+            stateManager.weapon.Push();
+        }
+    }
+
+    public override void FixedUpdateState(PlayerStateManager stateManager)
+    {
+
+    }
+
+    public override void ExitState(PlayerStateManager stateManager)
+    {
+        stateManager.playerAudio.StopRunning();
+    }
+
+    public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
+    {
+
+    }
+}

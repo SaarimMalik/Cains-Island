@@ -10,7 +10,9 @@ public enum Music
     TestTrack2,
     MenuMusic,
     CombatMusic1,
-    CombatMusic2
+    ExplorationMusic,
+    Ambience1,
+    Ambience2
 }
 
 public enum SFX
@@ -18,8 +20,16 @@ public enum SFX
     TestSFX,
     ButtonHover,
     GunShoot,
-    MagnetPull,
-    MagnetLoop,
+    GrappleShoot,
+    PullStart,
+    PullLoop,
+    PullEnd,
+    Push,
+    Dash,
+    Footsteps,
+    Attack1,
+    Attck2,
+    Attack3,
     ImpactWood,
     ImpactDirt
 }

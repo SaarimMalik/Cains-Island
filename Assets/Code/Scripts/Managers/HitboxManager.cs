@@ -46,17 +46,17 @@ public class HitboxManager : MonoBehaviour
     {
         BoxCollider hitbox = Instantiate(boxHitboxPrefab).GetComponent<BoxCollider>();
 
+        if (parent != null)
+        {
+            hitbox.GetComponent<CustomHitbox>().followPoint = parent.transform;
+        }
+
         hitbox.transform.position = position;
         hitbox.transform.rotation = rotation;
         hitbox.transform.localScale = size;
 
         hitbox.name = $"{target.ToString()}_{additionalData}";
         hitbox.GetComponent<CustomHitbox>().Init();
-
-        if (parent != null)
-        {
-            hitbox.transform.parent = parent.transform;
-        }
 
         Destroy(hitbox.gameObject, destroyAfter);
 

@@ -89,7 +89,7 @@ public class PlayerShoot : MonoBehaviour
         }
         if(Input.GetKeyDown(KeyCode.Q) && _isGrappling)
         {
-            EndGrapple();
+            //EndGrapple();
         }
         if(Input.GetKeyDown(KeyCode.E) && !_isGrappling)
         {
@@ -103,14 +103,14 @@ public class PlayerShoot : MonoBehaviour
     {
         if (_isGrappling)
         {
-            g.player_movement.canMove = false;
+            //g.player_movement.canMove = false;
             Vector3 direction = (_grapplePoint - transform.position).normalized;
             _rb.linearVelocity = direction * _grappleSpeed;
 
             if ((!grapplingToEnemy && Vector3.Distance(transform.position, _grapplePoint) < 1.2f && _grappleTargetTransform.GetComponent<Enemy>() == null)
                 || (grapplingToEnemy && _grappleTargetTransform.GetComponent<Enemy>() == null))
             {
-                EndGrapple();
+                //EndGrapple();
             }
         }
     }
@@ -129,7 +129,7 @@ public class PlayerShoot : MonoBehaviour
 
             if(dotProd < -0.7f)
             {
-                EndGrapple();
+                //EndGrapple();
                 return;
             }
         }
@@ -186,34 +186,34 @@ public class PlayerShoot : MonoBehaviour
         magnetLoop = g.sound_manager.PlaySFX(SFX.MagnetLoop, true, 1f, 1f);
     }
 
-    public void EndGrapple()
-    {
-        _isGrappling = false;
-        if(magnetLoop != null)
-            magnetLoop.audioSource.Stop();
-        g.sound_manager.PlaySFX(SFX.ImpactDirt, false, 1f, 1f);
-        if (_bulletCopy != null)
-        {
-            Destroy(_bulletCopy);
-            _bulletCopy = null;
-            canShoot = true;
-        }
-        canGrapple = false;
-        //_rb.isKinematic = false;
-        _rb.useGravity = true;
-        g.player_movement.SetJustGrappled(true);
-        g.player_movement.canMove = true;
+    //public void EndGrapple()
+    //{
+    //    _isGrappling = false;
+    //    if(magnetLoop != null)
+    //        magnetLoop.audioSource.Stop();
+    //    g.sound_manager.PlaySFX(SFX.ImpactDirt, false, 1f, 1f);
+    //    if (_bulletCopy != null)
+    //    {
+    //        Destroy(_bulletCopy);
+    //        _bulletCopy = null;
+    //        canShoot = true;
+    //    }
+    //    canGrapple = false;
+    //    //_rb.isKinematic = false;
+    //    _rb.useGravity = true;
+    //    g.player_movement.SetJustGrappled(true);
+    //    g.player_movement.canMove = true;
 
-        g.player_stats.iFrames = 0.25f;
+    //    g.player_stats.iFrames = 0.25f;
 
-        grapplingToEnemy = false;
-    }
+    //    grapplingToEnemy = false;
+    //}
 
     private void Push()
     {
         if(_bulletCopy!= null)
         {
-            if(!g.player_movement.IsGrounded())
+            if(!g.player_stateManager.GroundCheck())
             {
                 _bulletScript.Explode(_pushPower * 2, _pushRadius);
             }

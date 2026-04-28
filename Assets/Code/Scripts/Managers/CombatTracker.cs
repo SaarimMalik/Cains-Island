@@ -19,23 +19,21 @@ public class CombatTracker : MonoBehaviour
         }
     }
 
-    
-
     private void Update()
     {
 
         if (enemiesInCombat.Count > 0)
         {
-            g.player_movement.inCombat = true;
+            
             if(!playingCombatMusic)
             {
-                    g.sound_manager.PlayMusic(Music.CombatMusic2, 1f, true);
+                    g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
                     playingCombatMusic = true;
             }
         }
         else
         {
-            g.player_movement.inCombat = false;
+            
             if(playingCombatMusic)
             {
                 g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);

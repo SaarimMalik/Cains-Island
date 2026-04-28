@@ -2,137 +2,63 @@ using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStatsOld : MonoBehaviour
 {
-    Global g;
 
-    public int hp = 100;
-    public float stunTimer = 0f;
+    //private IEnumerator IFrameVisuals(float duration)
+    //{
+    //    float elapsedTime = 0f;
 
-    public float iFrames = 0;
+    //    bool lowOpacity = true;
+    //    Tween opacityTween = null;
 
-    private Coroutine iFrameVisualsRoutine;
+    //    g.player_movement.spriteRenderer.color = Color.red;
 
-    void Awake()
-    {
-        g = Global.Instance;
+    //    yield return new WaitForSecondsRealtime(0.1f);
 
-        
-    }
+    //    g.player_movement.spriteRenderer.color = Color.white;
 
-    void Update()
-    {
-        if (iFrames > 0)
-            iFrames -= Time.deltaTime;
+    //    while (elapsedTime < duration)
+    //    {
+    //        opacityTween.Kill();
+    //        opacityTween = g.player_movement.spriteRenderer.DOFade(lowOpacity ? 0.05f : 0.5f, 0.1f);
 
-        if (stunTimer > 0f)
-            stunTimer -= Time.deltaTime;
+    //        lowOpacity = !lowOpacity;
 
-        g.ui_manager.playerHPSlider.value = hp;
-    }
+    //        yield return new WaitForSeconds(0.1f);
+    //        elapsedTime += 0.1f;
+    //    }
 
-    public void DamagePlayer(int damage, Vector2 damageDirection)
-    {
-        if (iFrames > 0)
-            return;
+    //    opacityTween.Kill();
 
-        hp -= damage;
-        iFrames = 1f;
+    //    g.player_movement.spriteRenderer.color = Color.white;
+    //}
 
+    //private void OnTriggerEnter(Collider other)
+    //{
+    //    if (other.CompareTag("Enemy"))
+    //    {
+    //        Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
 
-        if (hp <= 0)
-        {
-            g.game_manager.hitStun += 0.2f;
+    //        if (g.player_shoot._isGrappling && g.player_shoot._grappleTargetTransform.GetComponent<Enemy>().ID == other.transform.GetComponent<Enemy>().ID)
+    //        {
+    //            g.player_shoot.EndGrapple();
+    //            g.player_movement.rb3D.AddForce(((Vector3)damageDir + Vector3.up).normalized * 1500f);
+    //            other.transform.GetComponent<Enemy>().Hurt(50);
 
-            hp = 0;
-            KillPlayer();
-        }
-        else
-        {
-            g.game_manager.hitStun += 0.1f;
+    //            return;
+    //        }
 
-            g.player_movement.rb3D.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
+    //        DamagePlayer(20, damageDir);
+    //    }
+    //    else if (other.CompareTag("Bone"))
+    //    {
+    //        Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
 
-            g.particle_manager.PlayParticleSystem(Particle.Alvar_TakeDamage, transform.position, transform.rotation);
+    //        DamagePlayer(20, damageDir);
 
-            if (iFrameVisualsRoutine != null)
-                StopCoroutine(iFrameVisualsRoutine);
+    //        Destroy(other.gameObject);
+    //    }
+    //}
 
-            iFrameVisualsRoutine = StartCoroutine(IFrameVisuals(iFrames));
-        }
-    }
-
-    public void HealPlayer(int health)
-    {
-        hp = g.math.CapInteger(hp + health, 0, 100);
-    }
-
-    private IEnumerator IFrameVisuals(float duration)
-    {
-        float elapsedTime = 0f;
-
-        bool lowOpacity = true;
-        Tween opacityTween = null;
-
-        g.player_movement.spriteRenderer.color = Color.red;
-
-        yield return new WaitForSecondsRealtime(0.1f);
-
-        g.player_movement.spriteRenderer.color = Color.white;
-
-        while (elapsedTime < duration)
-        {
-            opacityTween.Kill();
-            opacityTween = g.player_movement.spriteRenderer.DOFade(lowOpacity ? 0.05f : 0.5f, 0.1f);
-
-            lowOpacity = !lowOpacity;
-
-            yield return new WaitForSeconds(0.1f);
-            elapsedTime += 0.1f;
-        }
-
-        opacityTween.Kill();
-
-        g.player_movement.spriteRenderer.color = Color.white;
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Enemy"))
-        {
-            Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
-
-            if (g.player_shoot._isGrappling && g.player_shoot._grappleTargetTransform.GetComponent<Enemy>().ID == other.transform.GetComponent<Enemy>().ID)
-            {
-                g.player_shoot.EndGrapple();
-                g.player_movement.rb3D.AddForce(((Vector3)damageDir + Vector3.up).normalized * 1500f);
-                other.transform.GetComponent<Enemy>().Hurt(50);
-
-                return;
-            }
-
-            DamagePlayer(20, damageDir);
-        }
-        else if (other.CompareTag("Bone"))
-        {
-            Vector2 damageDir = transform.position.x < other.transform.position.x ? Vector2.left : Vector2.right;
-
-            DamagePlayer(20, damageDir);
-
-            Destroy(other.gameObject);
-        }
-    }
-
-    public void KillPlayer()
-    {
-        g.particle_manager.PlayParticleSystem(Particle.Alvar_LethalDamage, transform.position, transform.rotation);
-
-        if (g.immortal)
-            return;
-
-        g.ui_manager.playerHPSlider.value = 0;
-
-        gameObject.SetActive(false);
-        g.player_movement.rb3D.isKinematic = true;
-    }
 }
