@@ -182,8 +182,8 @@ public class PlayerShoot : MonoBehaviour
         canShoot = false;
         //_rb.isKinematic = true;
         _rb.useGravity = false;
-        g.sound_manager.PlaySFX(SFX.MagnetPull, false, 1f, 1f);
-        magnetLoop = g.sound_manager.PlaySFX(SFX.MagnetLoop, true, 1f, 1f);
+        //g.sound_manager.PlaySFX(SFX.MagnetPull, false, 1f, 1f);
+        //magnetLoop = g.sound_manager.PlaySFX(SFX.MagnetLoop, true, 1f, 1f);
     }
 
     //public void EndGrapple()
