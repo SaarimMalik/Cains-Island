@@ -6,14 +6,9 @@ public class PlayerAudio : MonoBehaviour
 
     SoundEffect running;
 
-    void Start()
+    private void Start()
     {
         g = Global.Instance;
-    }
-
-    public void PlayDash()
-    {
-        g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);
     }
 
     public void PlayRunning()
@@ -26,19 +21,9 @@ public class PlayerAudio : MonoBehaviour
         running.audioSource.Stop();
     }
 
-    public void PlayAttack1()
+    public void PlayDash()
     {
-        g.sound_manager.PlaySFX(SFX.Attack1, false, 1f, 1f);
-    }
-
-    public void PlayerAttack2()
-    {
-        g.sound_manager.PlaySFX(SFX.Attck2, false, 1f, 1f);
-    }
-
-    public void PlayerAttack3()
-    {
-        g.sound_manager.PlaySFX(SFX.Attack3, false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);
     }
 
     public void PlayShoot()
@@ -56,33 +41,33 @@ public class PlayerAudio : MonoBehaviour
         g.sound_manager.PlaySFX(SFX.PullStart, false, 1f, 1f);
     }
 
-    public void PlayerPullMiddle()
+    public void PlayPullLoop()
     {
-        g.sound_manager.PlaySFX(SFX.PullLoop, true, 1f, 1f);
+
     }
-    
-    public void PlayerPullEnd()
+
+    public void PlayPullEnd()
     {
         g.sound_manager.PlaySFX(SFX.PullEnd, false, 1f, 1f);
     }
 
-    public void PlayerPush()
+    public void PlayPush()
     {
         g.sound_manager.PlaySFX(SFX.Push, false, 1f, 1f);
     }
 
-    public void PlayHitStunned()
+    public void Attack1()
     {
-
+        g.sound_manager.PlaySFX(SFX.Attack1, false, 1f, 1f);
     }
 
-    public void PlayLedging()
+    public void Attack2()
     {
-
+        g.sound_manager.PlaySFX(SFX.Attck2, false, 1f, 1f);
     }
 
-    public void PlayImpact()
+    public void Attack3()
     {
-        g.sound_manager.PlaySFX(SFX.ImpactDirt  , false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.Attack3, false, 1f, 1f);
     }
 }

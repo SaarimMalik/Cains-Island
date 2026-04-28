@@ -5,7 +5,9 @@ using System.Runtime.CompilerServices;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Events;
+#if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
+#endif
 using static UnityEngine.ParticleSystem;
 using static UnityEngine.Rendering.DebugUI;
 using Unity.VisualScripting;
