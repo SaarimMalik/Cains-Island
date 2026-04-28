@@ -23,7 +23,8 @@ public abstract class InteractibleObject : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E) && withinCollider && interactible)
+        if (Input.GetKeyDown(KeyCode.E) && withinCollider && interactible
+            && (g.player_stateManager.GetCurrentState() == g.player_stateManager.idleState || g.player_stateManager.GetCurrentState() == g.player_stateManager.townIdleState))
         {
             OnInteract();
         }

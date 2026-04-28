@@ -113,7 +113,7 @@ public class E1_Troll : Enemy<E1_State>
 
         if (!skipWalk)
         {
-            FoundPath path = FindPathToPoint(roamingNodes[random].position, false, 3f, 10);
+            FoundPath path = g.path_finding.FindPathToPoint(roamingNodes[random].position, transform.position, false, 3f, 10, enemyHeight);
 
             if (!path.foundTarget)
             {
@@ -138,7 +138,7 @@ public class E1_Troll : Enemy<E1_State>
 
     private IEnumerator A_PURSUE()
     {
-        FoundPath path = FindPathToPoint(g.player.transform.position, false, 3f, 2);
+        FoundPath path = g.path_finding.FindPathToPoint(g.player.transform.position, transform.position, false, 3f, 2, enemyHeight);
 
         if (path.pathNodes.Count < 2)
             yield break;
@@ -197,7 +197,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
-        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
+        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -239,7 +239,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
 
-        PathNode node = GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
+        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -282,7 +282,7 @@ public class E1_Troll : Enemy<E1_State>
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
-        PathNode jumpNode = GroundNodeClosestToPoint(footPosition.position + (dir * 6.5f), 2f);
+        PathNode jumpNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 6.5f), 2f);
 
         if (jumpNode == null)
         {

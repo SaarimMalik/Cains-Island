@@ -97513,7 +97513,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 317.38
+      value: 287.85
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -97521,7 +97521,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.42
+      value: -2.83
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -97562,8 +97562,54 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1323620635}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1323620636}
   m_SourcePrefab: {fileID: 100100000, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
+--- !u!1 &1323620634 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 03a75df95f1afa2479db985785a170eb, type: 3}
+  m_PrefabInstance: {fileID: 1323620633}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1323620635
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323620634}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.35484883, y: 0.18315546, z: 0.3250293}
+  m_Center: {x: 0.010925643, y: 0.09159336, z: 0.065019496}
+--- !u!114 &1323620636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323620634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82118c682fcf7884da7696524ba9e500, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Witch2
+  g: {fileID: 0}
+  interactible: 1
 --- !u!1001 &1325161356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98035,8 +98081,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08549398dca295d4f9115f61680b0c70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoadZone
-  roomToLoad: OnboardingScene
-  newRoomSpawnPointIndex: 0
+  roomToLoad: OnboardingScene 1
+  newRoomSpawnPointIndex: 1
   exitDirection: 2
 --- !u!65 &1334974065
 BoxCollider:

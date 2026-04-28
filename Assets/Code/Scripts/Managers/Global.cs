@@ -29,6 +29,7 @@ public class Global : MonoBehaviour
     public HitboxManager hitbox_manager;
     public ParticleManager particle_manager;
     public SaveData save_data;
+    public Pathfinding path_finding;
 
     public Room current_room;
 
