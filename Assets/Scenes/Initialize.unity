@@ -14886,7 +14886,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1231319109
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15894,7 +15894,7 @@ Transform:
   m_GameObject: {fileID: 1282533971}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: -0, z: -0, w: 0.9986565}
-  m_LocalPosition: {x: 0.060941394, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.066760726, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18848,7 +18848,7 @@ MonoBehaviour:
   wallDetectPos: {fileID: 1944849862}
   pushVelocity: {x: 0, y: 0, z: 0}
   weaponAttackTransform: {fileID: 216891222}
-  weaponOriginalTransform: {fileID: 165957373}
+  weaponAimTransform: {fileID: 165957373}
   currentHealth: 0
   canDash: 1
   airJumpCounter: 0
@@ -36866,7 +36866,7 @@ Transform:
   m_GameObject: {fileID: 2006489475}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: 0, z: 0, w: 0.9986565}
-  m_LocalPosition: {x: 0.060941394, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.066760726, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

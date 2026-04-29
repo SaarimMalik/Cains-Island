@@ -4,6 +4,8 @@ public class PlayerLedgingState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.aiming = false;
+        stateManager.aimIK.weight = 0f;
         stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 2);
 

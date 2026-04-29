@@ -6,9 +6,6 @@ public class PlayerAttackOneState : PlayerBaseState
     {
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.applyRootMotion = true;
-
-        stateManager.weapon.transform.localPosition = stateManager.weaponAttackTransform.localPosition;
-        stateManager.weapon.transform.localRotation = stateManager.weaponAttackTransform.localRotation;
         stateManager.animator.SetInteger("Index", 5);
     }
 
