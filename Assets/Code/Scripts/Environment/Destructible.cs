@@ -1,7 +1,10 @@
+#if UNITY_EDITOR
 using JetBrains.Rider.Unity.Editor;
+using TreeEditor;
+#endif
 using System;
 using System.Collections;
-using TreeEditor;
+
 using Unity.VisualScripting;
 using UnityEngine;
 

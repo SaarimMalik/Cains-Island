@@ -10,12 +10,21 @@ public abstract class InteractibleObject : MonoBehaviour
 
     void Awake()
     {
-        g = Global.Instance;
+        if (Global.initialized)
+        {
+            g = Global.Instance;
+        }
+        else
+        {
+            this.enabled = false;
+            return;
+        }
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E) && withinCollider && interactible)
+        if (Input.GetKeyDown(KeyCode.E) && withinCollider && interactible
+            && (g.player_stateManager.GetCurrentState() == g.player_stateManager.idleState || g.player_stateManager.GetCurrentState() == g.player_stateManager.townIdleState))
         {
             OnInteract();
         }

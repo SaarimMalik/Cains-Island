@@ -3,6 +3,16 @@ using UnityEngine;
 
 public class IT_Flower : InteractibleObject
 {
+    [SerializeField] private GameObject witchNpc;
+
+    private void Start()
+    {
+        if (g.save_data.QuestProgress(QuestName.TestQuest) >= (int)Q_TestQuest.PickedFlower)
+        {
+            gameObject.SetActive(false);
+        }
+    }
+
     public override void OnInteract()
     {
         SetInteractible(false);
@@ -15,7 +25,10 @@ public class IT_Flower : InteractibleObject
 
     private IEnumerator PickUp()
     {
-        GetComponent<SpriteRenderer>().enabled = false;
+        GetComponent<MeshRenderer>().enabled = false;
+
+        g.player_stateManager.inputHandler.inputDisabled = true;
+        g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "You got the Flower!\n\n ", null, false, 40, true));
 
@@ -26,5 +39,9 @@ public class IT_Flower : InteractibleObject
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, false, 1, false, true));
 
         g.save_data.SetQuestEventsExperiencedValue(QuestName.TestQuest, (int)Q_TestQuest.PickedFlower);
+
+        witchNpc.SetActive(false);
+
+        g.player_stateManager.inputHandler.inputDisabled = false;
     }
 }

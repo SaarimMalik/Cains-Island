@@ -18,7 +18,7 @@ public class MainMenu : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene(2);  //Initialize is 0, MainMenu is 1 and so the first playable level should be 2
+        SceneManager.LoadScene("OnboardingScene 1");  //Initialize is 0, MainMenu is 1 and so the first playable level should be 2
 
         g.sound_manager.StopMusic();
     }

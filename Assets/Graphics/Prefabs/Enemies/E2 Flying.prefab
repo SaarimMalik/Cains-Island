@@ -106,8 +106,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   solidCollider: {fileID: 0}
   triggerCollider: {fileID: 0}
-  spriteRenderer: {fileID: 0}
-  spriteObject: {fileID: 0}
+  meshObject: {fileID: 0}
   enemyType: 1
   airEnemy: 0
   hp: 100
@@ -129,7 +128,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5059023745981938138}
   serializedVersion: 5
-  m_Mass: 10
+  m_Mass: 10000
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}

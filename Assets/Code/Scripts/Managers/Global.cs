@@ -29,6 +29,7 @@ public class Global : MonoBehaviour
     public HitboxManager hitbox_manager;
     public ParticleManager particle_manager;
     public SaveData save_data;
+    public Pathfinding path_finding;
 
     public Room current_room;
 
@@ -45,6 +46,7 @@ public class Global : MonoBehaviour
 
     [Header("Variables:")]
     public LayerMask groundLayer;
+    public static bool initialized = false;
     public bool immortal;
 
     void Awake()
@@ -66,6 +68,7 @@ public class Global : MonoBehaviour
 
         SceneManager.sceneLoaded += OnSceneLoad;
 
+        initialized = true;
         SceneManager.LoadScene(Init.startSceneName);
     }
 
@@ -88,6 +91,7 @@ public class Global : MonoBehaviour
         {
             cam.gameObject.SetActive(false);
             cam.gameObject.SetActive(true);
+            
             townCam.gameObject.SetActive(true);
             followCam.SetActive(false);
             player_stateManager.PlayerInTown();
@@ -100,6 +104,7 @@ public class Global : MonoBehaviour
                     Destroy(cam);
             }
             cam.gameObject.SetActive(true);
+            
             townCam.gameObject.SetActive(false);
             followCam.SetActive(true);
             ui_manager.ToggleHud(true);

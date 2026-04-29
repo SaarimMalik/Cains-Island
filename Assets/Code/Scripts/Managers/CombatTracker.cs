@@ -19,8 +19,6 @@ public class CombatTracker : MonoBehaviour
         }
     }
 
-    
-
     private void Update()
     {
 
@@ -29,7 +27,7 @@ public class CombatTracker : MonoBehaviour
             
             if(!playingCombatMusic)
             {
-                    g.sound_manager.PlayMusic(Music.CombatMusic2, 1f, true);
+                    g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
                     playingCombatMusic = true;
             }
         }
