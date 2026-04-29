@@ -1,9 +1,10 @@
+using DG.Tweening.Core.Easing;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 public class PlayerAirborneState : PlayerBaseState
 {
-
+    private float moveInput;
     public override void EnterState(PlayerStateManager stateManager)
     {
         
@@ -12,7 +13,7 @@ public class PlayerAirborneState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
-        float moveInput = stateManager.inputHandler.CheckMove();
+        moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
         if (stateManager.hitStunned)
@@ -55,17 +56,12 @@ public class PlayerAirborneState : PlayerBaseState
         }
 
         //-------STATE BEHAVIOUR---------------
-        stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards 
+        
 
         stateManager.CheckAiming();
         stateManager.CheckFlip(moveInput);
 
-        Vector3 vel = stateManager.rb.linearVelocity;
-        float targetVelX = moveInput * stateManager.stats.speed;
-        vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
-
-        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * 5f * Time.deltaTime, stateManager.pushVelocity.y * Time.deltaTime, 0f);
-        stateManager.rb.linearVelocity = finalVelocity;
+        
 
         if(stateManager.airJumpCounter < 1)
         {
@@ -85,7 +81,14 @@ public class PlayerAirborneState : PlayerBaseState
 
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
+        stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards
 
+        Vector3 vel = stateManager.rb.linearVelocity;
+        float targetVelX = moveInput * stateManager.stats.speed;
+        vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
+
+        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * 5f * Time.deltaTime, stateManager.pushVelocity.y * Time.deltaTime, 0f);
+        stateManager.rb.linearVelocity = finalVelocity;
     }
 
     public override void ExitState(PlayerStateManager stateManager)

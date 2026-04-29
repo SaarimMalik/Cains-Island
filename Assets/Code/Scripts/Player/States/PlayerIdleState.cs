@@ -60,10 +60,7 @@ public class PlayerIdleState : PlayerBaseState
         //-------STATE BEHAVIOUR---------
         stateManager.CheckAiming();
         stateManager.CheckFlip(0f);
-        if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
-        {
-            stateManager.rb.linearVelocity = Vector3.zero;
-        }
+        
 
 
         if (stateManager.GroundCheck())
@@ -85,7 +82,10 @@ public class PlayerIdleState : PlayerBaseState
 
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
-
+        if (stateManager.rb.linearVelocity.y <= 0f)  //we are NOT going up 
+        {
+            stateManager.rb.linearVelocity = Vector3.zero;
+        }
     }
 
     public override void ExitState(PlayerStateManager stateManager)

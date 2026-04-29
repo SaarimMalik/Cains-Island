@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerRunningState : PlayerBaseState
 {
     SoundEffect runningSound;
+    float moveInput;
     public override void EnterState(PlayerStateManager stateManager)
     {
         //---SOUND---
@@ -16,7 +17,7 @@ public class PlayerRunningState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
-        float moveInput = stateManager.inputHandler.CheckMove();
+        moveInput = stateManager.inputHandler.CheckMove();
 
         //-------CHECK FOR TRANSITIONS---------
         if (stateManager.hitStunned)
@@ -68,12 +69,7 @@ public class PlayerRunningState : PlayerBaseState
         stateManager.CheckAiming();
         stateManager.CheckFlip(moveInput);
 
-        Vector3 vel = stateManager.rb.linearVelocity;
-        float targetVelX = moveInput * stateManager.stats.speed;
-        vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
-
-        Vector3 finalVelocity = vel + stateManager.pushVelocity * Time.deltaTime;
-        stateManager.rb.linearVelocity = finalVelocity;
+        
         
 
         if (stateManager.GroundCheck())
@@ -93,7 +89,12 @@ public class PlayerRunningState : PlayerBaseState
 
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
+        Vector3 vel = stateManager.rb.linearVelocity;
+        float targetVelX = moveInput * stateManager.stats.speed;
+        vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
 
+        Vector3 finalVelocity = vel + stateManager.pushVelocity * Time.deltaTime;
+        stateManager.rb.linearVelocity = finalVelocity;
     }
 
     public override void ExitState(PlayerStateManager stateManager)
