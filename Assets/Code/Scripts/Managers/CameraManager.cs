@@ -17,13 +17,14 @@ public class CameraManager : MonoBehaviour
     void Awake()
     {
         g = Global.Instance;
+        defaultFOV = followCam.Lens.FieldOfView;
+        defaultFollowCamDistance = followCamSettings.CameraDistance;
+        defaultOffset = followCamSettings.TargetOffset.x;
     }
 
     private void Start()
     {
-        defaultFOV = followCam.Lens.FieldOfView;
-        defaultFollowCamDistance = followCamSettings.CameraDistance;
-        defaultOffset = followCamSettings.TargetOffset.x;
+        
     }
 
 }
