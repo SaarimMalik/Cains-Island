@@ -1,5 +1,8 @@
+using System.Collections;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Splines.Interpolators;
 
 public class CameraZone : MonoBehaviour
 {
@@ -14,10 +17,12 @@ public class CameraZone : MonoBehaviour
     [SerializeField] private float FOV;
     [SerializeField] private float followCamDistance;
     [SerializeField] private float followCamOffset;
+    [SerializeField] private float lerpSpeed;
 
     BoxCollider box;
-
-    private CinemachinePositionComposer positionComposer;
+    private Coroutine lerpRoutine;
+    private Coroutine distanceRoutine;
+    private Coroutine offsetRoutine;
 
     void Start()
     {
@@ -50,13 +55,25 @@ public class CameraZone : MonoBehaviour
         }
         else
         {
+            Debug.Log("Changing Follow Cam Settings");
             //Apply New Settings if they are not 0
             if (FOV != 0)
-                g.camera_manager.followCam.Lens.FieldOfView = FOV;
-            if(followCamDistance != 0)
-                g.camera_manager.followCamSettings.CameraDistance = followCamDistance;
+            {
+                if (lerpRoutine != null) StopCoroutine(lerpRoutine);
+                lerpRoutine = StartCoroutine(LerpFOV(FOV));
+
+            }
+
+            if (followCamDistance != 0)
+            {
+                if (distanceRoutine != null) StopCoroutine(distanceRoutine);
+                distanceRoutine = StartCoroutine(LerpDistance(followCamDistance));
+            }
             if(followCamOffset != 0)
-                g.camera_manager.followCamSettings.TargetOffset.x = followCamOffset;
+            {
+                if (offsetRoutine != null) StopCoroutine(offsetRoutine);
+                offsetRoutine = StartCoroutine(LerpOffset(followCamOffset));
+            }
         }
     }
 
@@ -74,10 +91,52 @@ public class CameraZone : MonoBehaviour
             else
             {
                 //Revert of Default Settings
-                g.camera_manager.followCam.Lens.FieldOfView = g.camera_manager.defaultFOV;
-                g.camera_manager.followCamSettings.CameraDistance = g.camera_manager.defaultFollowCamDistance;
-                g.camera_manager.followCamSettings.TargetOffset.x = g.camera_manager.defaultOffset;
+                if (lerpRoutine != null) StopCoroutine(lerpRoutine);
+                lerpRoutine = StartCoroutine(LerpFOV(g.camera_manager.defaultFOV));
+                if (distanceRoutine != null) StopCoroutine(distanceRoutine);
+                distanceRoutine = StartCoroutine(LerpDistance(g.camera_manager.defaultFollowCamDistance));
+                if (offsetRoutine != null) StopCoroutine(offsetRoutine);
+                offsetRoutine = StartCoroutine(LerpOffset(g.camera_manager.defaultOffset));
             }
         }
+    }
+
+    private IEnumerator LerpFOV(float target)
+    {
+        while (Mathf.Abs(g.camera_manager.followCam.Lens.FieldOfView - target) > 0.09f)
+        {
+            LensSettings lens = g.camera_manager.followCam.Lens;
+            lens.FieldOfView = Mathf.Lerp(lens.FieldOfView, target, lerpSpeed * Time.deltaTime);
+            g.camera_manager.followCam.Lens = lens;
+            yield return null;
+        }
+        // snap to exact target when close enough
+        LensSettings finalLens = g.camera_manager.followCam.Lens;
+        finalLens.FieldOfView = target;
+        g.camera_manager.followCam.Lens = finalLens;
+    }
+
+    private IEnumerator LerpDistance(float target)
+    {
+        while (Mathf.Abs(g.camera_manager.followCamSettings.CameraDistance - target) > 0.09f)
+        {
+            float cm = g.camera_manager.followCamSettings.CameraDistance;
+            g.camera_manager.followCamSettings.CameraDistance = Mathf.Lerp(cm, target, lerpSpeed * Time.deltaTime);
+            yield return null;
+        }
+        // snap to exact target when close enough
+        g.camera_manager.followCamSettings.CameraDistance = target;
+    }
+
+    private IEnumerator LerpOffset(float target)
+    {
+        while (Mathf.Abs(g.camera_manager.followCamSettings.TargetOffset.x - target) > 0.09f)
+        {
+            float co = g.camera_manager.followCamSettings.TargetOffset.x;
+            g.camera_manager.followCamSettings.TargetOffset.x = Mathf.Lerp(co, target, lerpSpeed * Time.deltaTime);
+            yield return null;
+        }
+        // snap to exact target when close enough
+        g.camera_manager.followCamSettings.TargetOffset.x = target;
     }
 }
