@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf68d1e2c13d644478fb0dc4545cbd0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  camera_manager: {fileID: 0}
+  camera_manager: {fileID: 188016849}
   room_loader: {fileID: 768726140}
   ui_manager: {fileID: 510602965}
   sound_manager: {fileID: 2055450910}
@@ -195,6 +195,7 @@ Transform:
   - {fileID: 2021258050}
   - {fileID: 1834867221}
   - {fileID: 1511676292}
+  - {fileID: 188016848}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &78710125
@@ -5190,6 +5191,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &188016847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 188016848}
+  - component: {fileID: 188016849}
+  m_Layer: 0
+  m_Name: CameraManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &188016848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188016847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 46138634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &188016849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188016847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d99f40fa0be669947ae15eb216d09db0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
+  followCam: {fileID: 1282533974}
+  followCamSettings: {fileID: 1282533976}
+  defaultFOV: 0
+  defaultFollowCamDistance: 0
+  defaultOffset: 0
 --- !u!1 &216891221
 GameObject:
   m_ObjectHideFlags: 0
@@ -15894,7 +15944,7 @@ Transform:
   m_GameObject: {fileID: 1282533971}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: -0, z: -0, w: 0.9986565}
-  m_LocalPosition: {x: 0.066760726, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05460847, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36866,7 +36916,7 @@ Transform:
   m_GameObject: {fileID: 2006489475}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: 0, z: 0, w: 0.9986565}
-  m_LocalPosition: {x: 0.066760726, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05460847, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

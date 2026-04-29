@@ -9,7 +9,6 @@ public class PlayerDashingState : PlayerBaseState
     {
         //--SOUNDS--
         stateManager.playerAudio.PlayDash();
-
         stateManager.animator.SetInteger("Index", 3);
         timeElapsed = 0f;
         stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.stats.dashSpeed, 0, 0);
