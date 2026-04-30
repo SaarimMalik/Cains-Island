@@ -245,7 +245,7 @@ public abstract class Enemy : MonoBehaviour
             FlipX(true);
         }
 
-        while (Vector2.Distance(footPosition.position, node.position) > 0.1f)
+        while (Vector2.Distance(footPosition.position, node.position) > 0.2f)
         {
             if (node.position.y > footPosition.position.y + 0.5f)
             {
@@ -261,7 +261,8 @@ public abstract class Enemy : MonoBehaviour
             {
                 Vector3 vel = rb.linearVelocity;
                 float targetVelX = direction.x * speed;
-                vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.fixedDeltaTime); rb.linearVelocity = vel;
+                vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.fixedDeltaTime);
+                rb.linearVelocity = vel;
             }
             else
             {
@@ -269,13 +270,6 @@ public abstract class Enemy : MonoBehaviour
             }
 
             yield return new WaitForFixedUpdate();
-
-            if (rb.linearVelocity.magnitude < 0.05f)
-            {
-                currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
-
-                yield break;
-            }
         }
 
         currentNode = node;
