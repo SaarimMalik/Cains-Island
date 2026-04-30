@@ -15,6 +15,8 @@ public class CustomHitbox : MonoBehaviour
     private Vector3 positionOffset;
     private Quaternion rotationOffset;
 
+    public bool hasParent = false;
+
     public bool inactive = false;
 
     void Awake()
@@ -28,6 +30,11 @@ public class CustomHitbox : MonoBehaviour
         {
             transform.position = followPoint.position + followPoint.rotation * positionOffset;
             transform.rotation = followPoint.rotation * rotationOffset;
+        }
+
+        if (hasParent && followPoint == null)
+        {
+            Destroy(gameObject);
         }
     }
 

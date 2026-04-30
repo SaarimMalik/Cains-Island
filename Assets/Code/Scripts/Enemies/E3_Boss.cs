@@ -38,8 +38,6 @@ public class E3_Boss : Enemy<E3_State>
 
     private int faceDirection = -1;
 
-    private Transform footPosition;
-
     [SerializeField] private Transform[] edgeNodePositions;
     private PathNode[] edgeNodes;
 
@@ -116,7 +114,7 @@ public class E3_Boss : Enemy<E3_State>
         if (path.pathNodes.Count < 2)
             yield break;
 
-        yield return WalkToGroundNode(path.pathNodes[1], footPosition, WALK_SPEED);
+        yield return WalkToGroundNode(path.pathNodes[1], WALK_SPEED);
     }
 
     private IEnumerator A_GROUND_SLAM()
@@ -179,7 +177,7 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(2f);
 
-        yield return WalkToGroundNode(node, footPosition, RUSH_SPEED);
+        yield return WalkToGroundNode(node, RUSH_SPEED);
 
         rb.linearVelocity = Vector3.zero;
 
@@ -238,7 +236,7 @@ public class E3_Boss : Enemy<E3_State>
         //node1 = null;
 
         if (node1 != null)
-            yield return WalkToGroundNode(node1, footPosition, ATTACK_MOVE_SPEED);
+            yield return WalkToGroundNode(node1, ATTACK_MOVE_SPEED);
         else
             yield return new WaitForSeconds(0.35f);
 
@@ -261,7 +259,7 @@ public class E3_Boss : Enemy<E3_State>
         node2 = null;
 
         if (node2!= null)
-            yield return WalkToGroundNode(node2, footPosition, ATTACK_MOVE_SPEED);
+            yield return WalkToGroundNode(node2, ATTACK_MOVE_SPEED);
         else
             yield return new WaitForSeconds(0.35f);
 
@@ -284,7 +282,7 @@ public class E3_Boss : Enemy<E3_State>
         //node3 = null;
 
         if (node3 != null)
-            yield return WalkToGroundNode(node3, footPosition, ATTACK_MOVE_SPEED);
+            yield return WalkToGroundNode(node3, ATTACK_MOVE_SPEED);
         else
             yield return new WaitForSeconds(0.45f);
 
@@ -322,8 +320,6 @@ public class E3_Boss : Enemy<E3_State>
 
     public override void OnSpawn()
     {
-        footPosition = transform.GetChild(2);
-
         edgeNodes = new PathNode[edgeNodePositions.Length];
         for (int i = 0; i < edgeNodePositions.Length; i++)
         {

@@ -49,6 +49,7 @@ public class HitboxManager : MonoBehaviour
         if (parent != null)
         {
             hitbox.GetComponent<CustomHitbox>().followPoint = parent.transform;
+            hitbox.GetComponent<CustomHitbox>().hasParent = true;
         }
 
         hitbox.transform.position = position;
@@ -58,7 +59,8 @@ public class HitboxManager : MonoBehaviour
         hitbox.name = $"{target.ToString()}_{additionalData}";
         hitbox.GetComponent<CustomHitbox>().Init();
 
-        Destroy(hitbox.gameObject, destroyAfter);
+        if (destroyAfter != -1f)
+            Destroy(hitbox.gameObject, destroyAfter);
 
         return hitbox;
     }

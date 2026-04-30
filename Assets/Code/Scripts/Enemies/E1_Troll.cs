@@ -53,8 +53,6 @@ public class E1_Troll : Enemy<E1_State>
 
     [HideInInspector] public int faceDirection = 1;
 
-   private Transform footPosition;
-
     private MeshCollider homeCollider = null;
     private Transform[] roamingNodes;
     private Transform currentRoamingNode;
@@ -125,7 +123,7 @@ public class E1_Troll : Enemy<E1_State>
 
             for (int i = 0; i < path.pathNodes.Count; i++)
             {
-                yield return WalkToGroundNode(path.pathNodes[i], footPosition, ROAM_SPEED);
+                yield return WalkToGroundNode(path.pathNodes[i], ROAM_SPEED);
             }
         }
         else
@@ -145,7 +143,7 @@ public class E1_Troll : Enemy<E1_State>
         if (path.pathNodes.Count < 2)
             yield break;
 
-        yield return WalkToGroundNode(path.pathNodes[1], footPosition, isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
+        yield return WalkToGroundNode(path.pathNodes[1], isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
     }
 
     private IEnumerator A_PURSUE_KICK_DIRT()
@@ -206,7 +204,7 @@ public class E1_Troll : Enemy<E1_State>
             if (groundWalkRoutine != null)
                 StopCoroutine(groundWalkRoutine);
 
-            groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, footPosition, 15f * attackSpeedMultiplier));
+            groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, 15f * attackSpeedMultiplier));
         }
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
@@ -248,7 +246,7 @@ public class E1_Troll : Enemy<E1_State>
             if (groundWalkRoutine != null)
                 StopCoroutine(groundWalkRoutine);
 
-            groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, footPosition, 15f * attackSpeedMultiplier));
+            groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, 15f * attackSpeedMultiplier));
         }
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
@@ -295,12 +293,20 @@ public class E1_Troll : Enemy<E1_State>
 
         transform.DOJump(jumpNode.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f / attackSpeedMultiplier).SetEase(Ease.Linear);
 
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            transform.position,
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(1.25f, 3f, 0.2f),
+            0.5f / attackSpeedMultiplier,
+            gameObject);
+
         yield return new WaitForSeconds(0.5f);
     }
 
     public override void OnSpawn()
     {
-        footPosition = transform.GetChild(2);
+
     }
 
     private void OnEnrage()
@@ -313,7 +319,8 @@ public class E1_Troll : Enemy<E1_State>
     {
         RaycastHit hit;
 
-        if (!Physics.Raycast(footPosition.position, Vector3.down, out hit, 0.2f, g.groundLayer))
+        if (!Physics.Raycast(footPosition.position, Vector3.down, out hit, 0.2f, g.groundLayer)
+            && !Physics.Raycast(footPosition.position, Vector3.down, out hit, 0.2f, g.foregroundLayer))
             return;
 
         MeshCollider hitCollider = hit.collider.GetComponent<MeshCollider>();
