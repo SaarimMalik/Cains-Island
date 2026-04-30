@@ -29,7 +29,11 @@ public class PlayerAirborneState : PlayerBaseState
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
+            {
                 stateManager.SwitchState(stateManager.grapplingState);
+                return;
+            }
+                
         }
 
         if (stateManager.canDash && !stateManager.dashDisabled)
