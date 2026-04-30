@@ -44477,8 +44477,8 @@ Transform:
   m_Children:
   - {fileID: 1646019931}
   - {fileID: 1620392628}
-  - {fileID: 1301140875}
   - {fileID: 941322127}
+  - {fileID: 1301140875}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1255987699
@@ -44546,7 +44546,9 @@ MonoBehaviour:
   rb: {fileID: 0}
   solidCollider: {fileID: 0}
   triggerCollider: {fileID: 0}
+  playerBlocker: {fileID: 0}
   meshObject: {fileID: 0}
+  footPosition: {fileID: 0}
   enemyType: 2
   airEnemy: 0
   hp: 1000

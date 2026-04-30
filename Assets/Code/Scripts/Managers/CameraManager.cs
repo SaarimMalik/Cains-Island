@@ -1,21 +1,30 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class CameraManager : MonoBehaviour
 {
     Global g;
 
-    [SerializeField] private float followSpeed = 0.1f;
-    [SerializeField] private Vector3 offset;
+    public CinemachineCamera followCam;
+    public CinemachinePositionComposer followCamSettings;
+
+    public float defaultFOV;
+    public float defaultFollowCamDistance;
+    public float defaultOffset;
 
     void Awake()
     {
         g = Global.Instance;
+        defaultFOV = followCam.Lens.FieldOfView;
+        defaultFollowCamDistance = followCamSettings.CameraDistance;
+        defaultOffset = followCamSettings.TargetOffset.x;
     }
 
-    void LateUpdate()
+    private void Start()
     {
-        transform.position = Vector3.Lerp(transform.position, g.player.transform.position + offset, followSpeed);
+        
     }
+
 }

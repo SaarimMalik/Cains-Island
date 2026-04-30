@@ -6,16 +6,16 @@ public class ThrowableBone : MonoBehaviour
     Global g;
 
     SpriteRenderer sr;
-    BoxCollider triggerCollider;
-    BoxCollider solidCollider;
+    Collider triggerCollider;
+    Collider solidCollider;
     private bool inactive = false;
 
     void Awake()
     {
         g = Global.Instance;
 
-        triggerCollider = GetComponent<BoxCollider>();
-        solidCollider = transform.GetChild(0).GetComponent<BoxCollider>();
+        triggerCollider = GetComponent<Collider>();
+        solidCollider = transform.GetChild(0).GetComponent<Collider>();
 
         sr = GetComponent<SpriteRenderer>();
     }
@@ -26,7 +26,11 @@ public class ThrowableBone : MonoBehaviour
 
         foreach (Enemy e in g.current_room.enemiesInRoom)
         {
+            if (e == null)
+                continue;
+
             Physics.IgnoreCollision(solidCollider, e.solidCollider);
+            Physics.IgnoreCollision(solidCollider, e.playerBlocker);
         }
     }
 
@@ -44,7 +48,8 @@ public class ThrowableBone : MonoBehaviour
 
     private bool IsGrounded()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position - new Vector3(0, 0.5f), 0.5f, g.groundLayer);
-        return hits.Length > 0;
+        Collider[] hitsGround = Physics.OverlapSphere(transform.position - new Vector3(0, 0.5f), 0.5f, g.groundLayer);
+        Collider[] hitsForeground = Physics.OverlapSphere(transform.position - new Vector3(0, 0.5f), 0.5f, g.foregroundLayer);
+        return hitsGround.Length > 0 || hitsForeground.Length > 0;
     }
 }
