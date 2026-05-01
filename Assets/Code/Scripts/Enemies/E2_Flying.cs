@@ -183,6 +183,8 @@ public class E2_Flying : Enemy<E2_State>
 
             yield return new WaitForFixedUpdate();
             chargeTimer -= Time.fixedDeltaTime;
+
+            Debug.Log(chargeTimer);
         }
 
         Vector2 target = g.player.transform.position;
