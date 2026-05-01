@@ -30,18 +30,25 @@ public class PlayerRunningState : PlayerBaseState
             if (stateManager.inputHandler.CheckAttack())
             {
                 stateManager.SwitchState(stateManager.attackOneState);
+                
             }
         }
 
         if (stateManager.ledgeDetected)
         {
             stateManager.SwitchState(stateManager.ledgingState);
+            
         }
 
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())
+            {
                 stateManager.SwitchState(stateManager.grapplingState);
+                return;
+            }
+                
+            
         }
 
         if (stateManager.canDash && !stateManager.dashDisabled)

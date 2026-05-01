@@ -279,16 +279,18 @@ public class PlayerStateManager : MonoBehaviour
         if (facingRight && moveInput < 0 || !facingRight && moveInput > 0)
         {
             facingRight = !facingRight;
-            direction *= -1;
+            
         }
 
         if (facingRight)
         {
             transform.rotation = Quaternion.Euler(0, 270, 0);
+            direction = 1;
         }
         else
         {
             transform.rotation = Quaternion.Euler(0, 90, 0);
+            direction = -1;
         }
     }
 
