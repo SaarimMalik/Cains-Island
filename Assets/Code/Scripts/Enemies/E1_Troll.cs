@@ -172,7 +172,9 @@ public class E1_Troll : Enemy<E1_State>
             dirtPos,
             Quaternion.Euler(0, 0, (faceDirection * 30) + 90),
             new Vector3(1, 1, 1),
-            0.5f);
+            0.5f,
+            null,
+            true);
 
         Vector3 hitboxMoveDir = g.math.ConvertZRotDegToDirection((-60 * faceDirection) + 90);
         hitbox.transform.DOMove(dirtPos + (hitboxMoveDir * 5f), 0.5f).SetEase(Ease.Linear);
@@ -216,7 +218,8 @@ public class E1_Troll : Enemy<E1_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(3, 2, 1),
             0.1f,
-            gameObject);
+            gameObject,
+            true);
 
         yield return new WaitForSeconds(0.1f);
 
@@ -258,7 +261,8 @@ public class E1_Troll : Enemy<E1_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(4, 2, 1),
             0.1f,
-            gameObject);
+            gameObject,
+            true);
 
         yield return new WaitForSeconds(1f);
 
@@ -299,7 +303,8 @@ public class E1_Troll : Enemy<E1_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(1.25f, 3f, 0.2f),
             0.5f / attackSpeedMultiplier,
-            gameObject);
+            gameObject,
+            true);
 
         yield return new WaitForSeconds(0.5f);
     }

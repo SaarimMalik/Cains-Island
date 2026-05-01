@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -140,6 +141,15 @@ public class E3_Boss : Enemy<E3_State>
 
         rb.useGravity = true;
 
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(40, 0, true, new Vector2(faceDirection, 0)),
+            footPosition.position,
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(3f, 1f, 1f),
+            0.2f,
+            gameObject,
+            true);
+
         yield return new WaitForSeconds(0.2f);
 
         BoxCollider leftShockwave = g.hitbox_manager.SpawnBoxHitbox(
@@ -148,7 +158,9 @@ public class E3_Boss : Enemy<E3_State>
             footPosition.position,
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
-            3f);
+            3f,
+            null,
+            true);
 
         BoxCollider rightShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
@@ -156,10 +168,14 @@ public class E3_Boss : Enemy<E3_State>
             footPosition.position,
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
-            3f);
+            3f,
+            null,
+            true);
 
         leftShockwave.transform.DOMoveX(transform.position.x - 50f, 3f).SetEase(Ease.Linear);
         rightShockwave.transform.DOMoveX(transform.position.x + 50f, 3f).SetEase(Ease.Linear);
+
+        currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
 
         yield return new WaitForSeconds(0.8f);
 
@@ -173,24 +189,31 @@ public class E3_Boss : Enemy<E3_State>
 
         FacePlayer();
 
-        
-
         yield return new WaitForSeconds(2f);
 
+        BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 0, false, new Vector2(faceDirection, 0)),
+            transform.position + new Vector3(faceDirection * 2f, 0),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(1f, 6f, 1f),
+            -1f,
+            gameObject,
+            true);
+
         yield return WalkToGroundNode(node, RUSH_SPEED);
+
+        Destroy(hitbox.gameObject);
 
         rb.linearVelocity = Vector3.zero;
 
         transform.DOJump(transform.position, 1f, 1, 0.3f);
         shieldVulnerable = true;
 
-        
+        currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
 
         yield return new WaitForSeconds(3f);
 
         shieldVulnerable = false;
-
-        
 
         rushCooldown = 12f;
     }
@@ -210,7 +233,8 @@ public class E3_Boss : Enemy<E3_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(6f, 3.5f, 1),
             0.1f,
-            gameObject);
+            gameObject,
+            true);
 
         yield return new WaitForSeconds(1.5f);
     }
@@ -230,7 +254,8 @@ public class E3_Boss : Enemy<E3_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(4f, 3f, 1),
             0.2f,
-            gameObject);
+            gameObject,
+            true);
 
         PathNode node1 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
         //node1 = null;
@@ -253,7 +278,8 @@ public class E3_Boss : Enemy<E3_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(4f, 3f, 1),
             0.2f,
-            gameObject);
+            gameObject,
+            true);
 
         PathNode node2 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
         node2 = null;
@@ -276,7 +302,8 @@ public class E3_Boss : Enemy<E3_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(5f, 3f, 1),
             0.2f,
-            gameObject);
+            gameObject,
+            true);
 
         PathNode node3 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 2f, edgeNodes);
         //node3 = null;
@@ -303,6 +330,8 @@ public class E3_Boss : Enemy<E3_State>
         transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.35f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(0.75f);
+
+        currentNode = node;
     }
 
     private void FacePlayer()
@@ -335,6 +364,15 @@ public class E3_Boss : Enemy<E3_State>
 
         vulnerableHealthbarBGColor += new Color(0, 0, 0, 1);
         vulnerableHealthbarColor += new Color(0, 0, 0, 1);
+
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
+            g.hitbox_manager.HitboxAdditionalDataString(20, 1f, false, Vector2.up),
+            transform.position + new Vector3(0, 2.5f),
+            Quaternion.Euler(0, 0, 0),
+            new Vector3(3f, 1f, 1f),
+            -1f,
+            gameObject,
+            true);
     }
 
     public override void OnUpdate()
@@ -417,7 +455,8 @@ public class E3_Boss : Enemy<E3_State>
         {
             int random = Random.Range(0, 100);
 
-            if (random > 66)
+            if (random > 66 ||
+                (edgeNodes.Contains(currentNode) && Mathf.Abs(transform.position.x) < Mathf.Abs(g.player.transform.position.x)))
             {
                 StartAction(a_retreat);
             }
