@@ -63,7 +63,9 @@ public abstract class Enemy : MonoBehaviour
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public Collider solidCollider;
     [HideInInspector] public Collider triggerCollider;
+    [HideInInspector] public Collider playerBlocker;
     [HideInInspector] public Transform meshObject;
+    [HideInInspector] public Transform footPosition;
 
     public EnemyType enemyType;
     public bool airEnemy;
@@ -101,8 +103,10 @@ public abstract class Enemy : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         solidCollider = transform.GetChild(0).GetComponent<Collider>();
         triggerCollider = GetComponent<Collider>();
+        playerBlocker = transform.GetChild(2).GetComponent<Collider>();
 
         meshObject = transform.GetChild(1).transform;
+        footPosition = transform.GetChild(3);
 
         Physics.IgnoreCollision(solidCollider, g.player_stateManager.playerCollider);
 
@@ -146,6 +150,8 @@ public abstract class Enemy : MonoBehaviour
         foreach (Enemy e in g.current_room.enemiesInRoom)
         {
             Physics.IgnoreCollision(solidCollider, e.solidCollider);
+            Physics.IgnoreCollision(solidCollider, e.playerBlocker);
+            Physics.IgnoreCollision(playerBlocker, e.playerBlocker);
         }
 
         DefineStatesAndActions();
@@ -180,7 +186,6 @@ public abstract class Enemy : MonoBehaviour
         }
         else
         {
-            Debug.Log("I died");
             StartCoroutine(Death());
         }
     }
@@ -227,7 +232,7 @@ public abstract class Enemy : MonoBehaviour
         DOTween.Kill(actionTweenID);
     }
 
-    public IEnumerator WalkToGroundNode(PathNode node, Transform footObject, float speed)
+    public IEnumerator WalkToGroundNode(PathNode node, float speed)
     {
         Vector2 direction = node.position.x < transform.position.x ? Vector2.left : Vector2.right;
 
@@ -240,9 +245,9 @@ public abstract class Enemy : MonoBehaviour
             FlipX(true);
         }
 
-        while (Vector2.Distance(footObject.position, node.position) > 0.35f)
+        while (Vector2.Distance(footPosition.position, node.position) > 0.1f)
         {
-            if (node.position.y > footObject.position.y + 0.2f)
+            if (node.position.y > footPosition.position.y + 0.5f)
             {
                 transform.DOJump(node.position + new Vector2(1f * direction.x, enemyHeight / 2f), 1f, 1, 0.5f).SetEase(Ease.Linear);
 
@@ -256,8 +261,7 @@ public abstract class Enemy : MonoBehaviour
             {
                 Vector3 vel = rb.linearVelocity;
                 float targetVelX = direction.x * speed;
-                vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.fixedDeltaTime);
-                rb.linearVelocity = vel;
+                vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.fixedDeltaTime); rb.linearVelocity = vel;
             }
             else
             {
@@ -265,6 +269,13 @@ public abstract class Enemy : MonoBehaviour
             }
 
             yield return new WaitForFixedUpdate();
+
+            if (rb.linearVelocity.magnitude < 0.05f)
+            {
+                currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
+
+                yield break;
+            }
         }
 
         currentNode = node;

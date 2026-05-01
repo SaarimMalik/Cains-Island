@@ -46,6 +46,7 @@ public class Global : MonoBehaviour
 
     [Header("Variables:")]
     public LayerMask groundLayer;
+    public LayerMask foregroundLayer;
     public static bool initialized = false;
     public bool immortal;
 
