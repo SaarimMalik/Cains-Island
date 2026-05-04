@@ -1,0 +1,72 @@
+using UnityEngine;
+using Unity.Cinemachine;
+using System.Collections;
+using UnityEngine.Splines;
+
+public class CameraPan : MonoBehaviour
+{
+    public CinemachineSplineDolly splineCam;
+    public CinemachineCamera cineCam;
+
+    public float duration;
+    public float blendTime;
+    public float endDelay;
+
+    private bool isMoving = false;
+
+    private float currentTime;
+
+    private void Start()
+    {
+        splineCam.PositionUnits = PathIndexUnit.Normalized;
+        splineCam.CameraPosition = 0f;
+    }
+    private void Update()
+    {
+        if (!isMoving) return;
+
+        currentTime += Time.deltaTime;
+
+        float normalizedPostion = Mathf.Clamp01(currentTime / duration);
+        
+        splineCam.CameraPosition = normalizedPostion;
+
+        if(normalizedPostion >= 1f)
+        {
+            StartCoroutine(EndDelay());
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if(other.CompareTag("Player"))
+        {
+            StartCoroutine(DelayStart());
+        } 
+    }
+
+    private void StartMoving()
+    {
+        cineCam.Priority = 20;
+        currentTime = 0f;
+        isMoving = true;
+    }
+
+    private void StopMoving()
+    {
+        cineCam.Priority = 0;
+        isMoving = false; 
+    }
+
+    private IEnumerator DelayStart()
+    {
+        yield return new WaitForSeconds(blendTime);
+        StartMoving();
+    }
+
+    private IEnumerator EndDelay()
+    {
+        yield return new WaitForSeconds(endDelay);
+        StopMoving();
+    }
+}
