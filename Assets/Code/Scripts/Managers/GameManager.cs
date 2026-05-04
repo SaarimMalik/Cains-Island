@@ -44,6 +44,10 @@ public class GameManager : MonoBehaviour
             hitStun -= Time.unscaledDeltaTime;
             Time.timeScale = 0;
         }
+        else if (_isGamePaused)
+        {
+            Time.timeScale = 0;
+        }
         else
         {
             Time.timeScale = timeScale;

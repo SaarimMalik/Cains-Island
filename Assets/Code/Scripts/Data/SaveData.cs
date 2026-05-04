@@ -1,12 +1,19 @@
 using System.IO;
 using UnityEngine;
 using System.Globalization;
+using UnityEngine.SceneManagement;
 
 public class SaveSlot
 {
+    public string saveData;
     public string questData;
 
     public QuestData[] quests;
+
+    // Player data:
+    public string p_scene;
+    public Vector3 p_position;
+    public int p_hp;
 }
 
 public class QuestData
@@ -57,8 +64,109 @@ public class SaveData : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        //WriteQuestData(activeSlot);
-        ResetQuestData(activeSlot);
+        
+    }
+
+    public void Save(int slot)
+    {
+        UpdateSaveData(slot);
+
+        WriteSaveData(slot);
+        WriteQuestData(slot);
+    }
+
+    public void Load(int slot)
+    {
+        LoadSaveData(slot);
+        LoadQuestData(slot);
+    }
+
+    public void ClearSlot(int slot)
+    {
+        ResetSaveData(slot);
+        ResetQuestData(slot);
+    }
+
+    public void LoadSaveData(int slot)
+    {
+        string path = Application.streamingAssetsPath + "/SaveData/SLOT" + (slot + 1) + "/save-data.txt";
+
+        string data = File.ReadAllText(path);
+
+        string[] dataStrings = data.Split('\n');
+
+        string[] vars = new string[dataStrings.Length];
+        for (int i = 0; i < vars.Length; i++)
+            vars[i] = dataStrings[i].Split(':')[0];
+
+        string[] values = new string[dataStrings.Length];
+        for (int i = 0; i < values.Length; i++)
+            values[i] = dataStrings[i].Split(':')[1];
+
+        slots[slot].saveData = data;
+
+        for (int i = 0; i < vars.Length; i++)
+        {
+            switch (vars[i])
+            {
+                case "scene":
+                    {
+                        slots[slot].p_scene = values[i];
+
+                        break;
+                    }
+                case "position":
+                    {
+                        string[] posVars = values[i].Split(";");
+                        Vector3 pos = new Vector3(float.Parse(posVars[0], CultureInfo.InvariantCulture), float.Parse(posVars[1], CultureInfo.InvariantCulture), float.Parse(posVars[2], CultureInfo.InvariantCulture));
+
+                        slots[slot].p_position = pos;
+
+                        break;
+                    }
+                case "hp":
+                    {
+                        slots[slot].p_hp = int.Parse(values[i], CultureInfo.InvariantCulture);
+
+                        break;
+                    }
+            }
+        }
+    }
+
+    public void UpdateSaveData(int slot)
+    {
+        slots[slot].p_scene = SceneManager.GetActiveScene().name;
+        slots[slot].p_position = g.player.transform.position;
+        slots[slot].p_hp = g.player_stateManager.currentHealth;
+    }
+
+    public void WriteSaveData(int slot)
+    {
+        string path = Application.streamingAssetsPath + "/SaveData/SLOT" + (slot + 1) + "/save-data.txt";
+
+        string data = "";
+
+        data += "scene:" + slots[slot].p_scene + "\n";
+        data += "position:" + slots[slot].p_position.x.ToString(CultureInfo.InvariantCulture) + ";"
+            + slots[slot].p_position.y.ToString(CultureInfo.InvariantCulture) + ";"
+            + slots[slot].p_position.z.ToString(CultureInfo.InvariantCulture) + "\n";
+        data += "hp:" + slots[slot].p_hp.ToString(CultureInfo.InvariantCulture);
+
+        File.WriteAllText(path, data);
+    }
+
+    public void ResetSaveData(int slot)
+    {
+        string path = Application.streamingAssetsPath + "/SaveData/SLOT" + (slot + 1) + "/save-data.txt";
+
+        string data = "";
+
+        data += "scene:OnBoardingScene 1\n";
+        data += "position:0;0;0\n";
+        data += "hp:100";
+
+        File.WriteAllText(path, data);
     }
 
     public void LoadQuestData(int slot)

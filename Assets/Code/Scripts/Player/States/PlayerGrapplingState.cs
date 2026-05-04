@@ -21,7 +21,7 @@ public class PlayerGrapplingState : PlayerBaseState
             grappleDirection = 1;
         }
 
-        stateManager.direction = grappleDirection;
+        stateManager.CheckFlip(grappleDirection);
         stateManager.animator.SetInteger("Index", 4);
 
         if(grapplePoint != Vector3.zero)

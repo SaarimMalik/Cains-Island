@@ -183,6 +183,8 @@ public class E2_Flying : Enemy<E2_State>
 
             yield return new WaitForFixedUpdate();
             chargeTimer -= Time.fixedDeltaTime;
+
+            Debug.Log(chargeTimer);
         }
 
         Vector2 target = g.player.transform.position;
@@ -197,7 +199,8 @@ public class E2_Flying : Enemy<E2_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(1.5f, 1.5f, 0.2f),
             -1f,
-            gameObject);
+            gameObject,
+            true);
 
         while (Vector3.Distance(transform.position, target) > 0.25f && maxTimer > 0)
         {

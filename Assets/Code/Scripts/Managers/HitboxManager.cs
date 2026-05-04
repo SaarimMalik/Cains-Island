@@ -42,7 +42,7 @@ public class HitboxManager : MonoBehaviour
     /// <br></br><br></br>
     /// DMG:[(int) damage]|STUN:[(float) stun]|IAFH:[(bool) inactivate after first hit]|DMGDIR:[(Vector2) damage direction)]
     /// </summary>
-    public BoxCollider SpawnBoxHitbox(HitboxTarget target, string additionalData, Vector3 position, Quaternion rotation, Vector3 size, float destroyAfter, GameObject parent = null)
+    public BoxCollider SpawnBoxHitbox(HitboxTarget target, string additionalData, Vector3 position, Quaternion rotation, Vector3 size, float destroyAfter, GameObject parent = null, bool debugDraw = false)
     {
         BoxCollider hitbox = Instantiate(boxHitboxPrefab).GetComponent<BoxCollider>();
 
@@ -61,6 +61,9 @@ public class HitboxManager : MonoBehaviour
 
         if (destroyAfter != -1f)
             Destroy(hitbox.gameObject, destroyAfter);
+
+        if (debugDraw)
+            hitbox.transform.GetComponent<SpriteRenderer>().enabled = true;
 
         return hitbox;
     }

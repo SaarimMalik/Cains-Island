@@ -56,7 +56,7 @@ public class CustomHitbox : MonoBehaviour
         damage = int.Parse(damageStr, CultureInfo.InvariantCulture);
         stun = float.Parse(stunStr, CultureInfo.InvariantCulture);
         inactivateAfterFirstHit = inactivateAfterFirstHitStr == "true";
-        damageDirection = new Vector2(float.Parse(damageDirectionStr.Split(';')[0]), float.Parse(damageDirectionStr.Split(';')[1]));
+        damageDirection = new Vector2(float.Parse(damageDirectionStr.Split(';')[0], CultureInfo.InvariantCulture), float.Parse(damageDirectionStr.Split(';')[1], CultureInfo.InvariantCulture));
 
         if (followPoint != null)
         {
