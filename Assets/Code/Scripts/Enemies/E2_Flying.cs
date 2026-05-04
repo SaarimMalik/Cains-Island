@@ -413,6 +413,8 @@ public class E2_Flying : Enemy<E2_State>
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.05f;
 
+        iFrames = 0.25f;
+
         rb.AddForce(Vector3.up * 500f);
     }
 

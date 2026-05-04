@@ -39,6 +39,7 @@ public class EnemyAction
             return;
 
         monoBehaviour.StopCoroutine(actionRoutine);
+        actionRoutine = null;
 
         playing = false;
     }
@@ -85,6 +86,8 @@ public abstract class Enemy : MonoBehaviour
     public PathNode currentNode;
 
     public Vector2 velocityReference;
+
+    public float iFrames = 0f;
 
     public string actionTweenID;
 
@@ -178,6 +181,9 @@ public abstract class Enemy : MonoBehaviour
 
     public void Hurt(int damage)
     {
+        if (iFrames > 0)
+            return;
+
         hp -= damage;
 
         if (hp > 0)
@@ -249,7 +255,7 @@ public abstract class Enemy : MonoBehaviour
         {
             if (node.position.y > footPosition.position.y + 0.5f)
             {
-                transform.DOJump(node.position + new Vector2(1f * direction.x, enemyHeight / 2f), 1f, 1, 0.5f).SetEase(Ease.Linear);
+                transform.DOJump(node.position + new Vector2(1f * direction.x, enemyHeight / 2f), 1f, 1, 0.5f).SetEase(Ease.Linear).SetId(actionTweenID);
 
                 yield return new WaitForSeconds(0.5f);
 
@@ -339,6 +345,31 @@ public abstract class Enemy : MonoBehaviour
         pathfinding = false;
     }
 
+    public IEnumerator GroundEnemyKnockback(Vector2 knockbackDirection)
+    {
+        KillActionTweens();
+
+        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (Vector3)(knockbackDirection * 2f), 2f, new PathNode[1] { currentNode });
+
+        bool dontChangeNode = false;
+
+        if (node == null)
+            dontChangeNode = true;
+
+        if (dontChangeNode)
+        {
+            transform.DOJump(transform.position, 1f, 1, 0.25f).SetEase(Ease.Linear).SetId(actionTweenID);
+        }
+        else
+        {
+            transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.25f).SetEase(Ease.Linear).SetId(actionTweenID);
+
+            currentNode = node;
+        }
+
+        yield return new WaitForSeconds(0.25f);
+    }
+
     public void FlipX(bool flipX)
     {
         if (flipX)
@@ -381,6 +412,9 @@ public abstract class Enemy<State> : Enemy where State : Enum
         {
             performingAction = false;
         }
+
+        if (iFrames > 0)
+            iFrames -= Time.deltaTime;
 
         OnUpdate();
 

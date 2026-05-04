@@ -49,6 +49,8 @@ public class E1_Troll : Enemy<E1_State>
     private bool doneAttack1 = false;
     private bool doneLunge = false;
 
+    private bool takingKnockback = false;
+
     private Coroutine groundWalkRoutine;
 
     [HideInInspector] public int faceDirection = 1;
@@ -66,6 +68,8 @@ public class E1_Troll : Enemy<E1_State>
     private EnemyAction a_attack1;
     private EnemyAction a_attack2;
     private EnemyAction a_attackLunge;
+
+    private EnemyAction a_knockback;
 
     bool registered = false;
 
@@ -101,6 +105,9 @@ public class E1_Troll : Enemy<E1_State>
 
         a_attackLunge = new EnemyAction(this);
         a_attackLunge.action = A_ATTACK_LUNGE;
+
+        a_knockback = new EnemyAction(this);
+        a_knockback.action = A_KNOCKBACK;
     }
 
     private IEnumerator A_ROAM()
@@ -295,7 +302,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.3f / attackSpeedMultiplier);
 
-        transform.DOJump(jumpNode.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f / attackSpeedMultiplier).SetEase(Ease.Linear);
+        transform.DOJump(jumpNode.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f / attackSpeedMultiplier).SetEase(Ease.Linear).SetId(actionTweenID);
 
         g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
@@ -307,6 +314,23 @@ public class E1_Troll : Enemy<E1_State>
             true);
 
         yield return new WaitForSeconds(0.5f);
+    }
+
+    private IEnumerator A_KNOCKBACK()
+    {
+        Vector2 knockbackDir = Vector2.right;
+        if (g.player.transform.position.x > transform.position.x)
+            knockbackDir = Vector2.left;
+
+        rb.linearVelocity = Vector3.zero;
+        rb.useGravity = false;
+
+        if (groundWalkRoutine != null)
+            StopCoroutine(groundWalkRoutine);
+
+        yield return GroundEnemyKnockback(knockbackDir);
+
+        rb.useGravity = true;
     }
 
     public override void OnSpawn()
@@ -416,7 +440,7 @@ public class E1_Troll : Enemy<E1_State>
         {
             ChangeState(E1_State.Pursuing);
 
-            if (performingAction)
+            if (performingAction && !takingKnockback)
             {
                 currentAction.Stop();
                 KillActionTweens();
@@ -452,13 +476,13 @@ public class E1_Troll : Enemy<E1_State>
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        if (playerDistance > (isEnraged ? ENRAGED_PURSUE_STAY_RANGE : PURSUE_STAY_RANGE))
+        if (playerDistance > (isEnraged ? ENRAGED_PURSUE_STAY_RANGE : PURSUE_STAY_RANGE) && !takingKnockback)
         {
             QueueEventAfterAction(() => { ChangeState(E1_State.Roaming); });
 
             return;
         }
-        else if (playerDistance <= ATTACK_SPOT_RANGE)
+        else if (playerDistance <= ATTACK_SPOT_RANGE && !takingKnockback)
         {
             QueueEventAfterAction(() => { ChangeState(E1_State.Attacking); });
 
@@ -490,7 +514,7 @@ public class E1_Troll : Enemy<E1_State>
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
-        if (playerDistance > ATTACK_STAY_RANGE)
+        if (playerDistance > ATTACK_STAY_RANGE && !takingKnockback)
         {
             QueueEventAfterAction(() => { ChangeState(E1_State.Pursuing); });
 
@@ -525,7 +549,9 @@ public class E1_Troll : Enemy<E1_State>
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.05f;
 
-        rb.AddForce(Vector3.up * 500f);
+        iFrames = 0.25f;
+
+        StartAction(a_knockback);
     }
 
     public override IEnumerator OnDeath()
