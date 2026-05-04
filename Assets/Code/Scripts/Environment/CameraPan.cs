@@ -56,6 +56,8 @@ public class CameraPan : MonoBehaviour
     {
         cineCam.Priority = 0;
         isMoving = false; 
+
+        Destroy(gameObject);
     }
 
     private IEnumerator DelayStart()
