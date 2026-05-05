@@ -19,11 +19,19 @@ public class PlayerAirborneState : PlayerBaseState
         if (stateManager.hitStunned)
         {
             stateManager.SwitchState(stateManager.hitStunnedState);
+            return;
         }
 
         if (stateManager.ledgeDetected)
         {
             stateManager.SwitchState(stateManager.ledgingState);
+            return;
+        }
+
+        if(stateManager.inputHandler.CheckAttack())
+        {
+            stateManager.SwitchState(stateManager.airAttackOneState);
+            return;
         }
 
         if (stateManager.canGrapple && !stateManager.hookDisabled)
@@ -32,8 +40,7 @@ public class PlayerAirborneState : PlayerBaseState
             {
                 stateManager.SwitchState(stateManager.grapplingState);
                 return;
-            }
-                
+            }     
         }
 
         if (stateManager.canDash && !stateManager.dashDisabled)

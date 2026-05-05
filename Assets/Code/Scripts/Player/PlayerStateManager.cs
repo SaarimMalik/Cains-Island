@@ -29,6 +29,10 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
     public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
     public PlayerAttackThreeState attackThreeState = new PlayerAttackThreeState();
+    public PlayerAirAttackOneState airAttackOneState = new PlayerAirAttackOneState();
+    public PlayerAirAttackTwoState airAttackTwoState = new PlayerAirAttackTwoState();
+    public PlayerAirAttackThreeState airAttackThreeState = new PlayerAirAttackThreeState();
+    public PlayerSpikeState spikeState = new PlayerSpikeState();
     public PlayerTownIdle townIdleState = new PlayerTownIdle(); 
     public PlayerTownMove townMoveState = new PlayerTownMove();
 
