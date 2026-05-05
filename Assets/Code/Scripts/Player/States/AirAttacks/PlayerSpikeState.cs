@@ -5,7 +5,6 @@ public class PlayerSpikeState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity
-        stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 12);
         stateManager.rb.useGravity = false;
     }

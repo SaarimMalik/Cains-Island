@@ -392,6 +392,52 @@ public class PlayerStateManager : MonoBehaviour
             meleePoint.gameObject);
     }
 
+    public void DealAirDMG(int damage)
+    {
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy, 
+            g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction),
+            tempMeleePoint.position,
+            Quaternion.identity,
+            new Vector3(2f, 2f, 5f),
+            0.25f,
+            tempMeleePoint.gameObject, true);
+    }
+
+    public void DealKickDMG(int damage)
+    {
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
+            g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction),
+            tempKickPoint.position,
+            Quaternion.identity,
+            new Vector3(2f, 2f, 5f),
+            0.25f,
+            tempKickPoint.gameObject, true);
+    }
+
+    public void ApplyAirAttackVelocity(float forceX, float forceY)
+    {
+        rb.linearVelocity = new Vector3(direction * forceX, forceY, 0f);
+    }
+
+    public void AirAttack1Force()
+    {
+        ApplyAirAttackVelocity(stats.AirAttack1ForceX, stats.AirAttack1ForceY);
+    }
+
+    public void AirAttack2Force()
+    {
+        ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY); 
+    }
+
+    public void AirAttack3Force()
+    {
+        ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
+    }
+    public void SpikeForce()
+    {
+        ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
+    }
+
     public void PlayerInTown()
     {
         inTown = true;
