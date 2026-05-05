@@ -254,8 +254,11 @@ public class PlayerStateManager : MonoBehaviour
             mouseWorldPos = mouseRay.GetPoint(distance);
         }
         mouseWorldposition = mouseWorldPos;
-        aimTarget.position = mouseWorldposition;
+        //aimTarget.position = mouseWorldposition;
 
+        Vector3 aimDir = g.math.AToB(transform.position, transform.position + new Vector3(g.input.look.x, g.input.look.y).normalized);
+
+        aimTarget.position = transform.position + (aimDir * 10f);
     }
 
     //------BASIC MOVEMENT METHODS------

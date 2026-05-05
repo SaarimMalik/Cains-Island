@@ -8,6 +8,7 @@ public class CInput : MonoBehaviour
     PlayerInput input;
 
     public IVector2 move;
+    public IVector2 look;
 
     public IButton aim;
     public IButton jump;
@@ -87,6 +88,28 @@ public class CInput : MonoBehaviour
                         move.rawY = -1f;
                     else
                         move.rawY = 0f;
+
+                    break;
+                }
+            case "Look":
+                {
+                    Vector2 vec = ctx.ReadValue<Vector2>();
+                    look.x = vec.x;
+                    look.y = vec.y;
+
+                    if (vec.x > 0)
+                        look.rawX = 1f;
+                    else if (vec.x < 0)
+                        look.rawX = -1f;
+                    else
+                        look.rawX = 0f;
+
+                    if (vec.y > 0)
+                        look.rawY = 1f;
+                    else if (vec.y < 0)
+                        look.rawY = -1f;
+                    else
+                        look.rawY = 0f;
 
                     break;
                 }
