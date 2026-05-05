@@ -523,6 +523,8 @@ public class E3_Boss : Enemy<E3_State>
             g.ui_manager.bossBar.value = (float)hp / maxHp;
 
         g.game_manager.hitStun += 0.05f;
+
+        iFrames = 0.25f;
     }
 
     public override IEnumerator OnDeath()

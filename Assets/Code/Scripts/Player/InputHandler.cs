@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class InputHandler : MonoBehaviour
 {
+    Global g;
+
     enum InputAction
     {
         None,
@@ -26,9 +28,9 @@ public class InputHandler : MonoBehaviour
 
     [SerializeField] private float BUFFERWINDOW;
 
-    void Start()
+    void Awake()
     {
-        
+        g = Global.Instance;
     }
 
     void Update()
@@ -44,32 +46,31 @@ public class InputHandler : MonoBehaviour
     //-------READ INPUTS---------
     private void ReadContinuousInput()
     {
-       
-        horizontal = Input.GetAxisRaw("Horizontal");
+        horizontal = g.input.move.rawX;
 
-        vertical = Input.GetAxisRaw("Vertical");
+        vertical = g.input.move.rawY;
 
-        aiming = Input.GetButton("Aim");
+        aiming = g.input.aim.Get();
     }
 
     private void ReadBufferedInput()
     {
-        if (Input.GetButtonDown("Jump"))
+        if (g.input.jump.GetDown())
             _inputBuffer[InputAction.Jump] = Time.time;
 
-        if(Input.GetButtonDown("Dash"))
+        if(g.input.dash.GetDown())
             _inputBuffer[InputAction.Dash] = Time.time;
         
-        if(Input.GetButtonDown("Attack")) //left click to attack
+        if(g.input.attack.GetDown()) //left click to attack
             _inputBuffer[InputAction.Attack] = Time.time;
 
-        if(Input.GetButtonDown("Push"))
+        if(g.input.push.GetDown())
             _inputBuffer[InputAction.Push] = Time.time;
 
-        if(Input.GetButtonDown("Grapple"))
+        if(g.input.grapple.GetDown())
             _inputBuffer[InputAction.Grapple] = Time.time;
 
-        if(Input.GetButtonDown("ToggleFireMode"))
+        if(g.input.fireMode.GetDown())
             _inputBuffer[InputAction.ToggleFireMode] = Time.time;
     }
 
