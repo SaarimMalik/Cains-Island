@@ -29,6 +29,10 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
     public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
     public PlayerAttackThreeState attackThreeState = new PlayerAttackThreeState();
+    public PlayerAirAttackOneState airAttackOneState = new PlayerAirAttackOneState();
+    public PlayerAirAttackTwoState airAttackTwoState = new PlayerAirAttackTwoState();
+    public PlayerAirAttackThreeState airAttackThreeState = new PlayerAirAttackThreeState();
+    public PlayerSpikeState spikeState = new PlayerSpikeState();
     public PlayerTownIdle townIdleState = new PlayerTownIdle(); 
     public PlayerTownMove townMoveState = new PlayerTownMove();
 
@@ -46,6 +50,10 @@ public class PlayerStateManager : MonoBehaviour
     public Transform aimTarget;
     public Transform gunAimPoint;
     public Transform meleePoint;
+
+    public Transform tempMeleePoint;
+    public Transform tempKickPoint;
+
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
