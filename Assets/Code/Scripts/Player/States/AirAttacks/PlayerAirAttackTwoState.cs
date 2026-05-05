@@ -4,6 +4,9 @@ public class PlayerAirAttackTwoState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.aimIK.weight = 0f;
+        stateManager.aiming = false;
+
         stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity
         stateManager.animator.SetInteger("Index", 10);
         stateManager.rb.useGravity = false;
