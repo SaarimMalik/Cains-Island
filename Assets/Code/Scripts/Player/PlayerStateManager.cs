@@ -29,6 +29,10 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
     public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
     public PlayerAttackThreeState attackThreeState = new PlayerAttackThreeState();
+    public PlayerAirAttackOneState airAttackOneState = new PlayerAirAttackOneState();
+    public PlayerAirAttackTwoState airAttackTwoState = new PlayerAirAttackTwoState();
+    public PlayerAirAttackThreeState airAttackThreeState = new PlayerAirAttackThreeState();
+    public PlayerSpikeState spikeState = new PlayerSpikeState();
     public PlayerTownIdle townIdleState = new PlayerTownIdle(); 
     public PlayerTownMove townMoveState = new PlayerTownMove();
 
@@ -46,6 +50,10 @@ public class PlayerStateManager : MonoBehaviour
     public Transform aimTarget;
     public Transform gunAimPoint;
     public Transform meleePoint;
+
+    public Transform tempMeleePoint;
+    public Transform tempKickPoint;
+
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
@@ -63,6 +71,7 @@ public class PlayerStateManager : MonoBehaviour
     public int airJumpCounter = 0;
     public bool facingRight = true;
     public int direction = 1;
+    public Vector3 aimDir = Vector3.zero;
     public bool aiming = false;
     public bool canGrapple = false;
     //public float stunTimer = 0f;
@@ -256,9 +265,18 @@ public class PlayerStateManager : MonoBehaviour
         mouseWorldposition = mouseWorldPos;
         //aimTarget.position = mouseWorldposition;
 
-        Vector3 aimDir = g.math.AToB(transform.position, transform.position + new Vector3(g.input.look.x, g.input.look.y).normalized);
+        aimDir = g.math.AToB(transform.position, transform.position + new Vector3(g.input.look.x, g.input.look.y).normalized);
 
-        aimTarget.position = transform.position + (aimDir * 10f);
+        float moveDir = g.input.move.rawX;
+
+        if (moveDir > 0 && aimDir.magnitude == 0)
+            aimDir = Vector3.right + (Vector3.up * 0.2f);
+        else if (aimDir.magnitude == 0)
+            aimDir = Vector3.left + (Vector3.up * 0.2f);
+
+        aimTarget.position = transform.position + (aimDir * 20f);
+
+        CheckFlip(moveDir);
     }
 
     //------BASIC MOVEMENT METHODS------
@@ -266,15 +284,28 @@ public class PlayerStateManager : MonoBehaviour
     {
         if (aiming)
         {
-            if ((mouseWorldposition.x > transform.position.x))  //cursor to your right
+            if (g.input.look.x > 0)  //cursor to your right
             {
                 transform.rotation = Quaternion.Euler(0, 270, 0);
                 direction = 1;
             }
-            else
+            else if (g.input.look.x < 0)
             {
                 transform.rotation = Quaternion.Euler(0, 90, 0);
                 direction = -1;
+            }
+            else
+            {
+                if (g.input.move.x > 0)
+                {
+                    transform.rotation = Quaternion.Euler(0, 270, 0);
+                    direction = 1;
+                }
+                else
+                {
+                    transform.rotation = Quaternion.Euler(0, 90, 0);
+                    direction = -1;
+                }
             }
             return;
         }
