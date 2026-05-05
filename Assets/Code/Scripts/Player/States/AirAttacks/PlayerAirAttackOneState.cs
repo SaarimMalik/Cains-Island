@@ -4,8 +4,7 @@ public class PlayerAirAttackOneState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
-        stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity
-        stateManager.animator.applyRootMotion = true;   
+        stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity 
         stateManager.animator.SetInteger("Index", 9);
         stateManager.rb.useGravity = false;
     }
