@@ -1,6 +1,4 @@
 using System;
-using System.Net;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -30,7 +28,7 @@ public class Global : MonoBehaviour
     public ParticleManager particle_manager;
     public SaveData save_data;
     public Pathfinding path_finding;
-    public InputManager input_manager;
+    public CInput input;
 
     public Room current_room;
 
