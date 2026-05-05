@@ -159,6 +159,7 @@ MonoBehaviour:
   particle_manager: {fileID: 2021258051}
   save_data: {fileID: 1834867222}
   path_finding: {fileID: 1511676293}
+  input_manager: {fileID: 0}
   current_room: {fileID: 0}
   player_stateManager: {fileID: 0}
   player_inputHandler: {fileID: 0}
@@ -14939,7 +14940,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1231319109
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15947,7 +15948,7 @@ Transform:
   m_GameObject: {fileID: 1282533971}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: -0, z: -0, w: 0.9986565}
-  m_LocalPosition: {x: 0.04558133, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05779257, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17889,7 +17890,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: f18a86eb345400c4cbd3140e68947ce7, type: 2}
     - target: {fileID: 5866666021909216657, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       propertyPath: m_WarningMessage
-      value: 
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform
+        'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform
+        'DEF_Chest'"
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -18263,6 +18268,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       insertIndex: -1
       addedObject: {fileID: 608158022}
+    - targetCorrespondingSourceObject: {fileID: 5003284866063140625, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2083687043}
     - targetCorrespondingSourceObject: {fileID: 3695035731957016919, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       insertIndex: -1
       addedObject: {fileID: 798272856}
@@ -18272,6 +18280,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3695035731957016919, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       insertIndex: -1
       addedObject: {fileID: 165957373}
+    - targetCorrespondingSourceObject: {fileID: 2655029763020525401, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1637617174}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: aa4b2973973b9ab47aff37902b73f601, type: 3}
       insertIndex: -1
@@ -20532,6 +20543,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1637617173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1637617174}
+  m_Layer: 0
+  m_Name: tempKickPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1637617174
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637617173}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0035, z: 0.0022}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1380070478}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1666934838
 GameObject:
   m_ObjectHideFlags: 0
@@ -36919,7 +36961,7 @@ Transform:
   m_GameObject: {fileID: 2006489475}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: 0, z: 0, w: 0.9986565}
-  m_LocalPosition: {x: 0.04558133, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05779257, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -37193,6 +37235,37 @@ Transform:
   - {fileID: 2103138071}
   - {fileID: 712712947}
   m_Father: {fileID: 46138634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2083687042
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2083687043}
+  m_Layer: 0
+  m_Name: tempMeleePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2083687043
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2083687042}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0092, y: 0.0006, z: -0.0038}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1380070495}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2098236746
 GameObject:

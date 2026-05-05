@@ -50,6 +50,10 @@ public class PlayerStateManager : MonoBehaviour
     public Transform aimTarget;
     public Transform gunAimPoint;
     public Transform meleePoint;
+
+    public Transform tempMeleePoint;
+    public Transform tempKickPoint;
+
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private Transform ledgeDetectPos;
