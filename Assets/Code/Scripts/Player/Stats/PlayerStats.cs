@@ -35,4 +35,16 @@ public class PlayerStats :ScriptableObject
     public float pushDecay;
     public float pushRadius;
 
+    [Header("Air Attacks")]
+
+    public float AirAttack1ForceX, AirAttack1ForceY;
+    public float AirAttack2ForceX, AirAttack2ForceY;
+    public float AirAttack3ForceX, AirAttack3ForceY;
+    public float SpikeForceX, SpikeForceY;
+
+    public int AirAttack1Damage;
+    public int AirAttack2Damage;
+    public int AirAttack3Damage;
+    public int SpikeDamage;
+
 }
