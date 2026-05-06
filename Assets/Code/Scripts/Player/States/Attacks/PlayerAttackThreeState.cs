@@ -4,6 +4,7 @@ public class PlayerAttackThreeState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 7); 
