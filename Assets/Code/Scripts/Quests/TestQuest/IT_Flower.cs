@@ -25,6 +25,8 @@ public class IT_Flower : InteractibleObject
 
     private IEnumerator PickUp()
     {
+        g.ui_manager.QuestPopupDisappear();
+
         GetComponent<MeshRenderer>().enabled = false;
 
         g.player_stateManager.inputHandler.inputDisabled = true;
@@ -41,6 +43,8 @@ public class IT_Flower : InteractibleObject
         g.save_data.SetQuestEventsExperiencedValue(QuestName.TestQuest, (int)Q_TestQuest.PickedFlower);
 
         witchNpc.SetActive(false);
+
+        g.ui_manager.QuestPopupAppear("- Enter the town and find Edith");
 
         g.player_stateManager.inputHandler.inputDisabled = false;
     }

@@ -15,6 +15,14 @@ public class PlayerAttackTwoState : PlayerBaseState
         float animationProgress = stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
+        if (stateManager.canDash && !stateManager.dashDisabled)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
         if (animationProgress > 0.19f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())

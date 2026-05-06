@@ -38,14 +38,18 @@ public class Weapon : MonoBehaviour
         }
 
         //MATERIAL RENDER
-        if(grappleMode)
+        if(stateManager.hookDisabled)
         {
-            meshRenderer.material = grappleMaterial;
+            if (grappleMode)
+            {
+                meshRenderer.material = grappleMaterial;
+            }
+            else
+            {
+                meshRenderer.material = normalMaterial;
+            }
         }
-        else
-        {
-            meshRenderer.material = normalMaterial;
-        }
+        
 
         if(grappleScript != null)
         {

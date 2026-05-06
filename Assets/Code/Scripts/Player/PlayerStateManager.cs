@@ -77,11 +77,11 @@ public class PlayerStateManager : MonoBehaviour
     //public float stunTimer = 0f;
     public bool hitStunned = false;
     private float iFrames = 0;
-    public bool hookDisabled = false;
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
     public bool inTown = false;
     public bool lastAttackHit = false;
+    public bool hookDisabled = false;   
    
 
     public bool ledgeDetected = false;
