@@ -29,11 +29,11 @@ public class E3_Boss : Enemy<E3_State>
     private const float RUSH_SPEED = 20f;
     private const float ATTACK_MOVE_SPEED = 10f;
 
-    private const float JUMP_Y = 5.3f;
-    private const float GROUND_Y = 1.15f;
+    private const float JUMP_Y = 28.13f;
+    private const float GROUND_Y = 23.98f;
 
-    private const float LEFTMOST_X = -11.45f;
-    private const float RIGHTMOST_X = 9.33f;
+    private const float LEFTMOST_X = -274.46f;
+    private const float RIGHTMOST_X = -223.66f;
 
     private bool doneHeavy = false;
 

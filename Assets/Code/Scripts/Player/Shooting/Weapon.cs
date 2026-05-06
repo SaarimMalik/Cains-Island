@@ -31,15 +31,17 @@ public class Weapon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(stateManager.inputHandler.CheckFireMode())
-        {
-            grappleMode = !grappleMode;
-
-        }
+        
 
         //MATERIAL RENDER
-        if(stateManager.hookDisabled)
+        if(!stateManager.hookDisabled)
         {
+
+            if (stateManager.inputHandler.CheckFireMode())
+            {
+                grappleMode = !grappleMode;
+
+            }
             if (grappleMode)
             {
                 meshRenderer.material = grappleMaterial;

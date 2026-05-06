@@ -160,6 +160,7 @@ MonoBehaviour:
   save_data: {fileID: 1834867222}
   path_finding: {fileID: 1511676293}
   input: {fileID: 417814619}
+  camShaker: {fileID: 188016850}
   current_room: {fileID: 0}
   player_stateManager: {fileID: 0}
   player_inputHandler: {fileID: 0}
@@ -5297,6 +5298,7 @@ GameObject:
   m_Component:
   - component: {fileID: 188016848}
   - component: {fileID: 188016849}
+  - component: {fileID: 188016850}
   m_Layer: 0
   m_Name: CameraManager
   m_TagString: Untagged
@@ -5336,6 +5338,59 @@ MonoBehaviour:
   defaultFOV: 0
   defaultFollowCamDistance: 0
   defaultOffset: 0
+--- !u!114 &188016850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188016847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.2
+    ImpulseType: 0
+    DissipationRate: 0.25
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 100
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 1, y: 0, z: 0}
 --- !u!1 &190702903
 GameObject:
   m_ObjectHideFlags: 0
@@ -16806,6 +16861,7 @@ GameObject:
   - component: {fileID: 1282533974}
   - component: {fileID: 1282533976}
   - component: {fileID: 1282533972}
+  - component: {fileID: 1282533977}
   m_Layer: 0
   m_Name: FollowCam
   m_TagString: Untagged
@@ -16879,7 +16935,7 @@ Transform:
   m_GameObject: {fileID: 1282533971}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: -0, z: -0, w: 0.9986565}
-  m_LocalPosition: {x: 0.04558133, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05339687, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16916,6 +16972,30 @@ MonoBehaviour:
     Time: 0.05
     Smoothing: 10
     IgnoreY: 1
+--- !u!114 &1282533977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282533971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &1283859413
 GameObject:
   m_ObjectHideFlags: 0
@@ -38142,7 +38222,7 @@ Transform:
   m_GameObject: {fileID: 2006489475}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: 0, z: 0, w: 0.9986565}
-  m_LocalPosition: {x: 0.04558133, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05339687, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
