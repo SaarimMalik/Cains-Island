@@ -263,20 +263,26 @@ public class PlayerStateManager : MonoBehaviour
             mouseWorldPos = mouseRay.GetPoint(distance);
         }
         mouseWorldposition = mouseWorldPos;
-        //aimTarget.position = mouseWorldposition;
 
-        aimDir = g.math.AToB(transform.position, transform.position + new Vector3(g.input.look.x, g.input.look.y).normalized);
+        if (g.input.onController)
+        {
+            aimDir = g.math.AToB(transform.position, transform.position + new Vector3(g.input.look.x, g.input.look.y).normalized);
 
-        float moveDir = g.input.move.rawX;
+            float moveDir = g.input.move.rawX;
 
-        if (moveDir > 0 && aimDir.magnitude == 0)
-            aimDir = Vector3.right + (Vector3.up * 0.2f);
-        else if (aimDir.magnitude == 0)
-            aimDir = Vector3.left + (Vector3.up * 0.2f);
+            if (moveDir > 0 && aimDir.magnitude == 0)
+                aimDir = Vector3.right + (Vector3.up * 0.2f);
+            else if (aimDir.magnitude == 0)
+                aimDir = Vector3.left + (Vector3.up * 0.2f);
 
-        aimTarget.position = transform.position + (aimDir * 20f);
+            aimTarget.position = transform.position + (aimDir * 20f);
 
-        CheckFlip(moveDir);
+            CheckFlip(moveDir);
+        }
+        else
+        {
+            aimTarget.position = mouseWorldposition;
+        }
     }
 
     //------BASIC MOVEMENT METHODS------
@@ -284,19 +290,35 @@ public class PlayerStateManager : MonoBehaviour
     {
         if (aiming)
         {
-            if (g.input.look.x > 0)  //cursor to your right
+            if (g.input.onController)
             {
-                transform.rotation = Quaternion.Euler(0, 270, 0);
-                direction = 1;
-            }
-            else if (g.input.look.x < 0)
-            {
-                transform.rotation = Quaternion.Euler(0, 90, 0);
-                direction = -1;
+                if (g.input.look.x > 0)  //cursor to your right
+                {
+                    transform.rotation = Quaternion.Euler(0, 270, 0);
+                    direction = 1;
+                }
+                else if (g.input.look.x < 0)
+                {
+                    transform.rotation = Quaternion.Euler(0, 90, 0);
+                    direction = -1;
+                }
+                else
+                {
+                    if (g.input.move.x > 0)
+                    {
+                        transform.rotation = Quaternion.Euler(0, 270, 0);
+                        direction = 1;
+                    }
+                    else
+                    {
+                        transform.rotation = Quaternion.Euler(0, 90, 0);
+                        direction = -1;
+                    }
+                }
             }
             else
             {
-                if (g.input.move.x > 0)
+                if (mouseWorldposition.x > transform.position.x)  //cursor to your right
                 {
                     transform.rotation = Quaternion.Euler(0, 270, 0);
                     direction = 1;
@@ -307,6 +329,7 @@ public class PlayerStateManager : MonoBehaviour
                     direction = -1;
                 }
             }
+            
             return;
         }
 

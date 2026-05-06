@@ -7,6 +7,8 @@ public class CInput : MonoBehaviour
 
     PlayerInput input;
 
+    public bool onController;
+
     public IVector2 move;
     public IVector2 look;
 
@@ -32,6 +34,11 @@ public class CInput : MonoBehaviour
     private void OnDestroy()
     {
         input.onActionTriggered -= OnActionTriggered;
+    }
+
+    void Update()
+    {
+        onController = input.currentControlScheme == "Gamepad";
     }
 
     void LateUpdate()
