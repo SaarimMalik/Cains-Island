@@ -98,6 +98,7 @@ public class CustomHitbox : MonoBehaviour
         {
             Enemy enemy = other.GetComponent<Enemy>();
             enemy.Hurt(damage);
+            g.camShaker.GenerateImpulseWithVelocity(Vector3.right);
             g.player_stateManager.lastAttackHit = true;
             if (inactivateAfterFirstHit)
                 inactive = true;
