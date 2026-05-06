@@ -10,6 +10,7 @@ public class PlayerAirAttackTwoState : PlayerBaseState
         stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity
         stateManager.animator.SetInteger("Index", 10);
         stateManager.rb.useGravity = false;
+
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -22,6 +23,7 @@ public class PlayerAirAttackTwoState : PlayerBaseState
         //-----CHECK FOR TRANSITIONS
         if (animationProgress > 0.62f && animationProgress < 0.9f)
         {
+            stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
             if (stateManager.inputHandler.CheckAttack())
             {
                 stateManager.SwitchState(stateManager.airAttackThreeState);

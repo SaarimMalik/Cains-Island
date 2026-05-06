@@ -81,6 +81,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
     public bool inTown = false;
+    public bool lastAttackHit = false;
    
 
     public bool ledgeDetected = false;
@@ -100,8 +101,6 @@ public class PlayerStateManager : MonoBehaviour
 
     private void Update()
     {
-        
-
         if(!inTown)
         {
             if (iFrames > 0)
@@ -452,16 +451,28 @@ public class PlayerStateManager : MonoBehaviour
 
     public void AirAttack2Force()
     {
-        ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY); 
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY);
+            lastAttackHit = false;
+        }
     }
 
     public void AirAttack3Force()
     {
-        ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
+            lastAttackHit = false;
+        }
     }
     public void SpikeForce()
     {
-        ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
+            lastAttackHit = false;
+        }
     }
 
     public void PlayerInTown()
