@@ -34,7 +34,7 @@ public class Weapon : MonoBehaviour
         
 
         //MATERIAL RENDER
-        if(stateManager.hookDisabled)
+        if(!stateManager.hookDisabled)
         {
 
             if (stateManager.inputHandler.CheckFireMode())
