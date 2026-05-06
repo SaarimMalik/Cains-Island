@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0bfefe47b475f884da825da82f49328a, type: 2}
+  - {fileID: 2100000, guid: 26d22af166181e641ac4fcde46a8108c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -129,6 +129,7 @@ MonoBehaviour:
   speed: 1000
   bulletDirection: {x: 0, y: 0, z: 0}
   isGrapple: 1
+  hitPosition: {x: 0, y: 0, z: 0}
 --- !u!54 &3240440095765630281
 Rigidbody:
   m_ObjectHideFlags: 0
