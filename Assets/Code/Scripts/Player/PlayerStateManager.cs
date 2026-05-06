@@ -514,4 +514,17 @@ public class PlayerStateManager : MonoBehaviour
     {
         dashCDRoutine = StartCoroutine(DashCD());
     }
+
+    public void FreezePlayer()
+    {
+        rb.isKinematic = true;
+        inputHandler.inputDisabled = true;
+        SwitchState(idleState);
+    }
+
+    public void UnfreezePlayer()
+    {
+        rb.isKinematic = false;
+        inputHandler.inputDisabled = false;
+    }
 }
