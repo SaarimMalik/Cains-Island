@@ -404,6 +404,8 @@ public class NPC_Witch1 : InteractibleObject
 
         yield return new WaitForSeconds(0.5f);
 
+        g.ui_manager.QuestPopupAppear("- Find the flower");
+
         SetInteractible(true);
 
         g.player_stateManager.inputHandler.inputDisabled = false;

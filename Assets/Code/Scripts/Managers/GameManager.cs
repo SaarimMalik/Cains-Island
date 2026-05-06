@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if(Input.GetKeyDown("escape"))
+        if(g.input.esc.GetDown())
         {
             TogglePauseGame();
         }
