@@ -55,6 +55,10 @@ public class UIManager : MonoBehaviour
 
     [Header("Quest UI:")]
     public TMP_Text interactPopup;
+    public TMP_Text questObjectiveTitle;
+    public TMP_Text questObjectiveText;
+    public Image questObjectiveKnob;
+    public Image questObjectiveLine;
 
     [Header("Debug:")]
     public Button playTrack1Test;
@@ -103,17 +107,35 @@ public class UIManager : MonoBehaviour
         {
             if (dialogueArgs.name != "")
             {
-                if (Input.GetMouseButtonDown(0) && typingDialogue && dialogueSkipTypingTimer <= 0f && !canSkipDialogue)
+                if ((g.input.jump.GetDown() || g.input.attack.GetDown()) && typingDialogue && dialogueSkipTypingTimer <= 0f && !canSkipDialogue)
                 {
                     StopCoroutine(dialogueRoutine);
                     SkipDialogueAnimation();
                 }
-                else if (Input.GetMouseButtonDown(0) && canSkipDialogue)
+                else if ((g.input.jump.GetDown() || g.input.attack.GetDown()) && canSkipDialogue)
                 {
                     skipDialogue = true;
                 }
             }
         }
+    }
+
+    public void QuestPopupAppear(string objective)
+    {
+        questObjectiveTitle.DOFade(1f, 0.5f);
+        questObjectiveKnob.DOFade(1f, 0.5f);
+        questObjectiveLine.DOFade(1f, 0.5f);
+
+        questObjectiveText.text = objective;
+        questObjectiveText.DOFade(1f, 0.5f);
+    }
+
+    public void QuestPopupDisappear()
+    {
+        questObjectiveTitle.DOFade(0f, 0.5f);
+        questObjectiveKnob.DOFade(0f, 0.5f);
+        questObjectiveLine.DOFade(0f, 0.5f);
+        questObjectiveText.DOFade(0f, 0.5f);
     }
 
     public IEnumerator DialogueBox(string name, string message, Sprite sprite, bool newCharacterTalking, int cps, bool init = false, bool close = false, bool reset = false)

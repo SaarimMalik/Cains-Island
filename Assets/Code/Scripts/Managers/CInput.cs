@@ -19,6 +19,7 @@ public class CInput : MonoBehaviour
     public IButton grapple;
     public IButton fireMode;
     public IButton attack;
+    public IButton interact;
 
     public IButton esc;
 
@@ -50,6 +51,7 @@ public class CInput : MonoBehaviour
         grapple.Clear();
         fireMode.Clear();
         attack.Clear();
+        interact.Clear();
         esc.Clear();
     }
 
@@ -159,6 +161,12 @@ public class CInput : MonoBehaviour
             case "Attack":
                 {
                     UpdateButtonState(attack, ctx);
+
+                    break;
+                }
+            case "Interact":
+                {
+                    UpdateButtonState(interact, ctx);
 
                     break;
                 }

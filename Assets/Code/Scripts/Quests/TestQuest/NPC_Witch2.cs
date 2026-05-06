@@ -27,6 +27,8 @@ public class NPC_Witch2 : InteractibleObject
 
     private IEnumerator QuestCompleteDialogue()
     {
+        g.ui_manager.QuestPopupDisappear();
+
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
@@ -112,6 +114,8 @@ public class NPC_Witch2 : InteractibleObject
 
         g.ui_manager.skipDialogue = false;
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, false, 1, false, true));
+
+        g.player_stateManager.hookDisabled = false;
 
         yield return new WaitForSeconds(0.35f);
 
