@@ -7,10 +7,7 @@ public class CameraPan : MonoBehaviour
     Global g;
     public CinemachineSplineDolly splineCam;
     public CinemachineCamera cineCam;
-<<<<<<< Updated upstream
-=======
     BoxCollider panCollider;
->>>>>>> Stashed changes
 
     public float duration;
     public float blendTime;
@@ -25,10 +22,7 @@ public class CameraPan : MonoBehaviour
         g = Global.Instance;
         splineCam.PositionUnits = PathIndexUnit.Normalized;
         splineCam.CameraPosition = 0f;
-<<<<<<< Updated upstream
-=======
         panCollider  = GetComponent<BoxCollider>();
->>>>>>> Stashed changes
     }
     private void Update()
     {
@@ -51,10 +45,7 @@ public class CameraPan : MonoBehaviour
         if(other.CompareTag("Player"))
         {
             StartCoroutine(DelayStart());
-<<<<<<< Updated upstream
-=======
             panCollider.enabled = false;
->>>>>>> Stashed changes
         } 
     }
 
