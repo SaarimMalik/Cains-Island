@@ -17,18 +17,18 @@ public class PlayerSpikeState : PlayerBaseState
         float animationProgress = stateInfo.normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
-        if (animationProgress > 0.533f && animationProgress < 0.65f)
-        {
-            if (stateManager.inputHandler.CheckAttack())
-            {
-                stateManager.SwitchState(stateManager.airAttackOneState);
-            }
+        //if (animationProgress > 0.59f && animationProgress < 0.65f)
+        //{
+        //    if (stateManager.inputHandler.CheckAttack())
+        //    {
+        //        stateManager.SwitchState(stateManager.airAttackOneState);
+        //    }
 
-            //if (stateManager.inputHandler.CheckMove() != 0)
-            //{
-            //    stateManager.SwitchState(stateManager.airborneState);
-            //}
-        }
+        //    //if (stateManager.inputHandler.CheckMove() != 0)
+        //    //{
+        //    //    stateManager.SwitchState(stateManager.airborneState);
+        //    //}
+        //}
 
         if (animationProgress > 0.65f) // animation finished
         {

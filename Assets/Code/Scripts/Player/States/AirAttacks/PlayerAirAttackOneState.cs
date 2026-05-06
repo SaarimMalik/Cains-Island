@@ -4,9 +4,14 @@ public class PlayerAirAttackOneState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.aimIK.weight = 0f;
+        stateManager.aiming = false;
+
         stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity 
         stateManager.animator.SetInteger("Index", 9);
         stateManager.rb.useGravity = false;
+
+        stateManager.lastAttackHit = false;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -19,6 +24,7 @@ public class PlayerAirAttackOneState : PlayerBaseState
         //-----CHECK FOR TRANSITIONS
         if (animationProgress > 0.7f && animationProgress < 0.9f)
         {
+            stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
             if (stateManager.inputHandler.CheckAttack())
             {
                 stateManager.SwitchState(stateManager.airAttackTwoState);
