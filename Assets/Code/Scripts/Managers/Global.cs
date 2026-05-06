@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -29,6 +30,7 @@ public class Global : MonoBehaviour
     public SaveData save_data;
     public Pathfinding path_finding;
     public CInput input;
+    public CinemachineImpulseSource camShaker;
 
     public Room current_room;
 
