@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 using UnityEngine.SceneManagement;
+using System.Net.NetworkInformation;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -82,8 +83,6 @@ public class PlayerStateManager : MonoBehaviour
     public bool inTown = false;
     public bool lastAttackHit = false;
     public bool hookDisabled = false;   
-   
-
     public bool ledgeDetected = false;
 
     //------UNITY BUILT-IN METHODS-----------
@@ -119,6 +118,7 @@ public class PlayerStateManager : MonoBehaviour
         }
         else
         {
+            //CheckEnemyCollision();
             currentTownState.UpdateState(this);
         }
     }
@@ -155,6 +155,21 @@ public class PlayerStateManager : MonoBehaviour
             DamagePlayer(20, damageDir);
 
             Destroy(collision.gameObject);
+        }
+    }
+
+    void CheckEnemyCollision()
+    {
+        float halfHeight = (playerCollider.height / 2f) - playerCollider.radius;
+        Vector3 capsuleCenter = transform.position + playerCollider.center;
+        Vector3 point0 = capsuleCenter + Vector3.up * halfHeight;
+        Vector3 point1 = capsuleCenter - Vector3.up * halfHeight;
+        
+        Collider[] hits = Physics.OverlapCapsule(point0, point1, playerCollider.radius, LayerMask.NameToLayer("Enemy"));
+
+        foreach(Collider hit in hits)
+        {
+            Debug.Log("Hit: " + hit.name);
         }
     }
 
@@ -358,6 +373,7 @@ public class PlayerStateManager : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+        playerAudio.PlayJump();
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
             if (dashCDRoutine != null)
