@@ -5996,7 +5996,7 @@ GameObject:
   - component: {fileID: 30070534}
   - component: {fileID: 30070533}
   - component: {fileID: 30070532}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cylinder (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -206558,7 +206558,7 @@ Transform:
   m_GameObject: {fileID: 580434001}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.065337494, z: -0, w: 0.9978633}
-  m_LocalPosition: {x: 259.21335, y: -0.5318177, z: 36.779785}
+  m_LocalPosition: {x: 271.0192, y: -0.24999928, z: 38.28}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -261733,7 +261733,7 @@ GameObject:
   - component: {fileID: 820754163}
   - component: {fileID: 820754162}
   - component: {fileID: 820754161}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cylinder (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -272952,7 +272952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2364979341720708173, guid: 99f7194c70d243948b67ac70c7e5de64, type: 3}
       propertyPath: m_Splines.Array.data[0].m_Knots.Array.data[0].Rotation.value.x
-      value: -0.013698286
+      value: -0.013698276
       objectReference: {fileID: 0}
     - target: {fileID: 2364979341720708173, guid: 99f7194c70d243948b67ac70c7e5de64, type: 3}
       propertyPath: m_Splines.Array.data[0].m_Knots.Array.data[0].Rotation.value.y
@@ -272960,7 +272960,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2364979341720708173, guid: 99f7194c70d243948b67ac70c7e5de64, type: 3}
       propertyPath: m_Splines.Array.data[0].m_Knots.Array.data[0].Rotation.value.z
-      value: 0.051143322
+      value: 0.051143337
       objectReference: {fileID: 0}
     - target: {fileID: 2364979341720708173, guid: 99f7194c70d243948b67ac70c7e5de64, type: 3}
       propertyPath: m_Splines.Array.data[0].m_Knots.Array.data[1].Rotation.value.w
@@ -313651,7 +313651,7 @@ GameObject:
   - component: {fileID: 1046633549}
   - component: {fileID: 1046633548}
   - component: {fileID: 1046633547}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cylinder (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -336087,7 +336087,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 39
+  field of view: 28.6
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -336113,8 +336113,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.032220118, y: 0, z: 0, w: 0.99948084}
-  m_LocalPosition: {x: 132.54465, y: 17.496365, z: -23.790983}
+  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
+  m_LocalPosition: {x: 162.76462, y: 31.638891, z: -44.903618}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -339906,7 +339906,7 @@ GameObject:
   - component: {fileID: 1156725490}
   - component: {fileID: 1156725489}
   - component: {fileID: 1156725488}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cylinder (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -412179,7 +412179,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -433224,7 +433224,7 @@ Transform:
   m_GameObject: {fileID: 1532855749}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 258.77414, y: -4.1518183, z: 35.439785}
+  m_LocalPosition: {x: 270.58, y: -3.87, z: 36.94}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -480356,7 +480356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1731316123}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: HookPointToBreakWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -480372,7 +480372,7 @@ Transform:
   m_GameObject: {fileID: 1731316122}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 247.96, y: -1.61, z: -1.36}
+  m_LocalPosition: {x: 247.96, y: -1.61, z: -0.41}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -544921,7 +544921,7 @@ GameObject:
   - component: {fileID: 2021691378}
   - component: {fileID: 2021691377}
   - component: {fileID: 2021691376}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cylinder (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
