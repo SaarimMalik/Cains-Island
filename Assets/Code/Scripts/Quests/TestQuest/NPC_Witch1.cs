@@ -30,384 +30,132 @@ public class NPC_Witch1 : InteractibleObject
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "You must be seeking your death,<wait=0.15> Jäger.<wait=0.3> But I can assure you,<wait=0.15> I know few ends more indignant and painful than what awaits you on this island.", null, true, 40, true));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // WITCH: "You must be seeking your death..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "You must be seeking your death,<wait=0.15> Jäger.<wait=0.3> But I assure you,<wait=0.15> I know few ends more indignant and painful than what awaits you on this island.", null, true, 40, true));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "I can,<wait=0.15> in fact,<wait=0.15> think of a few spells that could be considered a mercy.<wait=0.3> Would that not be a fitting end for a Jäger?", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // WITCH: "I can, in fact, think of a few spells..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "I can,<wait=0.15> in fact,<wait=0.15> think of a few spells that could be considered a mercy.<wait=0.3> Would not that be a fitting end for a Jäger?<wait=0.3>", null, false, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "Butchered by a witch,<wait=0.15> on the island where you sent so many?", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // WITCH: "Butchered by a witch..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "Butchered by a witch,<wait=0.15> on the island where you sent so many?<wait=0.3>", null, false, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "It would certainly be ironic.<wait=0.3> Unfortunately,<wait=0.15> I don’t plan on dying.<wait=0.3> Not yet.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "It would certainly be... ironic."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "It would certainly be...<wait=0.15> ironic.<wait=0.3> Unfortunately,<wait=0.15> I don't plan on dying.<wait=0.3> Not yet.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "What a shame.<wait=0.3> Judging by the size of you,<wait=0.15> it would have been a feast,<wait=0.15> Jäger.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // WITCH: "What a shame..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "What a shame.<wait=0.3> Judging by the size of you,<wait=0.15> it would have been a feast,<wait=0.15> Jäger.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I assumed my attire wouldn’t go unnoticed here.<wait=0.3> Is it the colour?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "I assumed my attire..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I assumed my attire wouldn't go unnoticed here.<wait=0.3> Is it the colour?<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "No.<wait=0.3> It’s the smell—<wait=0.15>you stink of gunpowder.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // WITCH: "No. It's the smell..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("WITCH", "No.<wait=0.3> It's the smell — you stink of gunpowder.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I see,<wait=0.15> what was that about a feast...", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "I see. What's that about a feast..." [pause + reaction change]
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I see.<wait=0.3> What's that about a feast...<wait=0.6> That insignia — you're a Child of Ragnar?!<wait=0.3> How...<wait=0.3> Wait — you have to be Edith Ragnarsdotter!<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "...", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "In the flesh..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "In the flesh,<wait=0.15> young Jäger.<wait=0.3> Not even a member of one of the great magical houses is safe from the wrath of the Crown and its hunting dogs.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "That insignia—<wait=0.15>you’re a Child of Ragnar?!<wait=0.3> How...<wait=0.3> Wait—<wait=0.15>you have to be Edith Ragnarsdotter!", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "Perhaps, but My Lady..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Perhaps,<wait=0.15> but My Lady,<wait=0.15> you said that the King was a spoiled bloodthirsty kid that...<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "In the flesh,<wait=0.15> young Jäger.<wait=0.3> Not even a member of one of the great magical houses is safe from the wrath of the Crown and its hunting dogs.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "I know very well what I said..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "I know very well what I said.<wait=0.3> And I stand by every word.<wait=0.3> Now you know my name,<wait=0.15> what might yours be?<wait=0.3> And what did you do?<wait=0.3> To disgrace yourself enough to be sent here by your own kind?<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Now that you know my name,<wait=0.15> what might yours be?", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "My name is Alvar..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "My name is Alvar.<wait=0.3> And I came here willingly.<wait=0.3> It was my choice.<wait=0.3> I am looking for...<wait=0.15> something.<wait=0.3> Information.<wait=0.3> Which I assume you have plenty of.<wait=0.3> Are you going to help me?<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "And if you have come here not to die,<wait=0.15> what could have spurred you to make such a foolish decision?", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "Something... or someone?" [pause]
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "\"Something\"...<wait=0.3> or \"someone\"?<wait=0.6> No wonder you looked familiar.<wait=0.3> Listen,<wait=0.15> Jäger,<wait=0.15> this island does not care about what banners you have carried before.<wait=0.3> It has its own laws.<wait=0.3> I want something in return.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "My name is Alvar.<wait=0.3> And I came here willingly.<wait=0.3> It was my choice.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "So you have seen him?!"
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "So you have seen him?!<wait=0.3> My brother?!<wait=0.3> Is he alive?!<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I am looking for...<wait=0.15>something.<wait=0.3> Information.<wait=0.3> Which I assume you have plenty of.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "Get a hold of yourself..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Get a hold of yourself,<wait=0.15> Jäger.<wait=0.3> It almost sounds like you care for him.<wait=0.3> Surely he deserves whatever fate befell him if he was sent here,<wait=0.15> right?<wait=0.3> After all,<wait=0.15> your ilk only sends criminals,<wait=0.15> traitors,<wait=0.15> and filthy Askblods to this island.<wait=0.3> Unless you are saying that the Jägers made a mistake?!<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Well,<wait=0.15> at least we share that madness.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "Whatever transgressions..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Whatever transgressions my order and I have committed,<wait=0.15> I will answer for them all when the time comes.<wait=0.3> Besides,<wait=0.15> you said that the island does not care about banners.<wait=0.3> Now where is my brother?<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Listen to me,<wait=0.15> Alvar.<wait=0.3> You must never go inside the walls of the old city.<wait=0.3> Even for a skilled Jäger,<wait=0.15> it spells certain death.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "I said that the island didn't care..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "I said that the island didn't care.<wait=0.3> I never said I did not,<wait=0.15> nor the other townsfolk.", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "This island is like nothing you have ever seen before.<wait=0.3> It is as if it is alive and in a state of decomposition at the same time.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "I said that the island didn't care..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "As for your brother...<wait=0.3> he looked fine the last time I saw him.<wait=0.3> He was with the other refugees in Ingrid's town,<wait=0.15> the closest thing we have to a sanctuary on this island.<wait=0.3> Though of late,<wait=0.15> quite a few people have gone missing.<wait=0.3>", null, false, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "The cause,<wait=0.15> it seems,<wait=0.15> is beyond human comprehension.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "A Sanctuary... Will you take me there?"
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "A Sanctuary...<wait=0.3> Will you take me there,<wait=0.15> Ragnarsdotter?<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Well,<wait=0.15> I wasn’t expecting a tropical paradise.<wait=0.3> Are you going to help me find what I'm looking for or not?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "The town isn't difficult to find..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "The town isn't difficult to find.<wait=0.3> Though as stated,<wait=0.15> I will need something in return to guarantee your safe passage.<wait=0.3> You see,<wait=0.15> there has been a food shortage in town for a while now...<wait=0.3> Well,<wait=0.15> I shan't bore you with the details.<wait=0.3> I need you to pick me a flower.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "\"What\"...<wait=0.3> or \"who\"?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // ALVAR: "Empathy seems to be a scarce commodity..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Empathy seems to be a scarce commodity on this island.<wait=0.3> A flower.<wait=0.3> Oh,<wait=0.15> for some sort of enchantment I assume.<wait=0.3> Where might one find this flower?<wait=0.3> And what does it look like?<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "...", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        // EDITH: "It is unlike any other flower..."
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "It is unlike any other flower you might have seen in Sedörnia.<wait=0.3> Ash and crimson in its colouring.<wait=0.3> The villagers believe them to be the crystallised tears of a dead god.<wait=0.3> Whatever the case,<wait=0.15> one grows in the old temple from the Age of Prosperity.<wait=0.3> Follow the trail.<wait=0.3>", null, true, 40));
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "No wonder you looked familiar.<wait=0.3> Listen,<wait=0.15> Jäger.<wait=0.3> This island does not care about what banners you have carried before.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "It has its own laws.<wait=0.3> I want something in return.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "So you have seen him?!<wait=0.3> My brother?!<wait=0.3> Is he alive?!", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Get a hold of yourself,<wait=0.15> Jäger.<wait=0.3> It almost sounds like you care for him.<wait=0.3> Surely he deserves whatever fate befell him if he was sent here.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "After all,<wait=0.15> your ilk only sends criminals,<wait=0.15> traitors,<wait=0.15> and filthy Askblods to this island.<wait=0.3> Unless you are saying that the Jägers made a mistake?", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Whatever transgressions my order and I have committed,<wait=0.15> I will happily answer for them all when the time comes.<wait=0.3> But this is not about us Jägers—<wait=0.15>it is about my brother.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "So, for the love of Eve,<wait=0.15> tell me if he is still alive!<wait=0.3> Besides,<wait=0.15> you said that the island does not care about banners.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "I said that the island does not care,<wait=0.15> but not that I share that sentiment.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "As for your brother...<wait=0.15> he looked fine the last time I saw him in town,<wait=0.15> though that was weeks ago now.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "A lot of people have gone missing of late.<wait=0.3> I never knew his name,<wait=0.15> but I would assume he is one of them.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "So I suppose the answer to your question is:<wait=0.3> I don’t know if he is alive.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I see...<wait=0.3> There is a town?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Ingrid’s Town,<wait=0.15> it is called.<wait=0.3> More survivors than you would have thought.<wait=0.3> And I assure you that they will care about your banner too,<wait=0.15> Jäger.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Though if you help me with that favour I mentioned,<wait=0.15> I might put in a good word for you.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "It might stop them from slitting your throat while you sleep...", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Sure,<wait=0.15> I could help you.<wait=0.3> But only if you also assist me in finding my brother.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "I don’t see why not.<wait=0.3> He seemed like a decent lad.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Good.<wait=0.3> What do you want of me,<wait=0.15> Ragnarsdotter?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Well, you see,<wait=0.15> Ingrid’s Town is going through some hard times at the moment.<wait=0.3> There has been a food shortage for a while now,<wait=0.15> and you know—<wait=0.15>desperate times and all of that.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "I shan’t bore you with the details,<wait=0.15> but I need you to pick me some flowers.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "Flowers...?<wait=0.3> Do you take me for a fool?<wait=0.3> Some flowers are going to feed an entire village?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "They are obviously for a spell,<wait=0.15> not food.<wait=0.3> Just listen—<wait=0.15>and try not to think too hard.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "There is a crimson-coloured flower that grows on this island.<wait=0.3> It is unlike any other flower you might have seen in Sedörnia.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "The villagers believe them to be the crystallised tears of a dead god.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Whatever the case,<wait=0.15> one grows in the old temple from the Age of Prosperity.<wait=0.3> I want you to bring it to me.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "I suppose you don’t leave me much of a choice...<wait=0.3> What awaits me in those ruins?", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "You are a Jäger,<wait=0.15> are you not?<wait=0.3> I am sure you will manage—<wait=0.15>eventually.", null, true, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Meet me in the village when the flower is in your possession.<wait=0.3> Just follow the path to the other side of the river and you will see it.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "There,<wait=0.15> I will give you something to aid in the search for your brother.", null, false, 40));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
+        // Close dialogue box
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, false, 1, false, true));
-
         yield return new WaitForSeconds(0.35f);
-
         g.ui_manager.skipDialogue = false;
 
+        // Quest popup
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "Quest started!\n\n ", null, false, 40, true));
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
+        while (!g.ui_manager.skipDialogue) yield return null;
         g.ui_manager.skipDialogue = false;
+
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, false, 1, false, true));
-
         g.save_data.SetQuestEventsExperiencedValue(QuestName.TestQuest, (int)Q_TestQuest.StartedQuest);
-
         yield return new WaitForSeconds(0.5f);
 
         g.ui_manager.QuestPopupAppear("- Find the flower");
-
         SetInteractible(true);
-
         g.player_stateManager.inputHandler.inputDisabled = false;
     }
 
