@@ -240,6 +240,7 @@ public class NPC_Witch2 : InteractibleObject
         SetInteractible(true);
 
         g.player_stateManager.inputHandler.inputDisabled = false;
+        g.player_stateManager.hookDisabled = false;
     }
 
     private IEnumerator AfterQuestIdleDialogue()

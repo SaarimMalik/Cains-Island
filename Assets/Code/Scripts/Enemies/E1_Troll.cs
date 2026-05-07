@@ -218,6 +218,8 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
+        g.sound_manager.PlaySFX(SFX.GroundAttack, false, 1f, 1f, transform.position, 20f);
+
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
@@ -260,6 +262,8 @@ public class E1_Troll : Enemy<E1_State>
         }
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
+
+        g.sound_manager.PlaySFX(SFX.GroundAttack, false, 1f, 1f, transform.position, 20f);
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
@@ -548,6 +552,7 @@ public class E1_Troll : Enemy<E1_State>
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.05f;
+        g.sound_manager.PlaySFX(SFX.GroundHit, false, 1f, 1f, transform.position, 20f);
 
         iFrames = 0.25f;
 
@@ -558,6 +563,7 @@ public class E1_Troll : Enemy<E1_State>
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.1f;
+        g.sound_manager.PlaySFX(SFX.GroundDeath, false, 1f, 1f, transform.position, 20f);
         g.combat_tracker.UnregisterEnemy(this);
 
         for (int i = 0; i < 20; i++)
