@@ -82,7 +82,7 @@ public class PlayerStateManager : MonoBehaviour
     private Coroutine dashCDRoutine = null;
     public bool inTown = false;
     public bool lastAttackHit = false;
-    public bool hookDisabled = false;   
+    public bool hookDisabled = true;   
     public bool ledgeDetected = false;
 
     //------UNITY BUILT-IN METHODS-----------
