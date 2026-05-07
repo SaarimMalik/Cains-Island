@@ -37,6 +37,8 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerTownIdle townIdleState = new PlayerTownIdle(); 
     public PlayerTownMove townMoveState = new PlayerTownMove();
 
+    public PlayerDyingState dyingState = new PlayerDyingState();
+
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
     public Rigidbody rb;
