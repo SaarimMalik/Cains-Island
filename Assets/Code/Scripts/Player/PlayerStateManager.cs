@@ -96,6 +96,7 @@ public class PlayerStateManager : MonoBehaviour
         currentState.EnterState(this);
         currentTownState = townIdleState;
         currentTownState.EnterState(this);
+        hookDisabled = true;
     }
 
     private void Update()
