@@ -10,9 +10,12 @@ public class PlayerDyingState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
-        if(stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f)
+        var stateInfo = stateManager.animator.GetCurrentAnimatorStateInfo(0);
+        if(!stateInfo.IsName("deathTemp")) return;
+
+        if (stateInfo.normalizedTime > 0.9f)
         {
-            //game over screen
+            stateManager.g.ui_manager.QuiteToMainMenu();
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)

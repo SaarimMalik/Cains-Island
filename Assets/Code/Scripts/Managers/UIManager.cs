@@ -462,6 +462,7 @@
             g.player_inputHandler.inputDisabled = false;
             g.sound_manager.PauseAllSFX();
             g.sound_manager.PauseMusic();
+            g.player_stateManager.Reset();
             SceneManager.LoadScene("MainMenu");
         }
 
