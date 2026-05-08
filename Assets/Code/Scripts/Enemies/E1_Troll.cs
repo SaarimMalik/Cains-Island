@@ -551,7 +551,7 @@ public class E1_Troll : Enemy<E1_State>
     public override void OnHurt(int damage)
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.05f;
+        g.player_stateManager.hitStun += 0.05f;
         g.sound_manager.PlaySFX(SFX.GroundHit, false, 1f, 1f, transform.position, 20f);
 
         iFrames = 0.25f;
@@ -562,13 +562,13 @@ public class E1_Troll : Enemy<E1_State>
     public override IEnumerator OnDeath()
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.1f;
+        g.player_stateManager.hitStun += 0.1f;
         g.sound_manager.PlaySFX(SFX.GroundDeath, false, 1f, 1f, transform.position, 20f);
         g.combat_tracker.UnregisterEnemy(this);
 
         for (int i = 0; i < 20; i++)
         {
-            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+            g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir());
         }
 
         yield return null;

@@ -13,7 +13,12 @@ public class PlayerHitStunnedState : PlayerBaseState
     {
         if(stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f) //animation over
         {
-            
+            if (stateManager.currentHealth <= 0)
+            {
+                stateManager.SwitchState(stateManager.dyingState);
+                return;
+            }
+
             if (stateManager.GroundCheck())
             {
                 stateManager.SwitchState(stateManager.idleState);

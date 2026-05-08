@@ -33,7 +33,11 @@ public class PlayerSpikeState : PlayerBaseState
         //    //    stateManager.SwitchState(stateManager.airborneState);
         //    //}
         //}
-
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
         if (animationProgress > 0.65f) // animation finished
         {
             stateManager.animator.applyRootMotion = false;

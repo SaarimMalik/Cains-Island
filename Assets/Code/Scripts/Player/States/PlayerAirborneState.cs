@@ -22,6 +22,12 @@ public class PlayerAirborneState : PlayerBaseState
             return;
         }
 
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+
         if (stateManager.ledgeDetected)
         {
             stateManager.SwitchState(stateManager.ledgingState);

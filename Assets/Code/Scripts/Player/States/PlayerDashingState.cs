@@ -18,6 +18,12 @@ public class PlayerDashingState : PlayerBaseState
     {
         timeElapsed += Time.deltaTime;
 
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())

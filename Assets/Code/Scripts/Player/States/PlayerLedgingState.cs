@@ -20,7 +20,13 @@ public class PlayerLedgingState : PlayerBaseState
             stateManager.SwitchState(stateManager.hitStunnedState);
         }
 
-        if(stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime >=0.9) //animation complete
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+
+        if (stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime >=0.9) //animation complete
         {
             stateManager.SwitchState(stateManager.idleState);
         }

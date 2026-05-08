@@ -31,7 +31,13 @@ public class PlayerGrapplingState : PlayerBaseState
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //------CHECK FOR TRANSTITIONS------
-        if(stateManager.inputHandler.CheckJump())   
+
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+        if (stateManager.inputHandler.CheckJump())   
         {
             stateManager.SuperJump();
             stateManager.SwitchState(stateManager.airborneState);
