@@ -31,7 +31,17 @@ public enum SFX
     Attck2,
     Attack3,
     ImpactWood,
-    ImpactDirt
+    ImpactDirt,
+    MeleeImpact,
+    Jump,
+    Wings,
+    FlyingIdle,
+    FlyingHit,
+    FlyingHit2,
+    FlyingAttack,
+    GroundAttack,
+    GroundHit,
+    GroundDeath
 }
 
 [System.Serializable]

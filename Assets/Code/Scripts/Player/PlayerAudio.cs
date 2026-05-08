@@ -21,6 +21,11 @@ public class PlayerAudio : MonoBehaviour
         running.audioSource.Stop();
     }
 
+    public void PlayJump()
+    {
+        g.sound_manager.PlaySFX(SFX.Jump, false, 1f, 1f);
+    }
+
     public void PlayDash()
     {
         g.sound_manager.PlaySFX(SFX.Dash, false, 1f, 1f);

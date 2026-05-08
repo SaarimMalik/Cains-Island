@@ -28,11 +28,15 @@ public class PlayerAirborneState : PlayerBaseState
             return;
         }
 
-        if(stateManager.inputHandler.CheckAttack())
+        if(!stateManager.aiming)
         {
-            stateManager.SwitchState(stateManager.airAttackOneState);
-            return;
+            if (stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.airAttackOneState);
+                return;
+            }
         }
+        
 
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {

@@ -17,8 +17,8 @@ MonoBehaviour:
   whatIsWalkable:
     serializedVersion: 2
     m_Bits: 192
-  jumpPower: 10
-  fallGravity: 1
+  jumpPower: 15
+  fallGravity: 5
   dashSpeed: 35
   dashTime: 0.1
   dashCooldown: 0.5
@@ -41,7 +41,7 @@ MonoBehaviour:
   AirAttack3ForceX: 5
   AirAttack3ForceY: 0
   SpikeForceX: 7
-  SpikeForceY: 12
+  SpikeForceY: 7
   AirAttack1Damage: 0
   AirAttack2Damage: 0
   AirAttack3Damage: 0

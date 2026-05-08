@@ -2,11 +2,12 @@ using UnityEngine;
 using Unity.Cinemachine;
 using System.Collections;
 using UnityEngine.Splines;
-
 public class CameraPan : MonoBehaviour
 {
+    Global g;
     public CinemachineSplineDolly splineCam;
     public CinemachineCamera cineCam;
+    BoxCollider panCollider;
 
     public float duration;
     public float blendTime;
@@ -18,8 +19,10 @@ public class CameraPan : MonoBehaviour
 
     private void Start()
     {
+        g = Global.Instance;
         splineCam.PositionUnits = PathIndexUnit.Normalized;
         splineCam.CameraPosition = 0f;
+        panCollider  = GetComponent<BoxCollider>();
     }
     private void Update()
     {
@@ -42,6 +45,7 @@ public class CameraPan : MonoBehaviour
         if(other.CompareTag("Player"))
         {
             StartCoroutine(DelayStart());
+            panCollider.enabled = false;
         } 
     }
 
@@ -50,13 +54,14 @@ public class CameraPan : MonoBehaviour
         cineCam.Priority = 20;
         currentTime = 0f;
         isMoving = true;
+        g.player_stateManager.FreezePlayer();
     }
 
     private void StopMoving()
     {
         cineCam.Priority = 0;
-        isMoving = false; 
-
+        isMoving = false;
+        g.player_stateManager.UnfreezePlayer();
         Destroy(gameObject);
     }
 

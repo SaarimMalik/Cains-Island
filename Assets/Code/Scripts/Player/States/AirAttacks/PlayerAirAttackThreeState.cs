@@ -4,9 +4,14 @@ public class PlayerAirAttackThreeState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity
         stateManager.animator.SetInteger("Index", 11);
-        stateManager.rb.useGravity = false;
+        if (stateManager.lastAttackHit)
+        {
+            stateManager.rb.useGravity = false;
+        }
+
     }
 
     public override void UpdateState(PlayerStateManager stateManager)

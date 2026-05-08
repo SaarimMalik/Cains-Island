@@ -10,7 +10,7 @@ public class GenerateNodes : EditorWindow
     private GameObject nodePrefab;
 
     private Transform airNodeParent;
-    private MeshCollider[] terrain;
+    private BoxCollider[] terrain;
 
     private float minimumNodeDistance = 2f;
     private float minimumWallDistance = 1f;
@@ -65,9 +65,9 @@ public class GenerateNodes : EditorWindow
 
         // AIR NODES:
 
-        foreach (MeshCollider meshCollider in terrain)
+        foreach (BoxCollider boxCollider in terrain)
         {
-            Bounds b = meshCollider.bounds;
+            Bounds b = boxCollider.bounds;
             Vector3 min = b.min;
             Vector3 max = b.max;
 
@@ -113,90 +113,39 @@ public class GenerateNodes : EditorWindow
 
         // GROUND NODES:
 
-        List<MeshCollider> collidersForEachPoint = new List<MeshCollider>();
+        List<BoxCollider> collidersForEachPoint = new List<BoxCollider>();
 
-        foreach (MeshCollider meshCollider in terrain)
+        foreach (BoxCollider boxCollider in terrain)
         {
-            Mesh mesh = meshCollider.sharedMesh;
-            //if(mesh == null)
-            //    continue; 
-            Debug.Log(mesh.name);
-            Vector3[] vertices = mesh.vertices;
-            int[] triangles = mesh.triangles;
+            float y = boxCollider.bounds.max.y;
+            float minX = boxCollider.bounds.min.x;
+            float maxX = boxCollider.bounds.max.x;
 
-            Transform t = meshCollider.transform;
+            Vector3 minNode = new Vector3(minX, y);
+            Vector3 maxNode = new Vector3(maxX, y);
 
-            for (int i = 0; i < triangles.Length; i += 3)
+            List<Vector3> pointsForThisCollider = new List<Vector3>();
+
+            if (IsGroundNodeValid(minNode, pointsForThisCollider, boxCollider))
+                pointsForThisCollider.Add(minNode);
+            if (IsGroundNodeValid(maxNode, pointsForThisCollider, boxCollider))
+                pointsForThisCollider.Add(maxNode);
+
+            int nodesInbetween = Mathf.FloorToInt((maxX - minX) / minimumNodeDistance);
+            for (int i = 0; i < nodesInbetween; i++)
             {
-                Vector3 v0 = t.TransformPoint(vertices[triangles[i]]);
-                Vector3 v1 = t.TransformPoint(vertices[triangles[i + 1]]);
-                Vector3 v2 = t.TransformPoint(vertices[triangles[i + 2]]);
+                Vector3 groundNode = new Vector3(minX + ((float)i * minimumNodeDistance), y);
 
-                Vector3 normal = Vector3.Cross(v1 - v0, v2 - v0).normalized;
-
-                if (Vector3.Dot(normal, Vector3.up) > 0.9f)
+                if (IsGroundNodeValid(groundNode, pointsForThisCollider, boxCollider))
                 {
-                    float leftmostX = v0.x;
-                    float rightmostX = v0.x;
-                    float startY = v0.y;
-                    float endY = v0.y;
-
-                    if (v1.x < leftmostX)
-                    {
-                        leftmostX = v1.x;
-                        startY = v1.y;
-                    }
-                    if (v1.x > rightmostX)
-                    {
-                        rightmostX = v1.x;
-                        endY = v1.y;
-                    }
-
-                    if (v2.x < leftmostX)
-                    {
-                        leftmostX = v2.x;
-                        startY = v2.y;
-                    }
-                    if (v2.x > rightmostX)
-                    {
-                        rightmostX = v2.x;
-                        endY = v2.y;
-                    }
-
-                    List<Vector3> groundPoints = new List<Vector3>();
-
-                    Vector3 leftGroundPoint = new Vector3(leftmostX, startY);
-                    Vector3 rightGroundPoint = new Vector3(rightmostX, endY);
-
-                    if (IsGroundNodeValid(leftGroundPoint, groundPoints, meshCollider))
-                    {
-                        groundPoints.Add(leftGroundPoint);
-
-                    }
-                    if (IsGroundNodeValid(rightGroundPoint, groundPoints, meshCollider))
-                    {
-                        groundPoints.Add(rightGroundPoint);
-                    }
-
-                    float xCounter = leftmostX;
-
-                    while (xCounter < rightmostX)
-                    {
-                        float normalizedXCounter = (xCounter - leftmostX) / (rightmostX - leftmostX);
-                        Vector3 groundPoint = new Vector3(xCounter, Mathf.Lerp(startY, endY, normalizedXCounter));
-
-                        if (IsGroundNodeValid(groundPoint, groundPoints, meshCollider))
-                            groundPoints.Add(groundPoint);
-
-                        xCounter += minimumNodeDistance + MARGIN;
-                    }
-
-                    foreach (Vector3 point in groundPoints)
-                    {
-                        pointsToSpawnNodeAt.Add(point);
-                        collidersForEachPoint.Add(meshCollider);
-                    }
+                    pointsForThisCollider.Add(groundNode);
                 }
+            }
+
+            foreach (Vector3 n in pointsForThisCollider)
+            {
+                pointsToSpawnNodeAt.Add(n);
+                collidersForEachPoint.Add(boxCollider);
             }
         }
 
@@ -255,7 +204,7 @@ public class GenerateNodes : EditorWindow
         return true;
     }
 
-    private bool IsGroundNodeValid(Vector3 node, List<Vector3> otherNodes, MeshCollider wallToIgnore)
+    private bool IsGroundNodeValid(Vector3 node, List<Vector3> otherNodes, BoxCollider wallToIgnore)
     {
         if (otherNodes != null)
         {
@@ -268,16 +217,12 @@ public class GenerateNodes : EditorWindow
             }
         }
 
-        foreach (MeshCollider col in terrain)
+        foreach (BoxCollider col in terrain)
         {
             if (col == wallToIgnore)
                 continue;
 
-            col.convex = true;
-            Vector3 closestPoint = col.ClosestPoint(node);
-            col.convex = false;
-
-            if (Vector3.Distance(closestPoint, node) <= minimumWallDistance && closestPoint.y >= node.y - MARGIN)
+            if (IsPointInBoxCollider(node, col, 0))
             {
                 return false;
             }
@@ -299,13 +244,9 @@ public class GenerateNodes : EditorWindow
             }
         }
 
-        foreach (MeshCollider col in terrain)
+        foreach (BoxCollider col in terrain)
         {
-            col.convex = true;
-            Vector3 closestPoint = col.ClosestPoint(node);
-            col.convex = false;
-
-            if (Vector3.Distance(closestPoint, node) <= minimumWallDistance)
+            if (IsPointInBoxCollider(node, col, 0f))
             {
                 return false;
             }
@@ -319,12 +260,12 @@ public class GenerateNodes : EditorWindow
         int groundLayer = LayerMask.NameToLayer("Ground");
         int foregroundLayer = LayerMask.NameToLayer("Foreground");
 
-        MeshCollider[] initialColliders = FindObjectsByType<MeshCollider>(FindObjectsSortMode.None);
-        List<MeshCollider> colliders = new List<MeshCollider>();
+        BoxCollider[] initialColliders = FindObjectsByType<BoxCollider>(FindObjectsSortMode.None);
+        List<BoxCollider> colliders = new List<BoxCollider>();
 
-        foreach (MeshCollider collider in initialColliders)
+        foreach (BoxCollider collider in initialColliders)
         {
-            if ((collider.gameObject.layer == groundLayer || collider.gameObject.layer == foregroundLayer)  && collider.enabled && !collider.isTrigger)
+            if ((collider.gameObject.layer == groundLayer || collider.gameObject.layer == foregroundLayer) && collider.enabled && !collider.isTrigger)
             {
                 colliders.Add(collider);
             }

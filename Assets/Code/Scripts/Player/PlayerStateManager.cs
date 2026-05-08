@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 using UnityEngine.SceneManagement;
+using System.Net.NetworkInformation;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -77,12 +78,11 @@ public class PlayerStateManager : MonoBehaviour
     //public float stunTimer = 0f;
     public bool hitStunned = false;
     private float iFrames = 0;
-    public bool hookDisabled = false;
     public bool dashDisabled = false;
     private Coroutine dashCDRoutine = null;
     public bool inTown = false;
-   
-
+    public bool lastAttackHit = false;
+    public bool hookDisabled = true;   
     public bool ledgeDetected = false;
 
     //------UNITY BUILT-IN METHODS-----------
@@ -96,12 +96,11 @@ public class PlayerStateManager : MonoBehaviour
         currentState.EnterState(this);
         currentTownState = townIdleState;
         currentTownState.EnterState(this);
+        hookDisabled = true;
     }
 
     private void Update()
     {
-        
-
         if(!inTown)
         {
             if (iFrames > 0)
@@ -120,6 +119,7 @@ public class PlayerStateManager : MonoBehaviour
         }
         else
         {
+            //CheckEnemyCollision();
             currentTownState.UpdateState(this);
         }
     }
@@ -156,6 +156,21 @@ public class PlayerStateManager : MonoBehaviour
             DamagePlayer(20, damageDir);
 
             Destroy(collision.gameObject);
+        }
+    }
+
+    void CheckEnemyCollision()
+    {
+        float halfHeight = (playerCollider.height / 2f) - playerCollider.radius;
+        Vector3 capsuleCenter = transform.position + playerCollider.center;
+        Vector3 point0 = capsuleCenter + Vector3.up * halfHeight;
+        Vector3 point1 = capsuleCenter - Vector3.up * halfHeight;
+        
+        Collider[] hits = Physics.OverlapCapsule(point0, point1, playerCollider.radius, LayerMask.NameToLayer("Enemy"));
+
+        foreach(Collider hit in hits)
+        {
+            Debug.Log("Hit: " + hit.name);
         }
     }
 
@@ -359,6 +374,7 @@ public class PlayerStateManager : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+        playerAudio.PlayJump();
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
             if (dashCDRoutine != null)
@@ -475,16 +491,28 @@ public class PlayerStateManager : MonoBehaviour
 
     public void AirAttack2Force()
     {
-        ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY); 
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY);
+            lastAttackHit = false;
+        }
     }
 
     public void AirAttack3Force()
     {
-        ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
+            lastAttackHit = false;
+        }
     }
     public void SpikeForce()
     {
-        ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
+            lastAttackHit = false;
+        }
     }
 
     public void PlayerInTown()
@@ -525,5 +553,18 @@ public class PlayerStateManager : MonoBehaviour
     public void StartDashCD()
     {
         dashCDRoutine = StartCoroutine(DashCD());
+    }
+
+    public void FreezePlayer()
+    {
+        rb.isKinematic = true;
+        inputHandler.inputDisabled = true;
+        SwitchState(idleState);
+    }
+
+    public void UnfreezePlayer()
+    {
+        rb.isKinematic = false;
+        inputHandler.inputDisabled = false;
     }
 }

@@ -4,6 +4,7 @@ public class PlayerAttackThreeState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
     {
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 7); 
@@ -14,6 +15,14 @@ public class PlayerAttackThreeState : PlayerBaseState
         float animationProgress = stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
+        if (stateManager.canDash && !stateManager.dashDisabled)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
         if (animationProgress > 0.7f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())

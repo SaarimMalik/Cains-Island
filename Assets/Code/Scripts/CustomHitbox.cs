@@ -98,7 +98,9 @@ public class CustomHitbox : MonoBehaviour
         {
             Enemy enemy = other.GetComponent<Enemy>();
             enemy.Hurt(damage);
-
+            g.sound_manager.PlaySFX(SFX.MeleeImpact, false, 1f, 1f);
+            g.camShaker.GenerateImpulse();
+            g.player_stateManager.lastAttackHit = true;
             if (inactivateAfterFirstHit)
                 inactive = true;
         }
