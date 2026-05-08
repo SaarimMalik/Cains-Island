@@ -67,6 +67,8 @@ public class PlayerStateManager : MonoBehaviour
     public Transform weaponAttackTransform;
     public Transform weaponAimTransform;
 
+    public GameObject healthPickupPrefab;
+
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
     public int currentHealth;
@@ -77,7 +79,7 @@ public class PlayerStateManager : MonoBehaviour
     public Vector3 aimDir = Vector3.zero;
     public bool aiming = false;
     public bool canGrapple = false;
-    //public float stunTimer = 0f;
+    public float hitStun = 0f;
     public bool hitStunned = false;
     private float iFrames = 0;
     public bool dashDisabled = false;
@@ -218,14 +220,14 @@ public class PlayerStateManager : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            g.game_manager.hitStun += 0.2f;
+            g.player_stateManager.hitStun += 0.2f;
 
             currentHealth = 0;
             //KillPlayer();
         }
         else
         {
-            g.game_manager.hitStun += 0.1f;
+            g.player_stateManager.hitStun += 0.1f;
 
             g.player_stateManager.rb.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
 
@@ -243,6 +245,19 @@ public class PlayerStateManager : MonoBehaviour
 
         gameObject.SetActive(false);
         rb.isKinematic = true;
+    }
+
+    public void SpawnHealthPickup(Vector2 spawnPos, Vector2 initialDir)
+    {
+        HealthPickup p = Instantiate(healthPickupPrefab, spawnPos, healthPickupPrefab.transform.localRotation).GetComponent<HealthPickup>();
+
+        p.initialDirection = initialDir;
+
+        p.topSpeed = Random.Range(15f, 20f);
+        p.decelDuration = 0.15f;
+        p.accelDuration = 0.4f;
+
+        p.transform.localScale *= Random.Range(1f, 1.4f);
     }
 
     //------STATE METHODS--------

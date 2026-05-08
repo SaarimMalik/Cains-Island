@@ -41,6 +41,7 @@ public class UIManager : MonoBehaviour
     [Header("Player:")]
     public Slider playerHPSlider;
     //public TMP_Text playerHPText;
+    bool gamePaused = false;
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
@@ -98,6 +99,14 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
+        if(g.input.esc.GetDown())
+        {
+            gamePaused = !gamePaused;
+            TogglePauseMenu(gamePaused);
+        }
+
+        Time.timeScale = gamePaused ? 0f : 1f;
+
         if (typingDialogue && dialogueSkipTypingTimer > 0)
         {
             dialogueSkipTypingTimer -= Time.deltaTime;
@@ -445,7 +454,7 @@ public class UIManager : MonoBehaviour
     public void OpenPanel(GameObject paneltToOpen)
     {
 
-        _pauseRoot.SetActive(false); //disable the main pause menu 
+        _pauseRoot.SetActive(false);    //disable the main pause menu 
         paneltToOpen.SetActive(true);   //enable the menu you're trying to open
     }
 
