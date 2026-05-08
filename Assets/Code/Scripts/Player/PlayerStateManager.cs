@@ -101,6 +101,27 @@ public class PlayerStateManager : MonoBehaviour
         hookDisabled = true;
     }
 
+    public void Reset()
+    {
+        if(!inTown)
+        {
+            //back to idle
+            currentState.ExitState(this);
+            currentState = idleState;
+            currentState.EnterState(this);
+            facingRight = true;
+            direction = 1;
+            canDash = true;
+            aiming = false;
+            lastAttackHit = false;
+            ledgeDetected = false;
+            airJumpCounter = 0;
+            StopAllCoroutines();
+            currentHealth = stats.maxHealth;
+        }
+        
+    }
+
     private void Update()
     {
         if(!inTown)

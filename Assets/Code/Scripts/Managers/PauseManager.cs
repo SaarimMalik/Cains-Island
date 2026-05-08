@@ -4,7 +4,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-public class GameManager : MonoBehaviour
+public class PauseManager : MonoBehaviour
 {
     Global g;
 
@@ -28,7 +28,8 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        _playerStartPos = g.player.transform.position;
+        _playerStartPos = GameObject.Find("SpawnPos").transform.position;
+        Debug.Log("Player Start Pos: " + _playerStartPos);  
     }
 
 
@@ -66,7 +67,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartLevel()
     {
-        
+        ResetPlayer();
         TogglePauseGame();
         
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -74,7 +75,8 @@ public class GameManager : MonoBehaviour
 
     private void ResetPlayer()
     {
-       g.player.transform.position = _playerStartPos;
+        g.player_stateManager.Reset();
+        g.player.transform.position = _playerStartPos;
     }
 
     public void SpawnHealthPickup(Vector2 spawnPos, Vector2 initialDir)
