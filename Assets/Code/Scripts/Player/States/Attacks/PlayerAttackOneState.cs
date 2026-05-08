@@ -18,6 +18,12 @@ public class PlayerAttackOneState : PlayerBaseState
 
         //-----CHECK FOR TRANSITIONS
 
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+
         if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())

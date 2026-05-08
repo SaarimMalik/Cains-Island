@@ -23,6 +23,12 @@ public class PlayerIdleState : PlayerBaseState
             stateManager.SwitchState(stateManager.hitStunnedState);
         }   
 
+        if(stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+
         if(!stateManager.aiming)
         {
             if(stateManager.inputHandler.CheckAttack())

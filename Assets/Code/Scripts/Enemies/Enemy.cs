@@ -116,8 +116,8 @@ public abstract class Enemy : MonoBehaviour
         enemyWidth = solidCollider.bounds.size.x;
         enemyHeight = solidCollider.bounds.size.y;
 
-        ID = g.game_manager.enemyIDCounter;
-        g.game_manager.enemyIDCounter++;
+        ID = g.combat_tracker.enemyIDCounter;
+        g.combat_tracker.enemyIDCounter++;
 
         switch (enemyType)
         {

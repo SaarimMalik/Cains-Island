@@ -139,7 +139,7 @@ public class E2_Flying : Enemy<E2_State>
 
         yield return new WaitForSeconds(0.35f);
 
-        GameObject bone = Instantiate(g.game_manager.enemy2BonePrefab, transform.position, Quaternion.identity);
+        GameObject bone = Instantiate(g.combat_tracker.enemy2BonePrefab, transform.position, Quaternion.identity);
         Rigidbody boneRB = bone.GetComponent<Rigidbody>();
 
         Vector3 dir = g.math.AToB(transform.position, g.player.transform.position).normalized;
@@ -428,7 +428,7 @@ public class E2_Flying : Enemy<E2_State>
     public override void OnHurt(int damage)
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.05f;
+        g.player_stateManager.hitStun += 0.05f;
 
         //Randomly play one of the two hit sounds
         int rand = Random.Range(0, 2);
@@ -449,7 +449,7 @@ public class E2_Flying : Enemy<E2_State>
     public override IEnumerator OnDeath()
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
-        g.game_manager.hitStun += 0.1f;
+        g.player_stateManager.hitStun += 0.1f;
         wingsSound.audioSource.Stop();
         if(idleSoundRoutine != null)
             StopCoroutine(idleSoundRoutine);
@@ -457,7 +457,7 @@ public class E2_Flying : Enemy<E2_State>
 
         for (int i = 0; i < 15; i++)
         {
-            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+            g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir());
         }
 
         yield return null;
