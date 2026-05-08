@@ -42,8 +42,6 @@ public class ButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     void Awake()
     {
-        
-
         button = GetComponent<Button>();
 
         button.onClick.AddListener(OnPointerClick);

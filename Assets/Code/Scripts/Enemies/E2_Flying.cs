@@ -47,6 +47,8 @@ public class E2_Flying : Enemy<E2_State>
 
     EnemyAction a_attack;
 
+    SoundEffect wingsSound;
+    Coroutine idleSoundRoutine;
     public override void DefineStatesAndActions()
     {
         // States:
@@ -186,7 +188,7 @@ public class E2_Flying : Enemy<E2_State>
 
             Debug.Log(chargeTimer);
         }
-
+        g.sound_manager.PlaySFX(SFX.FlyingAttack, false, 1f, 1f, transform.position, 20f);
         Vector2 target = g.player.transform.position;
         Vector2 dir = g.math.AToB(transform.position, g.player.transform.position).normalized;
 
@@ -280,6 +282,9 @@ public class E2_Flying : Enemy<E2_State>
     {
         rb.linearVelocity = Vector3.zero;
 
+        wingsSound = g.sound_manager.PlaySFX(SFX.Wings, true, 1f, 1f, transform.position, 20f);
+            idleSoundRoutine = StartCoroutine(IdleSound());
+
         pathfinding = false;
 
         if (lastState == E2_State.Pursuing || lastState == E2_State.Attacking)
@@ -292,9 +297,20 @@ public class E2_Flying : Enemy<E2_State>
         }
     }
 
+    private IEnumerator IdleSound()
+    {
+        while(true)
+        {
+            g.sound_manager.PlaySFX(SFX.FlyingIdle, false, 1f, 1f, transform.position, 20f);
+            yield return new WaitForSeconds(Random.Range(1.5f, 5f));
+        }
+    }
+
     private void RoamUpdate()
     {
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
+
+
 
         if (playerDistance <= PURSUE_SPOT_RANGE)
         {
@@ -320,7 +336,8 @@ public class E2_Flying : Enemy<E2_State>
     private void PursueStart()
     {
         pathfinding = false;
-
+        if(idleSoundRoutine != null)
+            StopCoroutine(idleSoundRoutine);
         if (!registered)
         {
             g.combat_tracker.RegisterEnemy(this);
@@ -413,7 +430,18 @@ public class E2_Flying : Enemy<E2_State>
         g.particle_manager.PlayParticleSystem(Particle.E1_TakeDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.05f;
 
-        iFrames = 0.25f;
+        //Randomly play one of the two hit sounds
+        int rand = Random.Range(0, 2);
+        if(rand == 0)
+        {
+            g.sound_manager.PlaySFX(SFX.FlyingHit, false, 1f, 1f, transform.position, 20f);
+        }
+        else
+        {
+            g.sound_manager.PlaySFX(SFX.FlyingHit2, false, 1f, 1f, transform.position, 20f);
+        }
+
+            iFrames = 0.25f;
 
         rb.AddForce(Vector3.up * 500f);
     }
@@ -422,6 +450,9 @@ public class E2_Flying : Enemy<E2_State>
     {
         g.particle_manager.PlayParticleSystem(Particle.E1_LethalDamage, transform.position, transform.rotation);
         g.game_manager.hitStun += 0.1f;
+        wingsSound.audioSource.Stop();
+        if(idleSoundRoutine != null)
+            StopCoroutine(idleSoundRoutine);
         g.combat_tracker.UnregisterEnemy(this);
 
         for (int i = 0; i < 15; i++)
