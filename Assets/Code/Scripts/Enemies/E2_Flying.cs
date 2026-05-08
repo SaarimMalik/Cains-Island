@@ -301,8 +301,8 @@ public class E2_Flying : Enemy<E2_State>
     {
         while(true)
         {
-            g.sound_manager.PlaySFX(SFX.FlyingIdle, false, 1f, 1f, transform.position, 20f);
             yield return new WaitForSeconds(Random.Range(1.5f, 5f));
+            g.sound_manager.PlaySFX(SFX.FlyingIdle, false, 1f, 1f, transform.position, 20f);
         }
     }
 

@@ -44,15 +44,6 @@ public class MainMenu : MonoBehaviour
         settingsButton.onClick.AddListener(Settings);
         storyButton.onClick.AddListener(Story);
         quitButton.onClick.AddListener(QuitGame);
-
-        StartCoroutine(Test());
-    }
-
-    private IEnumerator Test()
-    {
-
-
-        yield return null;
     }
 
     public void SetHoveredButton(Button button)
