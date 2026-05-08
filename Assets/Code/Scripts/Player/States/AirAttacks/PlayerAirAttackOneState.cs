@@ -22,6 +22,12 @@ public class PlayerAirAttackOneState : PlayerBaseState
         float animationProgress = stateInfo.normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
+
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
         if (animationProgress > 0.7f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())

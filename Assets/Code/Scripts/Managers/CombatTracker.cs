@@ -8,7 +8,10 @@ public class CombatTracker : MonoBehaviour
 {
     Global g;
     [SerializeField] private List<Enemy> enemiesInCombat = new List<Enemy>();
-    bool playingCombatMusic = false;    
+    bool playingCombatMusic = false;
+
+    public GameObject enemy2BonePrefab;
+    public int enemyIDCounter = 0;
 
     private void Start()
     {

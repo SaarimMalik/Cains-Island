@@ -15,6 +15,12 @@ public class PlayerAttackThreeState : PlayerBaseState
         float animationProgress = stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
+
+        if (stateManager.currentHealth <= 0)
+        {
+            stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
         if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())

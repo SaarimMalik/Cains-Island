@@ -522,7 +522,7 @@ public class E3_Boss : Enemy<E3_State>
         if (updateHealthbar)
             g.ui_manager.bossBar.value = (float)hp / maxHp;
 
-        g.game_manager.hitStun += 0.05f;
+        g.player_stateManager.hitStun += 0.05f;
 
         iFrames = 0.25f;
     }
@@ -531,11 +531,11 @@ public class E3_Boss : Enemy<E3_State>
     {
         g.ui_manager.bossBar.value = 0f;
 
-        g.game_manager.hitStun += 0.2f;
+        g.player_stateManager.hitStun += 0.2f;
 
         for (int i = 0; i < 50; i++)
         {
-            g.game_manager.SpawnHealthPickup(transform.position, g.math.RandomDir());
+            g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir());
         }
 
         yield return null;

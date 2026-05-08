@@ -22,7 +22,7 @@ public class Global : MonoBehaviour
     public RoomLoader room_loader;
     public UIManager ui_manager;
     public SoundManager sound_manager;
-    public GameManager game_manager;
+
     public CombatTracker combat_tracker;
     public Math math;
     public HitboxManager hitbox_manager;
