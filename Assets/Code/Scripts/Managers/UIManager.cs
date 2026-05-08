@@ -436,6 +436,15 @@
             bossName.DOFade(1f, fadeDuration);
         }
 
+        public void FadeOutBossBar()
+        {
+            float fadeDuration = 1f;
+            bossBarBG.DOFade(0f, fadeDuration);
+            bossBarFill.DOFade(0f, fadeDuration);
+
+            bossName.DOFade(0f, fadeDuration);
+        }
+
         public void FadeInBossName()
         {
             bossIntroName.DOFade(1f, 1f).OnComplete(() =>
@@ -456,19 +465,20 @@
             
             if(gamePaused)
             {
-                //g.sound_manager.PauseAllSFX(true);
-                //g.sound_manager.PauseMusic(true);
+                g.sound_manager.PauseAllSFX(true);
+                g.sound_manager.PauseMusic(true);
             }
             else
             {
-                //g.sound_manager.PauseAllSFX(false);
-                //g.sound_manager.PauseMusic(false);
+                g.sound_manager.PauseAllSFX(false);
+                g.sound_manager.PauseMusic(false);
             }
 
         }
 
         public void QuiteToMainMenu()
         {
+            FadeOutBossBar();
             TogglePauseMenu(false);
             ToggleHud(false);
             gamePaused = false;
