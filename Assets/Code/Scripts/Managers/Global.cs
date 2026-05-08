@@ -51,6 +51,8 @@ public class Global : MonoBehaviour
     public static bool initialized = false;
     public bool immortal;
 
+    public bool fromMenu = false;
+
     void Awake()
     {
         instance = this;
@@ -80,12 +82,14 @@ public class Global : MonoBehaviour
 
         GameObject[] mainCameras = GameObject.FindGameObjectsWithTag("MainCamera");
 
-        if(SceneManager.GetActiveScene().name == "MainMenu")
+        
+
+        if (SceneManager.GetActiveScene().name == "MainMenu")
         {
             cam.gameObject.SetActive(false);
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
-
+            fromMenu = true;
             player_stateManager.PlayerInMenu();
 
         }
@@ -115,9 +119,9 @@ public class Global : MonoBehaviour
             player_stateManager.PlayerOutOfTown();
         }
 
-        GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
 
-        if (Init.trueIfFirstInit)
+        GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
+        if (Init.trueIfFirstInit || fromMenu)
         {
             if (roomObj == null)
                 return;
@@ -128,6 +132,8 @@ public class Global : MonoBehaviour
             {
                 player_stateManager.rb.position = room.debugSpawnPosition.position;
                 player_stateManager.rb.linearVelocity = Vector3.zero;
+                fromMenu = false;
+
             }
 
             Init.trueIfFirstInit = false;
@@ -149,7 +155,7 @@ public class Global : MonoBehaviour
         foreach (object o in array)
         {
             if (Equals(obj, o))
-                return true;
+                return true;    
         }
 
         return false;

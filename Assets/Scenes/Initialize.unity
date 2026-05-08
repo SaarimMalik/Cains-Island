@@ -281,7 +281,6 @@ MonoBehaviour:
   room_loader: {fileID: 768726140}
   ui_manager: {fileID: 510602965}
   sound_manager: {fileID: 2055450910}
-  game_manager: {fileID: 1881495651}
   combat_tracker: {fileID: 2051803598}
   math: {fileID: 1234014630}
   hitbox_manager: {fileID: 1876921641}
@@ -305,6 +304,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   immortal: 0
+  fromMenu: 0
 --- !u!4 &46138634
 Transform:
   m_ObjectHideFlags: 0
@@ -321,7 +321,6 @@ Transform:
   - {fileID: 768726139}
   - {fileID: 510602964}
   - {fileID: 2055450911}
-  - {fileID: 1881495652}
   - {fileID: 2051803597}
   - {fileID: 1036511113}
   - {fileID: 1234014629}
@@ -5519,7 +5518,7 @@ MonoBehaviour:
     DissipationMode: 2
     DissipationDistance: 100
     PropagationSpeed: 343
-  DefaultVelocity: {x: 1, y: 0, z: 0}
+  DefaultVelocity: {x: 0.5, y: 0, z: 0}
 --- !u!1 &190702903
 GameObject:
   m_ObjectHideFlags: 0
@@ -5838,10 +5837,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1881495651}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: TogglePauseGame
-        m_Mode: 1
+      - m_Target: {fileID: 510602965}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: TogglePauseMenu
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -13083,7 +13082,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -238}
+  m_AnchoredPosition: {x: 0, y: -10.978119}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &705739255
@@ -16268,7 +16267,7 @@ GameObject:
   - component: {fileID: 1141476239}
   - component: {fileID: 1141476238}
   m_Layer: 5
-  m_Name: RestartButton
+  m_Name: QuitToMenuButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16291,7 +16290,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -10}
+  m_AnchoredPosition: {x: 0, y: -218.86128}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1141476238
@@ -16338,9 +16337,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1881495651}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: RestartLevel
+      - m_Target: {fileID: 510602965}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: QuiteToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -17856,7 +17855,7 @@ Transform:
   m_GameObject: {fileID: 1282533971}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: -0, z: -0, w: 0.9986565}
-  m_LocalPosition: {x: 0.04558133, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05619375, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18152,8 +18151,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 297249873}
-  - {fileID: 1141476237}
   - {fileID: 705739254}
+  - {fileID: 1141476237}
   m_Father: {fileID: 1969336150}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -21504,6 +21503,7 @@ MonoBehaviour:
   pushVelocity: {x: 0, y: 0, z: 0}
   weaponAttackTransform: {fileID: 216891222}
   weaponAimTransform: {fileID: 165957373}
+  healthPickupPrefab: {fileID: 8561286111761371612, guid: 1c1b60f7182eea1438b9547a37a21500, type: 3}
   currentHealth: 0
   canDash: 1
   airJumpCounter: 0
@@ -21512,6 +21512,7 @@ MonoBehaviour:
   aimDir: {x: 0, y: 0, z: 0}
   aiming: 0
   canGrapple: 0
+  hitStun: 0
   hitStunned: 0
   dashDisabled: 0
   inTown: 0
@@ -28855,7 +28856,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Restart
+  m_text: 'Quit to Menu
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -38846,56 +38849,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitboxManager
   boxHitboxPrefab: {fileID: 3404848965846060974, guid: 7d9331321034de742a7d2d640ccb6d65, type: 3}
---- !u!1 &1881495650
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1881495652}
-  - component: {fileID: 1881495651}
-  m_Layer: 0
-  m_Name: GameManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1881495651
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1881495650}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34c82ca8a72683c4da051be6c2cb738d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  _isGamePaused: 0
-  hitStun: 0
-  timeScale: 1
-  enemy2BonePrefab: {fileID: 2900917246106368875, guid: ff277d790a8dff14faef2ac8ee7311d2, type: 3}
-  healthPickupPrefab: {fileID: 8561286111761371612, guid: 1c1b60f7182eea1438b9547a37a21500, type: 3}
-  enemyIDCounter: 0
---- !u!4 &1881495652
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1881495650}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 46138634}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1886408607
 GameObject:
   m_ObjectHideFlags: 0
@@ -39851,7 +39804,7 @@ Transform:
   m_GameObject: {fileID: 2006489475}
   serializedVersion: 2
   m_LocalRotation: {x: 0.051819503, y: 0, z: 0, w: 0.9986565}
-  m_LocalPosition: {x: 0.04558133, y: 4.105798, z: -16.369965}
+  m_LocalPosition: {x: 0.05619375, y: 4.105798, z: -16.369965}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40299,6 +40252,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatTracker
   enemiesInCombat: []
+  enemy2BonePrefab: {fileID: 2900917246106368875, guid: ff277d790a8dff14faef2ac8ee7311d2, type: 3}
+  enemyIDCounter: 0
 --- !u!1 &2055450909
 GameObject:
   m_ObjectHideFlags: 0

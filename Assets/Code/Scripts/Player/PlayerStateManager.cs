@@ -124,6 +124,11 @@ public class PlayerStateManager : MonoBehaviour
         
     }
 
+    public void ResetPosition(Vector3 position)
+    {
+        transform.position = position;
+    }
+
     private void Update()
     {
         if(!inTown)
