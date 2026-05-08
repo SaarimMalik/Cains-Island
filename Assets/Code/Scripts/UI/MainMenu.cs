@@ -30,7 +30,7 @@ public class MainMenu : MonoBehaviour
     {
         g = Global.Instance;
 
-        g.sound_manager.PlayMusic(Music.MenuMusic, 1f, true);
+        
 
         cameraOrigin = menuCam.transform.position;
 
@@ -86,8 +86,7 @@ public class MainMenu : MonoBehaviour
     {
         g.fromMenu = true;
         SceneManager.LoadScene("OnboardingScene 1");
-
-        g.sound_manager.StopMusic();
+        g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
     }
 
     private void Settings()

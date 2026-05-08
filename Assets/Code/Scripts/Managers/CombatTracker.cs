@@ -16,11 +16,10 @@ public class CombatTracker : MonoBehaviour
     private void Start()
     {
         g = Global.Instance;
-        if(SceneManager.GetActiveScene().name != "TestLevel")
-        {
-            g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
-        }
+        
     }
+
+    
 
     private void Update()
     {
@@ -30,8 +29,8 @@ public class CombatTracker : MonoBehaviour
             
             if(!playingCombatMusic)
             {
-                    g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
-                    playingCombatMusic = true;
+                g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+                playingCombatMusic = true;
             }
         }
         else
@@ -39,7 +38,7 @@ public class CombatTracker : MonoBehaviour
             
             if(playingCombatMusic)
             {
-                g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+                g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
                 playingCombatMusic = false;
             }
         }

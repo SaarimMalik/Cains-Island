@@ -9,8 +9,8 @@ public enum Music
     TestTrack1,
     TestTrack2,
     MenuMusic,
-    CombatMusic1,
     ExplorationMusic,
+    CombatMusic1,
     Ambience1,
     Ambience2
 }

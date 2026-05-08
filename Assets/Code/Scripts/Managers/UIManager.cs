@@ -103,7 +103,8 @@
         {
             if(g.input.esc.GetDown())
             {
-                TogglePauseMenu(!gamePaused);
+                if(SceneManager.GetActiveScene().name != "MainMenu")
+                    TogglePauseMenu(!gamePaused);
             }
 
             Time.timeScale = gamePaused ? 0f : 1f;
@@ -452,16 +453,29 @@
             gamePaused = !gamePaused;
             _pauseRoot.SetActive(pauseState);
             _HUD.SetActive(!pauseState);
+            
+            if(gamePaused)
+            {
+                //g.sound_manager.PauseAllSFX(true);
+                //g.sound_manager.PauseMusic(true);
+            }
+            else
+            {
+                //g.sound_manager.PauseAllSFX(false);
+                //g.sound_manager.PauseMusic(false);
+            }
+
         }
 
         public void QuiteToMainMenu()
         {
             TogglePauseMenu(false);
+            ToggleHud(false);
             gamePaused = false;
             Time.timeScale = 1f;
             g.player_inputHandler.inputDisabled = false;
-            g.sound_manager.PauseAllSFX();
-            g.sound_manager.PauseMusic();
+            //g.sound_manager.StopAllSFXs();
+            //g.sound_manager.StopMusic();
             g.player_stateManager.Reset();
             SceneManager.LoadScene("MainMenu");
         }

@@ -91,7 +91,7 @@ public class Global : MonoBehaviour
             ui_manager.eventSystem.gameObject.SetActive(false);
             fromMenu = true;
             player_stateManager.PlayerInMenu();
-
+            sound_manager.PlayMusic(Music.MenuMusic, 1f, true);
         }
         else if(SceneManager.GetActiveScene().name =="TownScene")
         {
@@ -102,7 +102,7 @@ public class Global : MonoBehaviour
             followCam.SetActive(false);
             player_stateManager.PlayerInTown();
         }
-        else
+        else 
         {
             foreach (GameObject cam in mainCameras)
             {
@@ -117,6 +117,7 @@ public class Global : MonoBehaviour
             ui_manager.eventSystem.gameObject.SetActive(true);
 
             player_stateManager.PlayerOutOfTown();
+            
         }
 
 
