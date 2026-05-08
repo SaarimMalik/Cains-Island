@@ -29,11 +29,11 @@ public class E3_Boss : Enemy<E3_State>
     private const float RUSH_SPEED = 20f;
     private const float ATTACK_MOVE_SPEED = 10f;
 
-    private const float JUMP_Y = 28.13f;
-    private const float GROUND_Y = 23.98f;
+    private const float JUMP_Y = 33.00464f;
+    private const float GROUND_Y = 26.37f;
 
-    private const float LEFTMOST_X = -274.46f;
-    private const float RIGHTMOST_X = -223.66f;
+    private const float LEFTMOST_X = 73.24086f;
+    private const float RIGHTMOST_X = 125.0409f;
 
     private bool doneHeavy = false;
 
@@ -97,6 +97,9 @@ public class E3_Boss : Enemy<E3_State>
 
     private IEnumerator A_SCREAM()
     {
+        while (Vector3.Distance(g.player.transform.position, transform.position) > 20f)
+            yield return null;
+
         g.ui_manager.FadeInBossName();
 
         yield return new WaitForSeconds(5);
