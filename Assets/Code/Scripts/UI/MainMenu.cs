@@ -84,6 +84,7 @@ public class MainMenu : MonoBehaviour
 
     private void StartGame()
     {
+        g.fromMenu = true;
         SceneManager.LoadScene("OnboardingScene 1");
 
         g.sound_manager.StopMusic();

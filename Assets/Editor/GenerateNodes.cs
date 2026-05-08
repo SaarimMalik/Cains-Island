@@ -51,11 +51,6 @@ public class GenerateNodes : EditorWindow
         airNodeParent = GameObject.FindGameObjectWithTag("Room").transform.GetChild(1);
         FindTerrain();
 
-        Debug.Log(terrain.Length);
-
-        if (terrain.Length < 4)
-            return;
-
         float maxYTracker = -1000f;
         float minYTracker = 1000f;
         float maxXTracker = -1000f;
