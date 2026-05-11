@@ -72,6 +72,7 @@ public class PlayerStateManager : MonoBehaviour
     //--------TRACKER VARIABLES-------------------
     [Header("Debug Stats")]
     public int currentHealth;
+    public int healBar;
     public bool canDash = true;
     public int airJumpCounter = 0;
     public bool facingRight = true;
@@ -131,6 +132,11 @@ public class PlayerStateManager : MonoBehaviour
 
     private void Update()
     {
+        if (g.player_inputHandler.CheckHeal())
+        {
+            UseHealBar();
+        }
+
         if(!inTown)
         {
             if (iFrames > 0)
@@ -210,10 +216,20 @@ public class PlayerStateManager : MonoBehaviour
     }
 
     //------HEALTH RELATED METHODS-------
-    public void HealPlayer(int health)
+    public void FillHealBar(int amount)
     {
-        currentHealth = g.math.CapInteger(currentHealth + health, 0, stats.maxHealth);
+        healBar = g.math.CapInteger(healBar + amount, 0, 100);
     }
+
+    public void UseHealBar()
+    {
+        if (healBar >= 100)
+        {
+            currentHealth = g.math.CapInteger(currentHealth + 50, 0, 100);
+            healBar = 0;
+        }
+    }
+
     public void DamagePlayer(int damage, Vector2 damageDirection)
     {
         if (iFrames > 0)

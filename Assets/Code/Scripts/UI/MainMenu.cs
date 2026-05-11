@@ -26,6 +26,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Camera menuCam;
     private Vector3 cameraOrigin;
 
+    private Button oldButton;
+
     private void Start()
     {
         g = Global.Instance;
@@ -66,19 +68,52 @@ public class MainMenu : MonoBehaviour
             TMP_Text buttonText = button.GetComponentInChildren<TMP_Text>();
             float buttonTextWidth = buttonText.renderedWidth;
 
-            selectorOrigin.rectTransform.localPosition = selectedButton.transform.localPosition;
-            selectorLeft.rectTransform.localPosition = new Vector2((-buttonTextWidth / 2f) - 30f, 40f);
-            selectorRight.rectTransform.localPosition = new Vector2((buttonTextWidth / 2f) + 30f, -40f);
+            Vector2 leftTarget = new Vector2((-buttonTextWidth / 2f) - 60f, 60f);
+            Vector2 rightTarget = new Vector2((buttonTextWidth / 2f) + 60f, -60f);
+
+            selectorOrigin.transform.position = selectedButton.transform.position;
+            selectorLeft.transform.position = selectedButton.transform.position;
+            selectorRight.transform.position = selectedButton.transform.position;
+            selectorLeft.transform.localScale = new Vector3(0, 0, 1);
+            selectorRight.transform.localScale = new Vector3(0, 0, 1);
 
             selectorLeft.DOFade(1f, 0.25f).SetId("SelectorFade");
             selectorRight.DOFade(1f, 0.25f).SetId("SelectorFade");
+
+            selectorLeft.rectTransform.DOLocalMove(leftTarget, 0.25f).SetId("SelectorFade");
+            selectorRight.rectTransform.DOLocalMove(rightTarget, 0.25f).SetId("SelectorFade");
+
+            selectorLeft.transform.DOScale(new Vector3(1, 1, 1), 0.25f).SetId("SelectorFade");
+            selectorRight.transform.DOScale(new Vector3(1, 1, 1), 0.25f).SetId("SelectorFade");
+
+            buttonText.fontSize = 90f;
+
+            DOTween.To(() => buttonText.fontSize,
+                x => buttonText.fontSize = x,
+                120f,
+                0.25f).SetId("FontFadeIn");
+
+            oldButton = selectedButton;
         }
         else
         {
             DOTween.Kill("SelectorFade");
 
+            TMP_Text buttonText = oldButton.GetComponentInChildren<TMP_Text>();
+
             selectorLeft.DOFade(0f, 0.25f).SetId("SelectorFade");
             selectorRight.DOFade(0f, 0.25f).SetId("SelectorFade");
+
+            selectorLeft.transform.DOMove(oldButton.transform.position, 0.25f).SetId("SelectorFade");
+            selectorRight.transform.DOMove(oldButton.transform.position, 0.25f).SetId("SelectorFade");
+
+            selectorLeft.transform.DOScale(new Vector3(0, 0, 1), 0.25f).SetId("SelectorFade");
+            selectorRight.transform.DOScale(new Vector3(0, 0, 1), 0.25f).SetId("SelectorFade");
+
+            DOTween.To(() => buttonText.fontSize,
+                x => buttonText.fontSize = x,
+                90f,
+                0.25f).SetId("FontFadeOut");
         }
     }
 
