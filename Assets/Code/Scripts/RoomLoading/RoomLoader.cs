@@ -32,7 +32,7 @@ public class RoomLoader : MonoBehaviour
 
         isLoadingRoom = true;
 
-        g.player_stateManager.enabled = false;
+        g.player_stateManager.FreezePlayer();
 
         float moveForce = 100f;
 
@@ -83,8 +83,7 @@ public class RoomLoader : MonoBehaviour
 
         yield return new WaitForSeconds(0.35f);
 
-        g.player_stateManager.enabled = true;
-        //g.player_movement.rb2D.bodyType = RigidbodyType2D.Dynamic;
+        g.player_stateManager.UnfreezePlayer();
 
         isLoadingRoom = false;
     }

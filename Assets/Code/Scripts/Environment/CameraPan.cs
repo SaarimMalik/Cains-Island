@@ -17,8 +17,14 @@ public class CameraPan : MonoBehaviour
 
     private float currentTime;
 
+    static bool panUsed = false;
+
     private void Start()
     {
+        if(panUsed)
+        {
+            Destroy(gameObject);
+        }
         g = Global.Instance;
         splineCam.PositionUnits = PathIndexUnit.Normalized;
         splineCam.CameraPosition = 0f;
@@ -51,22 +57,24 @@ public class CameraPan : MonoBehaviour
 
     private void StartMoving()
     {
+        g.player_stateManager.FreezePlayer();
         cineCam.Priority = 20;
         currentTime = 0f;
         isMoving = true;
-        g.player_stateManager.FreezePlayer();
     }
 
     private void StopMoving()
     {
-        cineCam.Priority = 0;
+        cineCam.Priority = 9;
         isMoving = false;
         g.player_stateManager.UnfreezePlayer();
+        panUsed = true;
         Destroy(gameObject);
     }
 
     private IEnumerator DelayStart()
     {
+        
         yield return new WaitForSeconds(blendTime);
         StartMoving();
     }

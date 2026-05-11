@@ -2,6 +2,7 @@ using System.IO;
 using UnityEngine;
 using System.Globalization;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class SaveSlot
 {
@@ -14,6 +15,10 @@ public class SaveSlot
     public string p_scene;
     public Vector3 p_position;
     public int p_hp;
+
+    //cam data
+    public List<string> c_pans;
+
 }
 
 public class QuestData
