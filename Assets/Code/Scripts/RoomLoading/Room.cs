@@ -16,6 +16,8 @@ public class Room : MonoBehaviour
 
     public Enemy[] enemiesInRoom;
 
+    public SoundEffect roomAudio;
+
     private void Awake()
     {
         loadZonesParent = transform.GetChild(0);
