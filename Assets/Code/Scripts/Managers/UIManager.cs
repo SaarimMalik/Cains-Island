@@ -75,6 +75,8 @@
         public TMP_Text npcNameText;
         public Image alvarImage;
         public Image npcImage;
+        public Image alvarNameBG;
+        public Image npcNameBG;
 
         public bool typingDialogue = false;
         public bool canSkipDialogue = false;
@@ -159,9 +161,11 @@
 
                 alvarImage.color = new Color(1, 1, 1, 0);
                 npcImage.color = new Color(1, 1, 1, 0);
-                alvarNameText.color = new Color(1, 1, 1, 0);
-                npcNameText.color = new Color(1, 1, 1, 0);
-                dialogueBoxBG.color = new Color(0, 0, 0, 0);
+                alvarNameText.color = new Color(0, 0, 0, 0);
+                npcNameText.color = new Color(0, 0, 0, 0);
+                dialogueBoxBG.color = new Color(1, 1, 1, 0);
+                alvarNameBG.color = new Color(1, 1, 1, 0);
+                npcNameBG.color = new Color(1, 1, 1, 0);
 
                 alvarImage.transform.DOScale(0.85f, 0).SetUpdate(true);
                 npcImage.transform.DOScale(0.85f, 0).SetUpdate(true);
@@ -187,7 +191,7 @@
 
             if (init)
             {
-                dialogueBoxBG.DOFade(0.85f, animationTime).SetUpdate(true);
+                dialogueBoxBG.DOFade(1f, animationTime).SetUpdate(true);
                 dialogueBoxBG.gameObject.SetActive(true);
             }
             else if (close)
@@ -200,6 +204,9 @@
 
                 alvarNameText.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
                 npcNameText.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+
+                alvarNameBG.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
+                npcNameBG.DOFade(0f, animationTime).SetUpdate(true).SetId("DialogueCloseAnimation");
 
                 dialogueBoxBG.DOFade(0f, animationTime).SetUpdate(true).OnComplete(() =>
                 {
@@ -227,6 +234,9 @@
 
                         npcNameText.DOFade(0.5f, animationTime).SetUpdate(true);
                         alvarNameText.DOFade(1f, animationTime).SetUpdate(true);
+
+                        alvarNameBG.DOFade(1f, animationTime).SetUpdate(true);
+                        npcNameBG.DOFade(0.5f, animationTime).SetUpdate(true);
                     }
                     else if (init)
                     {
@@ -234,6 +244,7 @@
                         alvarImage.transform.DOScale(1f, animationTime).SetUpdate(true);
 
                         alvarNameText.DOFade(1f, animationTime).SetUpdate(true);
+                        alvarNameBG.DOFade(1f, animationTime).SetUpdate(true);
                     }
                 }
                 else
@@ -253,13 +264,17 @@
 
                         npcNameText.DOFade(1f, animationTime).SetUpdate(true);
                         alvarNameText.DOFade(0.5f, animationTime).SetUpdate(true);
-                    }
+
+                        npcNameBG.DOFade(1f, animationTime).SetUpdate(true);
+                        alvarNameBG.DOFade(0.5f, animationTime).SetUpdate(true);
+                }
                     else if (init)
                     {
                         npcImage.DOFade(1f, animationTime).SetUpdate(true);
                         npcImage.transform.DOScale(1f, animationTime).SetUpdate(true);
 
                         npcNameText.DOFade(1f, animationTime).SetUpdate(true);
+                        npcNameBG.DOFade(1f, animationTime).SetUpdate(true);
                     }
                 }
             }
