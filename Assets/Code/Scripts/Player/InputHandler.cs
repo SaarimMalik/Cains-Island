@@ -107,9 +107,14 @@ public class InputHandler : MonoBehaviour
 
     public float CheckMove()
     {
-        
-        return horizontal;
-        
+        if(inputDisabled)
+        {
+            return 0f;
+        }
+        else
+        {
+            return horizontal;
+        }
     }
 
     public bool CheckAiming()
@@ -119,7 +124,14 @@ public class InputHandler : MonoBehaviour
 
     public float CheckTownMoveVertical()
     {
-        return vertical;
+        if (inputDisabled)
+        {
+            return 0f;
+        }
+        else
+        {
+            return vertical;
+        }
     }
 
     public bool CheckJump()
