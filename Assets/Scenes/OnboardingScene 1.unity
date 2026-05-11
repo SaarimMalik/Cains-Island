@@ -3057,7 +3057,7 @@ GameObject:
   - component: {fileID: 15366733}
   - component: {fileID: 15366732}
   m_Layer: 0
-  m_Name: FromTree (1)
+  m_Name: BeforeTown
   m_TagString: LoadZone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3072,8 +3072,8 @@ Transform:
   m_GameObject: {fileID: 15366730}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7046585, z: -0, w: 0.7095466}
-  m_LocalPosition: {x: 232.91, y: -0.07, z: -0.38}
-  m_LocalScale: {x: 9.476122, y: 7.040817, z: 6.8524404}
+  m_LocalPosition: {x: 236.26, y: -0.07, z: -0.35}
+  m_LocalScale: {x: 9.476122, y: 7.040817, z: 4.5855846}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1338492353}
@@ -340488,7 +340488,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 50.4
+  field of view: 28.6
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -340514,8 +340514,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.061674695, y: -0.05612053, z: 0.004537323, w: 0.996507}
-  m_LocalPosition: {x: 168.26463, y: 2.5697234, z: -14.332287}
+  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
+  m_LocalPosition: {x: 162.76462, y: 31.638891, z: -44.903618}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -400676,8 +400676,8 @@ Transform:
   m_GameObject: {fileID: 1380877993}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 301.19464, y: -9.55, z: 2.38}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 302.88, y: -8.96, z: -0.98}
+  m_LocalScale: {x: 2.0291, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -494734,27 +494734,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 10
+      value: 14.2271185
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 10
+      value: 14.2271185
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalScale.z
-      value: 10
+      value: 14.2271185
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.1
+      value: -4.1005
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.82
+      value: 11.291
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.01
+      value: 3.9858
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -494787,7 +494787,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a4b62a69d54e80347bd546999c6d4b9e, type: 2}
+      objectReference: {fileID: -876546973899608171, guid: b3c20f3415514d047bd69427db2bd85a, type: 3}
     - target: {fileID: 919132149155446097, guid: 414efcc6ce87eae4786c75a0a8b9c81e, type: 3}
       propertyPath: m_Name
       value: Flower mesh
