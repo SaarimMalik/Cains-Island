@@ -59,7 +59,7 @@ public class CameraPan : MonoBehaviour
 
     private void StopMoving()
     {
-        cineCam.Priority = 0;
+        cineCam.Priority = 9;
         isMoving = false;
         g.player_stateManager.UnfreezePlayer();
         Destroy(gameObject);
