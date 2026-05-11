@@ -160,6 +160,7 @@ public abstract class Enemy : MonoBehaviour
         DefineStatesAndActions();
 
         OnSpawn();
+
     }
 
     void FixedUpdate()

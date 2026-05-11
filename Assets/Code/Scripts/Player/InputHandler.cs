@@ -16,7 +16,8 @@ public class InputHandler : MonoBehaviour
         Attack,
         Push,
         Grapple,
-        ToggleFireMode
+        ToggleFireMode,
+        Heal
     }
 
     private float horizontal;
@@ -72,6 +73,9 @@ public class InputHandler : MonoBehaviour
 
         if(g.input.fireMode.GetDown())
             _inputBuffer[InputAction.ToggleFireMode] = Time.time;
+
+        if(g.input.heal.GetDown())
+            _inputBuffer[InputAction.Heal] = Time.time;
     }
 
     //--------HELPER METHODS--------
@@ -164,4 +168,8 @@ public class InputHandler : MonoBehaviour
         return ConsumeInput(InputAction.ToggleFireMode);
     }
 
+    public bool CheckHeal()
+    {
+        return ConsumeInput(InputAction.Heal);
+    }
 }

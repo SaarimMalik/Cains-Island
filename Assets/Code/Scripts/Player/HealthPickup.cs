@@ -38,14 +38,16 @@ public class HealthPickup : MonoBehaviour
             speed = Mathf.Lerp(topSpeed * 0.5f, topSpeed, t);
         }
 
-        Vector2 toTarget = g.math.AToB(transform.position, g.player.transform.position).normalized;
+        Vector2 target = g.player_stateManager.weapon.transformHandle.position;
+
+        Vector2 toTarget = g.math.AToB(transform.position, target).normalized;
         Vector2 blendedDir = Vector2.Lerp(initialDirection.normalized, toTarget.normalized, Mathf.Clamp(elapsed / accelDuration, 0f, 1f)).normalized;
 
         transform.position += (Vector3)(blendedDir * speed * Time.deltaTime);
 
-        if (g.math.AToB(transform.position, g.player.transform.position).magnitude <= reachThreshold)
+        if (g.math.AToB(transform.position, target).magnitude <= reachThreshold)
         {
-            g.player_stateManager.HealPlayer(2);
+            g.player_stateManager.FillHealBar(4);
 
             Destroy(gameObject);
         }
