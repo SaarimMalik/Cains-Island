@@ -8,6 +8,7 @@ public abstract class OnboardingPopup : MonoBehaviour
     public Sprite button;
 
     public bool lookingForInput = false;
+    public bool hasShowed = false;
 
     void Start()
     {
@@ -24,13 +25,13 @@ public abstract class OnboardingPopup : MonoBehaviour
 
     void Update()
     {
-        if (lookingForInput)
+        if (lookingForInput && !hasShowed)
             WhileShowing();
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && !lookingForInput)
+        if (other.CompareTag("Player") && !lookingForInput && !hasShowed)
         {
             lookingForInput = true;
             ShowPopup();
