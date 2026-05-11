@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class PlayerDyingState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager stateManager)
@@ -15,7 +15,11 @@ public class PlayerDyingState : PlayerBaseState
 
         if (stateInfo.normalizedTime > 0.9f)
         {
-            stateManager.g.ui_manager.QuiteToMainMenu();
+            Scene currentScene = SceneManager.GetActiveScene();
+            stateManager.g.fromMenu = true;
+            stateManager.Reset();
+            SceneManager.LoadScene(currentScene.name);
+            
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
