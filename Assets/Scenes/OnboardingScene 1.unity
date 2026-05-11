@@ -280386,6 +280386,7 @@ MonoBehaviour:
   airNodesParent: {fileID: 0}
   loadZones: []
   enemiesInRoom: []
+  roomAudio: 3
 --- !u!4 &884633515
 Transform:
   m_ObjectHideFlags: 0
@@ -340488,7 +340489,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 28.6
+  field of view: 63.5
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -340514,8 +340515,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
-  m_LocalPosition: {x: 162.76462, y: 31.638891, z: -44.903618}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 256.94464, y: -1.5200005, z: -21.119999}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -510861,7 +510862,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1908862973}
+  m_Mesh: {fileID: 1950025109}
 --- !u!33 &1841390955
 MeshFilter:
   m_ObjectHideFlags: 10

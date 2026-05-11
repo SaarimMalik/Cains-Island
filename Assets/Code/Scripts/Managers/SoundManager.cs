@@ -10,9 +10,12 @@ public enum Music
     TestTrack2,
     MenuMusic,
     ExplorationMusic,
+    ExplorationMusic2,
     CombatMusic1,
     Ambience1,
-    Ambience2
+    Ambience2,
+    BossMusic,
+    TownMusic
 }
 
 public enum SFX

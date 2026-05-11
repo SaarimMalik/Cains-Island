@@ -64,7 +64,10 @@ public class RoomLoader : MonoBehaviour
         SceneManager.LoadScene(roomName);
         yield return null;
 
+        
+
         newRoom = GameObject.FindGameObjectWithTag("Room").GetComponent<Room>();
+        g.sound_manager.PlayMusic(newRoom.roomAudio, 1f, true);
 
         g.player_stateManager.transform.position = newRoom.loadZones[spawnPointIndex].transform.position;
 

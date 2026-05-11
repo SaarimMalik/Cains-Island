@@ -63387,6 +63387,7 @@ MonoBehaviour:
   airNodesParent: {fileID: 0}
   loadZones: []
   enemiesInRoom: []
+  roomAudio: 9
 --- !u!4 &852617793
 Transform:
   m_ObjectHideFlags: 0
@@ -76175,7 +76176,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1924566860}
+  m_Mesh: {fileID: 848809100}
 --- !u!33 &1161899361
 MeshFilter:
   m_ObjectHideFlags: 10

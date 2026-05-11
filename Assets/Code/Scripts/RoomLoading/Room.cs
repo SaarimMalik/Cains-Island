@@ -16,7 +16,7 @@ public class Room : MonoBehaviour
 
     public Enemy[] enemiesInRoom;
 
-    public SoundEffect roomAudio;
+    public Music roomAudio;
 
     private void Awake()
     {
