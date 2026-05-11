@@ -20,6 +20,7 @@ public class CInput : MonoBehaviour
     public IButton fireMode;
     public IButton attack;
     public IButton interact;
+    public IButton heal;
 
     public IButton esc;
 
@@ -53,6 +54,7 @@ public class CInput : MonoBehaviour
         attack.Clear();
         interact.Clear();
         esc.Clear();
+        heal.Clear();
     }
 
     private void UpdateButtonState(IButton button, InputAction.CallbackContext ctx)
@@ -173,6 +175,12 @@ public class CInput : MonoBehaviour
             case "Esc":
                 {
                     UpdateButtonState(esc, ctx);
+
+                    break;
+                }
+            case "Heal":
+                {
+                    UpdateButtonState(heal, ctx);
 
                     break;
                 }
