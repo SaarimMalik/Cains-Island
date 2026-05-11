@@ -178,4 +178,14 @@ public class Global : MonoBehaviour
 
         return values[index];
     }
+
+    public void ResetCurrentScene()
+    {
+        ui_manager.FadeOutBossBar();
+        combat_tracker.Reset();
+        player_stateManager.Reset();
+        fromMenu = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+    }
 }

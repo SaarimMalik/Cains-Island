@@ -19,7 +19,10 @@ public class CombatTracker : MonoBehaviour
         
     }
 
-    
+    public void Reset()
+    {
+        enemiesInCombat.Clear();
+    }
 
     private void Update()
     {
@@ -29,8 +32,16 @@ public class CombatTracker : MonoBehaviour
             
             if(!playingCombatMusic)
             {
-                g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
-                playingCombatMusic = true;
+                if(SceneManager.GetActiveScene().name == "BossArea")
+                {
+                    g.sound_manager.PlayMusic(Music.BossMusic, 1f, true);
+                    playingCombatMusic = true;
+                }
+                else
+                {
+                    g.sound_manager.PlayMusic(Music.CombatMusic1, 1f, true);
+                    playingCombatMusic = true;
+                }
             }
         }
         else
@@ -38,7 +49,7 @@ public class CombatTracker : MonoBehaviour
             
             if(playingCombatMusic)
             {
-                g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
+                g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
                 playingCombatMusic = false;
             }
         }
@@ -47,7 +58,7 @@ public class CombatTracker : MonoBehaviour
     public void RegisterEnemy(Enemy enemy)
     {
         enemiesInCombat.Add(enemy);
-        Debug.Log("Registered Enemy: " + enemy.name);
+        //Debug.Log("Registered Enemy: " + enemy.name);
     }
 
     public void UnregisterEnemy(Enemy enemy)

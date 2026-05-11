@@ -15,10 +15,7 @@ public class PlayerDyingState : PlayerBaseState
 
         if (stateInfo.normalizedTime > 0.9f)
         {
-            Scene currentScene = SceneManager.GetActiveScene();
-            stateManager.g.fromMenu = true;
-            stateManager.Reset();
-            SceneManager.LoadScene(currentScene.name);
+            stateManager.g.ResetCurrentScene();
             
         }
     }

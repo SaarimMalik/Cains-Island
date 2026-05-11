@@ -58,6 +58,7 @@ public class E3_Boss : Enemy<E3_State>
     private EnemyAction a_attackString;
     private EnemyAction a_retreat;
 
+
     public override void DefineStatesAndActions()
     {
         // States:
@@ -107,7 +108,7 @@ public class E3_Boss : Enemy<E3_State>
         g.ui_manager.FadeInBossBar();
 
         yield return new WaitForSeconds(1);
-
+        g.combat_tracker.RegisterEnemy(this);
         updateHealthbar = true;
     }
 
@@ -358,7 +359,7 @@ public class E3_Boss : Enemy<E3_State>
             edgeNodes[i] = g.path_finding.GroundNodeClosestToPoint(edgeNodePositions[i].position, 1f);
         }
 
-        g.combat_tracker.RegisterEnemy(this);
+        ;
 
         vulnerableHealthbarColor = g.ui_manager.bossBarFill.color;
         shieldedHealthbarColor = new Color(0, 0.75f, 1f);
