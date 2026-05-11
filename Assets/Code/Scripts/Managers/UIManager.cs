@@ -108,7 +108,7 @@
             }
 
             Time.timeScale = gamePaused ? 0f : 1f;
-            g.player_inputHandler.inputDisabled = gamePaused;
+            
 
             if (typingDialogue && dialogueSkipTypingTimer > 0)
             {
@@ -467,12 +467,14 @@
             {
                 g.sound_manager.PauseAllSFX(true);
                 g.sound_manager.PauseMusic(true);
+                g.player_stateManager.inputHandler.inputDisabled = true;
             }
             else
             {
                 g.sound_manager.PauseAllSFX(false);
                 g.sound_manager.PauseMusic(false);
-            }
+                g.player_stateManager.inputHandler.inputDisabled = false;
+        }
 
         }
 
