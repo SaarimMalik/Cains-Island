@@ -417,7 +417,8 @@ public class PlayerStateManager : MonoBehaviour
     public void Jump()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
-        playerAudio.PlayJump();
+        if (airJumpCounter < 1) //do not play audio on double jump
+            playerAudio.PlayJump();
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
             if (dashCDRoutine != null)
