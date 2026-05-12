@@ -369,14 +369,14 @@ public class E3_Boss : Enemy<E3_State>
         vulnerableHealthbarBGColor += new Color(0, 0, 0, 1);
         vulnerableHealthbarColor += new Color(0, 0, 0, 1);
 
-        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 1f, false, Vector2.up),
-            transform.position + new Vector3(0, 2.5f),
-            Quaternion.Euler(0, 0, 0),
-            new Vector3(3f, 1f, 1f),
-            -1f,
-            gameObject,
-            true);
+        //g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
+        //    g.hitbox_manager.HitboxAdditionalDataString(20, 1f, false, Vector2.up),
+        //    transform.position + new Vector3(0, 2.5f),
+        //    Quaternion.Euler(0, 0, 0),
+        //    new Vector3(3f, 1f, 1f),
+        //    -1f,
+        //    gameObject,
+        //    true);
     }
 
     public override void OnUpdate()
