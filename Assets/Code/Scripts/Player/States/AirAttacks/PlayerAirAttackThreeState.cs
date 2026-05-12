@@ -12,6 +12,8 @@ public class PlayerAirAttackThreeState : PlayerBaseState
             stateManager.rb.useGravity = false;
         }
 
+        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        stateManager.canDash = true;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -26,6 +28,14 @@ public class PlayerAirAttackThreeState : PlayerBaseState
         {
             stateManager.SwitchState(stateManager.dyingState);
             return;
+        }
+        if (stateManager.canDash && !stateManager.dashDisabled)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
         }
         if (animationProgress > 0.7f && animationProgress < 0.9f)
         {
