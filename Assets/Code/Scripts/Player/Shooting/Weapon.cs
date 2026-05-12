@@ -8,7 +8,6 @@ public class Weapon : MonoBehaviour
     public Material normalMaterial;
     public Material grappleMaterial;
     public float shootCooldown;
-    public float grappleCooldown;
     private GameObject hurtBulletCopy = null;
     private GameObject grappleBulletCopy = null;
 
