@@ -29,6 +29,7 @@ public class PlayerAttackTwoState : PlayerBaseState
                 return;
             }
         }
+
         if (animationProgress > 0.19f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())
