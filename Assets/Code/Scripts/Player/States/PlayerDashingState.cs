@@ -8,6 +8,7 @@ public class PlayerDashingState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         //--SOUNDS--
+        stateManager.animator.applyRootMotion = false;
         stateManager.playerAudio.PlayDash();
         stateManager.animator.SetInteger("Index", 3);
         timeElapsed = 0f;

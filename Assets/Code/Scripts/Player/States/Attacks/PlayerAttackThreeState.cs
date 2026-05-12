@@ -7,7 +7,10 @@ public class PlayerAttackThreeState : PlayerBaseState
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.applyRootMotion = true;
-        stateManager.animator.SetInteger("Index", 7); 
+        stateManager.animator.SetInteger("Index", 7);
+
+        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        stateManager.canDash = true;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)

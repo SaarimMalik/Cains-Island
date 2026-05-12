@@ -8,6 +8,9 @@ public class PlayerAttackTwoState : PlayerBaseState
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 6);
+
+        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        stateManager.canDash = true;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
