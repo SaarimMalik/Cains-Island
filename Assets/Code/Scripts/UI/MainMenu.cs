@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button quitButton;
     private Button[] buttons;
 
+    private TMP_Text[][] buttonTexts;
+
     [SerializeField] private Image selectorOrigin;
     [SerializeField] private Image selectorLeft;
     [SerializeField] private Image selectorRight;
@@ -32,8 +35,6 @@ public class MainMenu : MonoBehaviour
     {
         g = Global.Instance;
 
-        
-
         cameraOrigin = menuCam.transform.position;
 
         buttons = new Button[4];
@@ -42,19 +43,21 @@ public class MainMenu : MonoBehaviour
         buttons[2] = storyButton;
         buttons[3] = quitButton;
 
-        startButton.onClick.AddListener(StartGame);
+        buttonTexts = new TMP_Text[buttons.Length][];
+        for (int i = 0; i < buttonTexts.Length; i++)
+        {
+            buttonTexts[i] = new TMP_Text[2];
+
+            for (int j = 0; j < 2; j++)
+            {
+                buttonTexts[i][j] = buttons[i].transform.GetChild(j).GetComponent<TMP_Text>();
+            }
+        }
+
+        startButton.onClick.AddListener(() => StartCoroutine(StartGame()));
         settingsButton.onClick.AddListener(Settings);
         storyButton.onClick.AddListener(Story);
         quitButton.onClick.AddListener(QuitGame);
-
-        StartCoroutine(Test());
-    }
-
-    private IEnumerator Test()
-    {
-
-
-        yield return null;
     }
 
     public void SetHoveredButton(Button button)
@@ -65,8 +68,9 @@ public class MainMenu : MonoBehaviour
         {
             DOTween.Kill("SelectorFade");
 
-            TMP_Text buttonText = button.GetComponentInChildren<TMP_Text>();
-            float buttonTextWidth = buttonText.renderedWidth;
+            TMP_Text buttonText1 = buttonTexts[Array.IndexOf(buttons, button)][0];
+            TMP_Text buttonText2 = buttonTexts[Array.IndexOf(buttons, button)][1];
+            float buttonTextWidth = buttonText1.renderedWidth;
 
             Vector2 leftTarget = new Vector2((-buttonTextWidth / 2f) - 60f, 60f);
             Vector2 rightTarget = new Vector2((buttonTextWidth / 2f) + 60f, -60f);
@@ -86,10 +90,15 @@ public class MainMenu : MonoBehaviour
             selectorLeft.transform.DOScale(new Vector3(1, 1, 1), 0.25f).SetId("SelectorFade");
             selectorRight.transform.DOScale(new Vector3(1, 1, 1), 0.25f).SetId("SelectorFade");
 
-            buttonText.fontSize = 90f;
+            buttonText1.fontSize = 90f;
+            buttonText2.fontSize = 90f;
 
-            DOTween.To(() => buttonText.fontSize,
-                x => buttonText.fontSize = x,
+            DOTween.To(() => buttonText1.fontSize,
+                x => buttonText1.fontSize = x,
+                120f,
+                0.25f).SetId("FontFadeIn");
+            DOTween.To(() => buttonText2.fontSize,
+                x => buttonText2.fontSize = x,
                 120f,
                 0.25f).SetId("FontFadeIn");
 
@@ -99,7 +108,8 @@ public class MainMenu : MonoBehaviour
         {
             DOTween.Kill("SelectorFade");
 
-            TMP_Text buttonText = oldButton.GetComponentInChildren<TMP_Text>();
+            TMP_Text buttonText1 = buttonTexts[Array.IndexOf(buttons, oldButton)][0];
+            TMP_Text buttonText2 = buttonTexts[Array.IndexOf(buttons, oldButton)][1];
 
             selectorLeft.DOFade(0f, 0.25f).SetId("SelectorFade");
             selectorRight.DOFade(0f, 0.25f).SetId("SelectorFade");
@@ -110,16 +120,38 @@ public class MainMenu : MonoBehaviour
             selectorLeft.transform.DOScale(new Vector3(0, 0, 1), 0.25f).SetId("SelectorFade");
             selectorRight.transform.DOScale(new Vector3(0, 0, 1), 0.25f).SetId("SelectorFade");
 
-            DOTween.To(() => buttonText.fontSize,
-                x => buttonText.fontSize = x,
+            DOTween.To(() => buttonText1.fontSize,
+                x => buttonText1.fontSize = x,
+                90f,
+                0.25f).SetId("FontFadeOut");
+            DOTween.To(() => buttonText2.fontSize,
+                x => buttonText2.fontSize = x,
                 90f,
                 0.25f).SetId("FontFadeOut");
         }
     }
 
-    private void StartGame()
+    private void GlowButton()
+    {
+        TMP_Text buttonText2 = buttonTexts[Array.IndexOf(buttons, selectedButton)][1];
+
+        buttonText2.DOFade(1f, 0.125f).SetId("GlowFade");
+    }
+
+    private void ActivateButtons(bool activate)
+    {
+        foreach (Button button in buttons)
+            button.interactable = activate;
+    }
+
+    private IEnumerator StartGame()
     {
         g.fromMenu = true;
+        GlowButton();
+        ActivateButtons(false);
+
+        yield return new WaitForSeconds(0.125f);
+
         SceneManager.LoadScene("OnboardingScene 1");
         g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
     }
