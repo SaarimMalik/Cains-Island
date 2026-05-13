@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerAttackOneState : PlayerBaseState
 {
@@ -8,8 +9,11 @@ public class PlayerAttackOneState : PlayerBaseState
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 5);
-    }
 
+        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        stateManager.canDash = true;
+    }
+    
     public override void UpdateState(PlayerStateManager stateManager)
     {
         var stateInfo = stateManager.animator.GetCurrentAnimatorStateInfo(0);
