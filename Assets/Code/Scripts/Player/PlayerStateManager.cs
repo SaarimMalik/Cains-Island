@@ -5,6 +5,7 @@ using UnityEngine.Animations.Rigging;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 using UnityEngine.SceneManagement;
 using System.Net.NetworkInformation;
+using System.Security.Permissions;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -137,6 +138,8 @@ public class PlayerStateManager : MonoBehaviour
             UseHealBar();
         }
 
+       
+
         if(!inTown)
         {
             if (iFrames > 0)
@@ -162,7 +165,8 @@ public class PlayerStateManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(!inTown)
+        CheckEnemyCollision();
+        if (!inTown)
         {
             currentState.FixedUpdateState(this);
         }
@@ -202,11 +206,23 @@ public class PlayerStateManager : MonoBehaviour
         Vector3 point0 = capsuleCenter + Vector3.up * halfHeight;
         Vector3 point1 = capsuleCenter - Vector3.up * halfHeight;
         
-        Collider[] hits = Physics.OverlapCapsule(point0, point1, playerCollider.radius, LayerMask.NameToLayer("Enemy"));
+        Collider[] hits = Physics.OverlapCapsule(point0, point1, playerCollider.radius, LayerMask.GetMask("Enemy"));
 
         foreach(Collider hit in hits)
         {
-            Debug.Log("Hit: " + hit.name);
+            Vector3 pushDir = (capsuleCenter - hit.ClosestPoint(capsuleCenter));
+            pushDir.y = 0;
+            pushDir.Normalize();
+
+            float velocityIntoEnemy = Vector3.Dot(rb.linearVelocity, -pushDir);
+            if (velocityIntoEnemy > 0)
+            {
+                rb.linearVelocity -= -pushDir * velocityIntoEnemy;
+            }
+
+            float overlapDepth = Vector3.Distance(capsuleCenter, hit.ClosestPoint(capsuleCenter));
+
+            rb.MovePosition(transform.position + pushDir * overlapDepth);   
         }
     }
 

@@ -414,7 +414,23 @@ public class E1_Troll : Enemy<E1_State>
 
     public override void OnFixedUpdate()
     {
-        
+        CheckPlayerCollision();
+    }
+
+    private void CheckPlayerCollision()
+    {
+        CapsuleCollider enemyCollider = (CapsuleCollider)playerBlocker;
+        float halfHeight = (enemyCollider.height / 2f) - enemyCollider.radius;
+        Vector3 capsuleCenter = transform.position + enemyCollider.center;
+        Vector3 point0 = capsuleCenter + Vector3.up * halfHeight;
+        Vector3 point1 = capsuleCenter - Vector3.up * halfHeight;
+
+        Collider[] hits = Physics.OverlapCapsule(point0, point1, enemyCollider.radius, LayerMask.GetMask("Player"));
+
+        foreach(Collider hit in hits)
+        {
+            Debug.Log("Hit" + hit); 
+        }
     }
 
     private void RoamStart()

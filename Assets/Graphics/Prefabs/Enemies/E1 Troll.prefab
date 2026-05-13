@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8671926820380354115}
   - component: {fileID: 7560335330723273651}
   - component: {fileID: -5223390908044355987}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: E1 Troll
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -90,6 +90,7 @@ MonoBehaviour:
   lastQueuedEventPriority: 0
   pathfinding: 0
   velocityReference: {x: 0, y: 0}
+  iFrames: 0
   actionTweenID: 
   state: 0
   lastState: 0
@@ -143,7 +144,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1044812806778115452}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,7 +284,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 529484587195360429}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: FootPosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
