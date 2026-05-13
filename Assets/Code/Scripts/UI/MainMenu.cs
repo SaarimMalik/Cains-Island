@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class MainMenu : MonoBehaviour
 {
@@ -28,6 +29,9 @@ public class MainMenu : MonoBehaviour
 
     [SerializeField] private Camera menuCam;
     private Vector3 cameraOrigin;
+
+    [SerializeField] SpriteRenderer[] layers;
+    [SerializeField] SpriteRenderer lightLayer;
 
     private Button oldButton;
 
@@ -58,6 +62,59 @@ public class MainMenu : MonoBehaviour
         settingsButton.onClick.AddListener(Settings);
         storyButton.onClick.AddListener(Story);
         quitButton.onClick.AddListener(QuitGame);
+
+        StartCoroutine(BackgroundColorCycle());
+        StartCoroutine(LightFadeCycle());
+    }
+
+    private IEnumerator LightFadeCycle()
+    {
+        float fadeTime = 2f;
+
+        while (true)
+        {
+            
+
+            yield return new WaitForSeconds(fadeTime + 0.1f);
+        }
+    }
+
+    private IEnumerator BackgroundColorCycle()
+    {
+        float multiplier = 1.5f;
+
+        while (true)
+        {
+            foreach (SpriteRenderer layer in layers)
+            {
+                if (layer == lightLayer)
+                {
+                    if (lightLayer.color.a == 0.35f)
+                    {
+                        lightLayer.DOFade(0.15f, 0.9f * multiplier).SetEase(Ease.Linear);
+                    }
+                    else
+                    {
+                        lightLayer.DOFade(0.35f, 0.9f * multiplier).SetEase(Ease.Linear);
+                    }
+                }
+                else
+                {
+                    if (layer.color.r == 0.8f)
+                    {
+                        layer.DOColor(new Color(1f, 1f, 0.8f, layer.color.a), 0.9f * multiplier).SetEase(Ease.Linear);
+                    }
+                    else
+                    {
+                        layer.DOColor(new Color(0.8f, 0.8f, 0.8f, layer.color.a), 0.9f * multiplier).SetEase(Ease.Linear);
+                    }
+                }
+
+                yield return new WaitForSeconds((1f / 6f) * multiplier);
+            }
+
+            yield return new WaitForSeconds((1f / 6f) * multiplier);
+        }
     }
 
     public void SetHoveredButton(Button button)
