@@ -34,6 +34,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Melee",
+                    "type": "Button",
+                    "id": "e623422b-d9f0-42b1-85d8-6fbf39177310",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Jump",
                     "type": "Button",
                     "id": "e70c30ce-4d49-4235-9da8-2570a1f2989b",
@@ -283,6 +292,28 @@
                 },
                 {
                     "name": "",
+                    "id": "c9a27848-8f7b-44fc-b5ad-740d0cdc0ebd",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Melee",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e14a4fff-5118-49c5-ab54-679c68424eaa",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Melee",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "44a173e9-7ef3-4d1b-a141-7a761f5e97ee",
                     "path": "<Keyboard>/space",
                     "interactions": "",
@@ -361,7 +392,7 @@
                 {
                     "name": "",
                     "id": "3a8a091d-1753-4921-a713-038fd7fd964a",
-                    "path": "<Gamepad>/buttonWest",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",

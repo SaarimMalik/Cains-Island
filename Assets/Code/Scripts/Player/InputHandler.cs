@@ -14,6 +14,7 @@ public class InputHandler : MonoBehaviour
         Jump,
         Dash,
         Attack,
+        Melee,
         Push,
         Grapple,
         ToggleFireMode,
@@ -65,7 +66,10 @@ public class InputHandler : MonoBehaviour
         if(g.input.attack.GetDown()) //left click to attack
             _inputBuffer[InputAction.Attack] = Time.time;
 
-        if(g.input.push.GetDown())
+        if (g.input.melee.GetDown())
+            _inputBuffer[InputAction.Melee] = Time.time;
+
+        if (g.input.push.GetDown())
             _inputBuffer[InputAction.Push] = Time.time;
 
         if(g.input.grapple.GetDown())
@@ -149,6 +153,11 @@ public class InputHandler : MonoBehaviour
     }
 
     public bool CheckAttack()
+    {
+        return ConsumeInput(InputAction.Attack);
+    }
+
+    public bool CheckMelee()
     {
         return ConsumeInput(InputAction.Attack);
     }

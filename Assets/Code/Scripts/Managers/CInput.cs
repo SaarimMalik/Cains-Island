@@ -19,6 +19,7 @@ public class CInput : MonoBehaviour
     public IButton grapple;
     public IButton fireMode;
     public IButton attack;
+    public IButton melee;
     public IButton interact;
     public IButton heal;
 
@@ -52,6 +53,7 @@ public class CInput : MonoBehaviour
         grapple.Clear();
         fireMode.Clear();
         attack.Clear();
+        melee.Clear();
         interact.Clear();
         esc.Clear();
         heal.Clear();
@@ -163,6 +165,12 @@ public class CInput : MonoBehaviour
             case "Attack":
                 {
                     UpdateButtonState(attack, ctx);
+
+                    break;
+                }
+            case "Melee":
+                {
+                    UpdateButtonState(melee, ctx);
 
                     break;
                 }

@@ -94,6 +94,10 @@ public class UIManager : MonoBehaviour
     public TMP_Text onboardingText;
     public Image onboardingIcon;
     public Sprite lStickSprite;
+    public Sprite circleSprite;
+    public Sprite xSprite;
+    public Sprite lTriggerSprite;
+    public Sprite rTriggerSprite;
 
     void Awake()
     {

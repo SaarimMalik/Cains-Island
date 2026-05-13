@@ -11842,6 +11842,10 @@ MonoBehaviour:
   onboardingText: {fileID: 1525572862}
   onboardingIcon: {fileID: 1342751496}
   lStickSprite: {fileID: 5028821273283084692, guid: 7db2b25509399364c928ea5e91c98f72, type: 3}
+  circleSprite: {fileID: 6817365881730908481, guid: e22a50cf3e1f6f84f8f9b56a5f2db4c9, type: 3}
+  xSprite: {fileID: 7879734269954816584, guid: e22a50cf3e1f6f84f8f9b56a5f2db4c9, type: 3}
+  lTriggerSprite: {fileID: 8133764119286223048, guid: 7db2b25509399364c928ea5e91c98f72, type: 3}
+  rTriggerSprite: {fileID: -6439144853524702146, guid: 7db2b25509399364c928ea5e91c98f72, type: 3}
 --- !u!1 &524897814
 GameObject:
   m_ObjectHideFlags: 0
@@ -16420,9 +16424,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -5530060303863668596, guid: 4fbb25c5031b9ba44b1db9492a715546, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -18989,8 +18993,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: 111.5, y: 5.18}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1342751496
 MonoBehaviour:
@@ -23269,7 +23273,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 10, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
