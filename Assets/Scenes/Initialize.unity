@@ -22790,6 +22790,9 @@ MonoBehaviour:
   lastAttackHit: 0
   hookDisabled: 0
   ledgeDetected: 0
+  comboBufferWindow: 0
+  comboResetTime: 0
+  comboStep: 0
 --- !u!54 &1380070551
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -26188,6 +26191,9 @@ MonoBehaviour:
   lastAttackHit: 0
   hookDisabled: 1
   ledgeDetected: 0
+  comboBufferWindow: 0.5
+  comboResetTime: 0
+  comboStep: 0
 --- !u!114 &1546722142
 MonoBehaviour:
   m_ObjectHideFlags: 0

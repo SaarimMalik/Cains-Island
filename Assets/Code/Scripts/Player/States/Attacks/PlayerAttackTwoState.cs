@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerAttackTwoState : PlayerBaseState
 {
+    private bool goToNextAttack = false;
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
@@ -14,6 +15,9 @@ public class PlayerAttackTwoState : PlayerBaseState
             
         }
         stateManager.canDash = true;
+        stateManager.comboStep = 2;
+        goToNextAttack = false;
+        stateManager.comboResetTime = 0f;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -21,10 +25,17 @@ public class PlayerAttackTwoState : PlayerBaseState
         float animationProgress = stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
-
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
+        //--INTERUPTION SOURCES
         if (stateManager.currentHealth <= 0)
         {
             stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+        if (stateManager.inputHandler.CheckJump())
+        {
+            stateManager.Jump();
+            stateManager.SwitchState(stateManager.airborneState);
             return;
         }
         if (stateManager.canDash && !stateManager.dashDisabled)
@@ -36,29 +47,37 @@ public class PlayerAttackTwoState : PlayerBaseState
             }
         }
 
-        if (animationProgress > 0.19f && animationProgress < 0.9f)
+        if (animationProgress > 0f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.attackThreeState);
-            }
-
-            if (stateManager.inputHandler.CheckMove() != 0)
-            {
-                stateManager.SwitchState(stateManager.runningState);
+                goToNextAttack = true;  //q next attack
             }
         }
 
         if (animationProgress > 0.9f)
         {
-            if (stateManager.GroundCheck())
+            if (goToNextAttack || stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.idleState);
+                stateManager.SwitchState(stateManager.attackThreeState);
             }
             else
             {
-                stateManager.SwitchState(stateManager.airborneState);
+                if (stateManager.GroundCheck())
+                {
+                    if (stateManager.inputHandler.CheckMove() != 0)
+                    {
+                        stateManager.SwitchState(stateManager.runningState);
+                        return;
+                    }
+                    stateManager.SwitchState(stateManager.idleState);
+                }
+                else
+                {
+                    stateManager.SwitchState(stateManager.airborneState);
+                }
             }
+
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)

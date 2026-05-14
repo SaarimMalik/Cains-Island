@@ -3,14 +3,22 @@ using System.Collections;
 
 public class PlayerAttackOneState : PlayerBaseState
 {
+    private bool goToNextAttack = false;
     public override void EnterState(PlayerStateManager stateManager)
     {
-        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
+        
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
         stateManager.animator.SetInteger("Index", 5);
+        
+        if (stateManager.dashCDRoutine != null)
+        {
+            stateManager.StopCoroutine(stateManager.dashCDRoutine);
 
-        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        }
         stateManager.canDash = true;
+        goToNextAttack = false;
+        stateManager.comboStep = 1;
+        stateManager.comboResetTime = 0f;
     }
     
     public override void UpdateState(PlayerStateManager stateManager)
@@ -20,13 +28,19 @@ public class PlayerAttackOneState : PlayerBaseState
         float animationProgress = stateInfo.normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
-
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
+        //--INTERUPTION SOURCES
         if (stateManager.currentHealth <= 0)
         {
             stateManager.SwitchState(stateManager.dyingState);
             return;
         }
-
+        if(stateManager.inputHandler.CheckJump())
+        {
+            stateManager.Jump();
+            stateManager.SwitchState(stateManager.airborneState);
+            return;
+        }
         if (stateManager.canDash && !stateManager.dashDisabled)
         {
             if (stateManager.inputHandler.CheckDash())
@@ -35,28 +49,37 @@ public class PlayerAttackOneState : PlayerBaseState
                 return;
             }
         }
-        if (animationProgress > 0.22f && animationProgress < 0.9f)
-        {
-            if (stateManager.inputHandler.CheckAttack())
-            {
-                stateManager.SwitchState(stateManager.attackTwoState);
-            }
 
-            if (stateManager.inputHandler.CheckMove() != 0)
+        //---TRANSITIONS TO NEXT STATE
+        if(animationProgress >0f && animationProgress < 0.9f)
+        {
+            if(stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.runningState);
+                goToNextAttack = true;  //q next attack
             }
         }
 
         if (animationProgress > 0.9f)
         {
-            if (stateManager.GroundCheck())
+            if(goToNextAttack || stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.idleState);
+                stateManager.SwitchState(stateManager.attackTwoState);
             }
             else
             {
-                stateManager.SwitchState(stateManager.airborneState);
+                if (stateManager.GroundCheck())
+                {
+                    if (stateManager.inputHandler.CheckMove() != 0)
+                    {
+                        stateManager.SwitchState(stateManager.runningState);
+                        return;
+                    }
+                    stateManager.SwitchState(stateManager.idleState);
+                }
+                else
+                {
+                    stateManager.SwitchState(stateManager.airborneState);
+                }
             }
             
         }
