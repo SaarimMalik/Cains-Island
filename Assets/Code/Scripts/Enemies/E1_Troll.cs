@@ -429,7 +429,19 @@ public class E1_Troll : Enemy<E1_State>
 
         foreach(Collider hit in hits)
         {
-            Debug.Log("Hit" + hit); 
+            Vector3 pushDir = (capsuleCenter - hit.ClosestPoint(capsuleCenter));
+            pushDir.y = 0;
+            pushDir.Normalize();
+
+            float velocityToPlayer = Vector3.Dot(rb.linearVelocity, -pushDir);
+            if (velocityToPlayer > 0)
+            {
+                rb.linearVelocity -= -pushDir * velocityToPlayer;
+            }
+
+            float overlapDepth = Vector3.Distance(capsuleCenter, hit.ClosestPoint(capsuleCenter));
+
+            rb.MovePosition(transform.position + pushDir * overlapDepth);
         }
     }
 

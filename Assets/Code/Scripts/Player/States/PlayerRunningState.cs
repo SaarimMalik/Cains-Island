@@ -40,12 +40,6 @@ public class PlayerRunningState : PlayerBaseState
             }
         }
 
-        if (stateManager.ledgeDetected)
-        {
-            stateManager.SwitchState(stateManager.ledgingState);
-            
-        }
-
         if (stateManager.canGrapple && !stateManager.hookDisabled)
         {
             if (stateManager.inputHandler.CheckGrapple())

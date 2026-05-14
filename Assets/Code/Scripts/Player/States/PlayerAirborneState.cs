@@ -28,12 +28,6 @@ public class PlayerAirborneState : PlayerBaseState
             return;
         }
 
-        if (stateManager.ledgeDetected)
-        {
-            stateManager.SwitchState(stateManager.ledgingState);
-            return;
-        }
-
         if(!stateManager.aiming)
         {
             if (stateManager.inputHandler.CheckAttack())
