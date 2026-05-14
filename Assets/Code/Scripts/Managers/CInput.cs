@@ -14,6 +14,7 @@ public class CInput : MonoBehaviour
 
     public IButton aim;
     public IButton jump;
+    public IButton jumpHold;
     public IButton dash;
     public IButton push;
     public IButton grapple;
@@ -75,6 +76,8 @@ public class CInput : MonoBehaviour
             button.up = true;
         }
     }
+
+    
 
     private void OnActionTriggered(InputAction.CallbackContext ctx)
     {

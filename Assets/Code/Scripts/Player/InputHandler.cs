@@ -126,6 +126,11 @@ public class InputHandler : MonoBehaviour
         return aiming;
     }
 
+    public bool CheckJumpHeld()
+    {
+        return Input.GetButton("Jump");
+    }
+
     public float CheckTownMoveVertical()
     {
         if (inputDisabled)
