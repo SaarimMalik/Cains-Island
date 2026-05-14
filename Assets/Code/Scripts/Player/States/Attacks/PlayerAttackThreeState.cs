@@ -2,15 +2,22 @@ using UnityEngine;
 
 public class PlayerAttackThreeState : PlayerBaseState
 {
+    private bool goToNextAttack = false;
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
-        stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 7);
 
-        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        if (stateManager.dashCDRoutine != null)
+        {
+            stateManager.StopCoroutine(stateManager.dashCDRoutine);
+
+        }
         stateManager.canDash = true;
+        stateManager.comboStep = 3;
+        goToNextAttack = false;
+        stateManager.comboResetTime = 0f;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -18,10 +25,17 @@ public class PlayerAttackThreeState : PlayerBaseState
         float animationProgress = stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
 
         //-----CHECK FOR TRANSITIONS
-
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
+        //--INTERUPTION SOURCES
         if (stateManager.currentHealth <= 0)
         {
             stateManager.SwitchState(stateManager.dyingState);
+            return;
+        }
+        if (stateManager.inputHandler.CheckJump())
+        {
+            stateManager.Jump();
+            stateManager.SwitchState(stateManager.airborneState);
             return;
         }
         if (stateManager.canDash && !stateManager.dashDisabled)
@@ -32,30 +46,39 @@ public class PlayerAttackThreeState : PlayerBaseState
                 return;
             }
         }
-        if (animationProgress > 0.7f && animationProgress < 0.9f)
+
+
+        if (animationProgress > 0f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.attackOneState);
-            }
-
-            if (stateManager.inputHandler.CheckMove() != 0)
-            {
-                stateManager.SwitchState(stateManager.runningState);
+                goToNextAttack = true;  //q next attack
             }
         }
 
         if (animationProgress > 0.9f)
         {
-            if(stateManager.GroundCheck())
+            if (goToNextAttack || stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.idleState);
+                stateManager.SwitchState(stateManager.attackOneState);
             }
             else
             {
-                stateManager.SwitchState(stateManager.airborneState);
+                if (stateManager.GroundCheck())
+                {
+                    if (stateManager.inputHandler.CheckMove() != 0)
+                    {
+                        stateManager.SwitchState(stateManager.runningState);
+                        return;
+                    }
+                    stateManager.SwitchState(stateManager.idleState);
+                }
+                else
+                {
+                    stateManager.SwitchState(stateManager.airborneState);
+                }
             }
-            stateManager.animator.applyRootMotion = false;
+
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)

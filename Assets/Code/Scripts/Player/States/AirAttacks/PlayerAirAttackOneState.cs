@@ -13,7 +13,11 @@ public class PlayerAirAttackOneState : PlayerBaseState
 
         stateManager.lastAttackHit = false;
 
-        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        if (stateManager.dashCDRoutine != null)
+        {
+            stateManager.StopCoroutine(stateManager.dashCDRoutine);
+
+        }
         stateManager.canDash = true;
     }
 

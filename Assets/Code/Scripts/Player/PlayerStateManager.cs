@@ -26,7 +26,6 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAirborneState airborneState = new PlayerAirborneState();
     public PlayerDashingState dashingState = new PlayerDashingState();
     public PlayerGrapplingState grapplingState = new PlayerGrapplingState();
-    public PlayerLedgingState ledgingState = new PlayerLedgingState();
     public PlayerHitStunnedState hitStunnedState = new PlayerHitStunnedState();
     public PlayerAttackOneState attackOneState = new PlayerAttackOneState();
     public PlayerAttackTwoState attackTwoState = new PlayerAttackTwoState();
@@ -90,6 +89,10 @@ public class PlayerStateManager : MonoBehaviour
     public bool lastAttackHit = false;
     public bool hookDisabled = true;   
     public bool ledgeDetected = false;
+
+    public float comboBufferWindow;
+    public float comboResetTime;
+    public int comboStep = 0;
 
     //------UNITY BUILT-IN METHODS-----------
     private void Start()
@@ -529,8 +532,8 @@ public class PlayerStateManager : MonoBehaviour
             meleePoint.position,
             Quaternion.identity,
             new Vector3(1f,1f,2f), 
-            0.25f,
-            meleePoint.gameObject);
+            0.2f,
+            meleePoint.gameObject, true);
     }
 
     public void DealAirDMG(int damage)
@@ -553,6 +556,21 @@ public class PlayerStateManager : MonoBehaviour
             new Vector3(2f, 2f, 5f),
             0.25f,
             tempKickPoint.gameObject, true);
+    }
+
+    public void ApplyAttack1Force()
+    {
+        rb.linearVelocity = new Vector3(direction * stats.Attack1VelX, rb.linearVelocity.y, 0f);
+    }
+
+    public void ApplyAttack2Force()
+    {
+        rb.linearVelocity = new Vector3(direction * stats.Attack2VelX, rb.linearVelocity.y, 0f);
+    }
+
+    public void ApplyAttack3Force()
+    {
+        rb.linearVelocity = new Vector3(direction * stats.Attack3VelX, rb.linearVelocity.y, 0f);
     }
 
     public void ApplyAirAttackVelocity(float forceX, float forceY)
