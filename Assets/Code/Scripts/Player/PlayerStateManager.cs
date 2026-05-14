@@ -90,6 +90,8 @@ public class PlayerStateManager : MonoBehaviour
     public bool hookDisabled = true;   
     public bool ledgeDetected = false;
 
+    public float jumpTime = 0f;
+
     public float comboBufferWindow;
     public float comboResetTime;
     public int comboStep = 0;
@@ -453,7 +455,10 @@ public class PlayerStateManager : MonoBehaviour
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
         if (airJumpCounter < 1) //do not play audio on double jump
+        {
             playerAudio.PlayJump();
+            jumpTime = stats.jumpHoldTime;
+        }
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter > 0)
         {
             if (dashCDRoutine != null)
