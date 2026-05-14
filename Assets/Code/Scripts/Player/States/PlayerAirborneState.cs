@@ -14,6 +14,7 @@ public class PlayerAirborneState : PlayerBaseState
     public override void UpdateState(PlayerStateManager stateManager)
     {
         moveInput = stateManager.inputHandler.CheckMove();
+        stateManager.jumpTime -= Time.deltaTime;
 
         //-------CHECK FOR TRANSITIONS---------
         if (stateManager.hitStunned)
@@ -77,6 +78,7 @@ public class PlayerAirborneState : PlayerBaseState
         stateManager.CheckFlip(moveInput);
 
         
+        
 
         if(stateManager.airJumpCounter < 1)
         {
@@ -98,12 +100,25 @@ public class PlayerAirborneState : PlayerBaseState
     {
         stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards
 
+        
+
         Vector3 vel = stateManager.rb.linearVelocity;
         float targetVelX = moveInput * stateManager.stats.speed;
         vel.x = Mathf.MoveTowards(vel.x, targetVelX, 80f * Time.deltaTime);
 
-        Vector3 finalVelocity = vel + new Vector3(stateManager.pushVelocity.x * 5f * Time.deltaTime, stateManager.pushVelocity.y * Time.deltaTime, 0f);
-        stateManager.rb.linearVelocity = finalVelocity;
+
+        Vector3 finalVelocity;
+
+        if (stateManager.inputHandler.CheckJumpHeld() && stateManager.rb.linearVelocity.y > 0f && stateManager.airJumpCounter < 1 && (stateManager.jumpTime > 0f))
+        {
+            finalVelocity = vel + new Vector3(0f, stateManager.stats.jumpPower * 5 * Time.fixedDeltaTime, 0f);
+            stateManager.rb.linearVelocity = finalVelocity;
+        }
+        else
+        {
+            finalVelocity = vel;
+            stateManager.rb.linearVelocity = finalVelocity;
+        }
     }
 
     public override void ExitState(PlayerStateManager stateManager)
