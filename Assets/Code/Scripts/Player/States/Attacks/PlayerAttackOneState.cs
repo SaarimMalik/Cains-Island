@@ -7,7 +7,6 @@ public class PlayerAttackOneState : PlayerBaseState
     {
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
-        stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 5);
 
         stateManager.StopCoroutine(stateManager.dashCDRoutine);
@@ -59,7 +58,6 @@ public class PlayerAttackOneState : PlayerBaseState
             {
                 stateManager.SwitchState(stateManager.airborneState);
             }
-            stateManager.animator.applyRootMotion = false;
             
         }
     }

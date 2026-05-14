@@ -6,10 +6,13 @@ public class PlayerAttackThreeState : PlayerBaseState
     {
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
-        stateManager.animator.applyRootMotion = true;
         stateManager.animator.SetInteger("Index", 7);
 
-        stateManager.StopCoroutine(stateManager.dashCDRoutine);
+        if (stateManager.dashCDRoutine != null)
+        {
+            stateManager.StopCoroutine(stateManager.dashCDRoutine);
+
+        }
         stateManager.canDash = true;
     }
 
@@ -55,7 +58,6 @@ public class PlayerAttackThreeState : PlayerBaseState
             {
                 stateManager.SwitchState(stateManager.airborneState);
             }
-            stateManager.animator.applyRootMotion = false;
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
