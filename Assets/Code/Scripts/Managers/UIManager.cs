@@ -78,6 +78,14 @@ public class UIManager : MonoBehaviour
     public Image alvarNameBG;
     public Image npcNameBG;
 
+    [Header("Healing:")]
+    public Image healAxeImage;
+    public Image healAxeGlowImage;
+    public Sprite healAxe0;
+    public Sprite healAxe1;
+    public Sprite healAxe2;
+    public Sprite healAxe3;
+
     public bool typingDialogue = false;
     public bool canSkipDialogue = false;
     public bool skipDialogue = false;
@@ -137,6 +145,25 @@ public class UIManager : MonoBehaviour
                     skipDialogue = true;
                 }
             }
+        }
+
+        healAxeGlowImage.gameObject.SetActive(g.player_stateManager.healBar >= 100);
+
+        if (g.player_stateManager.healBar >= 100)
+        {
+            healAxeImage.sprite = healAxe3;
+        }
+        else if (g.player_stateManager.healBar > 66)
+        {
+            healAxeImage.sprite = healAxe2;
+        }
+        else if (g.player_stateManager.healBar > 33)
+        {
+            healAxeImage.sprite = healAxe1;
+        }
+        else
+        {
+            healAxeImage.sprite = healAxe0;
         }
     }
 
