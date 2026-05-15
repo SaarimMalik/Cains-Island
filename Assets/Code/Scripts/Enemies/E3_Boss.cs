@@ -32,8 +32,8 @@ public class E3_Boss : Enemy<E3_State>
     private const float JUMP_Y = 29.28f;
     private const float GROUND_Y = 19.9f;
 
-    private const float LEFTMOST_X = 73.14086f;
-    private const float RIGHTMOST_X = 117.1409f;
+    private const float LEFTMOST_X = 75.22348f;
+    private const float RIGHTMOST_X = 115.19f;
 
     private bool doneHeavy = false;
 
