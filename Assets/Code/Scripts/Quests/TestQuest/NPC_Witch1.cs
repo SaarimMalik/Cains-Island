@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class NPC_Witch1 : InteractibleObject
 {
+    public ForcePlayerStayDialogue stuckZone;
     private void Start()
     {
         if (g.save_data.QuestProgress(QuestName.TestQuest) >= (int)Q_TestQuest.PickedFlower)
@@ -279,6 +280,7 @@ public class NPC_Witch1 : InteractibleObject
         g.ui_manager.QuestPopupAppear("- Find the flower");
         SetInteractible(true);
         g.player_stateManager.inputHandler.inputDisabled = false;
+        stuckZone.dialogeDone = true;
     }
 
     private IEnumerator AfterGiveQuestIdleDialogue()
@@ -297,7 +299,6 @@ public class NPC_Witch1 : InteractibleObject
         yield return new WaitForSeconds(0.5f);
 
         SetInteractible(true);
-
         g.player_stateManager.inputHandler.inputDisabled = false;
     }
 }

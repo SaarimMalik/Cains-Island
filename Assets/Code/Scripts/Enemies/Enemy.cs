@@ -201,7 +201,8 @@ public abstract class Enemy : MonoBehaviour
     {
         yield return StartCoroutine(OnDeath());
 
-        Destroy(gameObject);
+        gameObject.SetActive(false);
+        //Destroy(gameObject);
     }
 
     public void StartAction(EnemyAction action)
