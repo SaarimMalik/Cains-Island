@@ -39,7 +39,15 @@ public class MainMenu : MonoBehaviour
 
     private void Start()
     {
-        g = Global.Instance;
+        if (Global.initialized)
+        {
+            g = Global.Instance;
+        }
+        else
+        {
+            this.enabled = false;
+            return;
+        }
 
         cameraOrigin = menuCam.transform.position;
 
@@ -60,7 +68,7 @@ public class MainMenu : MonoBehaviour
             }
         }
 
-        startButton.onClick.AddListener(() => StartCoroutine(StartGame()));
+        startButton.onClick.AddListener(StartGame);
         settingsButton.onClick.AddListener(Settings);
         storyButton.onClick.AddListener(Story);
         quitButton.onClick.AddListener(QuitGame);
@@ -75,10 +83,14 @@ public class MainMenu : MonoBehaviour
 
         while (true)
         {
-            
-
             yield return new WaitForSeconds(fadeTime + 0.1f);
         }
+    }
+
+    private void StartGame()
+    {
+        ActivateButtons(false);
+        StartCoroutine(g.ui_manager.StartGame());
     }
 
     private IEnumerator BackgroundColorCycle()
@@ -190,29 +202,10 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    private void GlowButton()
-    {
-        TMP_Text buttonText2 = buttonTexts[Array.IndexOf(buttons, selectedButton)][1];
-
-        buttonText2.DOFade(1f, 0.125f).SetId("GlowFade");
-    }
-
     private void ActivateButtons(bool activate)
     {
         foreach (Button button in buttons)
             button.interactable = activate;
-    }
-
-    private IEnumerator StartGame()
-    {
-        g.fromMenu = true;
-        GlowButton();
-        ActivateButtons(false);
-
-        yield return new WaitForSeconds(0.125f);
-
-        SceneManager.LoadScene("OnboardingScene 1");
-        g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
     }
 
     private void Settings()

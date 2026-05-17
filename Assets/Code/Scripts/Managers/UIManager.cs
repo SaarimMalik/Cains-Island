@@ -149,22 +149,44 @@ public class UIManager : MonoBehaviour
 
         healAxeGlowImage.gameObject.SetActive(g.player_stateManager.healBar >= 100);
 
-        if (g.player_stateManager.healBar >= 100)
+        if (SceneManager.GetActiveScene().name == "MainMenu")
         {
-            healAxeImage.sprite = healAxe3;
-        }
-        else if (g.player_stateManager.healBar > 66)
-        {
-            healAxeImage.sprite = healAxe2;
-        }
-        else if (g.player_stateManager.healBar > 33)
-        {
-            healAxeImage.sprite = healAxe1;
+            healAxeImage.gameObject.SetActive(false);
         }
         else
         {
-            healAxeImage.sprite = healAxe0;
+            healAxeImage.gameObject.SetActive(true);
+
+            if (g.player_stateManager.healBar >= 100)
+            {
+                healAxeImage.sprite = healAxe3;
+            }
+            else if (g.player_stateManager.healBar > 66)
+            {
+                healAxeImage.sprite = healAxe2;
+            }
+            else if (g.player_stateManager.healBar > 33)
+            {
+                healAxeImage.sprite = healAxe1;
+            }
+            else
+            {
+                healAxeImage.sprite = healAxe0;
+            }
         }
+    }
+
+    public IEnumerator StartGame()
+    {
+        g.fromMenu = true;
+
+        g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
+
+        yield return new WaitForSeconds(0.55f);
+        SceneManager.LoadScene("OnboardingScene 1");
+
+        g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
+        g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
     }
 
     public void QuestPopupAppear(string objective)
