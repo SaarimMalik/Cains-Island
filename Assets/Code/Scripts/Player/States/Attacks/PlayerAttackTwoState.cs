@@ -6,7 +6,7 @@ public class PlayerAttackTwoState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
-        stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //cancel horizontal velocity
+        stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, 0f, 0f); //cancel horizontal velocity
         stateManager.animator.SetInteger("Index", 6);
 
         if(stateManager.dashCDRoutine != null)
@@ -82,7 +82,7 @@ public class PlayerAttackTwoState : PlayerBaseState
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
-        
+        stateManager.rb.linearVelocity = new Vector3(stateManager.stats.Attack1VelX * stateManager.direction, 0f, 0f);
     }
 
     public override void ExitState(PlayerStateManager stateManager)
@@ -91,6 +91,11 @@ public class PlayerAttackTwoState : PlayerBaseState
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
+    {
+
+    }
+
+    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
     {
 
     }

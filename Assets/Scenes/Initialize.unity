@@ -22985,6 +22985,7 @@ MonoBehaviour:
   airEnemyNudgeRange: 0
   airEnemyMeleeRange: 0
   airNudgePower: 0
+  airSmallNudgePower: 0
   jumpTime: 0
   comboBufferWindow: 0
   comboResetTime: 0
@@ -26301,7 +26302,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1546722137}
   serializedVersion: 5
-  m_Mass: 750
+  m_Mass: 7500
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -26387,8 +26388,9 @@ MonoBehaviour:
   hookDisabled: 1
   ledgeDetected: 0
   airEnemyNudgeRange: 10
-  airEnemyMeleeRange: 5
-  airNudgePower: 15
+  airEnemyMeleeRange: 2.5
+  airNudgePower: 20
+  airSmallNudgePower: 7.5
   jumpTime: 0
   comboBufferWindow: 0.5
   comboResetTime: 0

@@ -77,4 +77,9 @@ public class PlayerGrapplingState : PlayerBaseState
     {
 
     }
+
+    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
+    {
+
+    }
 }

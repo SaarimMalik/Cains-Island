@@ -5,10 +5,13 @@ public class PlayerAirAttackOneState : PlayerBaseState
 {
     private bool goToNextAttack = false;
     private Enemy targetEnemy = null;
+    private bool hitEnemy = false;
     public override void EnterState(PlayerStateManager stateManager)
     {
+        
         targetEnemy = null;
         goToNextAttack = false;
+        hitEnemy = false;
         stateManager.aimIK.weight = 0f;
         stateManager.aiming = false;
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
@@ -58,10 +61,8 @@ public class PlayerAirAttackOneState : PlayerBaseState
         if(closestEnemy !=null)
         {
             targetEnemy = closestEnemy;
-            
+            stateManager.playerCollider.enabled = false;
         }
-
-        Debug.Log(targetEnemy);
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -107,6 +108,28 @@ public class PlayerAirAttackOneState : PlayerBaseState
                 
         }
     }
+
+    private void Bounce(PlayerStateManager stateManager)
+    {
+        if(targetEnemy != null)
+        {
+            if(targetEnemy.transform.position.x > stateManager.transform.position.x) //enemy to our right
+            {
+                stateManager.rb.linearVelocity = Vector3.zero;
+                stateManager.rb.linearVelocity += new Vector3(-20f, 12.5f, 0f);
+                Debug.Log("Fired Right");
+                
+            }
+            else // enemy to our left
+            {
+                stateManager.rb.linearVelocity = Vector3.zero;
+                stateManager.rb.linearVelocity += new Vector3(20f, 12.5f, 0f);
+                Debug.Log("Fired Left");
+            }
+        }
+        
+        hitEnemy = true;
+    }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
         if (targetEnemy != null) return;
@@ -116,10 +139,22 @@ public class PlayerAirAttackOneState : PlayerBaseState
     public override void ExitState(PlayerStateManager stateManager)
     {
         stateManager.animator.SetInteger("Index", 0);
+        stateManager.playerCollider.enabled = true;
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
     {
-
+        
     }
+
+    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
+    {
+        
+        if (other.gameObject.CompareTag("Enemy") && !hitEnemy)
+        {
+            Bounce(stateManager);
+        }
+    }
+
+
 }

@@ -6,6 +6,7 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 using UnityEngine.SceneManagement;
 using System.Net.NetworkInformation;
 using System.Security.Permissions;
+using Unity.VisualScripting;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -86,6 +87,7 @@ public class PlayerStateManager : MonoBehaviour
     private float iFrames = 0;
     public bool dashDisabled = false;
     public Coroutine dashCDRoutine = null;
+    public Coroutine attackMoveRoutine = null;
     public bool inTown = false;
     public bool lastAttackHit = false;
     public bool hookDisabled = true;   
@@ -176,7 +178,7 @@ public class PlayerStateManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        CheckEnemyCollision();
+        //CheckEnemyCollision();
         if (!inTown)
         {
             currentState.FixedUpdateState(this);
@@ -188,8 +190,10 @@ public class PlayerStateManager : MonoBehaviour
         
     }
 
+
     private void OnTriggerEnter(Collider collision)
     {
+        currentState.OnTriggerEnter(this, collision);
         if (collision.CompareTag("LoadZone"))
         {
             if (g.room_loader.isLoadingRoom)
@@ -210,32 +214,7 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-    void CheckEnemyCollision()
-    {
-        float halfHeight = (playerCollider.height / 2f) - playerCollider.radius;
-        Vector3 capsuleCenter = transform.position + playerCollider.center;
-        Vector3 point0 = capsuleCenter + Vector3.up * halfHeight;
-        Vector3 point1 = capsuleCenter - Vector3.up * halfHeight;
-        
-        Collider[] hits = Physics.OverlapCapsule(point0, point1, playerCollider.radius, LayerMask.GetMask("Enemy"));
-
-        foreach(Collider hit in hits)
-        {
-            Vector3 pushDir = (capsuleCenter - hit.ClosestPoint(capsuleCenter));
-            pushDir.y = 0;
-            pushDir.Normalize();
-
-            float velocityIntoEnemy = Vector3.Dot(rb.linearVelocity, -pushDir);
-            if (velocityIntoEnemy > 0)
-            {
-                rb.linearVelocity -= -pushDir * velocityIntoEnemy;
-            }
-
-            float overlapDepth = Vector3.Distance(capsuleCenter, hit.ClosestPoint(capsuleCenter));
-
-            rb.MovePosition(transform.position + pushDir * overlapDepth);   
-        }
-    }
+  
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -534,6 +513,15 @@ public class PlayerStateManager : MonoBehaviour
     public void ApplyJumpVel()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+    }
+
+    public IEnumerator AddVelocityX()
+    {
+        //bool moving = true;
+        //if(moving)
+            rb.position += new Vector3(stats.Attack1VelX * Time.deltaTime, 0f, 0f);
+        yield return new WaitForSeconds(0.75f);
+        //moving = false;
     }
 
     public void DealMeleeDamage(int damage)
