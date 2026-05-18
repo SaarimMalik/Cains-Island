@@ -303,7 +303,7 @@ MonoBehaviour:
   foregroundLayer:
     serializedVersion: 2
     m_Bits: 128
-  immortal: 0
+  immortal: 1
   fromMenu: 0
 --- !u!4 &46138634
 Transform:
@@ -17280,6 +17280,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1139424321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1139424322}
+  m_Layer: 0
+  m_Name: AirMeleePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1139424322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139424321}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.21, y: 0.67, z: -1.39}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1546722149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1141476236
 GameObject:
   m_ObjectHideFlags: 0
@@ -22926,7 +22957,7 @@ MonoBehaviour:
   gunAimPoint: {fileID: 1843984168}
   meleePoint: {fileID: 954740215}
   tempMeleePoint: {fileID: 2083687043}
-  tempKickPoint: {fileID: 1637617174}
+  airMeleePoint: {fileID: 0}
   grapplePoint: {x: 0, y: 0, z: 0}
   groundCheck: {fileID: 319534721}
   ledgeDetectPos: {fileID: 1470005060}
@@ -22951,6 +22982,9 @@ MonoBehaviour:
   lastAttackHit: 0
   hookDisabled: 0
   ledgeDetected: 0
+  airEnemyNudgeRange: 0
+  airEnemyMeleeRange: 0
+  airNudgePower: 0
   jumpTime: 0
   comboBufferWindow: 0
   comboResetTime: 0
@@ -25928,11 +25962,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: f18a86eb345400c4cbd3140e68947ce7, type: 2}
     - target: {fileID: 5866666021909216657, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform
-        'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform
-        'DEF_Spine'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -26209,6 +26239,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1722295001719684383, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1196661141}
+    - targetCorrespondingSourceObject: {fileID: 1722295001719684383, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1139424322}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       insertIndex: -1
@@ -26328,7 +26361,7 @@ MonoBehaviour:
   gunAimPoint: {fileID: 121775295}
   meleePoint: {fileID: 1822788471}
   tempMeleePoint: {fileID: 1196661141}
-  tempKickPoint: {fileID: 1196661141}
+  airMeleePoint: {fileID: 1139424322}
   grapplePoint: {x: 0, y: 0, z: 0}
   groundCheck: {fileID: 175476416}
   ledgeDetectPos: {fileID: 1109959206}
@@ -26353,6 +26386,9 @@ MonoBehaviour:
   lastAttackHit: 0
   hookDisabled: 1
   ledgeDetected: 0
+  airEnemyNudgeRange: 10
+  airEnemyMeleeRange: 5
+  airNudgePower: 15
   jumpTime: 0
   comboBufferWindow: 0.5
   comboResetTime: 0

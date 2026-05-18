@@ -1,30 +1,74 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PlayerAirAttackOneState : PlayerBaseState
 {
+    private bool goToNextAttack = false;
+    private Enemy targetEnemy = null;
     public override void EnterState(PlayerStateManager stateManager)
     {
+        targetEnemy = null;
+        goToNextAttack = false;
         stateManager.aimIK.weight = 0f;
         stateManager.aiming = false;
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
-        stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity 
         stateManager.animator.SetInteger("Index", 9);
-        stateManager.rb.useGravity = false;
 
-        stateManager.lastAttackHit = false;
-
-        if (stateManager.dashCDRoutine != null)
+        FindClosestEnemy(stateManager);
+        if(targetEnemy != null) //if a target enemy was found
         {
-            stateManager.StopCoroutine(stateManager.dashCDRoutine);
+            stateManager.rb.linearVelocity = new Vector3(0f, 0f, 0f); //cancel velocity 
+            Vector3 dashDir = stateManager.g.math.AToB(stateManager.transform.position, targetEnemy.transform.position).normalized;
+            if(dashDir.x > 0f)
+            {
+                stateManager.FlipDir(true);
+            }
+            else
+            {
 
+                stateManager.FlipDir(false);
+
+            }
+            if(Vector3.Distance(stateManager.transform.position, targetEnemy.transform.position) <= stateManager.airEnemyMeleeRange)
+            {
+                stateManager.rb.linearVelocity += dashDir * stateManager.airSmallNudgePower;
+            }
+            else
+            {
+                stateManager.rb.linearVelocity += dashDir * stateManager.airNudgePower; //dash towards target enemy
+            }
         }
-        stateManager.canDash = true;
+    }
+
+    private void FindClosestEnemy(PlayerStateManager stateManager)
+    {
+        Enemy closestEnemy = null;
+        float closestDistance = stateManager.airEnemyNudgeRange;  //only scan in nudge range
+        Enemy[] enemiesInRoom = stateManager.g.current_room.enemiesInRoom;
+
+        foreach(Enemy e in enemiesInRoom)
+        {
+            if(Vector3.Distance(stateManager.transform.position, e.transform.position) < closestDistance && e.gameObject.activeSelf)
+            {
+                closestEnemy = e;   //update the closest enemy
+                closestDistance = Vector3.Distance(stateManager.transform.position, e.transform.position); //update the closest distance 
+            }
+        }
+
+        if(closestEnemy !=null)
+        {
+            targetEnemy = closestEnemy;
+            
+        }
+
+        Debug.Log(targetEnemy);
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
         //unfuck first frame of animation
         var stateInfo = stateManager.animator.GetCurrentAnimatorStateInfo(0);
+        stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         if (!stateInfo.IsName("AirAttack1")) return;
         float animationProgress = stateInfo.normalizedTime;
 
@@ -35,41 +79,43 @@ public class PlayerAirAttackOneState : PlayerBaseState
             stateManager.SwitchState(stateManager.dyingState);
             return;
         }
-        if (stateManager.canDash && !stateManager.dashDisabled)
+        if(stateManager.inputHandler.CheckJump())
         {
-            if (stateManager.inputHandler.CheckDash())
-            {
-                stateManager.SwitchState(stateManager.dashingState);
-                return;
-            }
+            stateManager.Jump();
+            stateManager.SwitchState(stateManager.airborneState);
         }
-        if (animationProgress > 0.7f && animationProgress < 0.9f)
+        
+        if (animationProgress > 0f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())
             {
-                stateManager.SwitchState(stateManager.airAttackTwoState);
+                goToNextAttack = true;
             }
-
-            //if (stateManager.inputHandler.CheckMove() != 0)
-            //{
-            //    stateManager.SwitchState(stateManager.airborneState);
-            //}
         }
 
         if (animationProgress > 0.9f) // animation finished
         {
             stateManager.animator.applyRootMotion = false;
-            stateManager.SwitchState(stateManager.airborneState);
+            if(goToNextAttack || stateManager.inputHandler.CheckAttack())
+            {
+                stateManager.SwitchState(stateManager.airAttackOneState); //re-enter this state
+            }
+            else
+            {
+                stateManager.SwitchState(stateManager.airborneState);
+            }
+                
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
-
+        if (targetEnemy != null) return;
+        stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;
     }
 
     public override void ExitState(PlayerStateManager stateManager)
     {
-        stateManager.rb.useGravity = true;
+        stateManager.animator.SetInteger("Index", 0);
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)

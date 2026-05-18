@@ -55,7 +55,8 @@ public class PlayerStateManager : MonoBehaviour
     public Transform meleePoint;
 
     public Transform tempMeleePoint;
-    public Transform tempKickPoint;
+    public Transform airMeleePoint;
+    
 
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
@@ -89,6 +90,10 @@ public class PlayerStateManager : MonoBehaviour
     public bool lastAttackHit = false;
     public bool hookDisabled = true;   
     public bool ledgeDetected = false;
+    public float airEnemyNudgeRange;
+    public float airEnemyMeleeRange;
+    public float airNudgePower;
+    public float airSmallNudgePower;
 
     public float jumpTime = 0f;
 
@@ -143,7 +148,8 @@ public class PlayerStateManager : MonoBehaviour
             UseHealBar();
         }
 
-       
+        if(g.immortal)
+            currentHealth = stats.maxHealth;    
 
         if(!inTown)
         {
@@ -446,9 +452,9 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-    public void FlipDir()
+    public void FlipDir(bool right)
     {
-        facingRight = !facingRight;
+        facingRight = right;
     }
 
     public void Jump()
@@ -545,22 +551,11 @@ public class PlayerStateManager : MonoBehaviour
     {
         g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy, 
             g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction),
-            tempMeleePoint.position,
+            airMeleePoint.position,
             Quaternion.identity,
             new Vector3(2f, 2f, 5f),
             0.25f,
-            tempMeleePoint.gameObject, true);
-    }
-
-    public void DealKickDMG(int damage)
-    {
-        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
-            g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction),
-            tempKickPoint.position,
-            Quaternion.identity,
-            new Vector3(2f, 2f, 5f),
-            0.25f,
-            tempKickPoint.gameObject, true);
+            airMeleePoint.gameObject, true);
     }
 
     public void ApplyAttack1Force()
