@@ -162,7 +162,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c4f415a1cc99e684c8408055cc45bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -253,7 +253,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c4f415a1cc99e684c8408055cc45bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6395,7 +6395,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c4f415a1cc99e684c8408055cc45bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7367,7 +7367,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_TargetDisplay: 0
 --- !u!224 &786633388
 RectTransform:
@@ -8424,7 +8424,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c4f415a1cc99e684c8408055cc45bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9091,7 +9091,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c4f415a1cc99e684c8408055cc45bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9810,7 +9810,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: c4f415a1cc99e684c8408055cc45bd8a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20596,6 +20596,7 @@ GameObject:
   - component: {fileID: 1491066997}
   - component: {fileID: 1491066996}
   - component: {fileID: 1491066999}
+  - component: {fileID: 1491067000}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -20719,6 +20720,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoverButton
   menu: {fileID: 1266439532}
+--- !u!114 &1491067000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1491066994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6a354b33d852f4492bf447f49390e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonTextGlowOnHover
+  buttonText: {fileID: 0}
 --- !u!1 &1532647513
 GameObject:
   m_ObjectHideFlags: 0
@@ -20732,6 +20746,7 @@ GameObject:
   - component: {fileID: 1532647516}
   - component: {fileID: 1532647515}
   - component: {fileID: 1532647518}
+  - component: {fileID: 1532647519}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -20855,6 +20870,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoverButton
   menu: {fileID: 1266439532}
+--- !u!114 &1532647519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532647513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6a354b33d852f4492bf447f49390e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonTextGlowOnHover
+  buttonText: {fileID: 0}
 --- !u!1 &1539185498
 GameObject:
   m_ObjectHideFlags: 0
@@ -20868,6 +20896,7 @@ GameObject:
   - component: {fileID: 1539185501}
   - component: {fileID: 1539185500}
   - component: {fileID: 1539185503}
+  - component: {fileID: 1539185504}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -20991,6 +21020,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoverButton
   menu: {fileID: 1266439532}
+--- !u!114 &1539185504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539185498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6a354b33d852f4492bf447f49390e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonTextGlowOnHover
+  buttonText: {fileID: 0}
 --- !u!1 &1587368919
 GameObject:
   m_ObjectHideFlags: 0
@@ -27209,6 +27251,7 @@ GameObject:
   - component: {fileID: 1928812053}
   - component: {fileID: 1928812052}
   - component: {fileID: 1928812055}
+  - component: {fileID: 1928812056}
   m_Layer: 5
   m_Name: Story
   m_TagString: Untagged
@@ -27332,6 +27375,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoverButton
   menu: {fileID: 1266439532}
+--- !u!114 &1928812056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928812050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6a354b33d852f4492bf447f49390e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonTextGlowOnHover
+  buttonText: {fileID: 0}
 --- !u!1 &2004347614
 GameObject:
   m_ObjectHideFlags: 0
