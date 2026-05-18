@@ -1,5 +1,8 @@
 using DG.Tweening;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.UI;
 
 public enum OnboardingType
@@ -19,7 +22,14 @@ public class OnboardingManager : MonoBehaviour
     private OnboardingType activeOnboardingType = OnboardingType.None;
 
     [Header("Scene objects:")]
+    [SerializeField] private CustomPassVolume highlightsPassVolume;
+    //private HighlightsMaskPass highlightsPass;
     [SerializeField] private NPC_Witch1 witch;
+
+    [Header("Screen Cover Arrays:")]
+    [SerializeField] private GameObject[] moveHighlights;
+    [SerializeField] private GameObject[] jumpHighlights;
+    [SerializeField] private GameObject[] interactHighlights;
 
     [Header("UI Sprites:")]
     [SerializeField] private Sprite smallKeySprite;
@@ -39,6 +49,8 @@ public class OnboardingManager : MonoBehaviour
             this.enabled = false;
             return;
         }
+
+        //highlightsPass = highlightsPassVolume.customPasses.Find(p => p is HighlightsMaskPass) as HighlightsMaskPass;
     }
 
     void Update()
@@ -120,6 +132,20 @@ public class OnboardingManager : MonoBehaviour
         g.ui_manager.onboardingKey.DOFade(1f, 0.5f).SetId("OnboardingFade");
         g.ui_manager.onboardingKeyText.DOFade(1f, 0.5f).SetId("OnboardingFade");
         g.ui_manager.onboardingText.DOFade(1f, 0.5f).SetId("OnboardingFade");
+
+        DOTween.To(
+            () => GetPass().intensity,
+            x => GetPass().intensity = x,
+            1f,
+            0.5f
+        ).SetId("OnboardingFade");
+    }
+
+    private HighlightsMaskPass GetPass()
+    {
+        return highlightsPassVolume.customPasses
+            .OfType<HighlightsMaskPass>()
+            .FirstOrDefault();
     }
 
     private void EndOnboarding()
@@ -133,6 +159,13 @@ public class OnboardingManager : MonoBehaviour
         g.ui_manager.onboardingKey.DOFade(0f, 0.5f).SetId("OnboardingFade");
         g.ui_manager.onboardingKeyText.DOFade(0f, 0.5f).SetId("OnboardingFade");
         g.ui_manager.onboardingText.DOFade(0f, 0.5f).SetId("OnboardingFade");
+
+        DOTween.To(
+            () => GetPass().intensity,
+            x => GetPass().intensity = x,
+            0f,
+            0.5f
+        ).SetId("OnboardingFade");
     }
 
     private void StopPlayer(bool stop)

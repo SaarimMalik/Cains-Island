@@ -280,7 +280,7 @@ public class NPC_Witch1 : InteractibleObject
         g.ui_manager.QuestPopupAppear("- Find the flower");
         SetInteractible(true);
         g.player_stateManager.inputHandler.inputDisabled = false;
-        stuckZone.dialogeDone = true;
+        //stuckZone.dialogeDone = true;
     }
 
     private IEnumerator AfterGiveQuestIdleDialogue()

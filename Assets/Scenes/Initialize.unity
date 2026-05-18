@@ -12052,6 +12052,7 @@ MonoBehaviour:
   onboardingText: {fileID: 1525572862}
   onboardingKeyText: {fileID: 1687370000}
   onboardingKey: {fileID: 1342751496}
+  onboardingScreenCover: {fileID: 0}
 --- !u!1 &524897814
 GameObject:
   m_ObjectHideFlags: 0
@@ -25436,6 +25437,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Alvar_rig_1 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1134962998208976692, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.042763397
@@ -25867,6 +25872,14 @@ PrefabInstance:
     - target: {fileID: 4696416933602610750, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0.0023116916
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703924978691964798, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703924978691964798, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5441676369212062885, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_LocalPosition.x
@@ -43954,7 +43967,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 3583
+    m_Bits: 7679
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -44059,7 +44072,7 @@ MonoBehaviour:
   xrRendering: 1
   fullscreenPassthrough: 0
   allowDynamicResolution: 0
-  customRenderingSettings: 0
+  customRenderingSettings: 1
   invertFaceCulling: 0
   probeLayerMask:
     serializedVersion: 2
@@ -44102,7 +44115,7 @@ MonoBehaviour:
     materialQuality: 0
   renderingPathCustomFrameSettingsOverrideMask:
     mask:
-      data1: 0
+      data1: 192
       data2: 0
   defaultFrameSettings: 0
   m_Version: 9

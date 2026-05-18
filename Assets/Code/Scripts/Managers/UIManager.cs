@@ -102,6 +102,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text onboardingText;
     public TMP_Text onboardingKeyText;
     public Image onboardingKey;
+    public Image onboardingScreenCover;
 
     void Awake()
     {
