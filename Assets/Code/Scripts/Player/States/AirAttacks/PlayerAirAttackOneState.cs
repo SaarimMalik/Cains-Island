@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class PlayerAirAttackOneState : PlayerBaseState
 {
     private bool goToNextAttack = false;
     private Enemy targetEnemy = null;
     private bool hitEnemy = false;
+    private bool bounceReady = true;
+    private Coroutine bounceCDRoutine = null;
     public override void EnterState(PlayerStateManager stateManager)
     {
         
@@ -109,6 +112,15 @@ public class PlayerAirAttackOneState : PlayerBaseState
         }
     }
 
+    private IEnumerator BounceCooldown()
+    {
+        bounceReady = false;
+        yield return new WaitForSeconds(0.5f);
+        
+        bounceReady = true;
+        bounceCDRoutine = null;
+    }
+
     private void Bounce(PlayerStateManager stateManager)
     {
         if(targetEnemy != null)
@@ -129,6 +141,10 @@ public class PlayerAirAttackOneState : PlayerBaseState
         }
         
         hitEnemy = true;
+        if(bounceCDRoutine == null)
+        {
+            stateManager.StartCoroutine(BounceCooldown());
+        }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
@@ -150,7 +166,7 @@ public class PlayerAirAttackOneState : PlayerBaseState
     public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
     {
         
-        if (other.gameObject.CompareTag("Enemy") && !hitEnemy)
+        if (other.gameObject.CompareTag("Enemy") && !hitEnemy && bounceReady)
         {
             Bounce(stateManager);
         }

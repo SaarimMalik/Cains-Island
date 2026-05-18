@@ -214,7 +214,12 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-  
+    private void OnTriggerStay(Collider other)
+    {
+        currentState.OnTriggerEnter(this, other);
+    }
+
+
 
     private void OnCollisionEnter(Collision collision)
     {
