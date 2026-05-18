@@ -100,8 +100,8 @@ public class UIManager : MonoBehaviour
     [Header("Onboarding:")]
     public Image onboardingPopupBG;
     public TMP_Text onboardingText;
-    public Image onboardingIcon;
-    public Sprite lStickSprite;
+    public TMP_Text onboardingKeyText;
+    public Image onboardingKey;
 
     void Awake()
     {
@@ -119,7 +119,7 @@ public class UIManager : MonoBehaviour
     {
         if (g.input.esc.GetDown())
         {
-            if (SceneManager.GetActiveScene().name != "MainMenu")
+            if (!g.inMainMenu)
                 TogglePauseMenu(!gamePaused);
         }
 

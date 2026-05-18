@@ -52,6 +52,7 @@ public class Global : MonoBehaviour
     public bool immortal;
 
     public bool fromMenu = false;
+    public bool inMainMenu = false;
 
     void Awake()
     {
@@ -82,7 +83,7 @@ public class Global : MonoBehaviour
 
         GameObject[] mainCameras = GameObject.FindGameObjectsWithTag("MainCamera");
 
-        
+        inMainMenu = SceneManager.GetActiveScene().name == "MainMenu";
 
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
