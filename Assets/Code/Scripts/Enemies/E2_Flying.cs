@@ -39,6 +39,8 @@ public class E2_Flying : Enemy<E2_State>
 
     bool registered = false;
 
+    public bool staticEnemy = false;
+
     // Actions:
     EnemyAction a_roam;
 
@@ -308,9 +310,10 @@ public class E2_Flying : Enemy<E2_State>
 
     private void RoamUpdate()
     {
+        if (staticEnemy)
+            return;
+
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
-
-
 
         if (playerDistance <= PURSUE_SPOT_RANGE)
         {

@@ -12,7 +12,8 @@ public enum OnboardingType
     Jump,
     Interact,
     Melee,
-    Shoot
+    Shoot,
+    Dash
 }
 
 public class OnboardingManager : MonoBehaviour
@@ -25,6 +26,7 @@ public class OnboardingManager : MonoBehaviour
     [SerializeField] private CustomPassVolume highlightsPassVolume;
     //private HighlightsMaskPass highlightsPass;
     [SerializeField] private NPC_Witch1 witch;
+    [SerializeField] private Enemy flyingEnemy;
 
     [Header("Screen Cover Arrays:")]
     [SerializeField] private GameObject[] moveHighlights;
@@ -88,6 +90,46 @@ public class OnboardingManager : MonoBehaviour
 
                         break;
                     }
+                case OnboardingType.Melee:
+                    {
+                        if (g.input.attack.GetDown() && g.player_stateManager.GroundCheck())
+                        {
+                            EndOnboarding();
+                            g.player_stateManager.SwitchState(g.player_stateManager.attackOneState);
+                        }
+
+                        break;
+                    }
+                case OnboardingType.Shoot:
+                    {
+                        if (g.input.aim.Get())
+                        {
+                            g.ui_manager.onboardingText.text = "Shoot";
+                            g.ui_manager.onboardingKey.sprite = m1Sprite;
+                        }
+                        else
+                        {
+                            g.ui_manager.onboardingText.text = "Aim";
+                            g.ui_manager.onboardingKey.sprite = m2Sprite;
+                        }
+
+                        if (!flyingEnemy.gameObject.activeSelf)
+                        {
+                            EndOnboarding();
+                        }
+
+                        break;
+                    }
+                case OnboardingType.Dash:
+                    {
+                        if (g.input.dash.GetDown())
+                        {
+                            EndOnboarding();
+                            g.player_stateManager.SwitchState(g.player_stateManager.dashingState);
+                        }
+
+                        break;
+                    }
             }
         }
     }
@@ -111,6 +153,24 @@ public class OnboardingManager : MonoBehaviour
             case OnboardingType.Interact:
                 {
                     StartOnboarding(type, "Interact", "E", smallKeySprite);
+
+                    break;
+                }
+            case OnboardingType.Melee:
+                {
+                    StartOnboarding(type, "Melee", "", m1Sprite);
+
+                    break;
+                }
+            case OnboardingType.Shoot:
+                {
+                    StartOnboarding(type, "Aim", "", m2Sprite);
+
+                    break;
+                }
+            case OnboardingType.Dash:
+                {
+                    StartOnboarding(type, "Dash", "<size=35>Shift", largeKeySprite);
 
                     break;
                 }
