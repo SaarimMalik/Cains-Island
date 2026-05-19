@@ -37,7 +37,11 @@ public class PlayerAttackOneState : PlayerBaseState
         }
         if(stateManager.inputHandler.CheckJump())
         {
-            stateManager.Jump();
+            if(stateManager.airJumpCounter < 1)
+            {
+                stateManager.airJumpCounter++;
+                stateManager.Jump();
+            }
             stateManager.SwitchState(stateManager.airborneState);
             return;
         }
