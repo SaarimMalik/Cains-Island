@@ -83,7 +83,8 @@ public class PlayerAttackThreeState : PlayerBaseState
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
-        stateManager.rb.linearVelocity = new Vector3(stateManager.stats.Attack3VelX * stateManager.direction, 0f, 0f);
+        stateManager.rb.linearVelocity += Physics.gravity.y * stateManager.stats.fallGravity * Time.fixedDeltaTime * Vector3.up;  //stronger force downwards
+        stateManager.rb.linearVelocity = new Vector3(stateManager.stats.Attack3VelX * stateManager.direction, stateManager.rb.linearVelocity.y, 0f);
     }
 
     public override void ExitState(PlayerStateManager stateManager)
