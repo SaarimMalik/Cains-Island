@@ -54,7 +54,7 @@ public class PlayerAirAttackOneState : PlayerBaseState
 
         foreach(Enemy e in enemiesInRoom)
         {
-            if(Vector3.Distance(stateManager.transform.position, e.transform.position) < closestDistance && e.gameObject.activeSelf)
+            if(Vector3.Distance(stateManager.transform.position, e.transform.position) < closestDistance && Vector3.Distance(stateManager.transform.position, e.transform.position) > stateManager.airEnemyMeleeRange && e.gameObject.activeSelf)
             {
                 closestEnemy = e;   //update the closest enemy
                 closestDistance = Vector3.Distance(stateManager.transform.position, e.transform.position); //update the closest distance 
@@ -88,7 +88,15 @@ public class PlayerAirAttackOneState : PlayerBaseState
             stateManager.Jump();
             stateManager.SwitchState(stateManager.airborneState);
         }
-        
+        if (stateManager.canDash && !stateManager.dashDisabled)
+        {
+            if (stateManager.inputHandler.CheckDash())
+            {
+                stateManager.SwitchState(stateManager.dashingState);
+                return;
+            }
+        }
+
         if (animationProgress > 0f && animationProgress < 0.9f)
         {
             if (stateManager.inputHandler.CheckAttack())
@@ -128,14 +136,14 @@ public class PlayerAirAttackOneState : PlayerBaseState
             if(targetEnemy.transform.position.x > stateManager.transform.position.x) //enemy to our right
             {
                 stateManager.rb.linearVelocity = Vector3.zero;
-                stateManager.rb.linearVelocity += new Vector3(-20f, 12.5f, 0f);
+                stateManager.rb.linearVelocity += new Vector3(-15f, 15f, 0f);
                 Debug.Log("Fired Right");
                 
             }
             else // enemy to our left
             {
                 stateManager.rb.linearVelocity = Vector3.zero;
-                stateManager.rb.linearVelocity += new Vector3(20f, 12.5f, 0f);
+                stateManager.rb.linearVelocity += new Vector3(15f, 15f, 0f);
                 Debug.Log("Fired Left");
             }
         }
