@@ -560,6 +560,9 @@ public class UIManager : MonoBehaviour
         //g.sound_manager.StopAllSFXs();
         //g.sound_manager.StopMusic();
         g.player_stateManager.Reset();
+
+        g.save_data.UpdateListedRoomPersistentObjects();
+
         SceneManager.LoadScene("MainMenu");
     }
 

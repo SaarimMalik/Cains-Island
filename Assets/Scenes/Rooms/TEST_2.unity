@@ -27680,6 +27680,8 @@ MonoBehaviour:
   airNodesParent: {fileID: 0}
   loadZones: []
   enemiesInRoom: []
+  persistentObjectsInitialized: 0
+  persistentObjects: []
   roomAudio: 0
 --- !u!4 &1710166199
 Transform:
@@ -32802,13 +32804,33 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5059023745981938138, guid: 5b92e9709c4e0444a81500d7d30e9c09, type: 3}
       propertyPath: m_Name
-      value: E2 Flying (2)
+      value: E2 Flying (2)laksnd
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5059023745981938138, guid: 5b92e9709c4e0444a81500d7d30e9c09, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1990793401}
   m_SourcePrefab: {fileID: 100100000, guid: 5b92e9709c4e0444a81500d7d30e9c09, type: 3}
+--- !u!1 &1990793400 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5059023745981938138, guid: 5b92e9709c4e0444a81500d7d30e9c09, type: 3}
+  m_PrefabInstance: {fileID: 1990793399}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1990793401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990793400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0148c29a87a7a6d4ab77a16dca9fbd3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentObject
 --- !u!1001 &1991290662
 PrefabInstance:
   m_ObjectHideFlags: 0

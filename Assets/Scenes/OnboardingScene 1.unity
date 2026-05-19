@@ -300054,6 +300054,8 @@ MonoBehaviour:
   airNodesParent: {fileID: 0}
   loadZones: []
   enemiesInRoom: []
+  persistentObjectsInitialized: 0
+  persistentObjects: []
   roomAudio: 3
 --- !u!4 &884633515
 Transform:
@@ -538152,13 +538154,14 @@ GameObject:
   - component: {fileID: 1819156797}
   - component: {fileID: 1819156796}
   - component: {fileID: 1819156795}
+  - component: {fileID: 1819156798}
   m_Layer: 0
   m_Name: StuckZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &1819156795
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -538214,6 +538217,18 @@ Transform:
   - {fileID: 415131476}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1819156798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819156794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0148c29a87a7a6d4ab77a16dca9fbd3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentObject
 --- !u!4 &1819575688 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -570419,13 +570434,14 @@ GameObject:
   - component: {fileID: 1951667482}
   - component: {fileID: 1951667481}
   - component: {fileID: 1951667480}
+  - component: {fileID: 1951667483}
   m_Layer: 0
   m_Name: StartStuckZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &1951667480
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -570480,6 +570496,18 @@ Transform:
   - {fileID: 1105749517}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1951667483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951667479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0148c29a87a7a6d4ab77a16dca9fbd3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentObject
 --- !u!1001 &1952008777
 PrefabInstance:
   m_ObjectHideFlags: 0

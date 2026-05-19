@@ -68,11 +68,6 @@ public class RoomLoader : MonoBehaviour
 
         newRoom = GameObject.FindGameObjectWithTag("Room").GetComponent<Room>();
 
-        g.current_room = newRoom;
-
-        g.save_data.InitializeRoomPersistentObjectReferences();
-        g.save_data.UpdateRoomPersistentObjectsToListedState();
-
         g.sound_manager.PlayMusic(newRoom.roomAudio, 1f, true);
 
         g.player_stateManager.transform.position = newRoom.loadZones[spawnPointIndex].transform.position;
