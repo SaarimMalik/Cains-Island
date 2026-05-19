@@ -303,7 +303,7 @@ MonoBehaviour:
   foregroundLayer:
     serializedVersion: 2
     m_Bits: 128
-  immortal: 0
+  immortal: 1
   fromMenu: 0
   inMainMenu: 0
 --- !u!4 &46138634
@@ -17283,6 +17283,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1139424321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1139424322}
+  m_Layer: 0
+  m_Name: AirMeleePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1139424322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139424321}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.21, y: 0.67, z: -1.39}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1546722149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1141476236
 GameObject:
   m_ObjectHideFlags: 0
@@ -19472,6 +19503,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1307294460}
   m_CullTransparentMesh: 1
+--- !u!1 &1307964691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1307964692}
+  - component: {fileID: 1307964693}
+  m_Layer: 3
+  m_Name: SolidCollider
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1307964692
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307964691}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1269820488}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1307964693
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307964691}
+  m_Material: {fileID: 13400000, guid: ed3a45c58bb6d0443babf3ffe3c2e8c5, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 1.9
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.95, z: 0}
 --- !u!1 &1317690671
 GameObject:
   m_ObjectHideFlags: 0
@@ -22929,7 +23015,7 @@ MonoBehaviour:
   gunAimPoint: {fileID: 1843984168}
   meleePoint: {fileID: 954740215}
   tempMeleePoint: {fileID: 2083687043}
-  tempKickPoint: {fileID: 1637617174}
+  airMeleePoint: {fileID: 0}
   grapplePoint: {x: 0, y: 0, z: 0}
   groundCheck: {fileID: 319534721}
   ledgeDetectPos: {fileID: 1470005060}
@@ -22954,6 +23040,10 @@ MonoBehaviour:
   lastAttackHit: 0
   hookDisabled: 0
   ledgeDetected: 0
+  airEnemyNudgeRange: 0
+  airEnemyMeleeRange: 0
+  airNudgePower: 0
+  airSmallNudgePower: 0
   jumpTime: 0
   comboBufferWindow: 0
   comboResetTime: 0
@@ -25943,11 +26033,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: f18a86eb345400c4cbd3140e68947ce7, type: 2}
     - target: {fileID: 5866666021909216657, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform
-        'DEF_Chest'\n\tTransform 'DEF_Spine'\n\tTransform 'DEF_Chest'\n\tTransform
-        'DEF_Spine'"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -26198,6 +26284,9 @@ PrefabInstance:
       insertIndex: 0
       addedObject: {fileID: 1588820790}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 1307964692}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1048121848}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
@@ -26224,6 +26313,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1722295001719684383, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1196661141}
+    - targetCorrespondingSourceObject: {fileID: 1722295001719684383, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1139424322}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 666dc681feb1b924ea82ece44bc27520, type: 3}
       insertIndex: -1
@@ -26283,7 +26375,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1546722137}
   serializedVersion: 5
-  m_Mass: 750
+  m_Mass: 7500
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -26343,7 +26435,7 @@ MonoBehaviour:
   gunAimPoint: {fileID: 121775295}
   meleePoint: {fileID: 1822788471}
   tempMeleePoint: {fileID: 1196661141}
-  tempKickPoint: {fileID: 1196661141}
+  airMeleePoint: {fileID: 1139424322}
   grapplePoint: {x: 0, y: 0, z: 0}
   groundCheck: {fileID: 175476416}
   ledgeDetectPos: {fileID: 1109959206}
@@ -26368,6 +26460,10 @@ MonoBehaviour:
   lastAttackHit: 0
   hookDisabled: 1
   ledgeDetected: 0
+  airEnemyNudgeRange: 10
+  airEnemyMeleeRange: 2.5
+  airNudgePower: 20
+  airSmallNudgePower: 7.5
   jumpTime: 0
   comboBufferWindow: 0.5
   comboResetTime: 0

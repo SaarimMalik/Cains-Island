@@ -186,7 +186,7 @@ public class E2_Flying : Enemy<E2_State>
             yield return new WaitForFixedUpdate();
             chargeTimer -= Time.fixedDeltaTime;
 
-            Debug.Log(chargeTimer);
+            //Debug.Log(chargeTimer);
         }
         g.sound_manager.PlaySFX(SFX.FlyingAttack, false, 1f, 1f, transform.position, 20f);
         Vector2 target = g.player.transform.position;
