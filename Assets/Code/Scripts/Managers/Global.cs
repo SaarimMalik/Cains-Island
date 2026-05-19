@@ -120,11 +120,11 @@ public class Global : MonoBehaviour
             ui_manager.eventSystem.gameObject.SetActive(true);
 
             player_stateManager.PlayerOutOfTown();
-            
         }
 
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
+
         if (Init.trueIfFirstInit || fromMenu)
         {
             if (roomObj == null)
@@ -155,6 +155,9 @@ public class Global : MonoBehaviour
             return;
 
         current_room = roomObj.GetComponent<Room>();
+
+        save_data.InitializeRoomPersistentObjectReferences();
+        save_data.UpdateRoomPersistentObjectsToListedState();
     }
 
     public bool IsDontDestroyOnLoad(GameObject obj)
@@ -167,7 +170,7 @@ public class Global : MonoBehaviour
         foreach (object o in array)
         {
             if (Equals(obj, o))
-                return true;    
+                return true;
         }
 
         return false;

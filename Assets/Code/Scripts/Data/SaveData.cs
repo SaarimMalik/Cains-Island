@@ -75,6 +75,7 @@ public class SaveData : MonoBehaviour
         slots[2] = slot3;
 
         LoadQuestData(activeSlot);
+        LoadPersistentObjectList(activeSlot);
     }
 
     private void OnApplicationQuit()
@@ -320,6 +321,8 @@ public class SaveData : MonoBehaviour
 
         for (int i = 0; i < missingObjects.Count; i++)
         {
+            Debug.Log(GetPersistentObjectID(missingObjects[i]));
+
             slots[activeSlot].objectStateList.objectIDs.Add(GetPersistentObjectID(missingObjects[i]));
             slots[activeSlot].objectStateList.objectStates.Add(missingObjects[i].activeSelf);
         }
@@ -335,6 +338,10 @@ public class SaveData : MonoBehaviour
 
     public void LoadPersistentObjectList(int slot) // Should run once at the very start of the game
     {
+        slots[slot].objectStateList = new ObjectStateList();
+        slots[slot].objectStateList.objectIDs = new List<string>();
+        slots[slot].objectStateList.objectStates = new List<bool>();
+
         List<string> objectIDs = new List<string>();
         List<bool> objectStates = new List<bool>();
 
@@ -343,11 +350,18 @@ public class SaveData : MonoBehaviour
         string data = File.ReadAllText(path);
 
         string[] objects = data.Split('\n');
-        for (int i = 0; i < objects.Length; i++)
+
+        if (data.Length > 0)
         {
-            string[] vars = objects[i].Split("§");
-            string id = vars[0];
-            bool state = vars[1] == "true";
+            for (int i = 0; i < objects.Length; i++)
+            {
+                string[] vars = objects[i].Split("§");
+                string id = vars[0];
+                bool state = vars[1] == "true";
+
+                objectIDs.Add(id);
+                objectStates.Add(state);
+            }
         }
 
         slots[slot].objectStateListData = data;
@@ -424,6 +438,6 @@ public class SaveData : MonoBehaviour
 
     public string GetPersistentObjectID(GameObject obj)
     {
-        return obj.name + obj.GetComponent<PersistentObject>().GetHashCode();
+        return obj.name;
     }
 }

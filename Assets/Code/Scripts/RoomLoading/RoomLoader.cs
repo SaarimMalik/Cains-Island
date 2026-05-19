@@ -59,14 +59,20 @@ public class RoomLoader : MonoBehaviour
 
         yield return new WaitForSeconds(0.55f);
 
+        g.save_data.UpdateListedRoomPersistentObjects();
+
         Room newRoom;
 
         SceneManager.LoadScene(roomName);
         yield return null;
 
-        
-
         newRoom = GameObject.FindGameObjectWithTag("Room").GetComponent<Room>();
+
+        g.current_room = newRoom;
+
+        g.save_data.InitializeRoomPersistentObjectReferences();
+        g.save_data.UpdateRoomPersistentObjectsToListedState();
+
         g.sound_manager.PlayMusic(newRoom.roomAudio, 1f, true);
 
         g.player_stateManager.transform.position = newRoom.loadZones[spawnPointIndex].transform.position;
