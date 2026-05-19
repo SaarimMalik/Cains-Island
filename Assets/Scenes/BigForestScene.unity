@@ -205884,8 +205884,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.199326, y: 1.2447224, z: 4.919693}
-  m_Center: {x: 0.21725704, y: 1.2151155, z: -0.08983922}
+  m_Size: {x: 9.343006, y: 0.943285, z: 9.5463915}
+  m_Center: {x: -0.18251133, y: 2.9225469, z: 0.1290555}
 --- !u!1001 &682872262
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -268841,6 +268841,8 @@ MonoBehaviour:
   airNodesParent: {fileID: 0}
   loadZones: []
   enemiesInRoom: []
+  persistentObjectsInitialized: 0
+  persistentObjects: []
   roomAudio: 4
 --- !u!4 &884633515
 Transform:
