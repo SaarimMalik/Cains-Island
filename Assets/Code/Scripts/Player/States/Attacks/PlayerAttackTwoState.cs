@@ -3,23 +3,45 @@ using UnityEngine;
 public class PlayerAttackTwoState : PlayerBaseState
 {
     private bool goToNextAttack = false;
+    private Enemy targetEnemy = null;
     public override void EnterState(PlayerStateManager stateManager)
     {
+        targetEnemy = null;
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
         stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, 0f, 0f); //cancel horizontal velocity
         stateManager.animator.SetInteger("Index", 6);
+        FindClosestEnemy(stateManager);
 
-        if(stateManager.dashCDRoutine != null)
+        if(stateManager.dashCDRoutine != null && targetEnemy != null && targetEnemy.enemyType == EnemyType.E1Troll)
         {
             stateManager.StopCoroutine(stateManager.dashCDRoutine);
-            
+            stateManager.canDash = true;
         }
-        stateManager.canDash = true;
         stateManager.comboStep = 2;
         goToNextAttack = false;
         stateManager.comboResetTime = 0f;
     }
+    private void FindClosestEnemy(PlayerStateManager stateManager)
+    {
+        Enemy closestEnemy = null;
+        float closestDistance = stateManager.airEnemyNudgeRange;  //only scan in nudge range
+        Enemy[] enemiesInRoom = stateManager.g.current_room.enemiesInRoom;
 
+        foreach (Enemy e in enemiesInRoom)
+        {
+            if (Vector3.Distance(stateManager.transform.position, e.transform.position) < closestDistance && e.gameObject.activeSelf)
+            {
+                closestEnemy = e;   //update the closest enemy
+                closestDistance = Vector3.Distance(stateManager.transform.position, e.transform.position); //update the closest distance 
+            }
+        }
+
+        if (closestEnemy != null)
+        {
+            targetEnemy = closestEnemy;
+            stateManager.playerCollider.enabled = false;
+        }
+    }
     public override void UpdateState(PlayerStateManager stateManager)
     {
         float animationProgress = stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime;

@@ -88,6 +88,7 @@ public class PlayerStateManager : MonoBehaviour
     public bool dashDisabled = false;
     public Coroutine dashCDRoutine = null;
     public Coroutine attackMoveRoutine = null;
+    public Coroutine grappleRoutine = null;
     public bool inTown = false;
     public bool lastAttackHit = false;
     public bool hookDisabled = true;   
@@ -96,6 +97,7 @@ public class PlayerStateManager : MonoBehaviour
     public float airEnemyMeleeRange;
     public float airNudgePower;
     public float airSmallNudgePower;
+    public bool justGrappled = false;
 
     public float jumpTime = 0f;
 
@@ -218,8 +220,6 @@ public class PlayerStateManager : MonoBehaviour
     {
         currentState.OnTriggerEnter(this, other);
     }
-
-
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -520,15 +520,6 @@ public class PlayerStateManager : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
     }
 
-    public IEnumerator AddVelocityX()
-    {
-        //bool moving = true;
-        //if(moving)
-            rb.position += new Vector3(stats.Attack1VelX * Time.deltaTime, 0f, 0f);
-        yield return new WaitForSeconds(0.75f);
-        //moving = false;
-    }
-
     public void DealMeleeDamage(int damage)
     {
         g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
@@ -551,55 +542,9 @@ public class PlayerStateManager : MonoBehaviour
             airMeleePoint.gameObject, true);
     }
 
-    public void ApplyAttack1Force()
-    {
-        rb.linearVelocity = new Vector3(direction * stats.Attack1VelX, rb.linearVelocity.y, 0f);
-    }
-
-    public void ApplyAttack2Force()
-    {
-        rb.linearVelocity = new Vector3(direction * stats.Attack2VelX, rb.linearVelocity.y, 0f);
-    }
-
-    public void ApplyAttack3Force()
-    {
-        rb.linearVelocity = new Vector3(direction * stats.Attack3VelX, rb.linearVelocity.y, 0f);
-    }
-
     public void ApplyAirAttackVelocity(float forceX, float forceY)
     {
         rb.linearVelocity = new Vector3(direction * forceX, forceY, 0f);
-    }
-
-    public void AirAttack1Force()
-    {
-        ApplyAirAttackVelocity(stats.AirAttack1ForceX, stats.AirAttack1ForceY);
-    }
-
-    public void AirAttack2Force()
-    {
-        if(lastAttackHit)
-        {
-            ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY);
-            lastAttackHit = false;
-        }
-    }
-
-    public void AirAttack3Force()
-    {
-        if(lastAttackHit)
-        {
-            ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
-            lastAttackHit = false;
-        }
-    }
-    public void SpikeForce()
-    {
-        if(lastAttackHit)
-        {
-            ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
-            lastAttackHit = false;
-        }
     }
 
     public void PlayerInTown()
@@ -629,6 +574,14 @@ public class PlayerStateManager : MonoBehaviour
     {
         rb.isKinematic = true;
         inputHandler.inputDisabled = true;
+    }
+
+    public IEnumerator GrappleCR()
+    {
+        justGrappled = true;
+        yield return new WaitForSeconds(0.5f);
+        justGrappled = false;
+        grappleRoutine = null;
     }
     private IEnumerator DashCD()
     {

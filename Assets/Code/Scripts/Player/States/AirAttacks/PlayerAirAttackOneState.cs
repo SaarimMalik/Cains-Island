@@ -54,7 +54,7 @@ public class PlayerAirAttackOneState : PlayerBaseState
 
         foreach(Enemy e in enemiesInRoom)
         {
-            if(Vector3.Distance(stateManager.transform.position, e.transform.position) < closestDistance && Vector3.Distance(stateManager.transform.position, e.transform.position) > stateManager.airEnemyMeleeRange && e.gameObject.activeSelf)
+            if(Vector3.Distance(stateManager.transform.position, e.transform.position) < closestDistance && e.gameObject.activeSelf)
             {
                 closestEnemy = e;   //update the closest enemy
                 closestDistance = Vector3.Distance(stateManager.transform.position, e.transform.position); //update the closest distance 

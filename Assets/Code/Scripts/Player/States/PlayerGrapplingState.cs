@@ -26,6 +26,8 @@ public class PlayerGrapplingState : PlayerBaseState
 
         if(grapplePoint != Vector3.zero)
             stateManager.rb.useGravity = false;
+
+        stateManager.justGrappled = true;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
@@ -71,6 +73,16 @@ public class PlayerGrapplingState : PlayerBaseState
 
         stateManager.rb.useGravity = true;
         stateManager.canGrapple = false;
+        if(stateManager.grappleRoutine != null)
+        {
+            stateManager.StopCoroutine(stateManager.grappleRoutine);
+            stateManager.grappleRoutine = stateManager.StartCoroutine(stateManager.GrappleCR());
+        }
+        else
+        {
+            stateManager.grappleRoutine = stateManager.StartCoroutine(stateManager.GrappleCR());
+        }
+
     }
 
     public override void OnCollisionEnter(PlayerStateManager stateManager, Collision other)
