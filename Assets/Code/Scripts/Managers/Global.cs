@@ -53,6 +53,8 @@ public class Global : MonoBehaviour
 
     public bool fromMenu = false;
     public bool inMainMenu = false;
+    public Vector3 respawnPos = Vector3.zero;
+    public string respawnScene;
 
     void Awake()
     {
@@ -132,10 +134,18 @@ public class Global : MonoBehaviour
 
             if (room.debugSpawnPosition != null)
             {
-                player_stateManager.rb.position = room.debugSpawnPosition.position;
-                player_stateManager.rb.linearVelocity = Vector3.zero;
-                fromMenu = false;
-
+                if(respawnPos != Vector3.zero && respawnScene == SceneManager.GetActiveScene().name)
+                {
+                    player_stateManager.rb.position = respawnPos;
+                    player_stateManager.rb.linearVelocity = Vector3.zero;
+                    fromMenu = false;
+                }
+                else
+                {
+                    player_stateManager.rb.position = room.debugSpawnPosition.position;
+                    player_stateManager.rb.linearVelocity = Vector3.zero;
+                    fromMenu = false;
+                }
             }
 
             Init.trueIfFirstInit = false;

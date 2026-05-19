@@ -124923,8 +124923,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 453879452}
-  - component: {fileID: 453879451}
   - component: {fileID: 453879453}
+  - component: {fileID: 453879454}
   m_Layer: 0
   m_Name: RespawnPoint
   m_TagString: Untagged
@@ -124932,20 +124932,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &453879451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 453879450}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c8b3ef90dc284340ab220818e3b396d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpdateSpawnPoint
-  debugSpawnPos: {fileID: 0}
-  updatedSpawnPos: {fileID: 173454199}
 --- !u!4 &453879452
 Transform:
   m_ObjectHideFlags: 0
@@ -124983,6 +124969,18 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &453879454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453879450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e2d2cc17cde06d4d9a2bb9f39a6ae80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckPoint
 --- !u!1001 &454354352
 PrefabInstance:
   m_ObjectHideFlags: 0

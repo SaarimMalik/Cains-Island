@@ -306,6 +306,8 @@ MonoBehaviour:
   immortal: 1
   fromMenu: 0
   inMainMenu: 0
+  respawnPos: {x: 0, y: 0, z: 0}
+  respawnScene: 
 --- !u!4 &46138634
 Transform:
   m_ObjectHideFlags: 0
@@ -23044,6 +23046,7 @@ MonoBehaviour:
   airEnemyMeleeRange: 0
   airNudgePower: 0
   airSmallNudgePower: 0
+  justGrappled: 0
   jumpTime: 0
   comboBufferWindow: 0
   comboResetTime: 0
@@ -26464,6 +26467,7 @@ MonoBehaviour:
   airEnemyMeleeRange: 2.5
   airNudgePower: 20
   airSmallNudgePower: 7.5
+  justGrappled: 0
   jumpTime: 0
   comboBufferWindow: 0.5
   comboResetTime: 0
