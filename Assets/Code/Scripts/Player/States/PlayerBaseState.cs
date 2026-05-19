@@ -11,6 +11,4 @@ public abstract class PlayerBaseState
     public abstract void ExitState(PlayerStateManager stateManager);
 
     public abstract void OnCollisionEnter(PlayerStateManager stateManager, Collision other);
-
-    public abstract void OnTriggerEnter(PlayerStateManager stateManager, Collider other);
 }

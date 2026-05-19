@@ -73,9 +73,4 @@ public class PlayerAirAttackTwoState : PlayerBaseState
     {
 
     }
-
-    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
-    {
-
-    }
 }

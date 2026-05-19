@@ -53,8 +53,6 @@ public class E1_Troll : Enemy<E1_State>
 
     private Coroutine groundWalkRoutine;
 
-    public bool staticEnemy = false;
-
     [HideInInspector] public int faceDirection = 1;
 
     private MeshCollider homeCollider = null;
@@ -468,9 +466,6 @@ public class E1_Troll : Enemy<E1_State>
 
     private void RoamUpdate()
     {
-        if (staticEnemy)
-            return;
-
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
 
         if (playerDistance <= PURSUE_SPOT_RANGE)

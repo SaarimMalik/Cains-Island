@@ -3,18 +3,13 @@ using UnityEngine;
 using System.Globalization;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
-using System.Collections;
-using System;
 
 public class SaveSlot
 {
     public string saveData;
     public string questData;
-    public string objectStateListData;
 
     public QuestData[] quests;
-
-    public ObjectStateList objectStateList;
 
     // Player data:
     public string p_scene;
@@ -23,6 +18,7 @@ public class SaveSlot
 
     //cam data
     public List<string> c_pans;
+
 }
 
 public class QuestData
@@ -31,12 +27,6 @@ public class QuestData
 
     public int eventsExperienced;
     public bool completed = false;
-}
-
-public class ObjectStateList
-{
-    public List<string> objectIDs;
-    public List<bool> objectStates;
 }
 
 public enum QuestName
@@ -75,7 +65,6 @@ public class SaveData : MonoBehaviour
         slots[2] = slot3;
 
         LoadQuestData(activeSlot);
-        LoadPersistentObjectList(activeSlot);
     }
 
     private void OnApplicationQuit()
@@ -89,22 +78,18 @@ public class SaveData : MonoBehaviour
 
         WriteSaveData(slot);
         WriteQuestData(slot);
-
-        WritePersistentObjectList(slot);
     }
 
     public void Load(int slot)
     {
         LoadSaveData(slot);
         LoadQuestData(slot);
-        LoadPersistentObjectList(slot);
     }
 
     public void ClearSlot(int slot)
     {
         ResetSaveData(slot);
         ResetQuestData(slot);
-        ResetPersistentObjectList(slot);
     }
 
     public void LoadSaveData(int slot)
@@ -283,161 +268,5 @@ public class SaveData : MonoBehaviour
     {
         slots[activeSlot].quests[(int)quest].eventsExperienced = 0;
         slots[activeSlot].quests[(int)quest].completed = false;
-    }
-
-    public void InitializeRoomPersistentObjectReferences() // Should run before anything else when loading into a new room
-    {
-        List<GameObject> objects = new List<GameObject>();
-
-        foreach (PersistentObject obj in FindObjectsByType<PersistentObject>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            objects.Add(obj.gameObject);
-        }
-
-        g.current_room.persistentObjectsInitialized = true;
-        g.current_room.persistentObjects = objects;
-    }
-
-    public void UpdateListedRoomPersistentObjects() // Should run right before exiting a room
-    {
-        List<GameObject> missingObjects = new List<GameObject>();
-
-        for (int i = 0; i < g.current_room.persistentObjects.Count; i++)
-        {
-            GameObject obj = g.current_room.persistentObjects[i];
-            string id = GetPersistentObjectID(obj);
-
-            if (IsPersistentObjectWritten(id))
-            {
-                int objectIndex = Array.IndexOf(slots[activeSlot].objectStateList.objectIDs.ToArray(), id);
-
-                slots[activeSlot].objectStateList.objectStates[objectIndex] = obj.activeSelf;
-            }
-            else
-            {
-                missingObjects.Add(obj);
-            }
-        }
-
-        for (int i = 0; i < missingObjects.Count; i++)
-        {
-            Debug.Log(GetPersistentObjectID(missingObjects[i]));
-
-            slots[activeSlot].objectStateList.objectIDs.Add(GetPersistentObjectID(missingObjects[i]));
-            slots[activeSlot].objectStateList.objectStates.Add(missingObjects[i].activeSelf);
-        }
-    }
-
-    public void UpdateRoomPersistentObjectsToListedState() // Should run after InitializeRoomPersistentObjectReferences() 
-    {
-        foreach (GameObject obj in g.current_room.persistentObjects)
-        {
-            obj.SetActive(GetPersistentObjectListedStateByID(GetPersistentObjectID(obj)));
-        }
-    }
-
-    public void LoadPersistentObjectList(int slot) // Should run once at the very start of the game
-    {
-        slots[slot].objectStateList = new ObjectStateList();
-        slots[slot].objectStateList.objectIDs = new List<string>();
-        slots[slot].objectStateList.objectStates = new List<bool>();
-
-        List<string> objectIDs = new List<string>();
-        List<bool> objectStates = new List<bool>();
-
-        string path = Application.streamingAssetsPath + "/SaveData/SLOT" + (slot + 1) + "/object-state-list.txt";
-
-        string data = File.ReadAllText(path);
-
-        string[] objects = data.Split('\n');
-
-        if (data.Length > 0)
-        {
-            for (int i = 0; i < objects.Length; i++)
-            {
-                string[] vars = objects[i].Split("§");
-                string id = vars[0];
-                bool state = vars[1] == "true";
-
-                objectIDs.Add(id);
-                objectStates.Add(state);
-            }
-        }
-
-        slots[slot].objectStateListData = data;
-        slots[slot].objectStateList.objectIDs = objectIDs;
-        slots[slot].objectStateList.objectStates = objectStates;
-    }
-
-    public void WritePersistentObjectList(int slot) // Should run once at the end of your session
-    {
-        string path = Application.streamingAssetsPath + "/SaveData/SLOT" + (slot + 1) + "/object-state-list.txt";
-
-        string data = "";
-
-        for (int i = 0; i < slots[slot].objectStateList.objectIDs.Count; i++)
-        {
-            if (i != 0)
-                data += "\n";
-
-            data += slots[slot].objectStateList.objectIDs[i] + "§";
-            data += slots[slot].objectStateList.objectStates[i] ? "true" : "false";
-        }
-
-        File.WriteAllText(path, data);
-    }
-
-    public void ResetPersistentObjectList(int slot)
-    {
-        string path = Application.streamingAssetsPath + "/SaveData/SLOT" + (slot + 1) + "/object-state-list.txt";
-
-        string data = "";
-
-        File.WriteAllText(path, data);
-    }
-
-    public bool GetPersistentObjectListedStateByID(string id)
-    {
-        for (int i = 0; i < slots[activeSlot].objectStateList.objectIDs.Count; i++)
-        {
-            if (slots[activeSlot].objectStateList.objectIDs[i] == id)
-            {
-                return slots[activeSlot].objectStateList.objectStates[i];
-            }
-        }
-
-        return true;
-    }
-
-    public bool IsPersistentObjectWritten(string id)
-    {
-        for (int i = 0; i < slots[activeSlot].objectStateList.objectIDs.Count; i++)
-        {
-            if (id == slots[activeSlot].objectStateList.objectIDs[i])
-                return true;
-        }
-
-        return false;
-    }
-
-    public GameObject GetPersistentObjectById(string id)
-    {
-        GameObject obj = null;
-
-        foreach (GameObject o in g.current_room.persistentObjects)
-        {
-            if (GetPersistentObjectID(o) == id)
-            {
-                obj = o;
-                break;
-            }
-        }
-
-        return obj;
-    }
-
-    public string GetPersistentObjectID(GameObject obj)
-    {
-        return obj.name;
     }
 }

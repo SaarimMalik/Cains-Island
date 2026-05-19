@@ -16,9 +16,6 @@ public class Room : MonoBehaviour
 
     public Enemy[] enemiesInRoom;
 
-    public bool persistentObjectsInitialized = false;
-    public List<GameObject> persistentObjects = new List<GameObject>();
-
     public Music roomAudio;
 
     private void Awake()

@@ -76,9 +76,4 @@ public class PlayerDashingState : PlayerBaseState
             }
         }
     }
-
-    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
-    {
-
-    }
 }

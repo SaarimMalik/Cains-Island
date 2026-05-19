@@ -124,9 +124,4 @@ public class PlayerIdleState : PlayerBaseState
     {
 
     }
-
-    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
-    {
-
-    }
 }

@@ -41,7 +41,7 @@ public class ForcePlayerStayDialogue : MonoBehaviour
         {
             if (dialogeDone)
             {
-                gameObject.SetActive(false);
+                Destroy(gameObject);
             }
         }
         

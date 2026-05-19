@@ -113,9 +113,4 @@ public class PlayerRunningState : PlayerBaseState
     {
 
     }
-
-    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
-    {
-
-    }
 }

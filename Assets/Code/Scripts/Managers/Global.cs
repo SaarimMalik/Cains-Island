@@ -52,9 +52,6 @@ public class Global : MonoBehaviour
     public bool immortal;
 
     public bool fromMenu = false;
-    public bool inMainMenu = false;
-    public Vector3 respawnPos = Vector3.zero;
-    public string respawnScene;
 
     void Awake()
     {
@@ -85,7 +82,7 @@ public class Global : MonoBehaviour
 
         GameObject[] mainCameras = GameObject.FindGameObjectsWithTag("MainCamera");
 
-        inMainMenu = SceneManager.GetActiveScene().name == "MainMenu";
+        
 
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
@@ -120,11 +117,11 @@ public class Global : MonoBehaviour
             ui_manager.eventSystem.gameObject.SetActive(true);
 
             player_stateManager.PlayerOutOfTown();
+            
         }
 
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
-
         if (Init.trueIfFirstInit || fromMenu)
         {
             if (roomObj == null)
@@ -134,18 +131,10 @@ public class Global : MonoBehaviour
 
             if (room.debugSpawnPosition != null)
             {
-                if(respawnPos != Vector3.zero && respawnScene == SceneManager.GetActiveScene().name)
-                {
-                    player_stateManager.rb.position = respawnPos;
-                    player_stateManager.rb.linearVelocity = Vector3.zero;
-                    fromMenu = false;
-                }
-                else
-                {
-                    player_stateManager.rb.position = room.debugSpawnPosition.position;
-                    player_stateManager.rb.linearVelocity = Vector3.zero;
-                    fromMenu = false;
-                }
+                player_stateManager.rb.position = room.debugSpawnPosition.position;
+                player_stateManager.rb.linearVelocity = Vector3.zero;
+                fromMenu = false;
+
             }
 
             Init.trueIfFirstInit = false;
@@ -155,9 +144,6 @@ public class Global : MonoBehaviour
             return;
 
         current_room = roomObj.GetComponent<Room>();
-
-        save_data.InitializeRoomPersistentObjectReferences();
-        save_data.UpdateRoomPersistentObjectsToListedState();
     }
 
     public bool IsDontDestroyOnLoad(GameObject obj)
@@ -170,7 +156,7 @@ public class Global : MonoBehaviour
         foreach (object o in array)
         {
             if (Equals(obj, o))
-                return true;
+                return true;    
         }
 
         return false;

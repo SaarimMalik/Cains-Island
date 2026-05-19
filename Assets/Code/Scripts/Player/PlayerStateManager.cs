@@ -6,7 +6,6 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 using UnityEngine.SceneManagement;
 using System.Net.NetworkInformation;
 using System.Security.Permissions;
-using Unity.VisualScripting;
 
 public class PlayerStateManager : MonoBehaviour
 {
@@ -39,13 +38,11 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerTownMove townMoveState = new PlayerTownMove();
 
     public PlayerDyingState dyingState = new PlayerDyingState();
-    public PlayerAimTutorialState tutorialState = new PlayerAimTutorialState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
     public Rigidbody rb;
     public CapsuleCollider playerCollider;
-    public CapsuleCollider solidCollider;
     public MultiAimConstraint aimIK;
     public Animator animator;
     public PhysicsMaterial playerMaterial;
@@ -58,8 +55,7 @@ public class PlayerStateManager : MonoBehaviour
     public Transform meleePoint;
 
     public Transform tempMeleePoint;
-    public Transform airMeleePoint;
-    
+    public Transform tempKickPoint;
 
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
@@ -89,17 +85,10 @@ public class PlayerStateManager : MonoBehaviour
     private float iFrames = 0;
     public bool dashDisabled = false;
     public Coroutine dashCDRoutine = null;
-    public Coroutine attackMoveRoutine = null;
-    public Coroutine grappleRoutine = null;
     public bool inTown = false;
     public bool lastAttackHit = false;
     public bool hookDisabled = true;   
     public bool ledgeDetected = false;
-    public float airEnemyNudgeRange;
-    public float airEnemyMeleeRange;
-    public float airNudgePower;
-    public float airSmallNudgePower;
-    public bool justGrappled = false;
 
     public float jumpTime = 0f;
 
@@ -154,8 +143,7 @@ public class PlayerStateManager : MonoBehaviour
             UseHealBar();
         }
 
-        if(g.immortal)
-            currentHealth = stats.maxHealth;    
+       
 
         if(!inTown)
         {
@@ -182,7 +170,7 @@ public class PlayerStateManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        //CheckEnemyCollision();
+        CheckEnemyCollision();
         if (!inTown)
         {
             currentState.FixedUpdateState(this);
@@ -194,10 +182,8 @@ public class PlayerStateManager : MonoBehaviour
         
     }
 
-
     private void OnTriggerEnter(Collider collision)
     {
-        currentState.OnTriggerEnter(this, collision);
         if (collision.CompareTag("LoadZone"))
         {
             if (g.room_loader.isLoadingRoom)
@@ -218,9 +204,31 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay(Collider other)
+    void CheckEnemyCollision()
     {
-        currentState.OnTriggerEnter(this, other);
+        float halfHeight = (playerCollider.height / 2f) - playerCollider.radius;
+        Vector3 capsuleCenter = transform.position + playerCollider.center;
+        Vector3 point0 = capsuleCenter + Vector3.up * halfHeight;
+        Vector3 point1 = capsuleCenter - Vector3.up * halfHeight;
+        
+        Collider[] hits = Physics.OverlapCapsule(point0, point1, playerCollider.radius, LayerMask.GetMask("Enemy"));
+
+        foreach(Collider hit in hits)
+        {
+            Vector3 pushDir = (capsuleCenter - hit.ClosestPoint(capsuleCenter));
+            pushDir.y = 0;
+            pushDir.Normalize();
+
+            float velocityIntoEnemy = Vector3.Dot(rb.linearVelocity, -pushDir);
+            if (velocityIntoEnemy > 0)
+            {
+                rb.linearVelocity -= -pushDir * velocityIntoEnemy;
+            }
+
+            float overlapDepth = Vector3.Distance(capsuleCenter, hit.ClosestPoint(capsuleCenter));
+
+            rb.MovePosition(transform.position + pushDir * overlapDepth);   
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -438,9 +446,9 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-    public void FlipDir(bool right)
+    public void FlipDir()
     {
-        facingRight = right;
+        facingRight = !facingRight;
     }
 
     public void Jump()
@@ -537,16 +545,73 @@ public class PlayerStateManager : MonoBehaviour
     {
         g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy, 
             g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction),
-            airMeleePoint.position,
+            tempMeleePoint.position,
             Quaternion.identity,
             new Vector3(2f, 2f, 5f),
             0.25f,
-            airMeleePoint.gameObject, true);
+            tempMeleePoint.gameObject, true);
+    }
+
+    public void DealKickDMG(int damage)
+    {
+        g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Enemy,
+            g.hitbox_manager.HitboxAdditionalDataString(damage, 1f, true, Vector2.right * direction),
+            tempKickPoint.position,
+            Quaternion.identity,
+            new Vector3(2f, 2f, 5f),
+            0.25f,
+            tempKickPoint.gameObject, true);
+    }
+
+    public void ApplyAttack1Force()
+    {
+        rb.linearVelocity = new Vector3(direction * stats.Attack1VelX, rb.linearVelocity.y, 0f);
+    }
+
+    public void ApplyAttack2Force()
+    {
+        rb.linearVelocity = new Vector3(direction * stats.Attack2VelX, rb.linearVelocity.y, 0f);
+    }
+
+    public void ApplyAttack3Force()
+    {
+        rb.linearVelocity = new Vector3(direction * stats.Attack3VelX, rb.linearVelocity.y, 0f);
     }
 
     public void ApplyAirAttackVelocity(float forceX, float forceY)
     {
         rb.linearVelocity = new Vector3(direction * forceX, forceY, 0f);
+    }
+
+    public void AirAttack1Force()
+    {
+        ApplyAirAttackVelocity(stats.AirAttack1ForceX, stats.AirAttack1ForceY);
+    }
+
+    public void AirAttack2Force()
+    {
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.AirAttack2ForceX, stats.AirAttack2ForceY);
+            lastAttackHit = false;
+        }
+    }
+
+    public void AirAttack3Force()
+    {
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.AirAttack3ForceX, stats.AirAttack3ForceY);
+            lastAttackHit = false;
+        }
+    }
+    public void SpikeForce()
+    {
+        if(lastAttackHit)
+        {
+            ApplyAirAttackVelocity(stats.SpikeForceX, stats.SpikeForceY);
+            lastAttackHit = false;
+        }
     }
 
     public void PlayerInTown()
@@ -558,7 +623,6 @@ public class PlayerStateManager : MonoBehaviour
         currentTownState = townIdleState;
         currentTownState.EnterState(this);
         playerCollider.material = playerTownMaterial;
-        solidCollider.material = playerTownMaterial;
     }
 
     public void PlayerOutOfTown()
@@ -571,21 +635,12 @@ public class PlayerStateManager : MonoBehaviour
         currentState = idleState;
         currentState.EnterState(this);
         playerCollider.material = playerMaterial;
-        solidCollider.material = playerMaterial;
     }
 
     public void PlayerInMenu()
     {
         rb.isKinematic = true;
         inputHandler.inputDisabled = true;
-    }
-
-    public IEnumerator GrappleCR()
-    {
-        justGrappled = true;
-        yield return new WaitForSeconds(0.5f);
-        justGrappled = false;
-        grappleRoutine = null;
     }
     private IEnumerator DashCD()
     {

@@ -39,8 +39,6 @@ public class E2_Flying : Enemy<E2_State>
 
     bool registered = false;
 
-    public bool staticEnemy = false;
-
     // Actions:
     EnemyAction a_roam;
 
@@ -188,7 +186,7 @@ public class E2_Flying : Enemy<E2_State>
             yield return new WaitForFixedUpdate();
             chargeTimer -= Time.fixedDeltaTime;
 
-            //Debug.Log(chargeTimer);
+            Debug.Log(chargeTimer);
         }
         g.sound_manager.PlaySFX(SFX.FlyingAttack, false, 1f, 1f, transform.position, 20f);
         Vector2 target = g.player.transform.position;
@@ -310,10 +308,9 @@ public class E2_Flying : Enemy<E2_State>
 
     private void RoamUpdate()
     {
-        if (staticEnemy)
-            return;
-
         float playerDistance = Vector2.Distance(g.player.transform.position, transform.position);
+
+
 
         if (playerDistance <= PURSUE_SPOT_RANGE)
         {

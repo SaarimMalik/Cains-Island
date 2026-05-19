@@ -54,9 +54,4 @@ public class PlayerTownMove : PlayerBaseState
     {
 
     }
-
-    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
-    {
-
-    }
 }
