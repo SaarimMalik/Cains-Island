@@ -46,4 +46,9 @@ public class PlayerLedgingState : PlayerBaseState
     {
 
     }
+
+    public override void OnTriggerEnter(PlayerStateManager stateManager, Collider other)
+    {
+       
+    }
 }
