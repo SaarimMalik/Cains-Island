@@ -39,6 +39,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerTownMove townMoveState = new PlayerTownMove();
 
     public PlayerDyingState dyingState = new PlayerDyingState();
+    public PlayerAimTutorialState tutorialState = new PlayerAimTutorialState();
 
     //--------COMPONENTS---------------------------
     [Header("Reference Components")]
