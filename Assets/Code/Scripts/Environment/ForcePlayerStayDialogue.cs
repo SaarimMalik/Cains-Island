@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class ForcePlayerStayDialogue : MonoBehaviour
@@ -10,6 +11,9 @@ public class ForcePlayerStayDialogue : MonoBehaviour
     public bool activeFromStart = false;
     public BoxCollider leftBounds;
     public BoxCollider rightBounds;
+
+    public GameObject roomObject;
+    private BoxCollider roomCollider;
 
     void Start()
     {
@@ -25,13 +29,15 @@ public class ForcePlayerStayDialogue : MonoBehaviour
             leftBounds.gameObject.SetActive(false);
             rightBounds.gameObject.SetActive(false);
         }
+        roomCollider = roomObject.GetComponent<BoxCollider>();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            Invoke("SpawnBounds", 1f);
+            SpawnBounds();
+            Invoke("ConfineCam", 1f);
         }
     }
 
@@ -41,6 +47,8 @@ public class ForcePlayerStayDialogue : MonoBehaviour
         {
             if (dialogeDone)
             {
+                CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
+                camBounds.BoundingVolume = roomCollider;
                 gameObject.SetActive(false);
             }
         }
@@ -52,6 +60,7 @@ public class ForcePlayerStayDialogue : MonoBehaviour
     {
         if(dialogeDone)
         {
+
             Destroy(gameObject);
         }
     }
@@ -61,5 +70,12 @@ public class ForcePlayerStayDialogue : MonoBehaviour
         Debug.Log("Spawned Bounds!");
         leftBounds.gameObject.SetActive(true);
         rightBounds.gameObject.SetActive(true);
+    }
+
+    private void ConfineCam()
+    {
+        CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
+
+        camBounds.BoundingVolume = bCollider;
     }
 }

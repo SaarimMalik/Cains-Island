@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Data.Common;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class ForcePlayerStay : MonoBehaviour
@@ -13,12 +14,17 @@ public class ForcePlayerStay : MonoBehaviour
 
     public BoxCollider leftBounds;
     public BoxCollider rightBounds;
+
+    public GameObject roomObject;
+    private BoxCollider roomCollider;
     void Start()
     {
         g = Global.Instance;
         bCollider = GetComponent<BoxCollider>();
         leftBounds.gameObject.SetActive(false);
-        rightBounds.gameObject.SetActive(false);    
+        rightBounds.gameObject.SetActive(false);
+
+        roomCollider = roomObject.GetComponent<BoxCollider>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -38,6 +44,8 @@ public class ForcePlayerStay : MonoBehaviour
             }
             else
             {
+                CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
+                camBounds.BoundingVolume = roomCollider;
                 Destroy(gameObject);
             }  
         }
@@ -64,5 +72,9 @@ public class ForcePlayerStay : MonoBehaviour
         Debug.Log("Spawned Bounds!");
         leftBounds.gameObject.SetActive(true);
         rightBounds.gameObject.SetActive(true);
+
+        CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
+
+        camBounds.BoundingVolume = bCollider;
     }
 }
