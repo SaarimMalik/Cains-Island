@@ -184,7 +184,7 @@ public class UIManager : MonoBehaviour
         g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
 
         yield return new WaitForSeconds(0.55f);
-        SceneManager.LoadScene("OnboardingScene 1");
+        SceneManager.LoadScene("OnboardingSceneNEW");
 
         g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
         g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);

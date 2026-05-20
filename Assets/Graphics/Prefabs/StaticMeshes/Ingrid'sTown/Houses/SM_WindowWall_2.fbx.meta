@@ -3,7 +3,22 @@ guid: ce1c72669e6c6f949bda71e999bd7ecd
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Town_1
+    second: {fileID: 2100000, guid: 41fd268b70deb9b4e83a68c81a90cf86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Town_2
+    second: {fileID: 2100000, guid: 70d7e84f9504fe24d932fff709294924, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBR_shader1
+    second: {fileID: 2100000, guid: e2853109231e31e4092fb6c91a02f093, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

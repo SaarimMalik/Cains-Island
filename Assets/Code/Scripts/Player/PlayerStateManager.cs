@@ -45,6 +45,7 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Reference Components")]
     public Rigidbody rb;
     public CapsuleCollider playerCollider;
+    public CapsuleCollider solidCollider;
     public MultiAimConstraint aimIK;
     public Animator animator;
     public PhysicsMaterial playerMaterial;
@@ -557,6 +558,7 @@ public class PlayerStateManager : MonoBehaviour
         currentTownState = townIdleState;
         currentTownState.EnterState(this);
         playerCollider.material = playerTownMaterial;
+        solidCollider.material = playerTownMaterial;
     }
 
     public void PlayerOutOfTown()
@@ -569,6 +571,7 @@ public class PlayerStateManager : MonoBehaviour
         currentState = idleState;
         currentState.EnterState(this);
         playerCollider.material = playerMaterial;
+        solidCollider.material = playerMaterial;
     }
 
     public void PlayerInMenu()
