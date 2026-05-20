@@ -3,7 +3,12 @@ guid: 9b90f71917c83d94bb56ca2ec8a8d6d3
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: phong5
+    second: {fileID: -876546973899608171, guid: b5e7672406b889146af57de576fff9ca, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
