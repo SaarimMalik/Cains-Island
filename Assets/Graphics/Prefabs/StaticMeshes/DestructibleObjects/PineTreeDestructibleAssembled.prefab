@@ -8,21 +8,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9214834658586453654, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 17e13f095b65fb741a6a71ebb4c61864, type: 2}
     - target: {fileID: -9043186432082664042, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 261.5
+      value: 296.38632
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.72
+      value: -5.59689
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 2.7972448
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -56,10 +60,22 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: -7794398168293939670, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 17e13f095b65fb741a6a71ebb4c61864, type: 2}
+    - target: {fileID: -6102174707429688351, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 17e13f095b65fb741a6a71ebb4c61864, type: 2}
     - target: {fileID: 306171976659925122, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 809549524052170494, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 17e13f095b65fb741a6a71ebb4c61864, type: 2}
     - target: {fileID: 919132149155446097, guid: e211e14ebbc2f4447ac6a93e754fa8d8, type: 3}
       propertyPath: m_Name
       value: PineTreeDestructibleAssembled
