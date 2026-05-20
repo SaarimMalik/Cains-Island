@@ -138,7 +138,7 @@ public class Destructible : MonoBehaviour
             Destroy(renderer.gameObject);
         }
 
-        Destroy(gameObject);
+        gameObject.SetActive(false);
     }
 
     private Renderer GetRendererFromRigibody(Rigidbody rb)
