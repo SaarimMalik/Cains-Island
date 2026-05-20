@@ -33,12 +33,12 @@ public class PlayerAudio : MonoBehaviour
 
     public void PlayShoot()
     {
-        g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.GunShoot, false, 0.25f, 1f);
     }
 
     public void PlayGrappleShoot()
     {
-        g.sound_manager.PlaySFX(SFX.GrappleShoot, false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.GrappleShoot, false, 0.25f, 1f);
     }
 
     public void PlayPullStart()
@@ -68,11 +68,11 @@ public class PlayerAudio : MonoBehaviour
 
     public void Attack2()
     {
-        g.sound_manager.PlaySFX(SFX.Attck2, false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.Attck2, false, 0.1f, 1f);
     }
 
     public void Attack3()
     {
-        g.sound_manager.PlaySFX(SFX.Attack3, false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.Attack3, false, 0.1f, 1f);
     }
 }

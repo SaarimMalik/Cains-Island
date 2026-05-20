@@ -11,6 +11,7 @@ using UnityEngine;
 public class Destructible : MonoBehaviour
 {
     [SerializeField] private GameObject m_destructiblePrefab;
+    [SerializeField] private SFX m_breakSFX;
     [SerializeField] private Vector3 m_offset;
     private Rigidbody m_rigidBody;
 
@@ -36,6 +37,7 @@ public class Destructible : MonoBehaviour
         if(other.CompareTag("Player") && destroyOnContact)
         {
             DestroyObject();
+            Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, 1f, 1f);
         }
 
         if(!destroyOnContact && other.CompareTag("Bullet"))

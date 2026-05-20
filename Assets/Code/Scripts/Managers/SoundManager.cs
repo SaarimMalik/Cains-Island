@@ -44,7 +44,9 @@ public enum SFX
     FlyingAttack,
     GroundAttack,
     GroundHit,
-    GroundDeath
+    GroundDeath,
+    WoodBreak,
+    StoneBreak
 }
 
 [System.Serializable]
