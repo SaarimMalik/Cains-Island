@@ -8,10 +8,10 @@ public class OB_Move : OnboardingPopup
         DOTween.Kill("OnboardingFade");
 
         g.ui_manager.onboardingText.text = "Move";
-        g.ui_manager.onboardingIcon.sprite = g.ui_manager.lStickSprite;
+        //g.ui_manager.onboardingIcon.sprite = g.ui_manager.lStickSprite;
 
         g.ui_manager.onboardingPopupBG.DOFade(1f, 0.5f).SetId("OnboardingFade");
-        g.ui_manager.onboardingIcon.DOFade(1f, 0.5f).SetId("OnboardingFade");
+        //g.ui_manager.onboardingIcon.DOFade(1f, 0.5f).SetId("OnboardingFade");
         g.ui_manager.onboardingText.DOFade(1f, 0.5f).SetId("OnboardingFade");
 
         g.player_inputHandler.inputDisabled = true;
@@ -30,7 +30,7 @@ public class OB_Move : OnboardingPopup
         DOTween.Kill("OnboardingFade");
 
         g.ui_manager.onboardingPopupBG.DOFade(0f, 0.5f).SetId("OnboardingFade");
-        g.ui_manager.onboardingIcon.DOFade(0f, 0.5f).SetId("OnboardingFade");
+        //g.ui_manager.onboardingIcon.DOFade(0f, 0.5f).SetId("OnboardingFade");
         g.ui_manager.onboardingText.DOFade(0f, 0.5f).SetId("OnboardingFade");
 
         hasShowed = true;
