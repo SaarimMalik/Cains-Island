@@ -100,8 +100,9 @@ public class UIManager : MonoBehaviour
     [Header("Onboarding:")]
     public Image onboardingPopupBG;
     public TMP_Text onboardingText;
-    public Image onboardingIcon;
-    public Sprite lStickSprite;
+    public TMP_Text onboardingKeyText;
+    public Image onboardingKey;
+    public Image onboardingScreenCover;
 
     void Awake()
     {
@@ -119,7 +120,7 @@ public class UIManager : MonoBehaviour
     {
         if (g.input.esc.GetDown())
         {
-            if (SceneManager.GetActiveScene().name != "MainMenu")
+            if (!g.inMainMenu)
                 TogglePauseMenu(!gamePaused);
         }
 
@@ -559,6 +560,9 @@ public class UIManager : MonoBehaviour
         //g.sound_manager.StopAllSFXs();
         //g.sound_manager.StopMusic();
         g.player_stateManager.Reset();
+
+        g.save_data.UpdateListedRoomPersistentObjects();
+
         SceneManager.LoadScene("MainMenu");
     }
 
