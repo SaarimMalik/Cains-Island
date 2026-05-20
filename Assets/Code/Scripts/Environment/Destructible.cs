@@ -34,16 +34,19 @@ public class Destructible : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player") && destroyOnContact)
+        if(other.CompareTag("Player"))
         {
-            DestroyObject();
-            Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, 1f, 1f);
-        }
-
-        if(!destroyOnContact && other.CompareTag("Bullet"))
-        {
-            DestroyObject();
-
+            if(destroyOnContact)
+            {
+                DestroyObject();
+                Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, 1f, 1f);
+            }
+            else if(Global.Instance.player_stateManager.justGrappled)
+            {
+                DestroyObject();
+                Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, 1f, 1f);
+            }
+            
         }
     }
 
