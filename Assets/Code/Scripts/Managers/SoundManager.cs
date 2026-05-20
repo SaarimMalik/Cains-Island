@@ -46,7 +46,8 @@ public enum SFX
     GroundHit,
     GroundDeath,
     WoodBreak,
-    StoneBreak
+    StoneBreak,
+    Hitstun
 }
 
 [System.Serializable]

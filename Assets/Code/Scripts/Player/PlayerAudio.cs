@@ -46,6 +46,11 @@ public class PlayerAudio : MonoBehaviour
         g.sound_manager.PlaySFX(SFX.PullStart, false, 1f, 1f);
     }
 
+    public void PlayHitStunned()
+    {
+        g.sound_manager.PlaySFX(SFX.PullLoop, false, 1f, 1f);
+    }
+
     public void PlayPullLoop()
     {
 
