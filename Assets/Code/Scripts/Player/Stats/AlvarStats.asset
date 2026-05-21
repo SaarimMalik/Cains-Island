@@ -17,9 +17,10 @@ MonoBehaviour:
   whatIsWalkable:
     serializedVersion: 2
     m_Bits: 192
-  jumpPower: 15
+  jumpPower: 12
+  airJumpPower: 15
   fallGravity: 5
-  jumpHoldTime: 0.125
+  jumpHoldTime: 0.3
   dashSpeed: 35
   dashTime: 0.1
   dashCooldown: 2
