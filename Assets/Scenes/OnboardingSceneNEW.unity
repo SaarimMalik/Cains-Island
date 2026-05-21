@@ -313724,7 +313724,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 39
+  field of view: 28.6
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -313750,8 +313750,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.032220118, y: 0, z: 0, w: 0.99948084}
-  m_LocalPosition: {x: 163.1, y: 17.496365, z: -23.790983}
+  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
+  m_LocalPosition: {x: 188.08461, y: 31.638891, z: -44.903618}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -386639,7 +386639,7 @@ Transform:
   m_GameObject: {fileID: 1453042085}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -44.6, y: 1.45, z: 0}
+  m_LocalPosition: {x: 98, y: 1.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -473391,7 +473391,7 @@ MonoBehaviour:
   - {fileID: 941477372}
   leftBounds: {fileID: 1321889584}
   rightBounds: {fileID: 415131475}
-  roomObject: {fileID: 0}
+  roomObject: {fileID: 571230688}
 --- !u!4 &1819156797
 Transform:
   m_ObjectHideFlags: 0
@@ -473401,8 +473401,8 @@ Transform:
   m_GameObject: {fileID: 1819156794}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 65.5, y: -8.29, z: 0}
-  m_LocalScale: {x: 24.82409, y: 10.793231, z: 20.613}
+  m_LocalPosition: {x: 188.2, y: 8.69, z: 0}
+  m_LocalScale: {x: 24.82409, y: 5.6595387, z: 50.90999}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1321889585}
@@ -503471,7 +503471,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForcePlayerStayDialogue
   dialogeDone: 0
-  activeFromStart: 1
+  activeFromStart: 0
   leftBounds: {fileID: 1537675828}
   rightBounds: {fileID: 1105749518}
   roomObject: {fileID: 571230688}
@@ -503485,7 +503485,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 185.52, y: -4.78, z: 0}
-  m_LocalScale: {x: 15.200573, y: 12.01143, z: 20.613}
+  m_LocalScale: {x: 15.200573, y: 12.01143, z: 112.526375}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1537675827}
