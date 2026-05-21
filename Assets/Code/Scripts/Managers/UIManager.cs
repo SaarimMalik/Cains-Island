@@ -50,10 +50,14 @@ public class UIManager : MonoBehaviour
 
     [Header("Boss UI:")]
     public Image bossBarParent;
-    public Slider bossBar;
-    public Image bossBarBG;
-    public Image bossBarFill;
+    public Slider redBossBar;
+    public Image redBossBarBG;
+    public Image redBossBarFill;
+    public Slider blueBossBar;
+    public Image blueBossBarBG;
+    public Image blueBossBarFill;
     public TMP_Text bossName;
+    public Image bossGreenDeco;
     public TMP_Text bossIntroName;
 
     [Header("Quest UI:")]
@@ -497,23 +501,27 @@ public class UIManager : MonoBehaviour
     {
         float fadeDuration = 1f;
 
-        bossBar.value = 0f;
+        redBossBar.value = 0f;
 
-        DOTween.To(() => bossBar.value, x => bossBar.value = x, 1f, fadeDuration);
+        DOTween.To(() => redBossBar.value, x => redBossBar.value = x, 1f, fadeDuration);
 
-        bossBarBG.DOFade(1f, fadeDuration);
-        bossBarFill.DOFade(1f, fadeDuration);
+        redBossBarBG.DOFade(1f, fadeDuration);
+        redBossBarFill.DOFade(1f, fadeDuration);
 
         bossName.DOFade(1f, fadeDuration);
+        bossGreenDeco.DOFade(1f, fadeDuration);
     }
 
     public void FadeOutBossBar()
     {
         float fadeDuration = 1f;
-        bossBarBG.DOFade(0f, fadeDuration);
-        bossBarFill.DOFade(0f, fadeDuration);
+        redBossBarBG.DOFade(0f, fadeDuration);
+        redBossBarFill.DOFade(0f, fadeDuration);
+        blueBossBarBG.DOFade(0f, fadeDuration);
+        blueBossBarFill.DOFade(0f, fadeDuration);
 
         bossName.DOFade(0f, fadeDuration);
+        bossGreenDeco.DOFade(0f, fadeDuration);
     }
 
     public void FadeInBossName()
