@@ -132,12 +132,14 @@ public class PlayerStateManager : MonoBehaviour
             facingRight = true;
             direction = 1;
             canDash = true;
+            canGrapple = false;
             aiming = false;
             lastAttackHit = false;
             ledgeDetected = false;
             airJumpCounter = 0;
             StopAllCoroutines();
             currentHealth = stats.maxHealth;
+            
         }
         
     }
