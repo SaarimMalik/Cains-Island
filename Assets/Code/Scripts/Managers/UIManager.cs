@@ -179,7 +179,7 @@ public class UIManager : MonoBehaviour
 
     public IEnumerator StartGame()
     {
-        g.fromMenu = true;
+        g.restartingScene = true;
 
         g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
 
@@ -560,6 +560,7 @@ public class UIManager : MonoBehaviour
         //g.sound_manager.StopAllSFXs();
         //g.sound_manager.StopMusic();
         g.player_stateManager.Reset();
+        g.respawn_manager.ResetCheckpoints();
 
         g.save_data.UpdateListedRoomPersistentObjects();
 

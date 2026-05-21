@@ -1,13 +1,17 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class CheckPoint : MonoBehaviour
 {
     Global g;
-    static bool activated = false;
     void Start()
     {
         g = Global.Instance;
+        if (!g.respawn_manager.respawnPoints.Contains(gameObject))  //register to manager
+        {
+            g.respawn_manager.respawnPoints.Add(gameObject);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -16,15 +20,9 @@ public class CheckPoint : MonoBehaviour
         {
             g.respawnPos = transform.position;
             g.respawnScene = SceneManager.GetActiveScene().name;    //update scene & spawnpoint
-            activated = true;
+            gameObject.SetActive(false);
         }
     }
 
-    private void Update()
-    {
-        if(activated)
-        {
-            Destroy(this);
-        }
-    }
+   
 }
