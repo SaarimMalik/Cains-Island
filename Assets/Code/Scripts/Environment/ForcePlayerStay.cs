@@ -31,7 +31,7 @@ public class ForcePlayerStay : MonoBehaviour
     {
         if(other.gameObject.CompareTag("Player"))
         {
-            Invoke("SpawnBounds", 1f);
+            SpawnBounds();
         }
     }
 

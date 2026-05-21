@@ -132,12 +132,14 @@ public class PlayerStateManager : MonoBehaviour
             facingRight = true;
             direction = 1;
             canDash = true;
+            canGrapple = false;
             aiming = false;
             lastAttackHit = false;
             ledgeDetected = false;
             airJumpCounter = 0;
             StopAllCoroutines();
             currentHealth = stats.maxHealth;
+            
         }
         
     }
@@ -445,7 +447,8 @@ public class PlayerStateManager : MonoBehaviour
 
     public void Jump()
     {
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+        float power = airJumpCounter < 1 ? stats.jumpPower : stats.airJumpPower;
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, power, 0f);
         if (airJumpCounter < 1) //do not play audio on double jump
         {
             playerAudio.PlayJump();

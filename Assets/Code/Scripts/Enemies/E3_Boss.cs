@@ -42,11 +42,6 @@ public class E3_Boss : Enemy<E3_State>
     [SerializeField] private Transform[] edgeNodePositions;
     private PathNode[] edgeNodes;
 
-    private Color vulnerableHealthbarColor;
-    private Color shieldedHealthbarColor;
-    private Color vulnerableHealthbarBGColor;
-    private Color shieldedHealthbarBGColor;
-
     // Actions:
     private EnemyAction a_scream;
 
@@ -107,6 +102,8 @@ public class E3_Boss : Enemy<E3_State>
 
         g.ui_manager.FadeInBossBar();
 
+        g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.6f, 1f);
+
         yield return new WaitForSeconds(1);
         g.combat_tracker.RegisterEnemy(this);
         updateHealthbar = true;
@@ -156,6 +153,8 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(0.2f);
 
+        g.sound_manager.PlaySFX(SFX.TrollAttackStrong, false, 0.7f, 1f);
+
         BoxCollider leftShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.left),
@@ -193,6 +192,8 @@ public class E3_Boss : Enemy<E3_State>
 
         FacePlayer();
 
+        g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.45f, 0.9f);
+
         yield return new WaitForSeconds(2f);
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
@@ -205,6 +206,8 @@ public class E3_Boss : Enemy<E3_State>
             true);
 
         yield return WalkToGroundNode(node, RUSH_SPEED);
+
+        g.sound_manager.PlaySFX(SFX.TrollAttackStrong, false, 0.7f, 0.9f);
 
         Destroy(hitbox.gameObject);
 
@@ -228,6 +231,8 @@ public class E3_Boss : Enemy<E3_State>
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
+        g.sound_manager.PlaySFX(SFX.TrollAttackLight, false, 0.6f, Random.Range(0.9f, 1.1f));
+
         yield return new WaitForSeconds(0.7f);
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
@@ -248,6 +253,8 @@ public class E3_Boss : Enemy<E3_State>
         FacePlayer();
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
+
+        g.sound_manager.PlaySFX(SFX.TrollAttackLight, false, 0.5f, Random.Range(0.9f, 1.1f));
 
         yield return new WaitForSeconds(0.5f);
 
@@ -331,6 +338,8 @@ public class E3_Boss : Enemy<E3_State>
         if (node == null)
             yield break;
 
+        //g.sound_manager.PlaySFX(SFX.TrollRetreat, false, 0.7f, Random.Range(0.9f, 1.1f));
+
         transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.35f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(0.75f);
@@ -359,15 +368,8 @@ public class E3_Boss : Enemy<E3_State>
             edgeNodes[i] = g.path_finding.GroundNodeClosestToPoint(edgeNodePositions[i].position, 1f);
         }
 
-        ;
-
-        vulnerableHealthbarColor = g.ui_manager.bossBarFill.color;
-        shieldedHealthbarColor = new Color(0, 0.75f, 1f);
-        vulnerableHealthbarBGColor = g.ui_manager.bossBarBG.color;
-        shieldedHealthbarBGColor = new Color(0, 0.25f, 0.45f);
-
-        vulnerableHealthbarBGColor += new Color(0, 0, 0, 1);
-        vulnerableHealthbarColor += new Color(0, 0, 0, 1);
+        groundSlamCooldown = 0;
+        rushCooldown = 0;
 
         //g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
         //    g.hitbox_manager.HitboxAdditionalDataString(20, 1f, false, Vector2.up),
@@ -484,22 +486,17 @@ public class E3_Boss : Enemy<E3_State>
 
     public override void OnHurt(int damage)
     {
-        Debug.Log(hp < (maxHp / 4) * shields);
-
         if (hp < (maxHp / 4) * shields)
         {
             hp = (maxHp / 4) * shields;
 
-            if (g.ui_manager.bossBarFill.color != shieldedHealthbarColor && !shieldVulnerable)
+            if (!shielded && !shieldVulnerable)
             {
-                g.ui_manager.bossBarFill.DOColor(shieldedHealthbarColor, 0.5f).OnComplete(() =>
-                {
-                    g.ui_manager.bossBarFill.color = shieldedHealthbarColor;
-                });
-                g.ui_manager.bossBarBG.DOColor(shieldedHealthbarBGColor, 0.5f).OnComplete(() =>
-                {
-                    g.ui_manager.bossBarBG.color = shieldedHealthbarBGColor;
-                });
+                g.ui_manager.redBossBarFill.DOFade(0, 0.5f);
+                g.ui_manager.redBossBarBG.DOFade(0, 0.5f);
+
+                g.ui_manager.blueBossBarFill.DOFade(1, 0.5f);
+                g.ui_manager.blueBossBarBG.DOFade(1, 0.5f);
 
                 shielded = true;
             }
@@ -509,22 +506,21 @@ public class E3_Boss : Enemy<E3_State>
         {
             shields--;
             shieldVulnerable = false;
-            
 
-            g.ui_manager.bossBarFill.DOColor(vulnerableHealthbarColor, 0.5f).OnComplete(() =>
-            {
-                g.ui_manager.bossBarFill.color = vulnerableHealthbarColor;
-            });
-            g.ui_manager.bossBarBG.DOColor(vulnerableHealthbarBGColor, 0.5f).OnComplete(() =>
-            {
-                g.ui_manager.bossBarBG.color = vulnerableHealthbarBGColor;
-            });
+            g.ui_manager.blueBossBarFill.DOFade(0, 0.5f);
+            g.ui_manager.blueBossBarBG.DOFade(0, 0.5f);
+
+            g.ui_manager.redBossBarFill.DOFade(1, 0.5f);
+            g.ui_manager.redBossBarBG.DOFade(1, 0.5f);
 
             shielded = false;
         }
 
         if (updateHealthbar)
-            g.ui_manager.bossBar.value = (float)hp / maxHp;
+        {
+            g.ui_manager.redBossBar.value = (float)hp / maxHp;
+            g.ui_manager.blueBossBar.value = (float)hp / maxHp;
+        }
 
         g.player_stateManager.hitStun += 0.05f;
 
@@ -533,7 +529,12 @@ public class E3_Boss : Enemy<E3_State>
 
     public override IEnumerator OnDeath()
     {
-        g.ui_manager.bossBar.value = 0f;
+        g.ui_manager.redBossBar.value = 0f;
+        g.ui_manager.blueBossBar.value = 0f;
+
+        g.ui_manager.FadeOutBossBar();
+
+        g.sound_manager.PlaySFX(SFX.TrollScream, false, 1f, 0.6f);
 
         g.player_stateManager.hitStun += 0.2f;
 

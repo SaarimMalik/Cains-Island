@@ -47,7 +47,11 @@ public enum SFX
     GroundDeath,
     WoodBreak,
     StoneBreak,
-    Hitstun
+    Hitstun,
+    TrollAttackLight,
+    TrollAttackStrong,
+    TrollRetreat,
+    TrollScream
 }
 
 [System.Serializable]

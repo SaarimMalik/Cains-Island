@@ -10,6 +10,7 @@ public class PlayerStats :ScriptableObject
 
     [Header("Jumping")]
     public float jumpPower;
+    public float airJumpPower;
     public float fallGravity;
     public float jumpHoldTime;
 

@@ -1,7 +1,9 @@
+using NUnit.Framework;
 using System;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class Global : MonoBehaviour
 {
@@ -31,6 +33,7 @@ public class Global : MonoBehaviour
     public Pathfinding path_finding;
     public CInput input;
     public CinemachineImpulseSource camShaker;
+    public RespawnManager respawn_manager;
 
     public Room current_room;
 
@@ -51,7 +54,7 @@ public class Global : MonoBehaviour
     public static bool initialized = false;
     public bool immortal;
 
-    public bool fromMenu = false;
+    public bool restartingScene = false;
     public bool inMainMenu = false;
     public Vector3 respawnPos = Vector3.zero;
     public string respawnScene;
@@ -92,7 +95,7 @@ public class Global : MonoBehaviour
             cam.gameObject.SetActive(false);
             ui_manager.ToggleHud(false);
             ui_manager.eventSystem.gameObject.SetActive(false);
-            fromMenu = true;
+            restartingScene = true;
             player_stateManager.PlayerInMenu();
             sound_manager.PlayMusic(Music.MenuMusic, 1f, true);
         }
@@ -113,7 +116,9 @@ public class Global : MonoBehaviour
                     Destroy(cam);
             }
             cam.gameObject.SetActive(true);
-            
+
+            respawn_manager.ResetCheckpoints();
+
             townCam.gameObject.SetActive(false);
             followCam.SetActive(true);
             ui_manager.ToggleHud(true);
@@ -125,7 +130,7 @@ public class Global : MonoBehaviour
 
         GameObject roomObj = GameObject.FindGameObjectWithTag("Room");
 
-        if (Init.trueIfFirstInit || fromMenu)
+        if (Init.trueIfFirstInit || restartingScene)
         {
             if (roomObj == null)
                 return;
@@ -138,13 +143,13 @@ public class Global : MonoBehaviour
                 {
                     player_stateManager.rb.position = respawnPos;
                     player_stateManager.rb.linearVelocity = Vector3.zero;
-                    fromMenu = false;
+                    restartingScene = false;
                 }
                 else
                 {
                     player_stateManager.rb.position = room.debugSpawnPosition.position;
                     player_stateManager.rb.linearVelocity = Vector3.zero;
-                    fromMenu = false;
+                    restartingScene = false;
                 }
             }
 
@@ -198,7 +203,7 @@ public class Global : MonoBehaviour
         ui_manager.FadeOutBossBar();
         combat_tracker.Reset();
         player_stateManager.Reset();
-        fromMenu = true;
+        restartingScene = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
     }
