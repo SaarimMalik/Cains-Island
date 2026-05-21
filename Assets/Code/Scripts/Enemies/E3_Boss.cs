@@ -32,8 +32,8 @@ public class E3_Boss : Enemy<E3_State>
     private const float JUMP_Y = 29.28f;
     private const float GROUND_Y = 19.9f;
 
-    private const float LEFTMOST_X = 75.22348f;
-    private const float RIGHTMOST_X = 115.19f;
+    private const float LEFTMOST_X = 76.22348f;
+    private const float RIGHTMOST_X = 114.19f;
 
     private bool doneHeavy = false;
 
@@ -371,6 +371,8 @@ public class E3_Boss : Enemy<E3_State>
         groundSlamCooldown = 0;
         rushCooldown = 0;
 
+        Physics.IgnoreCollision(solidCollider, g.player_stateManager.solidCollider);
+
         //g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
         //    g.hitbox_manager.HitboxAdditionalDataString(20, 1f, false, Vector2.up),
         //    transform.position + new Vector3(0, 2.5f),
@@ -500,6 +502,10 @@ public class E3_Boss : Enemy<E3_State>
 
                 shielded = true;
             }
+        }
+        else if (!updateHealthbar)
+        {
+            hp = g.math.CapInteger(hp + damage, 0, 1000);
         }
 
         if (shieldVulnerable && shields > 0)
