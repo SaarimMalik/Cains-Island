@@ -72077,6 +72077,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 3823110760760760089, guid: ee588846b8c00bb40bc2422276395443, type: 3}
+      propertyPath: m_Mass
+      value: 10000000
+      objectReference: {fileID: 0}
     - target: {fileID: 4284597666377550091, guid: ee588846b8c00bb40bc2422276395443, type: 3}
       propertyPath: 'edgeNodePositions.Array.data[0]'
       value: 
@@ -89083,9 +89087,9 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 79.4
+  field of view: 80.6
   orthographic: 0
-  orthographic size: 5
+  orthographic size: 16
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -89109,8 +89113,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1487516464}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.08176546, y: 0, z: 0, w: 0.99665165}
-  m_LocalPosition: {x: 17.17, y: 33.47157, z: -15.065254}
+  m_LocalRotation: {x: 0.01142718, y: 0, z: 0, w: 0.99993473}
+  m_LocalPosition: {x: 95.42, y: 20.174858, z: -15.315487}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
