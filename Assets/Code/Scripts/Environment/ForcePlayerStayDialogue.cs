@@ -37,7 +37,7 @@ public class ForcePlayerStayDialogue : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             SpawnBounds();
-            Invoke("ConfineCam", 1f);
+            ConfineCam();
         }
     }
 

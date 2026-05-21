@@ -39,11 +39,11 @@ public class PlayerGrapplingState : PlayerBaseState
             stateManager.SwitchState(stateManager.dyingState);
             return;
         }
-        if (stateManager.inputHandler.CheckJump())   
-        {
-            stateManager.SuperJump();
-            stateManager.SwitchState(stateManager.airborneState);
-        }
+        //if (stateManager.inputHandler.CheckJump())   
+        //{
+        //    stateManager.SuperJump();
+        //    stateManager.SwitchState(stateManager.airborneState);
+        //}
 
         if (!stateManager.aiming)
         {
