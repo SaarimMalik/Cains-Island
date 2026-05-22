@@ -140,13 +140,13 @@ public class OnboardingManager : MonoBehaviour
         {
             case OnboardingType.Move:
                 {
-                    StartOnboarding(type, "Move", "A   D", twoKeysSprite);
+                    StartOnboarding(type, "Move", "A    D", twoKeysSprite);
 
                     break;
                 }
             case OnboardingType.Jump:
                 {
-                    StartOnboarding(type, "Jump", "<size=35>Space", largeKeySprite);
+                    StartOnboarding(type, "Jump", "<size=25>Space", largeKeySprite);
 
                     break;
                 }
@@ -170,7 +170,7 @@ public class OnboardingManager : MonoBehaviour
                 }
             case OnboardingType.Dash:
                 {
-                    StartOnboarding(type, "Dash", "<size=35>Shift", largeKeySprite);
+                    StartOnboarding(type, "Dash", "<size=25>Shift", largeKeySprite);
 
                     break;
                 }

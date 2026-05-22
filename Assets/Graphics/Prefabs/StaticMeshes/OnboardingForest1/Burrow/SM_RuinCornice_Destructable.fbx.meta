@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: e0476c9190b404e4dbee3672dc3a1271
+guid: bd3726a5d125b0f44bf96c569aaa381e
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dwarven
+    second: {fileID: 2100000, guid: 11e1059d3e71ba74cbf80c43db9b2c82, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
