@@ -15,6 +15,9 @@ public class PlayerAirAttackOneState : PlayerBaseState
         targetEnemy = null;
         goToNextAttack = false;
         hitEnemy = false;
+
+        stateManager.weapon.transform.position = stateManager.airMeleePoint.position;
+        stateManager.weapon.transform.rotation = stateManager.airMeleePoint.rotation;
         stateManager.aimIK.weight = 0f;
         stateManager.aiming = false;
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
@@ -168,6 +171,8 @@ public class PlayerAirAttackOneState : PlayerBaseState
 
     public override void ExitState(PlayerStateManager stateManager)
     {
+        stateManager.weapon.transform.position = stateManager.weaponAttackTransform.position;
+        stateManager.weapon.transform.rotation = stateManager.weaponAttackTransform.rotation;
         stateManager.animator.SetInteger("Index", 0);
         stateManager.playerCollider.enabled = true;
     }
