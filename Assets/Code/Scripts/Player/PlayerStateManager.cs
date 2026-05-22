@@ -447,6 +447,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void Jump()
     {
+        animator.SetInteger("Index", 14);
         float power = airJumpCounter < 1 ? stats.jumpPower : stats.airJumpPower;
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, power, 0f);
         if (airJumpCounter < 1) //do not play audio on double jump
@@ -466,6 +467,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void SuperJump()
     {
+        animator.SetInteger("Index", 14);
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.superJumpPower * 2, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
