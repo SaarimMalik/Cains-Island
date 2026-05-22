@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Rendering.Universal;
+using System.Linq;
 
 public class RespawnManager : MonoBehaviour
 {
@@ -15,11 +16,18 @@ public class RespawnManager : MonoBehaviour
 
     public void ResetCheckpoints()  //call when exiting a scene
     {
-        foreach(GameObject rp in respawnPoints)
-        {
-            rp.SetActive(true); 
-        }
 
+            foreach (GameObject rp in respawnPoints)
+            {
+                rp.SetActive(true);
+            }
+        
+
+        respawnPoints.Clear();
+    }
+
+    public void ClearCheckPoints()
+    {
         respawnPoints.Clear();
     }
 }
