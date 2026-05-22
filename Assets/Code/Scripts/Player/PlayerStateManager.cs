@@ -466,7 +466,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void SuperJump()
     {
-        rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats. jumpPower * 2, 0f);
+        rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.superJumpPower * 2, 0f);
         if ((currentState == dashingState || currentState == airborneState) && airJumpCounter == 0)
         {
             if (dashCDRoutine != null)
