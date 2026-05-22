@@ -118,6 +118,7 @@ public class Global : MonoBehaviour
             }
             cam.gameObject.SetActive(true);
 
+            respawn_manager.ClearCheckPoints();
             respawn_manager.ResetCheckpoints();
 
             townCam.gameObject.SetActive(false);
