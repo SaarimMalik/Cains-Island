@@ -43,18 +43,18 @@ public class Hazard : MonoBehaviour
 
     private IEnumerator Respawn()
     {
-        g.player_stateManager.DamagePlayer(20, Vector2.up);
-        g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
+        g.player_stateManager.DamagePlayer(100, Vector2.up);
+        //g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
 
-        g.player_stateManager.inputHandler.inputDisabled = true;
-        g.player_stateManager.rb.linearVelocity = Vector3.zero;
+        //g.player_stateManager.inputHandler.inputDisabled = true;
+        //g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        yield return new WaitForSeconds(0.5f);
+        //yield return new WaitForSeconds(0.5f);
 
-        g.player_stateManager.rb.linearVelocity = Vector3.zero;
+        //g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
-        g.player.transform.position = g.path_finding.GroundNodeClosestToPoint(g.player.transform.position, 100f).position + new Vector2(0, 1.3f / 2f);
+        //g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
+        //g.player.transform.position = g.path_finding.GroundNodeClosestToPoint(g.player.transform.position, 100f).position + new Vector2(0, 1.3f / 2f);
 
         yield return new WaitForSeconds(0.5f);
 
