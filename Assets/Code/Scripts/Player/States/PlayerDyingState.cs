@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class PlayerDyingState : PlayerBaseState
@@ -15,13 +16,14 @@ public class PlayerDyingState : PlayerBaseState
 
         if (stateInfo.normalizedTime > 0.9f)
         {
+            
             stateManager.g.ResetCurrentScene();
             
         }
     }
     public override void FixedUpdateState(PlayerStateManager stateManager)
     {
-        
+        stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f);
     }
 
     public override void ExitState(PlayerStateManager stateManager)
