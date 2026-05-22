@@ -103,7 +103,8 @@ public class Global : MonoBehaviour
         {
             cam.gameObject.SetActive(false);
             cam.gameObject.SetActive(true);
-            
+
+            respawn_manager.ClearCheckPoints();
             townCam.gameObject.SetActive(true);
             followCam.SetActive(false);
             player_stateManager.PlayerInTown();

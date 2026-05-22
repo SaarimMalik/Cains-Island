@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: 20b4a4efea59fe141b576287c644ee7e
+guid: e0476c9190b404e4dbee3672dc3a1271
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GreenCorruption
+    second: {fileID: 2100000, guid: 17e13f095b65fb741a6a71ebb4c61864, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
