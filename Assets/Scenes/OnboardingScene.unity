@@ -199984,6 +199984,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
   m_PrefabInstance: {fileID: 152525458}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &721060094 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8671926820380354115, guid: bfba8d3a885cae745a1c41917f9081cd, type: 3}
+  m_PrefabInstance: {fileID: 606016086}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35eec1d7cab08ae49adbfb68b9a5f7a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundEnemy1
 --- !u!4 &721248476 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -240498,7 +240509,6 @@ Transform:
   - {fileID: 1338492353}
   - {fileID: 554612012}
   - {fileID: 1453042086}
-  - {fileID: 1109399586}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &884726134 stripped
@@ -255449,17 +255459,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 794557590967985355, guid: bfba8d3a885cae745a1c41917f9081cd, type: 3}
   m_PrefabInstance: {fileID: 941477370}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &941477372 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8671926820380354115, guid: bfba8d3a885cae745a1c41917f9081cd, type: 3}
-  m_PrefabInstance: {fileID: 941477370}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35eec1d7cab08ae49adbfb68b9a5f7a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GroundEnemy1
 --- !u!1001 &941530686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -299951,37 +299950,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
---- !u!1 &1109399585
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1109399586}
-  m_Layer: 0
-  m_Name: SpawnPos (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1109399586
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1109399585}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -50.35, y: -0.61, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 884633515}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1109498113
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -374955,6 +374923,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 794557590967985355, guid: bfba8d3a885cae745a1c41917f9081cd, type: 3}
   m_PrefabInstance: {fileID: 1384629646}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1384629650 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8671926820380354115, guid: bfba8d3a885cae745a1c41917f9081cd, type: 3}
+  m_PrefabInstance: {fileID: 1384629646}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35eec1d7cab08ae49adbfb68b9a5f7a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundEnemy1
 --- !u!1001 &1385070752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -391729,7 +391708,7 @@ Transform:
   m_GameObject: {fileID: 1453042085}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -50.35, y: -0.61, z: 0}
+  m_LocalPosition: {x: 145.74, y: -0.61, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -490957,7 +490936,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &1819156795
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -490992,11 +490971,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ForcePlayerStay
   enemies:
-  - {fileID: 572492906}
-  - {fileID: 941477372}
+  - {fileID: 1384629650}
+  - {fileID: 721060094}
   leftBounds: {fileID: 1321889584}
   rightBounds: {fileID: 415131475}
-  roomObject: {fileID: 0}
+  roomObject: {fileID: 571230688}
 --- !u!4 &1819156797
 Transform:
   m_ObjectHideFlags: 0
@@ -491006,8 +490985,8 @@ Transform:
   m_GameObject: {fileID: 1819156794}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -290.2232, y: -0.20145988, z: -17.13325}
-  m_LocalScale: {x: 24.82409, y: 10.793231, z: 20.613}
+  m_LocalPosition: {x: -165.89, y: 18.01, z: -17.13325}
+  m_LocalScale: {x: 22.39099, y: 8.828511, z: 98.44151}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1321889585}
