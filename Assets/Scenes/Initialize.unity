@@ -11680,55 +11680,68 @@ MonoBehaviour:
     y: 0
     rawX: 0
     rawY: 0
+    disabled: 0
   look:
     x: 0
     y: 0
     rawX: 0
     rawY: 0
+    disabled: 0
   aim:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   jump:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   jumpHold:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   dash:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   push:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   grapple:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   fireMode:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   attack:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   interact:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   heal:
     down: 0
     get: 0
     up: 0
+    disabled: 0
   esc:
     down: 0
     get: 0
     up: 0
+    disabled: 0
 --- !u!1 &425511505
 GameObject:
   m_ObjectHideFlags: 0
@@ -12919,7 +12932,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &611975787
 RectTransform:
   m_ObjectHideFlags: 0

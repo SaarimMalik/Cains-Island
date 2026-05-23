@@ -202,11 +202,12 @@ public class Global : MonoBehaviour
 
     public void ResetCurrentScene()
     {
+        save_data.UpdateListedRoomPersistentObjects();
+
         ui_manager.FadeOutBossBar();
         combat_tracker.Reset();
         player_stateManager.Reset();
         restartingScene = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-
     }
 }

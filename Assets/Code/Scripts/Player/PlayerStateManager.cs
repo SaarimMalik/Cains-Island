@@ -447,6 +447,8 @@ public class PlayerStateManager : MonoBehaviour
 
     public void Jump()
     {
+        Debug.Log("jump");
+
         animator.SetInteger("Index", 14);
         float power = airJumpCounter < 1 ? stats.jumpPower : stats.airJumpPower;
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, power, 0f);
