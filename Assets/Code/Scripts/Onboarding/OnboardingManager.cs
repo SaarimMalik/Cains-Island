@@ -28,6 +28,7 @@ public class OnboardingManager : MonoBehaviour
 
     private float jumpHoldTimer = 0;
     private bool doneMeleeTutorial = false;
+    private bool couldGrapple = false;
 
     [Header("Scene objects:")]
     [SerializeField] private CustomPassVolume highlightsPassVolume;
@@ -217,19 +218,27 @@ public class OnboardingManager : MonoBehaviour
                                 g.ui_manager.onboardingKey.sprite = m2Sprite;
                             }
 
+                            if (g.input.grapple.Get() && couldGrapple)
+                            {
+                                EndOnboarding();
+                                g.input.move.SetDisabled(false);
+                                g.input.jump.SetDisabled(false);
+                                g.input.dash.SetDisabled(false);
+
+                                return;
+                            }
+
                             if (g.player_stateManager.canGrapple)
                             {
                                 g.ui_manager.onboardingText.text = "Grapple";
                                 g.ui_manager.onboardingKeyText.text = "Q";
                                 g.ui_manager.onboardingKey.sprite = smallKeySprite;
 
-                                if (g.input.grapple.GetDown())
-                                {
-                                    EndOnboarding();
-                                    g.input.move.SetDisabled(false);
-                                    g.input.jump.SetDisabled(false);
-                                    g.input.dash.SetDisabled(false);
-                                }
+                                couldGrapple = true;
+                            }
+                            else
+                            {
+                                couldGrapple = false;
                             }
                         }
 
