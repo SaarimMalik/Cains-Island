@@ -5272,6 +5272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3bae04cac1735b47bef76aae44871b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damage: 20
 --- !u!65 &23175697
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8919,6 +8920,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3bae04cac1735b47bef76aae44871b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damage: 200
 --- !u!4 &37488699 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -127104,7 +127106,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 109012839}
+  m_Mesh: {fileID: 529603948}
 --- !u!33 &472973841
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -240496,6 +240498,7 @@ Transform:
   - {fileID: 1338492353}
   - {fileID: 554612012}
   - {fileID: 1453042086}
+  - {fileID: 1109399586}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &884726134 stripped
@@ -263135,7 +263138,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1770368085}
+  m_Mesh: {fileID: 109012839}
 --- !u!33 &970237420
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -289536,6 +289539,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3bae04cac1735b47bef76aae44871b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damage: 20
 --- !u!4 &1071006676 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -299947,6 +299951,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
+--- !u!1 &1109399585
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1109399586}
+  m_Layer: 0
+  m_Name: SpawnPos (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1109399586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109399585}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -50.35, y: -0.61, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 884633515}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1109498113
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -308539,7 +308574,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 63.5
+  field of view: 28.6
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -308565,8 +308600,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 312.82, y: -1.5200005, z: -21.145031}
+  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
+  m_LocalPosition: {x: 188.08461, y: 31.638891, z: -44.903618}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -391694,7 +391729,7 @@ Transform:
   m_GameObject: {fileID: 1453042085}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -45.1, y: 0.12, z: 0}
+  m_LocalPosition: {x: -50.35, y: -0.61, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -525180,6 +525215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3bae04cac1735b47bef76aae44871b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damage: 20
 --- !u!65 &1945061554
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -537169,6 +537205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3bae04cac1735b47bef76aae44871b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damage: 200
 --- !u!4 &1986879497 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -578312,6 +578349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3bae04cac1735b47bef76aae44871b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hazard
+  damage: 200
 --- !u!1001 &2137237141
 PrefabInstance:
   m_ObjectHideFlags: 0

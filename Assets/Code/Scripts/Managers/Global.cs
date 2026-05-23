@@ -163,6 +163,8 @@ public class Global : MonoBehaviour
 
         current_room = roomObj.GetComponent<Room>();
 
+        
+
         save_data.InitializeRoomPersistentObjectReferences();
         save_data.UpdateRoomPersistentObjectsToListedState();
     }

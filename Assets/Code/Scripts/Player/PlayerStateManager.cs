@@ -251,7 +251,7 @@ public class PlayerStateManager : MonoBehaviour
             return;
 
         currentHealth -= damage;
-        iFrames = 1f;
+        iFrames = 0.2f;
 
 
         if (currentHealth <= 0)
@@ -259,13 +259,13 @@ public class PlayerStateManager : MonoBehaviour
             g.player_stateManager.hitStun += 0.2f;
 
             currentHealth = 0;
-            //KillPlayer();
+            SwitchState(dyingState);
         }
         else
         {
             g.player_stateManager.hitStun += 0.1f;
-
-            g.player_stateManager.rb.AddForce((Vector3)(damageDirection + Vector2.up).normalized * 750f);
+            SwitchState(hitStunnedState);
+           
 
             g.particle_manager.PlayParticleSystem(Particle.Alvar_TakeDamage, transform.position, transform.rotation);
         }

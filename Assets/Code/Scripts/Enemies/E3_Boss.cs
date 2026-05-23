@@ -1,7 +1,9 @@
 using DG.Tweening;
 using System.Collections;
 using System.Linq;
+#if UNITY_EDITOR
 using UnityEditor.Animations;
+#endif
 using UnityEngine;
 using UnityEngine.Events;
 
