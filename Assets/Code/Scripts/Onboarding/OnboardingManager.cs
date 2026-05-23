@@ -2,6 +2,7 @@ using DG.Tweening;
 using JetBrains.Annotations;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.UI;
@@ -15,7 +16,8 @@ public enum OnboardingType
     Interact,
     Melee,
     Shoot,
-    Dash
+    Dash,
+    Grapple
 }
 
 public class OnboardingManager : MonoBehaviour
@@ -33,6 +35,7 @@ public class OnboardingManager : MonoBehaviour
     [SerializeField] private NPC_Witch1 witch;
     [SerializeField] private Enemy flyingEnemy;
     [SerializeField] private Enemy groundEnemy;
+    [SerializeField] private GameObject grappleTutorial;
 
     [Header("Screen Cover Arrays:")]
     [SerializeField] private GameObject[] moveHighlights;
@@ -68,6 +71,8 @@ public class OnboardingManager : MonoBehaviour
             doneMeleeTutorial = false;
             SendSignal(OnboardingType.Shoot);
         }
+
+        grappleTutorial.SetActive(!g.player_stateManager.hookDisabled);
 
         if (activeOnboardingType != OnboardingType.None)
         {
@@ -190,6 +195,46 @@ public class OnboardingManager : MonoBehaviour
 
                         break;
                     }
+                case OnboardingType.Grapple:
+                    {
+                        g.player_inputHandler.inputDisabled = false;
+                        g.input.move.SetDisabled(true);
+                        g.input.jump.SetDisabled(true);
+                        g.input.dash.SetDisabled(true);
+
+                        if (g.player_stateManager.weapon.grappleMode)
+                        {
+                            if (g.input.aim.Get())
+                            {
+                                g.ui_manager.onboardingText.text = "Shoot";
+                                g.ui_manager.onboardingKeyText.text = "";
+                                g.ui_manager.onboardingKey.sprite = m1Sprite;
+                            }
+                            else
+                            {
+                                g.ui_manager.onboardingText.text = "Aim";
+                                g.ui_manager.onboardingKeyText.text = "";
+                                g.ui_manager.onboardingKey.sprite = m2Sprite;
+                            }
+
+                            if (g.player_stateManager.canGrapple)
+                            {
+                                g.ui_manager.onboardingText.text = "Grapple";
+                                g.ui_manager.onboardingKeyText.text = "Q";
+                                g.ui_manager.onboardingKey.sprite = smallKeySprite;
+
+                                if (g.input.grapple.GetDown())
+                                {
+                                    EndOnboarding();
+                                    g.input.move.SetDisabled(false);
+                                    g.input.jump.SetDisabled(false);
+                                    g.input.dash.SetDisabled(false);
+                                }
+                            }
+                        }
+
+                        break;
+                    }
             }
         }
     }
@@ -237,6 +282,12 @@ public class OnboardingManager : MonoBehaviour
             case OnboardingType.Dash:
                 {
                     StartOnboarding(type, "Hold jump", "<size=25>Space", largeKeySprite);
+
+                    break;
+                }
+            case OnboardingType.Grapple:
+                {
+                    StartOnboarding(type, "Switch gun", "2", smallKeySprite);
 
                     break;
                 }
