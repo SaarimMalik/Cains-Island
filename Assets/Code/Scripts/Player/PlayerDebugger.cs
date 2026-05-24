@@ -7,7 +7,6 @@ public class PlayerDebugger : MonoBehaviour
 
     [SerializeField] private TextMeshPro stateText;
 
-    [SerializeField] private Transform ledgeDetectPos;
 
     private void Start()
     {

@@ -63,8 +63,8 @@ public class PlayerStateManager : MonoBehaviour
 
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
-    [SerializeField] private Transform ledgeDetectPos;
-    [SerializeField] private Transform wallDetectPos;
+    //[SerializeField] private Transform ledgeDetectPos;
+    //[SerializeField] private Transform wallDetectPos;
     [HideInInspector] public Vector3 pushVelocity;
     private Vector3 mouseWorldposition;
 
@@ -170,7 +170,7 @@ public class PlayerStateManager : MonoBehaviour
             pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, stats.pushDecay * Time.deltaTime);
 
             
-            DetectLedge();
+            
             currentState.UpdateState(this);
 
             g.ui_manager.playerHPSlider.value = currentHealth;
@@ -481,42 +481,42 @@ public class PlayerStateManager : MonoBehaviour
         }
     }
 
-    private void DetectLedge()
-    {
-        bool hitwall;
-        bool hitLedge;
+    //private void DetectLedge()
+    //{
+    //    bool hitwall;
+    //    bool hitLedge;
 
-        if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
-        {
-            Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.green);
-            hitwall = true;
-        }
-        else
-        {
-            Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.red);
-            hitwall = false;
-        }
+    //    if (Physics.Raycast(wallDetectPos.position, Vector3.right * direction, 0.5f, stats.whatIsWalkable))
+    //    {
+    //        Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.green);
+    //        hitwall = true;
+    //    }
+    //    else
+    //    {
+    //        Debug.DrawRay(wallDetectPos.position, 0.5f * direction * Vector3.right, Color.red);
+    //        hitwall = false;
+    //    }
 
-        if (!Physics.Raycast(ledgeDetectPos.position, Vector3.right * direction, 1.5f, stats.whatIsWalkable))
-        {
-            Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.green);
-            hitLedge = true;
-        }
-        else
-        {
-            Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.red);
-            hitLedge = false;
-        }
+    //    if (!Physics.Raycast(ledgeDetectPos.position, Vector3.right * direction, 1.5f, stats.whatIsWalkable))
+    //    {
+    //        Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.green);
+    //        hitLedge = true;
+    //    }
+    //    else
+    //    {
+    //        Debug.DrawRay(ledgeDetectPos.position, 1.5f * direction * Vector3.right, Color.red);
+    //        hitLedge = false;
+    //    }
 
-        if(hitwall && hitLedge)
-        {
-            ledgeDetected = true;
-        }
-        else
-        {
-            ledgeDetected = false;
-        }
-    }
+    //    if(hitwall && hitLedge)
+    //    {
+    //        ledgeDetected = true;
+    //    }
+    //    else
+    //    {
+    //        ledgeDetected = false;
+    //    }
+    //}
 
     //----------HELPER METHODS-------------
     public bool GroundCheck()
@@ -537,7 +537,7 @@ public class PlayerStateManager : MonoBehaviour
             Quaternion.identity,
             new Vector3(1f,1f,2f), 
             0.2f,
-            meleePoint.gameObject, true);
+            meleePoint.gameObject);
     }
 
     public void DealAirDMG(int damage)
@@ -548,7 +548,7 @@ public class PlayerStateManager : MonoBehaviour
             Quaternion.identity,
             new Vector3(2f, 2f, 5f),
             0.25f,
-            airMeleePoint.gameObject, true);
+            airMeleePoint.gameObject);
     }
 
     public void ApplyAirAttackVelocity(float forceX, float forceY)
