@@ -158,6 +158,9 @@
         },
         {
             "m_Id": "1a22290ab40748c1aeb9e45b59f320b9"
+        },
+        {
+            "m_Id": "615b0f6a2b004a31bbc369cdb4e6bb7b"
         }
     ],
     "m_GroupDatas": [],
@@ -278,6 +281,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "2b02569a5c5742fba70a7e23516f01b8"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "38004951b547415fa225b9640942c3b6"
+                },
+                "m_SlotId": 2
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "2def7c18f9e744079d6314b3f0ca613a"
                 },
                 "m_SlotId": 0
@@ -355,6 +372,20 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "08a6b1aca7c640ebbb291db66534acb4"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "615b0f6a2b004a31bbc369cdb4e6bb7b"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "b4c4b517a9024651a59863b430424bb1"
                 },
                 "m_SlotId": 0
             }
@@ -634,7 +665,7 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "8448208a8bd34f8cbc9913e57482c4f1"
+                    "m_Id": "2b02569a5c5742fba70a7e23516f01b8"
                 },
                 "m_SlotId": 1
             }
@@ -690,7 +721,7 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "2b02569a5c5742fba70a7e23516f01b8"
+                    "m_Id": "8448208a8bd34f8cbc9913e57482c4f1"
                 },
                 "m_SlotId": 1
             }
@@ -1851,10 +1882,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -920.0000610351563,
-            "y": -449.59991455078127,
-            "width": 207.9998779296875,
-            "height": 301.5998840332031
+            "x": -956.0,
+            "y": -413.5999755859375,
+            "width": 208.0,
+            "height": 301.5999450683594
         }
     },
     "m_Slots": [
@@ -1896,7 +1927,7 @@
     "m_DefaultRefNameVersion": 1,
     "m_RefNameGeneratedByDisplayName": "MainTexture",
     "m_DefaultReferenceName": "_MainTexture",
-    "m_OverrideReferenceName": "",
+    "m_OverrideReferenceName": "_MainTex",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
     "m_CustomSlotLabel": "",
@@ -2123,8 +2154,8 @@
     "m_Type": "UnityEditor.Rendering.HighDefinition.ShaderGraph.SystemData",
     "m_ObjectId": "2faaf6009e134f07ad4c56e4d191059b",
     "m_MaterialNeedsUpdateHash": 0,
-    "m_SurfaceType": 0,
-    "m_RenderingPass": 1,
+    "m_SurfaceType": 1,
+    "m_RenderingPass": 4,
     "m_BlendMode": 0,
     "m_ZTest": 4,
     "m_ZWrite": false,
@@ -2149,7 +2180,7 @@
     "m_TessellationMaxDisplacement": 0.009999999776482582,
     "m_DebugSymbols": false,
     "m_Version": 2,
-    "inspectorFoldoutMask": 0
+    "inspectorFoldoutMask": 1
 }
 
 {
@@ -2257,10 +2288,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 338.4001159667969,
-            "y": 200.0000457763672,
-            "width": 212.79995727539063,
-            "height": 336.0
+            "x": 340.800048828125,
+            "y": 206.40000915527345,
+            "width": 212.79998779296876,
+            "height": 336.00006103515627
         }
     },
     "m_Slots": [
@@ -2753,6 +2784,42 @@
         "y": 0.0
     },
     "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "615b0f6a2b004a31bbc369cdb4e6bb7b",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -1816.8001708984375,
+            "y": -317.5999755859375,
+            "width": 131.199951171875,
+            "height": 33.599945068359378
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "bb085ff7c9a24e9c94b2c8508cbba058"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "ddcc22ee713b46a7b78921bb3304b136"
+    }
 }
 
 {
@@ -4572,6 +4639,31 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+    "m_ObjectId": "bb085ff7c9a24e9c94b2c8508cbba058",
+    "m_Id": 0,
+    "m_DisplayName": "SpriteRect",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "bb907a57c76c46fcb62c797a60516ab2",
     "m_Id": 2,
@@ -4883,8 +4975,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1344.8001708984375,
-            "y": -354.3999938964844,
+            "x": -1335.199951171875,
+            "y": -212.00001525878907,
             "width": 127.199951171875,
             "height": 100.80000305175781
         }
@@ -5063,10 +5155,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1096.0,
-            "y": -81.60003662109375,
-            "width": 127.19989013671875,
-            "height": 100.80000305175781
+            "x": -1356.0,
+            "y": -431.9999694824219,
+            "width": 127.199951171875,
+            "height": 100.79998779296875
         }
     },
     "m_Slots": [
