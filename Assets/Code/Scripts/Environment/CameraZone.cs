@@ -19,6 +19,9 @@ public class CameraZone : MonoBehaviour
     [SerializeField] private float followCamOffset;
     [SerializeField] private float lerpSpeed;
 
+    [SerializeField] private bool allowFollow = false;
+    [SerializeField] private float followDistance;
+
     BoxCollider box;
     private Coroutine lerpRoutine;
     private Coroutine distanceRoutine;
@@ -55,7 +58,7 @@ public class CameraZone : MonoBehaviour
         }
         else
         {
-            Debug.Log("Changing Follow Cam Settings");
+            //Debug.Log("Changing Follow Cam Settings");
             //Apply New Settings if they are not 0
             if (FOV != 0)
             {
