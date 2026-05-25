@@ -16717,7 +16717,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.800001
+      value: 5.04
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -23663,7 +23663,7 @@ Transform:
   m_GameObject: {fileID: 320946989}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -65.82, y: 49.58, z: 0}
+  m_LocalPosition: {x: 50, y: 18.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42077,7 +42077,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 355a9fdae722f974095c5de0289ae39a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 21.3
+      value: 18.29
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 355a9fdae722f974095c5de0289ae39a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -60875,7 +60875,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: boxSize.x
-      value: 59
+      value: 56.6
       objectReference: {fileID: 0}
     - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: boxSize.y
@@ -60886,12 +60886,20 @@ PrefabInstance:
       value: 85
       objectReference: {fileID: 0}
     - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
+      propertyPath: lerpSpeed
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: staticCam
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: resetOnExit
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
+      propertyPath: followCamDistance
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 3285730352762778510, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: m_Name
@@ -113914,7 +113922,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 23.96
+      value: 21.199997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.z

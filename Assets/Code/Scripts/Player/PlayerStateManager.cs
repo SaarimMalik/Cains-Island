@@ -443,6 +443,7 @@ public class PlayerStateManager : MonoBehaviour
     public void FlipDir(bool right)
     {
         facingRight = right;
+        direction = right ? 1 : -1;
     }
 
     public void Jump()
