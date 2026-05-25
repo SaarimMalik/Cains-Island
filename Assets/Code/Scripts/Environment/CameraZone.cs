@@ -36,7 +36,7 @@ public class CameraZone : MonoBehaviour
     {
         box = GetComponent<BoxCollider>();
         box.isTrigger = true;
-        box.size = boxSize;
+        //box.size = boxSize;
     }
 
 
