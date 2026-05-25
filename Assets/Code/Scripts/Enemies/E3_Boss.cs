@@ -277,7 +277,7 @@ public class E3_Boss : Enemy<E3_State>
             g.hitbox_manager.HitboxAdditionalDataString(40, 1f, true, dir),
             transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(6f, 4f, 1),
+            new Vector3(5f, 3.5f, 1),
             0.1f,
             gameObject,
             true);
@@ -306,7 +306,7 @@ public class E3_Boss : Enemy<E3_State>
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
             transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(6f, 4f, 1),
+            new Vector3(5f, 3.5f, 1),
             0.2f,
             gameObject,
             true);
@@ -344,7 +344,7 @@ public class E3_Boss : Enemy<E3_State>
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
             transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(6f, 4f, 1),
+            new Vector3(5f, 3.5f, 1),
             0.2f,
             gameObject,
             true);
@@ -564,6 +564,9 @@ public class E3_Boss : Enemy<E3_State>
 
             g.ui_manager.redBossBarFill.DOFade(1, 0.5f);
             g.ui_manager.redBossBarBG.DOFade(1, 0.5f);
+
+            for (int i = 0; i < 20; i++)
+                g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir().normalized);
 
             shielded = false;
         }
