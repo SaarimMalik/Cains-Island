@@ -162,7 +162,7 @@ public class E3_Boss : Enemy<E3_State>
             g.hitbox_manager.HitboxAdditionalDataString(40, 0, true, new Vector2(faceDirection, 0)),
             footPosition.position,
             Quaternion.Euler(0, 0, 0),
-            new Vector3(3f, 1f, 1f),
+            new Vector3(5f, 1f, 1f),
             0.2f,
             gameObject,
             true);
@@ -174,7 +174,7 @@ public class E3_Boss : Enemy<E3_State>
         BoxCollider leftShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.left),
-            footPosition.position,
+            footPosition.position + new Vector3(0, 1f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
             3f,
@@ -184,7 +184,7 @@ public class E3_Boss : Enemy<E3_State>
         BoxCollider rightShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.right),
-            footPosition.position,
+            footPosition.position + new Vector3(0, 1f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
             3f,
@@ -223,7 +223,7 @@ public class E3_Boss : Enemy<E3_State>
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, false, new Vector2(faceDirection, 0)),
-            transform.position + new Vector3(faceDirection * 2f, 0),
+            transform.position + new Vector3(faceDirection * 4.5f, 0),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1f, 6f, 1f),
             -1f,
@@ -264,7 +264,7 @@ public class E3_Boss : Enemy<E3_State>
     {
         FacePlayer();
 
-        ac.Play("Attack");
+        ac.Play("Attack2");
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
@@ -275,9 +275,9 @@ public class E3_Boss : Enemy<E3_State>
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(40, 1f, true, dir),
-            transform.position + new Vector3(dir.x * 3f, -1f),
+            transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(6f, 3.5f, 1),
+            new Vector3(6f, 4f, 1),
             0.1f,
             gameObject,
             true);
@@ -293,79 +293,67 @@ public class E3_Boss : Enemy<E3_State>
     {
         FacePlayer();
 
+        ac.Play("Attack1");
+
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
         g.sound_manager.PlaySFX(SFX.TrollAttackLight, false, 0.5f, Random.Range(0.9f, 1.1f));
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.3f);
 
         BoxCollider hitbox1 = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
-            transform.position + new Vector3(dir.x * 2.5f, -1f),
+            transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(4f, 3f, 1),
+            new Vector3(6f, 4f, 1),
             0.2f,
             gameObject,
             true);
+
+        yield return new WaitForSeconds(0.2f);
 
         PathNode node1 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
         //node1 = null;
 
         if (node1 != null)
+        {
+            ac.Play("Run");
             yield return WalkToGroundNode(node1, ATTACK_MOVE_SPEED);
+        }
         else
+        {
+            ac.Play("Idle");
             yield return new WaitForSeconds(0.35f);
+        }
 
         FacePlayer();
+
         dir = faceDirection == 1 ? Vector3.right : Vector3.left;
         rb.linearVelocity = Vector3.zero;
 
-        yield return new WaitForSeconds(0.35f);
+        ac.Play("Attack1");
 
-        BoxCollider hitbox2 = g.hitbox_manager.SpawnBoxHitbox(
-            HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
-            transform.position + new Vector3(dir.x * 2.5f, -1f),
-            Quaternion.Euler(0, 0, 0),
-            new Vector3(4f, 3f, 1),
-            0.2f,
-            gameObject,
-            true);
-
-        PathNode node2 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 4f, edgeNodes);
-        node2 = null;
-
-        if (node2!= null)
-            yield return WalkToGroundNode(node2, ATTACK_MOVE_SPEED);
-        else
-            yield return new WaitForSeconds(0.35f);
-
-        FacePlayer();
         dir = faceDirection == 1 ? Vector3.right : Vector3.left;
         rb.linearVelocity = Vector3.zero;
 
-        yield return new WaitForSeconds(0.45f);
+        yield return new WaitForSeconds(0.3f);
 
         BoxCollider hitbox3 = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
-            transform.position + new Vector3(dir.x * 2.5f, -1f),
+            transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(5f, 3f, 1),
+            new Vector3(6f, 4f, 1),
             0.2f,
             gameObject,
             true);
 
-        PathNode node3 = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 2f, edgeNodes);
-        //node3 = null;
-
-        if (node3 != null)
-            yield return WalkToGroundNode(node3, ATTACK_MOVE_SPEED);
-        else
-            yield return new WaitForSeconds(0.45f);
+        yield return new WaitForSeconds(0.2f);
 
         rb.linearVelocity = Vector3.zero;
+
+        ac.Play("Idle");
 
         yield return new WaitForSeconds(1.5f);
     }
