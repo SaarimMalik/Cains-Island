@@ -1,6 +1,8 @@
 using DG.Tweening;
 using System.Collections;
 using System.Linq;
+using Unity.Cinemachine;
+
 #if UNITY_EDITOR
 using UnityEditor.Animations;
 #endif
@@ -50,6 +52,14 @@ public class E3_Boss : Enemy<E3_State>
 
     [SerializeField] private Transform[] edgeNodePositions;
     private PathNode[] edgeNodes;
+
+    [Header("Intro sequence:")]
+    [SerializeField] private Transform landPos;
+    [SerializeField] private GameObject bgTroll;
+    [SerializeField] private CinemachineImpulseSource is_quarterSecond;
+    [SerializeField] private CinemachineImpulseSource is_halfSecond;
+    [SerializeField] private CinemachineImpulseSource is_second;
+    [SerializeField] private CinemachineImpulseSource is_3seconds;
 
     // Actions:
     private EnemyAction a_scream;
@@ -101,20 +111,54 @@ public class E3_Boss : Enemy<E3_State>
 
     private IEnumerator A_SCREAM()
     {
-        while (Vector3.Distance(g.player.transform.position, transform.position) > 20f)
+        while (Vector3.Distance(g.player.transform.position, transform.position) > 25f)
             yield return null;
 
-        g.ui_manager.FadeInBossName();
+        g.player_inputHandler.inputDisabled = true;
 
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(1.5f);
+
+        is_halfSecond.GenerateImpulseWithForce(0.2f);
+        bgTroll.SetActive(false);
+
+        ParticleSystem stoneWither = g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither,
+            new Vector2(105.27f, 19.18f),
+            Quaternion.Euler(90, 0, 0));
+        stoneWither.transform.position = stoneWither.transform.position + new Vector3(0, 0, 15.7f);
+
+        ParticleSystem smokeWither = g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither,
+            new Vector2(105.27f, 19.18f),
+            Quaternion.Euler(90, 0, 0));
+        stoneWither.transform.position = stoneWither.transform.position + new Vector3(0, 0, 15.7f);
+
+        yield return new WaitForSeconds(3);
+
+        ac.Play("Attack2");
+        yield return new WaitForSeconds(0.3f);
+
+        transform.DOMove(landPos.position + new Vector3(0, enemyHeight / 2f), 0.3f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(0.3f);
+
+        is_halfSecond.GenerateImpulseWithForce(1f);
+
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SpawnLand, landPos.position, Quaternion.Euler(-90, 0, 0));
+
+        yield return new WaitForSeconds(0.4f);
+
+        ac.Play("Idle");
+
+        yield return new WaitForSeconds(0.5f);
 
         g.ui_manager.FadeInBossBar();
 
         g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.6f, 1f);
 
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(1f);
+
         g.combat_tracker.RegisterEnemy(this);
         updateHealthbar = true;
+        g.player_inputHandler.inputDisabled = false;
     }
 
     private IEnumerator A_REPOSITION()

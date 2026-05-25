@@ -6,7 +6,13 @@ public enum Particle
     Alvar_TakeDamage,
     Alvar_LethalDamage,
     E1_TakeDamage,
-    E1_LethalDamage
+    E1_LethalDamage,
+    Troll_SpawnLand,
+    Troll_SlamLand,
+    Troll_SlamAttack,
+    Troll_JumpOffGround,
+    Troll_StoneWither,
+    Troll_SmokeWither
 }
 
 public class ParticleManager : MonoBehaviour
