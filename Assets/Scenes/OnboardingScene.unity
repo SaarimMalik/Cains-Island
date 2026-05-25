@@ -19505,7 +19505,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1951667482}
   - {fileID: 1819156797}
   - {fileID: 2079281001}
   - {fileID: 1025143864}
@@ -277315,6 +277314,7 @@ GameObject:
   - component: {fileID: 1025143864}
   - component: {fileID: 1025143866}
   - component: {fileID: 1025143865}
+  - component: {fileID: 1025143867}
   m_Layer: 0
   m_Name: StuckZone (2)
   m_TagString: Untagged
@@ -277378,6 +277378,18 @@ MonoBehaviour:
   leftBounds: {fileID: 762202944}
   rightBounds: {fileID: 1464666597}
   roomObject: {fileID: 571230688}
+--- !u!114 &1025143867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1025143863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0148c29a87a7a6d4ab77a16dca9fbd3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentObject
 --- !u!1001 &1025199348
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -291398,7 +291410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Witch1
   g: {fileID: 0}
   interactible: 0
-  stuckZone: {fileID: 1951667481}
+  stuckZone: {fileID: 0}
 --- !u!65 &1077453912
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -299142,59 +299154,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
---- !u!1 &1105749516
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1105749517}
-  - component: {fileID: 1105749518}
-  m_Layer: 0
-  m_Name: RightBounds
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1105749517
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1105749516}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.51, y: 0.039, z: 0}
-  m_LocalScale: {x: 0.107172616, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1951667482}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1105749518
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1105749516}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1106027809
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -308724,7 +308683,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 39
+  field of view: 28.6
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -308750,8 +308709,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.032220118, y: 0, z: 0, w: 0.99948084}
-  m_LocalPosition: {x: 163.1, y: 17.496365, z: -23.790981}
+  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
+  m_LocalPosition: {x: 188.08461, y: 31.638891, z: -44.903618}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -391923,7 +391882,7 @@ Transform:
   m_GameObject: {fileID: 1453042085}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -48.82, y: -0.61, z: 0}
+  m_LocalPosition: {x: 135.77, y: 29.28, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -414522,59 +414481,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
---- !u!1 &1537675826
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1537675827}
-  - component: {fileID: 1537675828}
-  m_Layer: 0
-  m_Name: LeftBounds
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1537675827
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1537675826}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.547, y: 0.039, z: 0}
-  m_LocalScale: {x: 0.107172616, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1951667482}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1537675828
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1537675826}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1537765723
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -491262,6 +491168,7 @@ GameObject:
   - component: {fileID: 1819156797}
   - component: {fileID: 1819156796}
   - component: {fileID: 1819156795}
+  - component: {fileID: 1819156798}
   m_Layer: 0
   m_Name: StuckZone
   m_TagString: Untagged
@@ -491325,6 +491232,18 @@ Transform:
   - {fileID: 415131476}
   m_Father: {fileID: 79534045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1819156798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819156794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0148c29a87a7a6d4ab77a16dca9fbd3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentObject
 --- !u!4 &1819433533 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -527671,79 +527590,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
---- !u!1 &1951667479
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1951667482}
-  - component: {fileID: 1951667481}
-  - component: {fileID: 1951667480}
-  m_Layer: 0
-  m_Name: StartStuckZone
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!65 &1951667480
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1951667479}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1951667481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1951667479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7f7c64d418aa337418786f8a85f2100a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ForcePlayerStayDialogue
-  dialogeDone: 0
-  activeFromStart: 1
-  leftBounds: {fileID: 1537675828}
-  rightBounds: {fileID: 1105749518}
-  roomObject: {fileID: 0}
---- !u!4 &1951667482
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1951667479}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -338.64322, y: 3.3085399, z: -17.13325}
-  m_LocalScale: {x: 41.006817, y: 12.01143, z: 20.613}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1537675827}
-  - {fileID: 1105749517}
-  m_Father: {fileID: 79534045}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1951768119 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
@@ -562579,6 +562425,7 @@ GameObject:
   - component: {fileID: 2079281001}
   - component: {fileID: 2079281003}
   - component: {fileID: 2079281002}
+  - component: {fileID: 2079281004}
   m_Layer: 0
   m_Name: StuckZone (1)
   m_TagString: Untagged
@@ -562595,8 +562442,8 @@ Transform:
   m_GameObject: {fileID: 2079281000}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -194.26, y: 24.99, z: -17.13325}
-  m_LocalScale: {x: 22.39099, y: 8.828511, z: 98.44151}
+  m_LocalPosition: {x: -194.26, y: 32.2, z: -17.13325}
+  m_LocalScale: {x: 22.39099, y: 24.27664, z: 98.44151}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1671571447}
@@ -562642,6 +562489,18 @@ MonoBehaviour:
   leftBounds: {fileID: 1671571448}
   rightBounds: {fileID: 1001148983}
   roomObject: {fileID: 571230688}
+--- !u!114 &2079281004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079281000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0148c29a87a7a6d4ab77a16dca9fbd3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PersistentObject
 --- !u!4 &2079311839 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5655616537406277567, guid: 5f04be5661d51be4d96b3575fcdfd63e, type: 3}
