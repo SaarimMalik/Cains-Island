@@ -1,9 +1,12 @@
 using DG.Tweening;
+using JetBrains.Annotations;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.UI;
+using static System.Net.Mime.MediaTypeNames;
 
 public enum OnboardingType
 {
@@ -13,7 +16,8 @@ public enum OnboardingType
     Interact,
     Melee,
     Shoot,
-    Dash
+    Dash,
+    Grapple
 }
 
 public class OnboardingManager : MonoBehaviour
@@ -22,11 +26,17 @@ public class OnboardingManager : MonoBehaviour
 
     private OnboardingType activeOnboardingType = OnboardingType.None;
 
+    private float jumpHoldTimer = 0;
+    private bool doneMeleeTutorial = false;
+    private bool couldGrapple = false;
+
     [Header("Scene objects:")]
     [SerializeField] private CustomPassVolume highlightsPassVolume;
     //private HighlightsMaskPass highlightsPass;
     [SerializeField] private NPC_Witch1 witch;
     [SerializeField] private Enemy flyingEnemy;
+    [SerializeField] private Enemy groundEnemy;
+    [SerializeField] private GameObject grappleTutorial;
 
     [Header("Screen Cover Arrays:")]
     [SerializeField] private GameObject[] moveHighlights;
@@ -57,6 +67,14 @@ public class OnboardingManager : MonoBehaviour
 
     void Update()
     {
+        if (!groundEnemy.gameObject.activeSelf && doneMeleeTutorial)
+        {
+            doneMeleeTutorial = false;
+            SendSignal(OnboardingType.Shoot);
+        }
+
+        grappleTutorial.SetActive(!g.player_stateManager.hookDisabled);
+
         if (activeOnboardingType != OnboardingType.None)
         {
             switch (activeOnboardingType)
@@ -96,6 +114,8 @@ public class OnboardingManager : MonoBehaviour
                         {
                             EndOnboarding();
                             g.player_stateManager.SwitchState(g.player_stateManager.attackOneState);
+
+                            doneMeleeTutorial = true;
                         }
 
                         break;
@@ -116,16 +136,110 @@ public class OnboardingManager : MonoBehaviour
                         if (!flyingEnemy.gameObject.activeSelf)
                         {
                             EndOnboarding();
+                            g.player_stateManager.SwitchState(g.player_stateManager.idleState);
+                            g.input.move.SetDisabled(false);
+                            g.input.jump.SetDisabled(false);
+                            g.input.dash.SetDisabled(false);
                         }
 
                         break;
                     }
                 case OnboardingType.Dash:
                     {
-                        if (g.input.dash.GetDown())
+                        if (g.input.jump.Get() && jumpHoldTimer < g.player_stateManager.stats.jumpHoldTime + 0.1f)
                         {
-                            EndOnboarding();
-                            g.player_stateManager.SwitchState(g.player_stateManager.dashingState);
+                            g.input.move.SetDisabled(true);
+                            g.input.aim.SetDisabled(true);
+                            g.input.attack.SetDisabled(true);
+                            g.input.dash.SetDisabled(true);
+                            g.player_inputHandler.inputDisabled = false;
+                            g.player_stateManager.aiming = false;
+                            g.player_stateManager.SwitchState(g.player_stateManager.airborneState);
+
+                            g.player_stateManager.Jump();
+
+                            jumpHoldTimer += Time.deltaTime;
+                            Time.timeScale = 1;
+                        }
+                        else if (jumpHoldTimer >= g.player_stateManager.stats.jumpHoldTime)
+                        {
+                            g.player_stateManager.FreezePlayer();
+                            Time.timeScale = 0;
+
+                            g.ui_manager.onboardingText.text = "Dash";
+                            g.ui_manager.onboardingKeyText.text = "<size=25>Shift";
+
+                            g.input.dash.SetDisabled(false);
+
+                            if (g.input.dash.GetDown())
+                            {
+                                g.player_stateManager.UnfreezePlayer();
+                                EndOnboarding();
+                                g.player_stateManager.SwitchState(g.player_stateManager.dashingState);
+                                Time.timeScale = 1;
+
+                                g.input.move.SetDisabled(false);
+                                g.input.aim.SetDisabled(false);
+                                g.input.attack.SetDisabled(false);
+                            }
+                        }
+                        else
+                        {
+                            g.player_stateManager.FreezePlayer();
+
+                            if (!g.player_stateManager.GroundCheck())
+                                g.player_stateManager.SwitchState(g.player_stateManager.airborneState);
+
+                            jumpHoldTimer = 0;
+                            Time.timeScale = 1;
+                        }
+
+                        break;
+                    }
+                case OnboardingType.Grapple:
+                    {
+                        g.player_inputHandler.inputDisabled = false;
+                        g.input.move.SetDisabled(true);
+                        g.input.jump.SetDisabled(true);
+                        g.input.dash.SetDisabled(true);
+
+                        if (g.player_stateManager.weapon.grappleMode)
+                        {
+                            if (g.input.aim.Get())
+                            {
+                                g.ui_manager.onboardingText.text = "Shoot";
+                                g.ui_manager.onboardingKeyText.text = "";
+                                g.ui_manager.onboardingKey.sprite = m1Sprite;
+                            }
+                            else
+                            {
+                                g.ui_manager.onboardingText.text = "Aim";
+                                g.ui_manager.onboardingKeyText.text = "";
+                                g.ui_manager.onboardingKey.sprite = m2Sprite;
+                            }
+
+                            if (g.input.grapple.Get() && couldGrapple)
+                            {
+                                EndOnboarding();
+                                g.input.move.SetDisabled(false);
+                                g.input.jump.SetDisabled(false);
+                                g.input.dash.SetDisabled(false);
+
+                                return;
+                            }
+
+                            if (g.player_stateManager.canGrapple)
+                            {
+                                g.ui_manager.onboardingText.text = "Grapple";
+                                g.ui_manager.onboardingKeyText.text = "Q";
+                                g.ui_manager.onboardingKey.sprite = smallKeySprite;
+
+                                couldGrapple = true;
+                            }
+                            else
+                            {
+                                couldGrapple = false;
+                            }
                         }
 
                         break;
@@ -166,11 +280,23 @@ public class OnboardingManager : MonoBehaviour
                 {
                     StartOnboarding(type, "Aim", "", m2Sprite);
 
+                    g.player_stateManager.SwitchState(g.player_stateManager.tutorialState);
+                    g.player_inputHandler.inputDisabled = false;
+                    g.input.move.SetDisabled(true);
+                    g.input.jump.SetDisabled(true);
+                    g.input.dash.SetDisabled(true);
+
                     break;
                 }
             case OnboardingType.Dash:
                 {
-                    StartOnboarding(type, "Dash", "<size=25>Shift", largeKeySprite);
+                    StartOnboarding(type, "Hold jump", "<size=25>Space", largeKeySprite);
+
+                    break;
+                }
+            case OnboardingType.Grapple:
+                {
+                    StartOnboarding(type, "Switch gun", "2", smallKeySprite);
 
                     break;
                 }

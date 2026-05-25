@@ -7,7 +7,8 @@ public class Hazard : MonoBehaviour
     Global g;
 
     private float hurtCooldown = 0f;
-
+    public int damage;
+    private Vector3 damageDir;
     void Awake()
     {
         if (Global.initialized)
@@ -34,6 +35,7 @@ public class Hazard : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
+            damageDir = g.math.AToB(transform.position, other.transform.position).normalized;
             StartCoroutine(Respawn());
 
             hurtCooldown = 1f;
@@ -43,7 +45,9 @@ public class Hazard : MonoBehaviour
 
     private IEnumerator Respawn()
     {
-        g.player_stateManager.DamagePlayer(100, Vector2.up);
+        g.player_stateManager.DamagePlayer(damage, Vector2.left);
+
+        g.player_stateManager.rb.linearVelocity += damageDir * 7.5f;
         //g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
 
         //g.player_stateManager.inputHandler.inputDisabled = true;

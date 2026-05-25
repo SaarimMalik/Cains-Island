@@ -11,7 +11,10 @@ public class PlayerHitStunnedState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
-        if(stateManager.animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f) //animation over
+        var stateInfo = stateManager.animator.GetCurrentAnimatorStateInfo(0);
+        //if (!stateInfo.IsName("AirAttack1")) return;
+        float animationProgress = stateInfo.normalizedTime;
+        if (animationProgress > 0.9f) //animation over
         {
             if (stateManager.currentHealth <= 0)
             {

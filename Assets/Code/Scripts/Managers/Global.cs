@@ -163,6 +163,8 @@ public class Global : MonoBehaviour
 
         current_room = roomObj.GetComponent<Room>();
 
+        
+
         save_data.InitializeRoomPersistentObjectReferences();
         save_data.UpdateRoomPersistentObjectsToListedState();
     }
@@ -202,11 +204,12 @@ public class Global : MonoBehaviour
 
     public void ResetCurrentScene()
     {
+        save_data.UpdateListedRoomPersistentObjects();
+
         ui_manager.FadeOutBossBar();
         combat_tracker.Reset();
         player_stateManager.Reset();
         restartingScene = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-
     }
 }

@@ -12,6 +12,8 @@ public class ForcePlayerStay : MonoBehaviour
 
     private BoxCollider bCollider;
 
+    private bool boundsSpawned= false;
+
     public BoxCollider leftBounds;
     public BoxCollider rightBounds;
 
@@ -19,12 +21,16 @@ public class ForcePlayerStay : MonoBehaviour
     private BoxCollider roomCollider;
     void Start()
     {
+        if(boundsSpawned)
+            gameObject.SetActive(false);
+
         g = Global.Instance;
         bCollider = GetComponent<BoxCollider>();
         leftBounds.gameObject.SetActive(false);
         rightBounds.gameObject.SetActive(false);
 
         roomCollider = roomObject.GetComponent<BoxCollider>();
+
     }
 
     private void OnTriggerEnter(Collider other)
@@ -41,12 +47,14 @@ public class ForcePlayerStay : MonoBehaviour
         {
             if (enemies.Count > 0)
             {
+
             }
             else
             {
+                Debug.Log("Freed");
                 CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
                 camBounds.BoundingVolume = roomCollider;
-                Destroy(gameObject);
+                gameObject.SetActive(false);
             }  
         }
 
@@ -55,16 +63,24 @@ public class ForcePlayerStay : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(enemies.Count > 0)
+        if(boundsSpawned)
         {
-            foreach(Enemy e in enemies)
+            List<Enemy> toRemove = new List<Enemy>();
+            if (enemies.Count > 0)
             {
-                if(!e.gameObject.activeSelf)
+                foreach (Enemy e in enemies)
                 {
-                    enemies.Remove(e);
+                    if (!e.gameObject.activeSelf)
+                    {
+                        toRemove.Add(e);
+                    }
                 }
             }
+
+            foreach (var e in toRemove)
+                enemies.Remove(e);
         }
+        
     }
 
     private void SpawnBounds()
@@ -76,5 +92,7 @@ public class ForcePlayerStay : MonoBehaviour
         CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
 
         camBounds.BoundingVolume = bCollider;
+
+        boundsSpawned = true;
     }
 }

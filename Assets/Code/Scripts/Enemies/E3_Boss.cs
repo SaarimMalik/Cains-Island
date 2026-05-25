@@ -1,6 +1,9 @@
 using DG.Tweening;
 using System.Collections;
 using System.Linq;
+#if UNITY_EDITOR
+using UnityEditor.Animations;
+#endif
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -37,7 +40,13 @@ public class E3_Boss : Enemy<E3_State>
 
     private bool doneHeavy = false;
 
+    private bool rushing = false;
+    private float rushingSinCounterMovementTimer = 0f;
+    [SerializeField] private Transform meshChildObject;
+
     private int faceDirection = -1;
+
+    [SerializeField] private Animator ac;
 
     [SerializeField] private Transform[] edgeNodePositions;
     private PathNode[] edgeNodes;
@@ -52,7 +61,6 @@ public class E3_Boss : Enemy<E3_State>
     private EnemyAction a_heavyPunch;
     private EnemyAction a_attackString;
     private EnemyAction a_retreat;
-
 
     public override void DefineStatesAndActions()
     {
@@ -116,16 +124,22 @@ public class E3_Boss : Enemy<E3_State>
         if (path.pathNodes.Count < 2)
             yield break;
 
+        ac.Play("Run");
         yield return WalkToGroundNode(path.pathNodes[1], WALK_SPEED);
+        //ac.Play("Idle");
     }
 
     private IEnumerator A_GROUND_SLAM()
     {
         FacePlayer();
 
-        yield return new WaitForSeconds(0.25f);
+        ac.Play("Jump1");
+
+        yield return new WaitForSeconds(0.333f);
 
         FacePlayer();
+
+        ac.Play("Jump2");
 
         rb.useGravity = false;
         rb.linearVelocity = Vector3.zero;
@@ -134,7 +148,9 @@ public class E3_Boss : Enemy<E3_State>
 
         transform.DOJump(jumpTargetPos, 0f, 1, 0.5f).SetEase(Ease.Linear);
 
-        yield return new WaitForSeconds(0.85f);
+        yield return new WaitForSeconds(0.75f);
+
+        ac.Play("Jump3");
 
         Vector3 slamTargetPos = new Vector3(jumpTargetPos.x, GROUND_Y);
 
@@ -180,7 +196,9 @@ public class E3_Boss : Enemy<E3_State>
 
         currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
 
-        yield return new WaitForSeconds(0.8f);
+        yield return new WaitForSeconds(0.633f);
+
+        ac.Play("Idle");
 
         groundSlamCooldown = 12f;
     }
@@ -192,9 +210,16 @@ public class E3_Boss : Enemy<E3_State>
 
         FacePlayer();
 
+        ac.Play("Roll1");
+
         g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.45f, 0.9f);
 
         yield return new WaitForSeconds(2f);
+
+        ac.Play("Run1");
+
+        rushing = true;
+        rushingSinCounterMovementTimer = 0;
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, false, new Vector2(faceDirection, 0)),
@@ -207,7 +232,13 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return WalkToGroundNode(node, RUSH_SPEED);
 
+        rushing = false;
+        meshObject.transform.localRotation = Quaternion.Euler(0, meshObject.transform.localEulerAngles.y, 0);
+
         g.sound_manager.PlaySFX(SFX.TrollAttackStrong, false, 0.7f, 0.9f);
+
+        //ac.Play("Roll3");
+        ac.Play("Idle");
 
         Destroy(hitbox.gameObject);
 
@@ -218,7 +249,11 @@ public class E3_Boss : Enemy<E3_State>
 
         currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
 
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(0.5f);
+
+        //ac.Play("Idle");
+
+        yield return new WaitForSeconds(2.5f);
 
         shieldVulnerable = false;
 
@@ -228,6 +263,8 @@ public class E3_Boss : Enemy<E3_State>
     private IEnumerator A_HEAVY_PUNCH()
     {
         FacePlayer();
+
+        ac.Play("Attack");
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
@@ -245,7 +282,11 @@ public class E3_Boss : Enemy<E3_State>
             gameObject,
             true);
 
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(0.3f);
+
+        ac.Play("Idle");
+
+        yield return new WaitForSeconds(1.2f);
     }
 
     private IEnumerator A_ATTACK_STRING()
@@ -338,26 +379,36 @@ public class E3_Boss : Enemy<E3_State>
         if (node == null)
             yield break;
 
+        ac.Play("Back1");
+
         //g.sound_manager.PlaySFX(SFX.TrollRetreat, false, 0.7f, Random.Range(0.9f, 1.1f));
 
         transform.DOJump(node.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.35f).SetEase(Ease.Linear);
 
-        yield return new WaitForSeconds(0.75f);
+        yield return new WaitForSeconds(0.125f);
+
+        ac.Play("Back3");
+
+        yield return new WaitForSeconds(0.225f);
+
+        ac.Play("Idle");
+
+        yield return new WaitForSeconds(0.4f);
 
         currentNode = node;
     }
 
-    private void FacePlayer()
+    private void FacePlayer(bool inverted = false)
     {
         if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
-            FlipX(true);
+            FlipX(!inverted);
         else
-            FlipX(false);
+            FlipX(inverted);
 
         if (HasFlippedX())
-            faceDirection = 1;
+            faceDirection = inverted ? -1 : 1;
         else
-            faceDirection = -1;
+            faceDirection = inverted ? 1 : -1;
     }
 
     public override void OnSpawn()
@@ -395,6 +446,13 @@ public class E3_Boss : Enemy<E3_State>
             faceDirection = 1;
         else
             faceDirection = -1;
+
+        if (rushing)
+        {
+            rushingSinCounterMovementTimer += Time.deltaTime;
+
+            //meshObject.transform.localRotation = Quaternion.Euler(0, meshObject.transform.localEulerAngles.y, rushingSinCounterMovementTimer * 720f);
+        }
     }
 
     private void ScreamStart()

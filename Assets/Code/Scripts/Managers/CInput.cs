@@ -103,6 +103,14 @@ public class CInput : MonoBehaviour
                     else
                         move.rawY = 0f;
 
+                    if (move.disabled)
+                    {
+                        move.x = 0f;
+                        move.y = 0f;
+                        move.rawX = 0;
+                        move.rawY = 0;
+                    }
+
                     break;
                 }
             case "Look":
@@ -124,6 +132,14 @@ public class CInput : MonoBehaviour
                         look.rawY = -1f;
                     else
                         look.rawY = 0f;
+
+                    if (look.disabled)
+                    {
+                        look.x = 0f;
+                        look.y = 0f;
+                        look.rawX = 0;
+                        look.rawY = 0;
+                    }
 
                     break;
                 }
@@ -198,6 +214,8 @@ public class IButton
     public bool get;
     public bool up;
 
+    public bool disabled;
+
     public void Clear()
     {
         down = false;
@@ -206,17 +224,22 @@ public class IButton
 
     public bool GetDown()
     {
-        return down;
+        return disabled ? false : down;
     }
 
     public bool Get()
     {
-        return get;
+        return disabled ? false : get;
     }
 
     public bool GetUp()
     {
-        return up;
+        return disabled ? false : up;
+    }
+
+    public void SetDisabled(bool disable)
+    {
+        disabled = disable;
     }
 }
 
@@ -228,4 +251,11 @@ public class IVector2
 
     public float rawX;
     public float rawY;
+
+    public bool disabled;
+
+    public void SetDisabled(bool disable)
+    {
+        disabled = disable;
+    }
 }
