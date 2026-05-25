@@ -60899,7 +60899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1464941394419701808, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: followCamDistance
-      value: 30
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 3285730352762778510, guid: a0d96630633e44f4c87f3957cc5a96dd, type: 3}
       propertyPath: m_Name
@@ -106920,11 +106920,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 66
+  near clip plane: 0.01
+  far clip plane: 10000
+  field of view: 80.6
   orthographic: 0
-  orthographic size: 5
+  orthographic size: 16
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -106948,8 +106948,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1487516464}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0780096, y: 0, z: 0, w: 0.99695265}
-  m_LocalPosition: {x: -55.1, y: 47.002304, z: -24.810003}
+  m_LocalRotation: {x: 0.01142718, y: 0, z: 0, w: 0.99993473}
+  m_LocalPosition: {x: 95.42, y: 20.19467, z: -17.118153}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
