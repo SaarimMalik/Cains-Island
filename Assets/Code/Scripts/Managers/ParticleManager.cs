@@ -29,7 +29,7 @@ public class ParticleManager : MonoBehaviour
         particles = particleObject.GetComponentsInChildren<ParticleSystem>();
     }
 
-    public ParticleSystem PlayParticleSystem(Particle particle, Vector2 position, Quaternion rotation)
+    public ParticleSystem PlayParticleSystem(Particle particle, Vector3 position, Quaternion rotation)
     {
         ParticleSystem ps = Instantiate(particles[(int)particle]);
         Destroy(ps, ps.main.duration);
