@@ -20181,7 +20181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -34.92
+      value: -35.99
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20189,7 +20189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.1
+      value: -16.21
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67fd69014b02b1498038017b5993b1a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -43411,8 +43411,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.35
-      minScalar: 0.1
+      scalar: 0.5
+      minScalar: 0.15
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -44104,7 +44104,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 30
+        scalar: 35
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -44169,15 +44169,6 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
-          inSlope: 2
-          outSlope: 2
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0
-          outWeight: 0
-        - serializedVersion: 3
-          time: 0.75
           value: 1
           inSlope: 0
           outSlope: 0
@@ -44188,11 +44179,11 @@ ParticleSystem:
         - serializedVersion: 3
           time: 1
           value: 0
-          inSlope: -8.645928
-          outSlope: -8.645928
+          inSlope: -2
+          outSlope: -2
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.08238077
+          inWeight: 0
           outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -48038,7 +48029,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 355a9fdae722f974095c5de0289ae39a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 71.17
+      value: 70.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 355a9fdae722f974095c5de0289ae39a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -51940,7 +51931,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 355a9fdae722f974095c5de0289ae39a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 120
+      value: 121.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 355a9fdae722f974095c5de0289ae39a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -109395,6 +109386,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SK_Troll
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a55fcb826c9339d44b45a935d9456a52, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2060032791732335368, guid: a55fcb826c9339d44b45a935d9456a52, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -112876,11 +112871,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.01
-  far clip plane: 10000
-  field of view: 80.6
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 79.4
   orthographic: 0
-  orthographic size: 16
+  orthographic size: 5
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -112904,8 +112899,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1487516464}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0218148, y: 0, z: 0, w: 0.99976206}
-  m_LocalPosition: {x: 95.42, y: 19.36, z: -16.82}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.93, y: 25.369999, z: -9.77}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -160152,15 +160147,6 @@ ParticleSystem:
         m_Curve:
         - serializedVersion: 3
           time: 0
-          value: 0
-          inSlope: 2
-          outSlope: 2
-          tangentMode: 0
-          weightedMode: 0
-          inWeight: 0
-          outWeight: 0
-        - serializedVersion: 3
-          time: 0.75
           value: 1
           inSlope: 0
           outSlope: 0
@@ -160171,11 +160157,11 @@ ParticleSystem:
         - serializedVersion: 3
           time: 1
           value: 0
-          inSlope: -8.645928
-          outSlope: -8.645928
+          inSlope: -2
+          outSlope: -2
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.08238077
+          inWeight: 0
           outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -160483,7 +160469,7 @@ ParticleSystem:
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 0}
-        key1: {r: 1, g: 1, b: 1, a: 0.21568628}
+        key1: {r: 1, g: 1, b: 1, a: 0.5882353}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}

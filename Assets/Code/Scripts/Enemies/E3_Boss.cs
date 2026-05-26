@@ -121,15 +121,9 @@ public class E3_Boss : Enemy<E3_State>
         is_halfSecond.GenerateImpulseWithForce(0.2f);
         bgTroll.SetActive(false);
 
-        ParticleSystem stoneWither = g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither,
-            new Vector2(105.27f, 19.18f),
-            Quaternion.Euler(90, 0, 0));
-        stoneWither.transform.position = stoneWither.transform.position + new Vector3(0, 0, 15.7f);
+        g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither, new Vector3(105.27f, 19.18f, 15.7f), Quaternion.Euler(90, 0, 0));
 
-        ParticleSystem smokeWither = g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither,
-            new Vector2(105.27f, 19.18f),
-            Quaternion.Euler(90, 0, 0));
-        stoneWither.transform.position = stoneWither.transform.position + new Vector3(0, 0, 15.7f);
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither, new Vector3(105.27f, 19.18f, 15.7f), Quaternion.Euler(90, 0, 0));
 
         yield return new WaitForSeconds(3);
 
@@ -142,7 +136,7 @@ public class E3_Boss : Enemy<E3_State>
 
         is_halfSecond.GenerateImpulseWithForce(1f);
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_SpawnLand, landPos.position, Quaternion.Euler(-90, 0, 0));
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SpawnLand, landPos.position + Vector3.left, Quaternion.Euler(-90, 0, 0));
 
         yield return new WaitForSeconds(0.4f);
 
@@ -209,7 +203,9 @@ public class E3_Boss : Enemy<E3_State>
             new Vector3(5f, 1f, 1f),
             0.2f,
             gameObject,
-            true);
+            false);
+
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SlamLand, footPosition.position, Quaternion.Euler(-90f, 0, 0));
 
         yield return new WaitForSeconds(0.2f);
 
@@ -272,7 +268,7 @@ public class E3_Boss : Enemy<E3_State>
             new Vector3(1f, 6f, 1f),
             -1f,
             gameObject,
-            true);
+            false);
 
         yield return WalkToGroundNode(node, RUSH_SPEED);
 
@@ -324,7 +320,9 @@ public class E3_Boss : Enemy<E3_State>
             new Vector3(5f, 3.5f, 1),
             0.1f,
             gameObject,
-            true);
+            false);
+
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SlamAttack, footPosition.position + (dir * 2f), Quaternion.Euler(dir == Vector3.right ? -70f : -110f, 90f, 0));
 
         yield return new WaitForSeconds(0.3f);
 
@@ -353,7 +351,9 @@ public class E3_Boss : Enemy<E3_State>
             new Vector3(5f, 3.5f, 1),
             0.2f,
             gameObject,
-            true);
+            false);
+
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SlamAttack, footPosition.position + (dir * 2f), Quaternion.Euler(dir == Vector3.right ? -70f : -110f, 90f, 0));
 
         yield return new WaitForSeconds(0.2f);
 
@@ -391,7 +391,9 @@ public class E3_Boss : Enemy<E3_State>
             new Vector3(5f, 3.5f, 1),
             0.2f,
             gameObject,
-            true);
+            false);
+
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SlamAttack, footPosition.position + (dir * 2f), Quaternion.Euler(dir == Vector3.right ? -70f : -110f, 90f, 0));
 
         yield return new WaitForSeconds(0.2f);
 
