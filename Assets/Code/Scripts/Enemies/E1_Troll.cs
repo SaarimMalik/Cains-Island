@@ -61,6 +61,8 @@ public class E1_Troll : Enemy<E1_State>
     private Transform[] roamingNodes;
     private Transform currentRoamingNode;
 
+    private Animator ac;
+
     // Actions:
     private EnemyAction a_roam;
 
@@ -152,6 +154,8 @@ public class E1_Troll : Enemy<E1_State>
         if (path.pathNodes.Count < 2)
             yield break;
 
+        ac.Play("Run");
+
         yield return WalkToGroundNode(path.pathNodes[1], isEnraged ? ENRAGED_PURSUE_SPEED : PURSUE_SPEED);
     }
 
@@ -218,6 +222,8 @@ public class E1_Troll : Enemy<E1_State>
             groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, 15f * attackSpeedMultiplier));
         }
 
+        ac.Play("Attack");
+
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
         g.sound_manager.PlaySFX(SFX.GroundAttack, false, 1f, 1f, transform.position, 20f);
@@ -262,6 +268,8 @@ public class E1_Troll : Enemy<E1_State>
 
             groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, 15f * attackSpeedMultiplier));
         }
+
+        ac.Play("Attack");
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
 
@@ -341,7 +349,7 @@ public class E1_Troll : Enemy<E1_State>
 
     public override void OnSpawn()
     {
-
+        ac = meshObject.transform.GetChild(0).GetComponent<Animator>();
     }
 
     private void OnEnrage()
@@ -464,6 +472,8 @@ public class E1_Troll : Enemy<E1_State>
         {
             enragedTimer = 0f;
         }
+
+        ac.Play("Walk");
     }
 
     private void RoamUpdate()
@@ -507,6 +517,8 @@ public class E1_Troll : Enemy<E1_State>
             g.combat_tracker.RegisterEnemy(this);
             registered = true;
         }
+
+        ac.Play("Run");
     }
 
     private void PursueUpdate()
