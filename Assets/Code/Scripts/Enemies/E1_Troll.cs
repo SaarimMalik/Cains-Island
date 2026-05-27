@@ -236,7 +236,7 @@ public class E1_Troll : Enemy<E1_State>
             new Vector3(1f, 0.5f, 1),
             0.1f,
             gameObject,
-            true);
+            false);
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
@@ -283,7 +283,7 @@ public class E1_Troll : Enemy<E1_State>
             new Vector3(1f, 0.5f, 1),
             0.1f,
             gameObject,
-            true);
+            false);
 
         yield return new WaitForSeconds(1f);
 
@@ -327,7 +327,7 @@ public class E1_Troll : Enemy<E1_State>
             new Vector3(0.72f, 1.63f, 0.2f),
             0.5f / attackSpeedMultiplier,
             gameObject,
-            true);
+            false);
 
         yield return new WaitForSeconds(0.5f);
     }
@@ -412,6 +412,7 @@ public class E1_Troll : Enemy<E1_State>
             OnEnrage();
         }
 
+        /*
         if (enragedTimer > 0f)
         {
             enragedTimer -= Time.deltaTime;
@@ -426,6 +427,7 @@ public class E1_Troll : Enemy<E1_State>
 
         if (kickDirtCooldown > 0f)
             kickDirtCooldown -= Time.deltaTime;
+        */
     }
 
     public override void OnFixedUpdate()
