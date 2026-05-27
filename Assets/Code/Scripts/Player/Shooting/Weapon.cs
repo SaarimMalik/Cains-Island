@@ -102,7 +102,7 @@ public class Weapon : MonoBehaviour
         }
         grappleBulletCopy = Instantiate(grappleBullet, shootPoint.position, Quaternion.identity);
         grappleScript = grappleBulletCopy.GetComponent<Bullets>();
-        grappleScript.bulletDirection = shootPoint.forward;
+        grappleScript.bulletDirection = (stateManager.aimTarget.position - shootPoint.position).normalized;
         grappleScript.isGrapple = true;
         yield return new WaitForSeconds(1f);
     }
