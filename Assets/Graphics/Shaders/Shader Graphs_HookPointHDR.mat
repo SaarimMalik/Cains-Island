@@ -77,19 +77,19 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 1
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
-    - _FlowSpeed: 0.5
-    - _FrenselPower: 1
+    - _FlowSpeed: -2.81
+    - _FrenselPower: 1.68
     - _FrenselStrength: 0.1
     - _Grad_max: 1
     - _Grad_min: -1
     - _MaterialID: 1
     - _MaterialTypeMask: 2
-    - _NoiseContrast: 3
-    - _NoiseScale: 0
+    - _NoiseContrast: 4.98
+    - _NoiseScale: 2.51
     - _OpaqueCullMode: 2
     - _PerPixelSorting: 0
-    - _PulsePower: 8
-    - _PulseSpeed: 3
+    - _PulsePower: 9.92
+    - _PulseSpeed: -1.77
     - _RayTracing: 0
     - _ReceivesSSR: 1
     - _ReceivesSSRTransparent: 0
@@ -125,7 +125,7 @@ Material:
     m_Colors:
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionColorA: {r: 0.9924528, g: 0, b: 0, a: 1}
+    - _EmissionColorA: {r: 0, g: 0.99215686, b: 0.029778633, a: 1}
     - _EmissionColorB: {r: 5.410022, g: 1.2496692, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

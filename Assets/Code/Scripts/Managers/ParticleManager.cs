@@ -12,7 +12,8 @@ public enum Particle
     Troll_SlamAttack,
     Troll_JumpOffGround,
     Troll_StoneWither,
-    Troll_SmokeWither
+    Troll_SmokeWither,
+    Troll_LightUp
 }
 
 public class ParticleManager : MonoBehaviour
