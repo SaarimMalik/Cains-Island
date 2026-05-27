@@ -37,8 +37,8 @@ public class E3_Boss : Enemy<E3_State>
     private const float JUMP_Y = 29.28f;
     private const float GROUND_Y = 19.9f;
 
-    private const float LEFTMOST_X = 76.22348f;
-    private const float RIGHTMOST_X = 114.19f;
+    private const float LEFTMOST_X = 78.22348f;
+    private const float RIGHTMOST_X = 116.19f;
 
     private bool doneHeavy = false;
 
@@ -61,6 +61,7 @@ public class E3_Boss : Enemy<E3_State>
     [SerializeField] private CinemachineImpulseSource is_second;
     [SerializeField] private CinemachineImpulseSource is_3seconds;
     [SerializeField] private Light[] spotLights;
+    private float[] targetIntensities;
 
     // Actions:
     private EnemyAction a_scream;
@@ -118,15 +119,16 @@ public class E3_Boss : Enemy<E3_State>
         {
             float t = timeElapsed / 16.2f;
 
-            float baseIntensity = Mathf.Lerp(0f, 3000f, t);
-
-            foreach (Light light in spotLights)
+            for (int i = 0; i < spotLights.Length; i++)
             {
-                float flickerStrength = Mathf.Lerp(50f, 800f, t);
+                float baseIntensity = Mathf.Lerp(0f, targetIntensities[i], t);
+                Light light = spotLights[i];
 
-                float blink = Mathf.Sin(Time.time * 0.5f + light.GetInstanceID()) * 0.5f + 0.5f;
+                float flickerStrength = 0f;//Mathf.Lerp(50f, 400f, t);
 
-                float noise = Mathf.PerlinNoise(light.GetInstanceID(), Time.time * 4f);
+                float blink = 1f;//Mathf.Sin(Time.time * 0.5f + light.GetInstanceID()) * 0.5f + 0.5f;
+
+                float noise = 1f;//Mathf.PerlinNoise(light.GetInstanceID(), Time.time * 4f);
 
                 float flicker = blink * noise * flickerStrength;
 
@@ -137,38 +139,19 @@ public class E3_Boss : Enemy<E3_State>
             yield return null;
         }
 
-        float fadeTime = 0f;
-        float fadeDuration = 0.25f;
-
-        float[] startIntensities = new float[spotLights.Length];
-
-        for (int i = 0; i < spotLights.Length; i++)
-        {
-            startIntensities[i] = spotLights[i].intensity;
-        }
-
-        while (fadeTime < fadeDuration)
-        {
-            float t = fadeTime / fadeDuration;
-
-            foreach (int i in System.Linq.Enumerable.Range(0, spotLights.Length))
-            {
-                spotLights[i].intensity = Mathf.Lerp(startIntensities[i], 0f, t);
-            }
-
-            fadeTime += Time.deltaTime;
-            yield return null;
-        }
-
         foreach (Light light in spotLights)
-        {
             light.intensity = 0f;
-            light.gameObject.SetActive(false);
-        }
     }
 
     private IEnumerator A_SCREAM()
     {
+        targetIntensities = new float[spotLights.Length];
+        for (int i = 0; i < targetIntensities.Length; i++)
+        {
+            targetIntensities[i] = spotLights[i].intensity;
+            spotLights[i].intensity = 0f;
+        }
+
         g.sound_manager.StopMusic(1f);
 
         while (Vector3.Distance(g.player.transform.position, transform.position) > 25f)
