@@ -182,6 +182,18 @@ public class E3_Boss : Enemy<E3_State>
 
         StartCoroutine(PanInSpotLights());
 
+        ParticleSystem lightParticles = g.particle_manager.PlayParticleSystem(Particle.Troll_LightUp, new Vector3(102.01f, 15.39f, 9.58f), Quaternion.Euler(-90f, 0, 0));
+        var e = lightParticles.emission;
+        e.rateOverTime = 0;
+        DOTween.To(() => lightParticles.emission.rateOverTime.constant,
+            x =>
+            {
+                var emission = lightParticles.emission;
+                emission.rateOverTime = x;
+            },
+            30f,
+            16.2f);
+
         yield return new WaitForSeconds(16.2f);
 
         is_halfSecond.GenerateImpulseWithForce(0.2f);

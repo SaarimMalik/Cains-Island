@@ -24,9 +24,9 @@ public class E1_Troll : Enemy<E1_State>
     private const float PURSUE_SPOT_RANGE = 7.5f;
     private const float PURSUE_STAY_RANGE = 9f;
 
-    private const float ATTACK_SPOT_RANGE = 3f;
-    private const float ATTACK_INIT_RANGE = 6f;
-    private const float ATTACK_STAY_RANGE = 7.5f;
+    private const float ATTACK_SPOT_RANGE = 2f;
+    private const float ATTACK_INIT_RANGE = 4f;
+    private const float ATTACK_STAY_RANGE = 5f;
 
     private const float ENRAGED_PURSUE_STAY_RANGE = 12f;
 
@@ -57,7 +57,7 @@ public class E1_Troll : Enemy<E1_State>
 
     [HideInInspector] public int faceDirection = 1;
 
-    private MeshCollider homeCollider = null;
+    private BoxCollider homeCollider = null;
     private Transform[] roamingNodes;
     private Transform currentRoamingNode;
 
@@ -212,7 +212,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
-        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
+        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -222,23 +222,23 @@ public class E1_Troll : Enemy<E1_State>
             groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, 15f * attackSpeedMultiplier));
         }
 
-        ac.Play("Attack");
+        ac.Play("Attack", 0, 0f);
 
-        yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
+        yield return new WaitForSeconds(0.375f / attackSpeedMultiplier);
 
         g.sound_manager.PlaySFX(SFX.GroundAttack, false, 1f, 1f, transform.position, 20f);
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
-            transform.position + (dir),
+            transform.position + (dir * 0.5f) + new Vector3(0, 0.2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(3, 2, 1),
+            new Vector3(1f, 0.5f, 1),
             0.1f,
             gameObject,
-            true);
+            false);
 
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.25f / attackSpeedMultiplier);
 
         doneAttack1 = true;
     }
@@ -259,7 +259,7 @@ public class E1_Troll : Enemy<E1_State>
 
         yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
 
-        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 2f), 1f, new PathNode[1] { currentNode });
+        PathNode node = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir), 1f, new PathNode[1] { currentNode });
 
         if (node != null)
         {
@@ -269,21 +269,21 @@ public class E1_Troll : Enemy<E1_State>
             groundWalkRoutine = StartCoroutine(WalkToGroundNode(node, 15f * attackSpeedMultiplier));
         }
 
-        ac.Play("Attack");
+        ac.Play("Attack", 0, 0f);
 
-        yield return new WaitForSeconds(0.2f / attackSpeedMultiplier);
+        yield return new WaitForSeconds(0.375f / attackSpeedMultiplier);
 
         g.sound_manager.PlaySFX(SFX.GroundAttack, false, 1f, 1f, transform.position, 20f);
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
-            transform.position + (dir),
+            transform.position + (dir * 0.5f) + new Vector3(0, 0.2f),
             Quaternion.Euler(0, 0, 0),
-            new Vector3(4, 2, 1),
+            new Vector3(1f, 0.5f, 1),
             0.1f,
             gameObject,
-            true);
+            false);
 
         yield return new WaitForSeconds(1f);
 
@@ -307,12 +307,14 @@ public class E1_Troll : Enemy<E1_State>
 
         Vector3 dir = faceDirection == 1 ? Vector3.right : Vector3.left;
 
-        PathNode jumpNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 6.5f), 2f);
+        PathNode jumpNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position + (dir * 3.75f), 2f);
 
         if (jumpNode == null)
         {
             yield break;
         }
+
+        ac.Play("AttackR", 0, 0f);
 
         yield return new WaitForSeconds(0.3f / attackSpeedMultiplier);
 
@@ -322,10 +324,10 @@ public class E1_Troll : Enemy<E1_State>
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
             transform.position,
             Quaternion.Euler(0, 0, 0),
-            new Vector3(1.25f, 3f, 0.2f),
+            new Vector3(0.72f, 1.63f, 0.2f),
             0.5f / attackSpeedMultiplier,
             gameObject,
-            true);
+            false);
 
         yield return new WaitForSeconds(0.5f);
     }
@@ -341,6 +343,8 @@ public class E1_Troll : Enemy<E1_State>
 
         if (groundWalkRoutine != null)
             StopCoroutine(groundWalkRoutine);
+
+        ac.Play("Stun");
 
         yield return GroundEnemyKnockback(knockbackDir);
 
@@ -366,7 +370,7 @@ public class E1_Troll : Enemy<E1_State>
             && !Physics.Raycast(footPosition.position, Vector3.down, out hit, 0.2f, g.foregroundLayer))
             return;
 
-        MeshCollider hitCollider = hit.collider.GetComponent<MeshCollider>();
+        BoxCollider hitCollider = hit.collider.GetComponent<BoxCollider>();
 
         if (hitCollider == null)
             return;
@@ -391,6 +395,8 @@ public class E1_Troll : Enemy<E1_State>
 
     public override void OnUpdate()
     {
+        ac.speed = attackSpeedMultiplier;
+
         if (homeCollider == null)
         {
             FindHome();
@@ -406,6 +412,7 @@ public class E1_Troll : Enemy<E1_State>
             OnEnrage();
         }
 
+        /*
         if (enragedTimer > 0f)
         {
             enragedTimer -= Time.deltaTime;
@@ -420,6 +427,7 @@ public class E1_Troll : Enemy<E1_State>
 
         if (kickDirtCooldown > 0f)
             kickDirtCooldown -= Time.deltaTime;
+        */
     }
 
     public override void OnFixedUpdate()
