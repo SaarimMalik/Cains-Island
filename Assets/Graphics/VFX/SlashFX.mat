@@ -70,8 +70,8 @@ Material:
     - _ConservativeDepthOffsetEnable: 0
     - _CoreHeight: 0.53
     - _CoreWidth: 0.36
-    - _Core_Height: 0.37
-    - _Core_Width: 0.82
+    - _Core_Height: 0.5
+    - _Core_Width: 5
     - _CullMode: 0
     - _CullModeForward: 0
     - _DepthOffsetEnable: 0
@@ -86,12 +86,12 @@ Material:
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
     - _Height: 0.19
-    - _Mask_Size: 0.361
+    - _Mask_Size: 0.524
     - _OpaqueCullMode: 1
     - _OuterHeight: 1
     - _OuterWidth: 0.33
     - _Outer_Height: 1.86
-    - _Outer_Width: 3.3
+    - _Outer_Width: 3.81
     - _PerPixelSorting: 0
     - _RenderQueueType: 4
     - _Roundness: 1
@@ -123,7 +123,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _CoreColor: {r: 766.99603, g: 0, b: 0, a: 0}
-    - _Core_Color: {r: 1, g: 0, b: 0, a: 0}
+    - _Core_Color: {r: 4, g: 0, b: 0, a: 0}
     - _DistortionTiling: {r: 0.6, g: 6, b: 0, a: 0}
     - _Distortion_Speed: {r: 0.53, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
@@ -131,6 +131,6 @@ Material:
     - _InnerColor: {r: 0.82641506, g: 0.17931636, b: 0.17931636, a: 0}
     - _OuterColor: {r: 0, g: 0, b: 0, a: 0}
     - _Outer_Color: {r: 0, g: 0, b: 0, a: 0}
-    - _Start_Color: {r: 10325.806, g: 2240.5034, b: 2240.5034, a: 0}
+    - _Start_Color: {r: 0.2754717, g: 0.088878594, b: 0.088878594, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
