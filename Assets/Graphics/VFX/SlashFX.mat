@@ -68,13 +68,15 @@ Material:
     - _AlphaSrcBlend: 1
     - _BlendMode: 0
     - _ConservativeDepthOffsetEnable: 0
-    - _CoreHeight: 0.18
-    - _CoreWidth: 1.17
+    - _CoreHeight: 0.53
+    - _CoreWidth: 0.36
+    - _Core_Height: 0.37
+    - _Core_Width: 0.82
     - _CullMode: 0
     - _CullModeForward: 0
     - _DepthOffsetEnable: 0
-    - _Distortion: 0.25
-    - _DistortionScale: 25
+    - _Distortion: 0.236
+    - _DistortionScale: 15.68
     - _DoubleSidedEnable: 0
     - _DoubleSidedGIMode: 0
     - _DoubleSidedNormalMode: 2
@@ -83,15 +85,19 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 0
     - _EnableFogOnTransparent: 1
     - _ExcludeFromTUAndAA: 0
-    - _Height: 0.5
+    - _Height: 0.19
+    - _Mask_Size: 0.361
     - _OpaqueCullMode: 1
-    - _OuterHeight: 0.5
-    - _OuterWidth: 1
+    - _OuterHeight: 1
+    - _OuterWidth: 0.33
+    - _Outer_Height: 1.86
+    - _Outer_Width: 3.3
     - _PerPixelSorting: 0
     - _RenderQueueType: 4
     - _Roundness: 1
-    - _Scroll: 0.04
+    - _Scroll: -0.08
     - _SrcBlend: 1
+    - _Start_Color_Lerp: 0.558
     - _StencilRef: 0
     - _StencilRefDepth: 1
     - _StencilRefDistortionVec: 4
@@ -108,17 +114,23 @@ Material:
     - _TransparentSortPriority: 0
     - _TransparentWritingMotionVec: 0
     - _TransparentZWrite: 1
+    - _UV_Scroll: 1
+    - _UV_Start_Color_Lerp_Z: 1
     - _UseShadowThreshold: 0
-    - _Width: 0.6
+    - _Width: 1.32
     - _ZTestDepthEqualForOpaque: 4
     - _ZTestTransparent: 4
     - _ZWrite: 1
     m_Colors:
-    - _CoreColor: {r: 95.874504, g: 0, b: 0, a: 0}
-    - _DistortionTiling: {r: 0.4, g: 5, b: 0, a: 0}
+    - _CoreColor: {r: 766.99603, g: 0, b: 0, a: 0}
+    - _Core_Color: {r: 1, g: 0, b: 0, a: 0}
+    - _DistortionTiling: {r: 0.6, g: 6, b: 0, a: 0}
+    - _Distortion_Speed: {r: 0.53, g: 0, b: 0, a: 0}
     - _DoubleSidedConstants: {r: 1, g: 1, b: -1, a: 0}
     - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
     - _InnerColor: {r: 0.82641506, g: 0.17931636, b: 0.17931636, a: 0}
     - _OuterColor: {r: 0, g: 0, b: 0, a: 0}
+    - _Outer_Color: {r: 0, g: 0, b: 0, a: 0}
+    - _Start_Color: {r: 10325.806, g: 2240.5034, b: 2240.5034, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
