@@ -253,7 +253,7 @@ public abstract class Enemy : MonoBehaviour
             FlipX(true);
         }
 
-        while (Vector2.Distance(footPosition.position, node.position) > 0.2f)
+        while (Vector2.Distance(footPosition.position, node.position) > 0.3f)
         {
             if (node.position.y > footPosition.position.y + 0.5f)
             {
