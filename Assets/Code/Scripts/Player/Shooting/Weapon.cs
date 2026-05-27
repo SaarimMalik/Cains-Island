@@ -84,7 +84,7 @@ public class Weapon : MonoBehaviour
         }
         hurtBulletCopy = Instantiate(hurtBullet, shootPoint.position, Quaternion.identity); //make bullet
         bulletScript = hurtBulletCopy.GetComponent<Bullets>();
-        bulletScript.bulletDirection = shootPoint.forward;
+        bulletScript.bulletDirection = (stateManager.aimTarget.position - shootPoint.position).normalized;
         //g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         yield return new WaitForSeconds(1f);
       
