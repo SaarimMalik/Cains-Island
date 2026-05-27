@@ -24,7 +24,7 @@ RenderSettings:
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 4
+  m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
@@ -30901,7 +30901,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: f079445b01e7bdb438aa8f32de91dafd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30943,7 +30943,7 @@ Transform:
   m_GameObject: {fileID: 126635166}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.015554883, z: -0, w: 0.99987906}
-  m_LocalPosition: {x: 206.56602, y: 0.97, z: -0.18771744}
+  m_LocalPosition: {x: 206.31, y: 0.99, z: -0.18}
   m_LocalScale: {x: 0.287, y: 0.287, z: 0.287}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36480,7 +36480,7 @@ Transform:
   m_GameObject: {fileID: 145083897}
   serializedVersion: 2
   m_LocalRotation: {x: -0.22977228, y: -0, z: -0, w: 0.9732445}
-  m_LocalPosition: {x: 205.18, y: 0.9, z: -1.2}
+  m_LocalPosition: {x: 207.83, y: 1.73, z: -2.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -292926,7 +292926,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPC_Witch1
   g: {fileID: 0}
   interactible: 0
-  stuckZone: {fileID: 0}
 --- !u!65 &1077453912
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -310283,7 +310282,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 50.4
+  field of view: 63.5
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -310309,8 +310308,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.061745755, y: 0.000028014992, z: -0.00045284952, w: 0.9980918}
-  m_LocalPosition: {x: 205.70462, y: 2.5697231, z: -14.332287}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 312.82, y: -1.5200005, z: -21.145031}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
