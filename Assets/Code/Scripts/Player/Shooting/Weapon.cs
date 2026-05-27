@@ -84,7 +84,7 @@ public class Weapon : MonoBehaviour
         }
         hurtBulletCopy = Instantiate(hurtBullet, shootPoint.position, Quaternion.identity); //make bullet
         bulletScript = hurtBulletCopy.GetComponent<Bullets>();
-        bulletScript.bulletDirection = shootPoint.forward;
+        bulletScript.bulletDirection = (stateManager.aimTarget.position - shootPoint.position).normalized;
         //g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);
         yield return new WaitForSeconds(1f);
       
@@ -102,7 +102,7 @@ public class Weapon : MonoBehaviour
         }
         grappleBulletCopy = Instantiate(grappleBullet, shootPoint.position, Quaternion.identity);
         grappleScript = grappleBulletCopy.GetComponent<Bullets>();
-        grappleScript.bulletDirection = shootPoint.forward;
+        grappleScript.bulletDirection = (stateManager.aimTarget.position - shootPoint.position).normalized;
         grappleScript.isGrapple = true;
         yield return new WaitForSeconds(1f);
     }

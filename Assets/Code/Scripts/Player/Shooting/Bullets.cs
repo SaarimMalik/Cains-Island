@@ -47,6 +47,10 @@ public class Bullets : MonoBehaviour
         {
             rb.linearVelocity = bulletDirection.normalized * speed * Time.fixedDeltaTime;
         }
+        else
+        {
+                       rb.linearVelocity = Vector3.zero;
+        }
     }
 
     private IEnumerator BulletLife()

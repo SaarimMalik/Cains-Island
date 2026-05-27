@@ -37,8 +37,8 @@ public class E3_Boss : Enemy<E3_State>
     private const float JUMP_Y = 29.28f;
     private const float GROUND_Y = 19.9f;
 
-    private const float LEFTMOST_X = 76.22348f;
-    private const float RIGHTMOST_X = 114.19f;
+    private const float LEFTMOST_X = 78.22348f;
+    private const float RIGHTMOST_X = 116.19f;
 
     private bool doneHeavy = false;
 
@@ -60,6 +60,8 @@ public class E3_Boss : Enemy<E3_State>
     [SerializeField] private CinemachineImpulseSource is_halfSecond;
     [SerializeField] private CinemachineImpulseSource is_second;
     [SerializeField] private CinemachineImpulseSource is_3seconds;
+    [SerializeField] private Light[] spotLights;
+    private float[] targetIntensities;
 
     // Actions:
     private EnemyAction a_scream;
@@ -109,23 +111,82 @@ public class E3_Boss : Enemy<E3_State>
         a_retreat.action = A_RETREAT;
     }
 
+    private IEnumerator PanInSpotLights()
+    {
+        float timeElapsed = 0f;
+
+        while (timeElapsed < 16.2f)
+        {
+            float t = timeElapsed / 16.2f;
+
+            for (int i = 0; i < spotLights.Length; i++)
+            {
+                float baseIntensity = Mathf.Lerp(0f, targetIntensities[i], t);
+                Light light = spotLights[i];
+
+                float flickerStrength = 0f;//Mathf.Lerp(50f, 400f, t);
+
+                float blink = 1f;//Mathf.Sin(Time.time * 0.5f + light.GetInstanceID()) * 0.5f + 0.5f;
+
+                float noise = 1f;//Mathf.PerlinNoise(light.GetInstanceID(), Time.time * 4f);
+
+                float flicker = blink * noise * flickerStrength;
+
+                light.intensity = baseIntensity + flicker;
+            }
+
+            timeElapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        foreach (Light light in spotLights)
+            light.intensity = 0f;
+    }
+
     private IEnumerator A_SCREAM()
     {
+        targetIntensities = new float[spotLights.Length];
+        for (int i = 0; i < targetIntensities.Length; i++)
+        {
+            targetIntensities[i] = spotLights[i].intensity;
+            spotLights[i].intensity = 0f;
+        }
+
+        g.sound_manager.StopMusic(1f);
+
         while (Vector3.Distance(g.player.transform.position, transform.position) > 25f)
             yield return null;
 
+        g.sound_manager.PlaySFX(SFX.TrollIntro, false, 0.5f, 1f);
+
         g.player_inputHandler.inputDisabled = true;
 
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
+
+        StartCoroutine(PanInSpotLights());
+
+        ParticleSystem lightParticles = g.particle_manager.PlayParticleSystem(Particle.Troll_LightUp, new Vector3(102.01f, 15.39f, 9.58f), Quaternion.Euler(-90f, 0, 0));
+        var e = lightParticles.emission;
+        e.rateOverTime = 0;
+        DOTween.To(() => lightParticles.emission.rateOverTime.constant,
+            x =>
+            {
+                var emission = lightParticles.emission;
+                emission.rateOverTime = x;
+            },
+            30f,
+            16.2f);
+
+        yield return new WaitForSeconds(16.2f);
 
         is_halfSecond.GenerateImpulseWithForce(0.2f);
         bgTroll.SetActive(false);
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither, new Vector3(105.27f, 19.18f, 15.7f), Quaternion.Euler(90, 0, 0));
+        g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither, new Vector3(103.1f, 19.18f, 9.8f), Quaternion.Euler(90, 0, 0));
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither, new Vector3(105.27f, 19.18f, 15.7f), Quaternion.Euler(90, 0, 0));
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither, new Vector3(103.1f, 19.18f, 9.8f), Quaternion.Euler(90, 0, 0));
 
-        yield return new WaitForSeconds(3);
+        yield return new WaitForSeconds(4.3f);
 
         ac.Play("Attack2");
         yield return new WaitForSeconds(0.3f);
@@ -146,7 +207,7 @@ public class E3_Boss : Enemy<E3_State>
 
         g.ui_manager.FadeInBossBar();
 
-        g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.6f, 1f);
+        //g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.6f, 1f);
 
         yield return new WaitForSeconds(1f);
 
@@ -205,9 +266,9 @@ public class E3_Boss : Enemy<E3_State>
             gameObject,
             false);
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_SlamLand, footPosition.position, Quaternion.Euler(-90f, 0, 0));
-
         yield return new WaitForSeconds(0.2f);
+
+        g.particle_manager.PlayParticleSystem(Particle.Troll_SlamLand, footPosition.position, Quaternion.Euler(-90f, 0, 0));
 
         g.sound_manager.PlaySFX(SFX.TrollAttackStrong, false, 0.7f, 1f);
 

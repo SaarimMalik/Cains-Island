@@ -41,6 +41,8 @@ public class E2_Flying : Enemy<E2_State>
 
     public bool staticEnemy = false;
 
+    private Animator ac;
+
     // Actions:
     EnemyAction a_roam;
 
@@ -81,6 +83,8 @@ public class E2_Flying : Enemy<E2_State>
 
     private IEnumerator A_ROAM()
     {
+        ac.Play("Idle");
+
         bool skipWalk = false;
 
         int random = Random.Range(0, roamingNodes.Length);
@@ -111,6 +115,8 @@ public class E2_Flying : Enemy<E2_State>
 
     private IEnumerator A_PURSUE()
     {
+        ac.Play("Idle");
+
         Vector2 toPlayer = g.math.AToB(transform.position, g.player.transform.position).normalized;
         if (toPlayer.x < 0)
         {
@@ -139,7 +145,11 @@ public class E2_Flying : Enemy<E2_State>
         rb.linearVelocity = Vector3.zero;
         throwBoneDelayTimer = 5f;
 
-        yield return new WaitForSeconds(0.35f);
+        FacePlayer();
+
+        ac.Play("Attack");
+
+        yield return new WaitForSeconds(0.21f);
 
         GameObject bone = Instantiate(g.combat_tracker.enemy2BonePrefab, transform.position, Quaternion.identity);
         Rigidbody boneRB = bone.GetComponent<Rigidbody>();
@@ -152,11 +162,13 @@ public class E2_Flying : Enemy<E2_State>
 
         boneRB.AddForce(dir * 105f * xDistanceMagnitude, ForceMode.Force);
 
-        yield return new WaitForSeconds(0.35f);
+        yield return new WaitForSeconds(0.49f);
     }
 
     private IEnumerator A_ATTACK()
     {
+        ac.Play("Swoop1");
+
         float chargeTimer = 0.5f;
         float startChargeTime = chargeTimer;
 
@@ -190,6 +202,7 @@ public class E2_Flying : Enemy<E2_State>
 
             //Debug.Log(chargeTimer);
         }
+
         g.sound_manager.PlaySFX(SFX.FlyingAttack, false, 1f, 1f, transform.position, 20f);
         Vector2 target = g.player.transform.position;
         Vector2 dir = g.math.AToB(transform.position, g.player.transform.position).normalized;
@@ -201,10 +214,13 @@ public class E2_Flying : Enemy<E2_State>
             g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
             transform.position,
             Quaternion.Euler(0, 0, 0),
-            new Vector3(1.5f, 1.5f, 0.2f),
-            -1f,
+            new Vector3(0.75f, 1.25f, 0.2f),
+            1f,
             gameObject,
-            true);
+            false);
+
+        ac.Play("Swoop2");
+        bool playedSwoop3 = false;
 
         while (Vector3.Distance(transform.position, target) > 0.25f && maxTimer > 0)
         {
@@ -220,18 +236,25 @@ public class E2_Flying : Enemy<E2_State>
             vel = Vector3.MoveTowards(vel, targetVel, 80f * Time.fixedDeltaTime);
             rb.linearVelocity = vel;
 
+            if (!playedSwoop3 && maxTimer <= 0.5f)
+            {
+                playedSwoop3 = true;
+                ac.Play("Swoop3");
+            }
+
             yield return new WaitForFixedUpdate();
             maxTimer -= Time.fixedDeltaTime;
         }
 
-        Destroy(hitbox.gameObject);
+        if (hitbox != null)
+            Destroy(hitbox.gameObject);
 
         attackDelayTimer = 1f;
     }
 
     public override void OnSpawn()
     {
-
+        ac = GetComponent<Animator>();
     }
 
     private void FindHome()
@@ -257,6 +280,19 @@ public class E2_Flying : Enemy<E2_State>
 
         if (nodes.Count > 1)
             roamingNodes = nodes.ToArray();
+    }
+
+    private void FacePlayer(bool inverted = false)
+    {
+        if (g.math.AToB(transform.position, g.player.transform.position).normalized.x > 0)
+            FlipX(!inverted);
+        else
+            FlipX(inverted);
+
+        if (HasFlippedX())
+            faceDirection = inverted ? -1 : 1;
+        else
+            faceDirection = inverted ? 1 : -1;
     }
 
     public override void OnUpdate()
