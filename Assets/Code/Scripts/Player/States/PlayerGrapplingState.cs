@@ -70,7 +70,7 @@ public class PlayerGrapplingState : PlayerBaseState
     public override void ExitState(PlayerStateManager stateManager)
     {
         stateManager.playerAudio.PlayPullEnd();
-
+        stateManager.SuperJump();
         stateManager.rb.useGravity = true;
         stateManager.canGrapple = false;
         if(stateManager.grappleRoutine != null)

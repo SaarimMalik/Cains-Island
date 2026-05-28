@@ -258,7 +258,7 @@ public class E3_Boss : Enemy<E3_State>
         rb.useGravity = true;
 
         g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(40, 0, true, new Vector2(faceDirection, 0)),
+            g.hitbox_manager.HitboxAdditionalDataString(25, 0, true, new Vector2(faceDirection, 0)),
             footPosition.position,
             Quaternion.Euler(0, 0, 0),
             new Vector3(5f, 1f, 1f),
@@ -274,7 +274,7 @@ public class E3_Boss : Enemy<E3_State>
 
         BoxCollider leftShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.left),
+            g.hitbox_manager.HitboxAdditionalDataString(8, 2f, true, Vector2.left),
             footPosition.position + new Vector3(0, 1f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
@@ -284,7 +284,7 @@ public class E3_Boss : Enemy<E3_State>
 
         BoxCollider rightShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 2f, true, Vector2.right),
+            g.hitbox_manager.HitboxAdditionalDataString(8, 2f, true, Vector2.right),
             footPosition.position + new Vector3(0, 1f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
@@ -375,7 +375,7 @@ public class E3_Boss : Enemy<E3_State>
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(40, 1f, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(20, 1f, true, dir),
             transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(5f, 3.5f, 1),
@@ -406,7 +406,7 @@ public class E3_Boss : Enemy<E3_State>
 
         BoxCollider hitbox1 = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(10, 0, true, dir),
             transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(5f, 3.5f, 1),
@@ -446,7 +446,7 @@ public class E3_Boss : Enemy<E3_State>
 
         BoxCollider hitbox3 = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(10, 0, true, dir),
             transform.position + new Vector3(dir.x * 3.5f, -2f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(5f, 3.5f, 1),

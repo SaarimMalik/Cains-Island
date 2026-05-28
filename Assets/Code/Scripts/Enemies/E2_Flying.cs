@@ -211,7 +211,7 @@ public class E2_Flying : Enemy<E2_State>
         float startMaxTimer = maxTimer;
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(8, 0, true, dir),
             transform.position,
             Quaternion.Euler(0, 0, 0),
             new Vector3(0.75f, 1.25f, 0.2f),
