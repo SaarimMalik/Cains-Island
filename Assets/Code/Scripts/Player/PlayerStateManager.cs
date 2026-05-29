@@ -537,7 +537,7 @@ public class PlayerStateManager : MonoBehaviour
 
     public void AttackSlash()
     {
-        g.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, slashPoint.position, slashPoint.rotation);
+        //g.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, slashPoint.position, slashPoint.rotation);
     }
 
     public void DealMeleeDamage(int damage)
