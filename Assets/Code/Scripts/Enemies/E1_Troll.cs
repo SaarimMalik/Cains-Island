@@ -181,7 +181,7 @@ public class E1_Troll : Enemy<E1_State>
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 1f, true, faceDirection == 1 ? Vector2.right : Vector2.left),
+            g.hitbox_manager.HitboxAdditionalDataString(10, 1f, true, faceDirection == 1 ? Vector2.right : Vector2.left),
             dirtPos,
             Quaternion.Euler(0, 0, (faceDirection * 30) + 90),
             new Vector3(1, 1, 1),
@@ -230,7 +230,7 @@ public class E1_Troll : Enemy<E1_State>
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(8, 0, true, dir),
             transform.position + (dir * 0.5f) + new Vector3(0, 0.2f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1f, 0.5f, 1),
@@ -277,7 +277,7 @@ public class E1_Troll : Enemy<E1_State>
 
         BoxCollider hitbox = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(10, 0, true, dir),
             transform.position + (dir * 0.5f) + new Vector3(0, 0.2f),
             Quaternion.Euler(0, 0, 0),
             new Vector3(1f, 0.5f, 1),
@@ -321,7 +321,7 @@ public class E1_Troll : Enemy<E1_State>
         transform.DOJump(jumpNode.position + new Vector2(0, enemyHeight / 2f), 1f, 1, 0.5f / attackSpeedMultiplier).SetEase(Ease.Linear).SetId(actionTweenID);
 
         g.hitbox_manager.SpawnBoxHitbox(HitboxTarget.Player,
-            g.hitbox_manager.HitboxAdditionalDataString(20, 0, true, dir),
+            g.hitbox_manager.HitboxAdditionalDataString(10, 0, true, dir),
             transform.position,
             Quaternion.Euler(0, 0, 0),
             new Vector3(0.72f, 1.63f, 0.2f),
