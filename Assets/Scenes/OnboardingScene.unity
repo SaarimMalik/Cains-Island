@@ -338874,7 +338874,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1.19, y: 1.35, z: 1.11}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &627443977
 PrefabInstance:
@@ -504401,7 +504401,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1.06, y: 1.04, z: 1.04}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &926563132
 GameObject:
@@ -830155,6 +830155,7 @@ MonoBehaviour:
   g: {fileID: 0}
   interactible: 1
   witchNpc: {fileID: 692782435}
+  blocker: {fileID: 0}
 --- !u!4 &1527403021 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 71138239ee64ddd429349ea409d13c43, type: 3}

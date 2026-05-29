@@ -54,15 +54,17 @@ public class PlayerStateManager : MonoBehaviour
     //--------GAMEOBJECTS--------------------------
     [Header("Referemce Transforms")]
     public Transform aimTarget;
-    public Transform gunAimPoint;
     public Transform meleePoint;
 
     public Transform tempMeleePoint;
     public Transform airMeleePoint;
+
+    public Transform slashPoint;
     
 
     [HideInInspector] public Vector3 grapplePoint;
     [SerializeField] private Transform groundCheck;
+    public Transform shootPoint;
     //[SerializeField] private Transform ledgeDetectPos;
     //[SerializeField] private Transform wallDetectPos;
     [HideInInspector] public Vector3 pushVelocity;
@@ -381,41 +383,45 @@ public class PlayerStateManager : MonoBehaviour
         {
             if (g.input.onController)
             {
-                if (g.input.look.x > 0)  //cursor to your right
-                {
-                    transform.rotation = Quaternion.Euler(0, 270, 0);
-                    direction = 1;
-                }
-                else if (g.input.look.x < 0)
-                {
-                    transform.rotation = Quaternion.Euler(0, 90, 0);
-                    direction = -1;
-                }
-                else
-                {
-                    if (g.input.move.x > 0)
-                    {
-                        transform.rotation = Quaternion.Euler(0, 270, 0);
-                        direction = 1;
-                    }
-                    else
-                    {
-                        transform.rotation = Quaternion.Euler(0, 90, 0);
-                        direction = -1;
-                    }
-                }
+                //if (g.input.look.x > 0)  //cursor to your right
+                //{
+                //    transform.rotation = Quaternion.Euler(0, 270, 0);
+                //    direction = 1;
+                //}
+                //else if (g.input.look.x < 0)
+                //{
+                //    transform.rotation = Quaternion.Euler(0, 90, 0);
+                //    direction = -1;
+                //}
+                //else
+                //{
+                //    if (g.input.move.x > 0)
+                //    {
+                //        transform.rotation = Quaternion.Euler(0, 270, 0);
+                //        direction = 1;
+                //    }
+                //    else
+                //    {
+                //        transform.rotation = Quaternion.Euler(0, 90, 0);
+                //        direction = -1;
+                //    }
+                //}
             }
             else
             {
                 if (mouseWorldposition.x > transform.position.x)  //cursor to your right
                 {
-                    transform.rotation = Quaternion.Euler(0, 270, 0);
                     direction = 1;
+                    transform.rotation = Quaternion.Euler(0, 270, 0);
+                    
+                    facingRight = true;
                 }
                 else
                 {
-                    transform.rotation = Quaternion.Euler(0, 90, 0);
                     direction = -1;
+                    transform.rotation = Quaternion.Euler(0, 90, 0);
+                    
+                    facingRight = false;
                 }
             }
             
@@ -527,6 +533,11 @@ public class PlayerStateManager : MonoBehaviour
     public void ApplyJumpVel()
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
+    }
+
+    public void AttackSlash()
+    {
+        g.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, slashPoint.position, slashPoint.rotation);
     }
 
     public void DealMeleeDamage(int damage)
