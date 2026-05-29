@@ -30,6 +30,7 @@ public class CameraZone : MonoBehaviour
     void Start()
     {
         g = Global.Instance;
+        cineCam.Priority = 0;
     }
 
     private void Awake()
@@ -49,57 +50,58 @@ public class CameraZone : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(staticCam)
+        
+        if(other.CompareTag("Player"))
         {
-            if (other.CompareTag("Player"))
+            if (staticCam)
             {
                 cineCam.Priority = 11;
             }
-        }
-        else
-        {
-            //Debug.Log("Changing Follow Cam Settings");
-            //Apply New Settings if they are not 0
-            if (FOV != 0)
+            else
             {
-                if (lerpRoutine != null) StopCoroutine(lerpRoutine);
-                lerpRoutine = StartCoroutine(LerpFOV(FOV));
+                //Apply New Settings if they are not 0
+                if (FOV != 0)
+                {
+                    if (lerpRoutine != null) StopCoroutine(lerpRoutine);
+                    lerpRoutine = StartCoroutine(LerpFOV(FOV));
 
-            }
+                }
 
-            if (followCamDistance != 0)
-            {
-                if (distanceRoutine != null) StopCoroutine(distanceRoutine);
-                distanceRoutine = StartCoroutine(LerpDistance(followCamDistance));
-            }
-            if(followCamOffset != 0)
-            {
-                if (offsetRoutine != null) StopCoroutine(offsetRoutine);
-                offsetRoutine = StartCoroutine(LerpOffset(followCamOffset));
+                if (followCamDistance != 0)
+                {
+                    if (distanceRoutine != null) StopCoroutine(distanceRoutine);
+                    distanceRoutine = StartCoroutine(LerpDistance(followCamDistance));
+                }
+                if (followCamOffset != 0)
+                {
+                    if (offsetRoutine != null) StopCoroutine(offsetRoutine);
+                    offsetRoutine = StartCoroutine(LerpOffset(followCamOffset));
+                }
             }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if(resetOnExit)
+
+        if (other.CompareTag("Player"))
         {
-            if (staticCam)
+            if (resetOnExit)
             {
-                if (other.CompareTag("Player"))
+                if (staticCam)
                 {
                     cineCam.Priority = 9;
                 }
-            }
-            else
-            {
-                //Revert of Default Settings
-                if (lerpRoutine != null) StopCoroutine(lerpRoutine);
-                lerpRoutine = StartCoroutine(LerpFOV(g.camera_manager.defaultFOV));
-                if (distanceRoutine != null) StopCoroutine(distanceRoutine);
-                distanceRoutine = StartCoroutine(LerpDistance(g.camera_manager.defaultFollowCamDistance));
-                if (offsetRoutine != null) StopCoroutine(offsetRoutine);
-                offsetRoutine = StartCoroutine(LerpOffset(g.camera_manager.defaultOffset));
+                else
+                {
+                    //Revert of Default Settings
+                    if (lerpRoutine != null) StopCoroutine(lerpRoutine);
+                    lerpRoutine = StartCoroutine(LerpFOV(g.camera_manager.defaultFOV));
+                    if (distanceRoutine != null) StopCoroutine(distanceRoutine);
+                    distanceRoutine = StartCoroutine(LerpDistance(g.camera_manager.defaultFollowCamDistance));
+                    if (offsetRoutine != null) StopCoroutine(offsetRoutine);
+                    offsetRoutine = StartCoroutine(LerpOffset(g.camera_manager.defaultOffset));
+                }
             }
         }
     }
