@@ -12,7 +12,7 @@ public class ForcePlayerStay : MonoBehaviour
 
     private BoxCollider bCollider;
 
-    private bool boundsSpawned= false;
+    private bool boundsSpawned = false;
 
     public BoxCollider leftBounds;
     public BoxCollider rightBounds;
@@ -45,17 +45,7 @@ public class ForcePlayerStay : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            if (enemies.Count > 0)
-            {
-
-            }
-            else
-            {
-                Debug.Log("Freed");
-                CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
-                camBounds.BoundingVolume = roomCollider;
-                gameObject.SetActive(false);
-            }  
+            
         }
 
     }
@@ -63,7 +53,7 @@ public class ForcePlayerStay : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(boundsSpawned)
+        if(boundsSpawned)   //remove enemies if they are killed
         {
             List<Enemy> toRemove = new List<Enemy>();
             if (enemies.Count > 0)
@@ -79,6 +69,14 @@ public class ForcePlayerStay : MonoBehaviour
 
             foreach (var e in toRemove)
                 enemies.Remove(e);
+        }
+
+        if(enemies.Count <= 0 && boundsSpawned)
+        {
+            Debug.Log("Freed");
+            CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
+            camBounds.BoundingVolume = roomCollider;
+            gameObject.SetActive(false);
         }
         
     }
