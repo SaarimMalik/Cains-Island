@@ -82,6 +82,8 @@ public class UIManager : MonoBehaviour
     public Image alvarNameBG;
     public Image npcNameBG;
 
+    [HideInInspector] public SoundEffect currentDialogueSFX = null;
+
     [Header("Healing:")]
     public Image healAxeImage;
     public Image healAxeGlowImage;
@@ -212,7 +214,7 @@ public class UIManager : MonoBehaviour
         questObjectiveText.DOFade(0f, 0.5f);
     }
 
-    public IEnumerator DialogueBox(string name, string message, Sprite sprite, bool newCharacterTalking, int cps, bool init = false, bool close = false, bool reset = false)
+    public IEnumerator DialogueBox(string name, string message, Sprite sprite, SFX sfx, bool newCharacterTalking, int cps, bool init = false, bool close = false, bool reset = false)
     {
         if (reset)
         {
@@ -249,6 +251,14 @@ public class UIManager : MonoBehaviour
 
         dialogueText.text = "";
 
+        if (sfx != SFX.TestSFX)
+        {
+            if (currentDialogueSFX != null && currentDialogueSFX.audioSource != null)
+                currentDialogueSFX.audioSource.Stop();
+
+            currentDialogueSFX = g.sound_manager.PlaySFX(sfx, false, 0.5f, 1f);
+        }
+
         if (init)
         {
             dialogueBoxBG.DOFade(1f, animationTime).SetUpdate(true);
@@ -282,7 +292,7 @@ public class UIManager : MonoBehaviour
         {
             if (isAlvar)
             {
-                alvarImage.sprite = sprite;
+                //alvarImage.sprite = sprite;
 
                 if (!init && newCharacterTalking)
                 {
@@ -309,7 +319,7 @@ public class UIManager : MonoBehaviour
             }
             else
             {
-                npcImage.sprite = sprite;
+                //npcImage.sprite = sprite;
 
                 if (!isPopup)
                     npcNameText.text = name;
@@ -461,6 +471,9 @@ public class UIManager : MonoBehaviour
     private void SkipDialogueAnimation()
     {
         DOTween.Kill("DialogueAnimation", true);
+
+        if (currentDialogueSFX != null && currentDialogueSFX.audioSource != null)
+            currentDialogueSFX.audioSource.Stop();
 
         dialogueText.ForceMeshUpdate();
         var textInfo = dialogueText.textInfo;

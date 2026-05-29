@@ -52,7 +52,10 @@ public enum SFX
     TrollAttackStrong,
     TrollRetreat,
     TrollScream,
-    TrollIntro
+    TrollIntro,
+    Dialogue1,
+    Dialogue2,
+    Dialogue3,
 }
 
 [System.Serializable]
