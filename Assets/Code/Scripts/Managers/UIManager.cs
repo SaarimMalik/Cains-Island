@@ -91,6 +91,9 @@ public class UIManager : MonoBehaviour
     public Sprite healAxe1;
     public Sprite healAxe2;
     public Sprite healAxe3;
+    public Image healSymbol;
+    public Image hpSymbol;
+    public Image hpBarBG;
 
     public bool typingDialogue = false;
     public bool canSkipDialogue = false;
@@ -110,6 +113,15 @@ public class UIManager : MonoBehaviour
     public Image onboardingKey;
     public Image onboardingScreenCover;
 
+    [Header("Choies:")]
+    public Image choiceBoxBG;
+    public Button choice1Button;
+    public Button choice2Button;
+    public Button choice3Button;
+    public Button exitChoiceButton;
+
+    public int selectedChoice = -1;
+
     void Awake()
     {
         g = Global.Instance;
@@ -120,6 +132,11 @@ public class UIManager : MonoBehaviour
         playTrack1Test.onClick.AddListener(PlayTrack1Test);
         playTrack2Test.onClick.AddListener(PlayTrack2Test);
         playSFXTest.onClick.AddListener(PlaySFXTest);
+
+        choice1Button.onClick.AddListener(() => { SelectChoice(0); });
+        choice2Button.onClick.AddListener(() => { SelectChoice(1); });
+        choice3Button.onClick.AddListener(() => { SelectChoice(2); });
+        exitChoiceButton.onClick.AddListener(() => { SelectChoice(-1); });
     }
 
     private void Update()
@@ -159,13 +176,21 @@ public class UIManager : MonoBehaviour
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
             healAxeImage.gameObject.SetActive(false);
+            healAxeGlowImage.gameObject.SetActive(false);
+            healSymbol.gameObject.SetActive(false);
+            hpSymbol.gameObject.SetActive(false);
         }
         else
         {
             healAxeImage.gameObject.SetActive(true);
+            healAxeGlowImage.gameObject.SetActive(false);
+            healSymbol.gameObject.SetActive(false);
+            hpSymbol.gameObject.SetActive(true);
 
             if (g.player_stateManager.healBar >= 100)
             {
+                healAxeGlowImage.gameObject.SetActive(true);
+                healSymbol.gameObject.SetActive(true);
                 healAxeImage.sprite = healAxe3;
             }
             else if (g.player_stateManager.healBar > 66)
@@ -181,6 +206,60 @@ public class UIManager : MonoBehaviour
                 healAxeImage.sprite = healAxe0;
             }
         }
+    }
+
+    private void SelectChoice(int choice)
+    {
+        DOTween.Kill("ChoiceFadeRoutine");
+
+        selectedChoice = choice;
+
+        choice1Button.interactable = false;
+        choice2Button.interactable = false;
+        choice3Button.interactable = false;
+
+        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
+        choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice2Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice3Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        exitChoiceButton.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice1Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice2Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice3Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+    }
+
+    public void InitChoices(string choice1, string choice2 = "", string choice3 = "")
+    {
+        DOTween.Kill("ChoiceFadeRoutine");
+
+        choice1Button.GetComponentInChildren<TMP_Text>().text = choice1;
+        choice2Button.GetComponentInChildren<TMP_Text>().text = choice2;
+        choice3Button.GetComponentInChildren<TMP_Text>().text = choice3;
+
+        choice1Button.interactable = true;
+        choice2Button.interactable = true;
+        choice3Button.interactable = true;
+
+        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
+
+        choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        if (choice2 != "")
+            choice2Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        if (choice3 != "")
+            choice3Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        exitChoiceButton.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        choice1Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        if (choice2 != "")
+            choice2Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        if (choice3 != "")
+            choice3Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
     }
 
     public IEnumerator StartGame()
@@ -290,6 +369,9 @@ public class UIManager : MonoBehaviour
 
         if (!isPopup)
         {
+            dialogueBoxBG.rectTransform.sizeDelta = new Vector2(dialogueBoxBG.rectTransform.sizeDelta.x, 230f);
+            dialogueBoxBG.rectTransform.anchoredPosition = new Vector2(dialogueBoxBG.rectTransform.anchoredPosition.x, -190f);
+
             if (isAlvar)
             {
                 //alvarImage.sprite = sprite;
@@ -347,6 +429,10 @@ public class UIManager : MonoBehaviour
                     npcNameBG.DOFade(1f, animationTime).SetUpdate(true);
                 }
             }
+        }
+        else
+        {
+            dialogueBoxBG.rectTransform.sizeDelta = new Vector2(dialogueBoxBG.rectTransform.sizeDelta.x, 76.66666f);
         }
 
         List<int> cpsForEachCharacter = new List<int>();

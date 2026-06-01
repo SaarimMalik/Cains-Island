@@ -4,6 +4,7 @@ using UnityEngine;
 public class IT_Flower : InteractibleObject
 {
     [SerializeField] private GameObject witchNpc;
+    [SerializeField] private BoxCollider blocker;
 
     private void Start()
     {
@@ -32,7 +33,7 @@ public class IT_Flower : InteractibleObject
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "You got the Flower!\n\n ", null, SFX.TestSFX, false, 40, true));
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "You got the Flower!\n ", null, SFX.TestSFX, false, 40, true));
 
         while (!g.ui_manager.skipDialogue)
             yield return null;
@@ -47,5 +48,7 @@ public class IT_Flower : InteractibleObject
         g.ui_manager.QuestPopupAppear("- Enter the town and find Edith");
 
         g.player_stateManager.inputHandler.inputDisabled = false;
+
+        blocker.enabled = false;
     }
 }

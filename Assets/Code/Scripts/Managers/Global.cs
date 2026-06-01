@@ -59,6 +59,8 @@ public class Global : MonoBehaviour
     public Vector3 respawnPos = Vector3.zero;
     public string respawnScene;
 
+    public string witchName = "???";
+
     void Awake()
     {
         instance = this;

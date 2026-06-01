@@ -5,6 +5,7 @@ public enum Particle
     E1_KickDirt,
     Alvar_TakeDamage,
     Alvar_LethalDamage,
+    Alvar_Slash,
     E1_TakeDamage,
     E1_LethalDamage,
     Troll_SpawnLand,
