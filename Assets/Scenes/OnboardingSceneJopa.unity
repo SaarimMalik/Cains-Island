@@ -208252,7 +208252,6 @@ Transform:
   - {fileID: 555733765}
   - {fileID: 357373166}
   - {fileID: 116363727}
-  - {fileID: 2112113849}
   - {fileID: 1352203512}
   - {fileID: 1183494191}
   - {fileID: 1968419901}
@@ -615469,7 +615468,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 39
+  field of view: 28.6
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -615495,8 +615494,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.032220118, y: 0, z: 0, w: 0.99948084}
-  m_LocalPosition: {x: 163.1, y: 17.496365, z: -23.790981}
+  m_LocalRotation: {x: 0.07379737, y: 0.031542473, z: -0.0004306801, w: 0.9967742}
+  m_LocalPosition: {x: 188.08461, y: 31.638891, z: -44.903618}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1100942,8 +1100941,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112113848}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 35.150017, y: -10.34, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1100985,7 +1100984,7 @@ Transform:
   - {fileID: 1471306180}
   - {fileID: 549579680}
   - {fileID: 1774204630}
-  m_Father: {fileID: 426990668}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2112279185 stripped
 Transform:
@@ -1111795,4 +1111794,5 @@ SceneRoots:
   - {fileID: 582461614}
   - {fileID: 1935838258}
   - {fileID: 1679033592}
+  - {fileID: 2112113849}
   - {fileID: 426990668}
