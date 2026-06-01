@@ -11,6 +11,10 @@ public class Weapon : MonoBehaviour
     private GameObject hurtBulletCopy = null;
     private GameObject grappleBulletCopy = null;
 
+    [Header("Particle Effects")]
+    public TrailRenderer weaponTrail;
+    public Material trailNormalMaterial;
+    public Material trailGrappleMaterial;
 
     public Transform shootPoint;
     private Bullets bulletScript;
@@ -44,10 +48,12 @@ public class Weapon : MonoBehaviour
             if (grappleMode)
             {
                 meshRenderer.material = grappleMaterial;
+                weaponTrail.material = trailGrappleMaterial;
             }
             else
             {
                 meshRenderer.material = normalMaterial;
+                weaponTrail.material = trailNormalMaterial; 
             }
         }
         
