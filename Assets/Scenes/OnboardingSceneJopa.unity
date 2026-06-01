@@ -615469,7 +615469,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 63.5
+  field of view: 39
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -615495,8 +615495,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1138492375}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 312.82, y: -1.5200005, z: -21.145031}
+  m_LocalRotation: {x: 0.032220118, y: 0, z: 0, w: 0.99948084}
+  m_LocalPosition: {x: 163.1, y: 17.496365, z: -23.790981}
   m_LocalScale: {x: 3.5102, y: 3.5102, z: 4.454444}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -834579,6 +834579,7 @@ MonoBehaviour:
   g: {fileID: 0}
   interactible: 1
   witchNpc: {fileID: 692782435}
+  blocker: {fileID: 0}
 --- !u!4 &1527403021 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 71138239ee64ddd429349ea409d13c43, type: 3}
@@ -945862,6 +945863,8 @@ MonoBehaviour:
   twoKeysSprite: {fileID: 3765216228615254713, guid: 05bdc42d29a40c44c91848f5b7adea1a, type: 3}
   m1Sprite: {fileID: 1263918027807653443, guid: 05bdc42d29a40c44c91848f5b7adea1a, type: 3}
   m2Sprite: {fileID: 1764325778362270531, guid: 05bdc42d29a40c44c91848f5b7adea1a, type: 3}
+  regularTutorialFont: {fileID: 0}
+  specialTutorialFont: {fileID: 0}
 --- !u!4 &1904649698
 Transform:
   m_ObjectHideFlags: 0
