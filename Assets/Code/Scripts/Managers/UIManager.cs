@@ -91,6 +91,9 @@ public class UIManager : MonoBehaviour
     public Sprite healAxe1;
     public Sprite healAxe2;
     public Sprite healAxe3;
+    public Image healSymbol;
+    public Image hpSymbol;
+    public Image hpBarBG;
 
     public bool typingDialogue = false;
     public bool canSkipDialogue = false;
@@ -159,13 +162,21 @@ public class UIManager : MonoBehaviour
         if (SceneManager.GetActiveScene().name == "MainMenu")
         {
             healAxeImage.gameObject.SetActive(false);
+            healAxeGlowImage.gameObject.SetActive(false);
+            healSymbol.gameObject.SetActive(false);
+            hpSymbol.gameObject.SetActive(false);
         }
         else
         {
             healAxeImage.gameObject.SetActive(true);
+            healAxeGlowImage.gameObject.SetActive(false);
+            healSymbol.gameObject.SetActive(false);
+            hpSymbol.gameObject.SetActive(true);
 
             if (g.player_stateManager.healBar >= 100)
             {
+                healAxeGlowImage.gameObject.SetActive(true);
+                healSymbol.gameObject.SetActive(true);
                 healAxeImage.sprite = healAxe3;
             }
             else if (g.player_stateManager.healBar > 66)
@@ -290,6 +301,8 @@ public class UIManager : MonoBehaviour
 
         if (!isPopup)
         {
+            dialogueBoxBG.rectTransform.sizeDelta = new Vector2(dialogueBoxBG.rectTransform.sizeDelta.x, 230f);
+
             if (isAlvar)
             {
                 //alvarImage.sprite = sprite;
@@ -347,6 +360,10 @@ public class UIManager : MonoBehaviour
                     npcNameBG.DOFade(1f, animationTime).SetUpdate(true);
                 }
             }
+        }
+        else
+        {
+            dialogueBoxBG.rectTransform.sizeDelta = new Vector2(dialogueBoxBG.rectTransform.sizeDelta.x, 76.66666f);
         }
 
         List<int> cpsForEachCharacter = new List<int>();

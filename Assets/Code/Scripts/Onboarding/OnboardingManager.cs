@@ -1,6 +1,7 @@
 using DG.Tweening;
 using JetBrains.Annotations;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -50,6 +51,10 @@ public class OnboardingManager : MonoBehaviour
     [SerializeField] private Sprite m1Sprite;
     [SerializeField] private Sprite m2Sprite;
 
+    [Header("UI Fonts:")]
+    [SerializeField] private TMP_FontAsset regularTutorialFont;
+    [SerializeField] private TMP_FontAsset specialTutorialFont;
+
     void Start()
     {
         if (Global.initialized)
@@ -81,6 +86,7 @@ public class OnboardingManager : MonoBehaviour
             {
                 case OnboardingType.Move:
                     {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                         if (g.input.move.rawX != 0)
                         {
                             EndOnboarding();
@@ -90,6 +96,7 @@ public class OnboardingManager : MonoBehaviour
                     }
                 case OnboardingType.Jump:
                     {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                         if (g.input.jump.GetDown())
                         {
                             EndOnboarding();
@@ -100,6 +107,7 @@ public class OnboardingManager : MonoBehaviour
                     }
                 case OnboardingType.Interact:
                     {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                         if (g.input.interact.GetDown())
                         {
                             EndOnboarding();
@@ -110,6 +118,7 @@ public class OnboardingManager : MonoBehaviour
                     }
                 case OnboardingType.Melee:
                     {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                         if (g.input.attack.GetDown() && g.player_stateManager.GroundCheck())
                         {
                             EndOnboarding();
@@ -122,6 +131,7 @@ public class OnboardingManager : MonoBehaviour
                     }
                 case OnboardingType.Shoot:
                     {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                         if (g.input.aim.Get())
                         {
                             g.ui_manager.onboardingText.text = "Shoot";
@@ -146,6 +156,7 @@ public class OnboardingManager : MonoBehaviour
                     }
                 case OnboardingType.Dash:
                     {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                         if (g.input.jump.Get() && jumpHoldTimer < g.player_stateManager.stats.jumpHoldTime + 0.1f)
                         {
                             g.input.move.SetDisabled(true);
@@ -185,6 +196,7 @@ public class OnboardingManager : MonoBehaviour
                         }
                         else
                         {
+                            g.ui_manager.onboardingText.font = regularTutorialFont;
                             g.player_stateManager.FreezePlayer();
 
                             if (!g.player_stateManager.GroundCheck())
@@ -207,12 +219,14 @@ public class OnboardingManager : MonoBehaviour
                         {
                             if (g.input.aim.Get())
                             {
+                                g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                                 g.ui_manager.onboardingText.text = "Shoot";
                                 g.ui_manager.onboardingKeyText.text = "";
                                 g.ui_manager.onboardingKey.sprite = m1Sprite;
                             }
                             else
                             {
+                                g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                                 g.ui_manager.onboardingText.text = "Aim";
                                 g.ui_manager.onboardingKeyText.text = "";
                                 g.ui_manager.onboardingKey.sprite = m2Sprite;
@@ -230,6 +244,7 @@ public class OnboardingManager : MonoBehaviour
 
                             if (g.player_stateManager.canGrapple)
                             {
+                                g.ui_manager.onboardingKeyText.font = specialTutorialFont;
                                 g.ui_manager.onboardingText.text = "Grapple";
                                 g.ui_manager.onboardingKeyText.text = "Q";
                                 g.ui_manager.onboardingKey.sprite = smallKeySprite;
