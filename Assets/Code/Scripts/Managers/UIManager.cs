@@ -113,6 +113,15 @@ public class UIManager : MonoBehaviour
     public Image onboardingKey;
     public Image onboardingScreenCover;
 
+    [Header("Choies:")]
+    public Image choiceBoxBG;
+    public Button choice1Button;
+    public Button choice2Button;
+    public Button choice3Button;
+    public Button exitChoiceButton;
+
+    public int selectedChoice = -1;
+
     void Awake()
     {
         g = Global.Instance;
@@ -192,6 +201,60 @@ public class UIManager : MonoBehaviour
                 healAxeImage.sprite = healAxe0;
             }
         }
+    }
+
+    private void SelectChoice(int choice)
+    {
+        DOTween.Kill("ChoiceFadeRoutine");
+
+        selectedChoice = choice;
+
+        choice1Button.enabled = false;
+        choice2Button.enabled = false;
+        choice3Button.enabled = false;
+
+        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
+        choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice2Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice3Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        exitChoiceButton.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice1Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice2Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice3Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+    }
+
+    public void InitChoices(string choice1, string choice2 = "", string choice3 = "")
+    {
+        DOTween.Kill("ChoiceFadeRoutine");
+
+        choice1Button.GetComponentInChildren<TMP_Text>().text = choice1;
+        choice2Button.GetComponentInChildren<TMP_Text>().text = choice2;
+        choice3Button.GetComponentInChildren<TMP_Text>().text = choice3;
+
+        choice1Button.enabled = true;
+        choice2Button.enabled = true;
+        choice3Button.enabled = true;
+
+        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
+
+        choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        if (choice2 != "")
+            choice2Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        if (choice3 != "")
+            choice3Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        exitChoiceButton.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        choice1Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        if (choice2 != "")
+            choice2Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        if (choice3 != "")
+            choice3Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
     }
 
     public IEnumerator StartGame()
@@ -302,6 +365,7 @@ public class UIManager : MonoBehaviour
         if (!isPopup)
         {
             dialogueBoxBG.rectTransform.sizeDelta = new Vector2(dialogueBoxBG.rectTransform.sizeDelta.x, 230f);
+            dialogueBoxBG.rectTransform.anchoredPosition = new Vector2(dialogueBoxBG.rectTransform.anchoredPosition.x, -190f);
 
             if (isAlvar)
             {

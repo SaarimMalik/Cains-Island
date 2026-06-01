@@ -31,6 +31,9 @@ public class OnboardingManager : MonoBehaviour
     private bool doneMeleeTutorial = false;
     private bool couldGrapple = false;
 
+    private bool grapplePressBuffered;
+    private bool grappleWasHeldLastFrame;
+
     [Header("Scene objects:")]
     [SerializeField] private CustomPassVolume highlightsPassVolume;
     //private HighlightsMaskPass highlightsPass;
@@ -68,6 +71,13 @@ public class OnboardingManager : MonoBehaviour
         }
 
         //highlightsPass = highlightsPassVolume.customPasses.Find(p => p is HighlightsMaskPass) as HighlightsMaskPass;
+    }
+
+    private void ResetGrappleTutorialState()
+    {
+        grapplePressBuffered = false;
+        grappleWasHeldLastFrame = false;
+        couldGrapple = false;
     }
 
     void Update()
@@ -196,7 +206,7 @@ public class OnboardingManager : MonoBehaviour
                         }
                         else
                         {
-                            g.ui_manager.onboardingText.font = regularTutorialFont;
+                            g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                             g.player_stateManager.FreezePlayer();
 
                             if (!g.player_stateManager.GroundCheck())
@@ -215,6 +225,15 @@ public class OnboardingManager : MonoBehaviour
                         g.input.jump.SetDisabled(true);
                         g.input.dash.SetDisabled(true);
 
+                        bool grappleHeld = g.input.grapple.Get();
+                        bool grapplePressedThisFrame = grappleHeld && !grappleWasHeldLastFrame;
+                        grappleWasHeldLastFrame = grappleHeld;
+
+                        if (grapplePressedThisFrame)
+                        {
+                            grapplePressBuffered = true;
+                        }
+
                         if (g.player_stateManager.weapon.grappleMode)
                         {
                             if (g.input.aim.Get())
@@ -232,24 +251,26 @@ public class OnboardingManager : MonoBehaviour
                                 g.ui_manager.onboardingKey.sprite = m2Sprite;
                             }
 
-                            if (g.input.grapple.Get() && couldGrapple)
-                            {
-                                EndOnboarding();
-                                g.input.move.SetDisabled(false);
-                                g.input.jump.SetDisabled(false);
-                                g.input.dash.SetDisabled(false);
-
-                                return;
-                            }
-
                             if (g.player_stateManager.canGrapple)
                             {
+                                couldGrapple = true;
+
                                 g.ui_manager.onboardingKeyText.font = specialTutorialFont;
                                 g.ui_manager.onboardingText.text = "Grapple";
                                 g.ui_manager.onboardingKeyText.text = "Q";
                                 g.ui_manager.onboardingKey.sprite = smallKeySprite;
 
-                                couldGrapple = true;
+                                if (grapplePressBuffered)
+                                {
+                                    EndOnboarding();
+                                    ResetGrappleTutorialState();
+
+                                    g.input.move.SetDisabled(false);
+                                    g.input.jump.SetDisabled(false);
+                                    g.input.dash.SetDisabled(false);
+
+                                    return;
+                                }
                             }
                             else
                             {
@@ -312,6 +333,7 @@ public class OnboardingManager : MonoBehaviour
             case OnboardingType.Grapple:
                 {
                     StartOnboarding(type, "Switch gun", "2", smallKeySprite);
+                    ResetGrappleTutorialState();
 
                     break;
                 }

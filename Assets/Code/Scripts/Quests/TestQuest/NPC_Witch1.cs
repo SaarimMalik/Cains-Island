@@ -68,7 +68,7 @@ public class NPC_Witch1 : InteractibleObject
         
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox(
             "POPUP",
-            "Quest started!\n\n ",
+            "Quest started!\n ",
             null, SFX.TestSFX, false, 40, true));
         
         while (!g.ui_manager.skipDialogue) yield return null;
@@ -92,7 +92,7 @@ public class NPC_Witch1 : InteractibleObject
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Go pick this old lady a flower,<wait=0.15> would you?<wait=0.3> In return,<wait=0.15> I shall give you something to aid in your journey.", null, SFX.Dialogue1, true, 40, true));
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "Go pick this old lady a flower,<wait=0.15> would you?<wait=0.3> In return,<wait=0.15> I shall give you something to aid in your journey.", null, SFX.Dialogue1, true, 40, true));
 
         while (!g.ui_manager.skipDialogue)
             yield return null;

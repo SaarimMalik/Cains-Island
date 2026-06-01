@@ -29555,7 +29555,6 @@ GameObject:
   m_Component:
   - component: {fileID: 469120590}
   - component: {fileID: 469120589}
-  - component: {fileID: 469120588}
   - component: {fileID: 469120591}
   - component: {fileID: 469120592}
   m_Layer: 0
@@ -29565,14 +29564,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &469120588
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 469120587}
-  m_Enabled: 1
 --- !u!20 &469120589
 Camera:
   m_ObjectHideFlags: 0
