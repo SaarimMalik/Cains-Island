@@ -35,7 +35,7 @@ public class NPC_Witch2 : InteractibleObject
         g.ui_manager.dialogueRoutine = StartCoroutine(
             g.ui_manager.DialogueBox(
                 "???",
-                "I knew you would find your way.<wait=0.3> Do you have my payment-<wait=0.15> the flower?<wait=0.3> Oh,<wait=0.15> where are my manners?<wait=0.3> Welcome to Ingrid's Town.",
+                "Thank you.<wait=0.3> Take this:<wait=0.15> I have enchanted it.<wait=0.3> It should make your journey a bit easier.",
                 null, SFX.TestSFX, true, 40, true
             )
         );
@@ -44,69 +44,6 @@ public class NPC_Witch2 : InteractibleObject
             yield return null;
 
         g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "ALVAR",
-                "I do have your...<wait=0.15> payment.<wait=0.3> Now where is my brother?",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "???",
-                "Eskil reached the walls and stayed with refugees for days.<wait=0.3> But the cook in the poor district says he has not seen him in weeks.",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "???",
-                "People have been going missing of late...<wait=0.15> and I am afraid he is one of them.",
-                null, SFX.TestSFX, false, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "ALVAR",
-                "...",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "???",
-                "In return for the flower,<wait=0.15> I shall give you this:",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
 
         g.ui_manager.dialogueRoutine = StartCoroutine(
             g.ui_manager.DialogueBox("", "", null, SFX.TestSFX, false, 1, false, true)
@@ -121,39 +58,6 @@ public class NPC_Witch2 : InteractibleObject
                 "POPUP",
                 "You received the Enchanted Bullet!\n ",
                 null, SFX.TestSFX, false, 40, true
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox("", "", null, SFX.TestSFX, false, 1, false, true)
-        );
-
-        g.player_stateManager.hookDisabled = false;
-
-        yield return new WaitForSeconds(0.35f);
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "???",
-                "It's a silver bullet I enchanted.<wait=0.3> I thought it likely you lost equipment in the fall.",
-                null, SFX.TestSFX, false, 40, true
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "???",
-                "This will help you navigate the tainted forest and reach the Old City gates.<wait=0.3> That is where I suspect your brother and the others were taken.",
-                null, SFX.TestSFX, false, 40
             )
         );
 
@@ -194,6 +98,11 @@ public class NPC_Witch2 : InteractibleObject
     {
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
+
+
+
+        while (!g.ui_manager.skipDialogue)
+            yield return null;
 
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "What happened to this island?", null, SFX.TestSFX, true, 40, true));
 

@@ -333,6 +333,7 @@ public class OnboardingManager : MonoBehaviour
             case OnboardingType.Grapple:
                 {
                     StartOnboarding(type, "Switch gun", "2", smallKeySprite);
+                    ResetGrappleTutorialState();
 
                     break;
                 }
