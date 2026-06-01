@@ -99,59 +99,128 @@ public class NPC_Witch2 : InteractibleObject
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "What happened to this island?", null, SFX.TestSFX, true, 40, true));
+        g.ui_manager.InitChoices("How did you know I was a Jäger?", "What happened to this island?", "That insignia...");
 
         while (!g.ui_manager.skipDialogue)
             yield return null;
 
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "First,<wait=0.15> I shall tell you this:", null, SFX.TestSFX, true, 40));
+        if (g.ui_manager.selectedChoice == 0)
+        {
+            g.ui_manager.selectedChoice = -1;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "How did you know I was a Jäger?", null, SFX.TestSFX, true, 40, true
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "I am old enough to remember the reign of the king’s great-grandfather.<wait=0.3> I have seen the most wonderful things,<wait=0.15> accomplished deeds great enough to be known throughout the whole of Sedörnia.", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "???", "It's the smell.<wait=0.3> You stink of gunpowder.", null, SFX.TestSFX, true, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "Yet how many springs do you think I have left to see?<wait=0.3> Four?<wait=0.3> Five,<wait=0.15> mayhap?<wait=0.3> No magic can stop my insides from withering.", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "<cps=10>...<cps=40>The welcome I expected.", null, SFX.TestSFX, true, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "So I ask you,<wait=0.3> Alvar:", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
+        }
+        else if (g.ui_manager.selectedChoice == 1)
+        {
+            g.ui_manager.selectedChoice = -1;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "What happened to this island?", null, SFX.TestSFX, true, 40, true
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "How could I,<wait=0.15> in good conscience,<wait=0.15> as a scholar of science and magic,<wait=0.15> die without even attempting to solve the greatest mystery of our time?", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "???", "I...<wait=0.15> dont know enough.<wait=0.3> But something has sprouted.", null, SFX.TestSFX, true, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("???", "But to answer the question you asked...<wait=0.15> I don’t know.<wait=0.3> Though I shall find out.", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "???", "Old magic,<wait=0.15> from the Age of Prosperity.", null, SFX.TestSFX, false, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "I see.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+        }
+        else if (g.ui_manager.selectedChoice == 2)
+        {
+            g.ui_manager.selectedChoice = -1;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "That insignia...", null, SFX.TestSFX, true, 40, true
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "You're Edith Ragnarsdotter!", null, SFX.TestSFX, false, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+        }
+        else if (g.ui_manager.selectedChoice == -1)
+        {
+
+        }
 
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, SFX.TestSFX, false, 1, false, true));
 

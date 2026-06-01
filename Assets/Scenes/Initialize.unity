@@ -12522,6 +12522,12 @@ MonoBehaviour:
   onboardingKeyText: {fileID: 1687370000}
   onboardingKey: {fileID: 1342751496}
   onboardingScreenCover: {fileID: 0}
+  choiceBoxBG: {fileID: 1930144806}
+  choice1Button: {fileID: 1009679866}
+  choice2Button: {fileID: 1836451915}
+  choice3Button: {fileID: 1983488979}
+  exitChoiceButton: {fileID: 1106895410}
+  selectedChoice: -1
 --- !u!1 &524897814
 GameObject:
   m_ObjectHideFlags: 0
@@ -80754,7 +80760,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 10}
+  m_margin: {x: 0, y: 0, z: 0, w: 5}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
