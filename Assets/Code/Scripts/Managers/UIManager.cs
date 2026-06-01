@@ -214,9 +214,9 @@ public class UIManager : MonoBehaviour
 
         selectedChoice = choice;
 
-        choice1Button.enabled = false;
-        choice2Button.enabled = false;
-        choice3Button.enabled = false;
+        choice1Button.interactable = false;
+        choice2Button.interactable = false;
+        choice3Button.interactable = false;
 
         choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
         choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
@@ -237,9 +237,9 @@ public class UIManager : MonoBehaviour
         choice2Button.GetComponentInChildren<TMP_Text>().text = choice2;
         choice3Button.GetComponentInChildren<TMP_Text>().text = choice3;
 
-        choice1Button.enabled = true;
-        choice2Button.enabled = true;
-        choice3Button.enabled = true;
+        choice1Button.interactable = true;
+        choice2Button.interactable = true;
+        choice3Button.interactable = true;
 
         choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
 
