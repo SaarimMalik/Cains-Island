@@ -132,6 +132,11 @@ public class UIManager : MonoBehaviour
         playTrack1Test.onClick.AddListener(PlayTrack1Test);
         playTrack2Test.onClick.AddListener(PlayTrack2Test);
         playSFXTest.onClick.AddListener(PlaySFXTest);
+
+        choice1Button.onClick.AddListener(() => { SelectChoice(0); });
+        choice2Button.onClick.AddListener(() => { SelectChoice(1); });
+        choice3Button.onClick.AddListener(() => { SelectChoice(2); });
+        exitChoiceButton.onClick.AddListener(() => { SelectChoice(-1); });
     }
 
     private void Update()
