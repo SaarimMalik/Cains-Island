@@ -8,7 +8,7 @@ public class PlayerAirborneState : PlayerBaseState
     public override void EnterState(PlayerStateManager stateManager)
     {
         
-        stateManager.animator.SetInteger("Index", 0);   //play idle animation
+        stateManager.animator.SetInteger("Index", 17);   //play idle animation
     }
 
     public override void UpdateState(PlayerStateManager stateManager)

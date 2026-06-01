@@ -5,12 +5,15 @@ public class PlayerAttackOneState : PlayerBaseState
 {
     private bool goToNextAttack = false;
     private Enemy targetEnemy = null;
+    private ParticleSystem slashEffect = null;
     public override void EnterState(PlayerStateManager stateManager)
     {
+        
         targetEnemy = null;
         stateManager.animator.applyRootMotion = false;
         stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, 0f, 0f); //cancel horizontal velocity
         stateManager.animator.SetInteger("Index", 5);
+        slashEffect = Global.Instance.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, stateManager.slashPoint.position, stateManager.slashPoint.rotation);
         FindClosestEnemy(stateManager);
 
         if (stateManager.dashCDRoutine != null && targetEnemy != null && targetEnemy.enemyType == EnemyType.E1Troll)
@@ -49,6 +52,13 @@ public class PlayerAttackOneState : PlayerBaseState
         var stateInfo = stateManager.animator.GetCurrentAnimatorStateInfo(0);
         if (!stateInfo.IsName("Attack1")) return;
         float animationProgress = stateInfo.normalizedTime;
+
+        if(slashEffect != null)
+        {
+            slashEffect.transform.position = new Vector3(stateManager.slashPoint.position.x, slashEffect.transform.position.y, slashEffect.transform.position.z);
+            //slashEffect.transform.rotation = stateManager.slashPoint.rotation;
+        }
+        
 
         //-----CHECK FOR TRANSITIONS
         stateManager.CheckFlip(stateManager.inputHandler.CheckMove());
