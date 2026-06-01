@@ -302,6 +302,7 @@ public class UIManager : MonoBehaviour
         if (!isPopup)
         {
             dialogueBoxBG.rectTransform.sizeDelta = new Vector2(dialogueBoxBG.rectTransform.sizeDelta.x, 230f);
+            dialogueBoxBG.rectTransform.anchoredPosition = new Vector2(dialogueBoxBG.rectTransform.anchoredPosition.x, -190f);
 
             if (isAlvar)
             {

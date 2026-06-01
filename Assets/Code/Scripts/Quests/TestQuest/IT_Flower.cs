@@ -33,7 +33,7 @@ public class IT_Flower : InteractibleObject
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "You got the Flower!\n\n ", null, SFX.TestSFX, false, 40, true));
+        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("POPUP", "You got the Flower!\n ", null, SFX.TestSFX, false, 40, true));
 
         while (!g.ui_manager.skipDialogue)
             yield return null;
