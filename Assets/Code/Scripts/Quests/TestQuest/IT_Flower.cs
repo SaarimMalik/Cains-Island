@@ -4,6 +4,7 @@ using UnityEngine;
 public class IT_Flower : InteractibleObject
 {
     [SerializeField] private GameObject witchNpc;
+    [SerializeField] private BoxCollider blocker;
 
     private void Start()
     {
@@ -47,5 +48,7 @@ public class IT_Flower : InteractibleObject
         g.ui_manager.QuestPopupAppear("- Enter the town and find Edith");
 
         g.player_stateManager.inputHandler.inputDisabled = false;
+
+        blocker.enabled = false;
     }
 }

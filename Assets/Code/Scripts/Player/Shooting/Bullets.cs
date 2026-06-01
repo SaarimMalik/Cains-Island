@@ -50,6 +50,7 @@ public class Bullets : MonoBehaviour
         else
         {
                        rb.linearVelocity = Vector3.zero;
+            rb.isKinematic = true;
         }
     }
 
