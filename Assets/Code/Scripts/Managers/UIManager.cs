@@ -217,8 +217,16 @@ public class UIManager : MonoBehaviour
         choice1Button.interactable = false;
         choice2Button.interactable = false;
         choice3Button.interactable = false;
+        exitChoiceButton.interactable = false;
 
-        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
+        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => {
+            skipDialogue = true;
+
+            choice1Button.gameObject.SetActive(false);
+            choice2Button.gameObject.SetActive(false);
+            choice3Button.gameObject.SetActive(false);
+            exitChoiceButton.gameObject.SetActive(false);
+        });
         choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
         choice2Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
         choice3Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
@@ -237,29 +245,35 @@ public class UIManager : MonoBehaviour
         choice2Button.GetComponentInChildren<TMP_Text>().text = choice2;
         choice3Button.GetComponentInChildren<TMP_Text>().text = choice3;
 
+        choice1Button.gameObject.SetActive(true);
+        choice2Button.gameObject.SetActive(true);
+        choice3Button.gameObject.SetActive(true);
+        exitChoiceButton.gameObject.SetActive(true);
+
         choice1Button.interactable = true;
         choice2Button.interactable = true;
         choice3Button.interactable = true;
+        exitChoiceButton.interactable = true;
 
-        choiceBoxBG.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine").OnComplete(() => { skipDialogue = true; });
+        choiceBoxBG.DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
 
-        choice1Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
-
-        if (choice2 != "")
-            choice2Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
-        if (choice3 != "")
-            choice3Button.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
-
-        exitChoiceButton.image.DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
-
-        choice1Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        choice1Button.image.DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
 
         if (choice2 != "")
-            choice2Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+            choice2Button.image.DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
         if (choice3 != "")
-            choice3Button.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+            choice3Button.image.DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
 
-        exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(0f, 0.5f).SetId("ChoiceFadeRoutine");
+        exitChoiceButton.image.DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        choice1Button.GetComponentInChildren<TMP_Text>().DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        if (choice2 != "")
+            choice2Button.GetComponentInChildren<TMP_Text>().DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
+        if (choice3 != "")
+            choice3Button.GetComponentInChildren<TMP_Text>().DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
+
+        exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
     }
 
     public IEnumerator StartGame()
