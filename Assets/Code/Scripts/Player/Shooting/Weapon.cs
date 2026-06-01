@@ -82,7 +82,7 @@ public class Weapon : MonoBehaviour
             Destroy(hurtBulletCopy);
             hurtBulletCopy = null;
         }
-        hurtBulletCopy = Instantiate(hurtBullet, shootPoint.position, Quaternion.identity); //make bullet
+        hurtBulletCopy = Instantiate(hurtBullet, stateManager.shootPoint.position, Quaternion.identity); //make bullet
         bulletScript = hurtBulletCopy.GetComponent<Bullets>();
         bulletScript.bulletDirection = (stateManager.aimTarget.position - shootPoint.position).normalized;
         //g.sound_manager.PlaySFX(SFX.GunShoot, false, 1f, 1f);

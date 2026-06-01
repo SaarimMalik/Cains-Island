@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class PlayerDashingState : PlayerBaseState
 {
-    private float timeElapsed = 0;  
-
+    private float timeElapsed = 0;
+    float dashDir;
     public override void EnterState(PlayerStateManager stateManager)
     {
         //--SOUNDS--
@@ -12,7 +12,15 @@ public class PlayerDashingState : PlayerBaseState
         stateManager.playerAudio.PlayDash();
         stateManager.animator.SetInteger("Index", 3);
         timeElapsed = 0f;
-        stateManager.rb.linearVelocity = new Vector3(stateManager.direction * stateManager.stats.dashSpeed, 0, 0);
+        if (stateManager.inputHandler.CheckMove() != 0)
+        {
+            dashDir = stateManager.inputHandler.CheckMove();
+        }
+        else
+        {
+            dashDir = stateManager.direction;   
+        }
+            stateManager.rb.linearVelocity = new Vector3(dashDir * stateManager.stats.dashSpeed, 0, 0);
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
