@@ -32959,6 +32959,9 @@ MonoBehaviour:
   normalMaterial: {fileID: 2100000, guid: 62115c2c7acc0554fa92a79135f2ff5c, type: 2}
   grappleMaterial: {fileID: -876546973899608171, guid: fc1a9a24e03b2bd49af71e8598be6d50, type: 3}
   shootCooldown: 1.5
+  weaponTrail: {fileID: 1457486966}
+  trailNormalMaterial: {fileID: 2100000, guid: 386aec58ec81a494daf02b3f35995be2, type: 2}
+  trailGrappleMaterial: {fileID: 2100000, guid: 8cf60dcdba205d042aea1a2435a48636, type: 2}
   shootPoint: {fileID: 2063043760}
   grappleMode: 0
 --- !u!1 &1009679864
@@ -53416,6 +53419,11 @@ Transform:
 --- !u!1 &1457486965 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8010398617751085155, guid: 5c5fbec76ff91d34eb6fa49420c2ad78, type: 3}
+  m_PrefabInstance: {fileID: 1457486963}
+  m_PrefabAsset: {fileID: 0}
+--- !u!96 &1457486966 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 2858935774660382750, guid: 5c5fbec76ff91d34eb6fa49420c2ad78, type: 3}
   m_PrefabInstance: {fileID: 1457486963}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1482845516
@@ -80724,6 +80732,9 @@ MonoBehaviour:
   normalMaterial: {fileID: 2100000, guid: 62115c2c7acc0554fa92a79135f2ff5c, type: 2}
   grappleMaterial: {fileID: 2100000, guid: 0bfefe47b475f884da825da82f49328a, type: 2}
   shootCooldown: 1.5
+  weaponTrail: {fileID: 0}
+  trailNormalMaterial: {fileID: 0}
+  trailGrappleMaterial: {fileID: 0}
   shootPoint: {fileID: 121775295}
   grappleMode: 0
 --- !u!1 &2117761027
