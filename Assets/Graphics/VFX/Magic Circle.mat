@@ -71,12 +71,12 @@ Material:
     - _EnableBlendModePreserveSpecularLighting: 0
     - _EnableFogOnTransparent: 0
     - _ExcludeFromTUAndAA: 0
-    - _NoiseSpeed: 0.2
+    - _NoiseSpeed: -0.19
     - _OpaqueCullMode: 2
     - _PerPixelSorting: 0
     - _RenderQueueType: 4
-    - _RippleCount: 4
-    - _RippleStrength: 1
+    - _RippleCount: 8
+    - _RippleStrength: 0.83
     - _RotationSpeed: 0.49
     - _SrcBlend: 1
     - _StencilRef: 0
@@ -95,7 +95,7 @@ Material:
     - _TransparentSortPriority: 0
     - _TransparentWritingMotionVec: 0
     - _TransparentZWrite: 0
-    - _TwirlStrength: 10
+    - _TwirlStrength: 30
     - _UseShadowThreshold: 0
     - _ZTestDepthEqualForOpaque: 4
     - _ZTestTransparent: 4
