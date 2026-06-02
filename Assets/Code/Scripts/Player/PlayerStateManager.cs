@@ -50,7 +50,6 @@ public class PlayerStateManager : MonoBehaviour
     public Animator animator;
     public PhysicsMaterial playerMaterial;
     public PhysicsMaterial playerTownMaterial;
-    public GameObject slashTrail;
 
     //--------GAMEOBJECTS--------------------------
     [Header("Referemce Transforms")]
@@ -537,14 +536,9 @@ public class PlayerStateManager : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
     }
 
-    public void AttackSlashStart()
+    public void AttackSlash()
     {
-        slashTrail.SetActive(true);
-    }
-
-    public void AttackSlashEnd()
-    {
-        slashTrail.SetActive(false);
+        //g.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, slashPoint.position, slashPoint.rotation);
     }
 
     public void DealMeleeDamage(int damage)
