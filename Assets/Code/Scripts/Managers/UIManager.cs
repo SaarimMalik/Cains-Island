@@ -349,7 +349,7 @@ public class UIManager : MonoBehaviour
             if (currentDialogueSFX != null && currentDialogueSFX.audioSource != null)
                 currentDialogueSFX.audioSource.Stop();
 
-            currentDialogueSFX = g.sound_manager.PlaySFX(sfx, false, 0.5f, 1f);
+            currentDialogueSFX = g.sound_manager.PlaySFX(sfx, false, 0.75f, 1f);
         }
 
         if (init)
