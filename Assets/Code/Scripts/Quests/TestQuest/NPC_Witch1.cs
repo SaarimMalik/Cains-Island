@@ -35,7 +35,7 @@ public class NPC_Witch1 : InteractibleObject
             g.ui_manager.DialogueBox(
                 "???",
                 "Welcome meager Jäger,<wait=0.15> to this accursed island.",
-                null, SFX.Dialogue1, true, 40, true
+                null, SFX.Edith1_1, true, 40, true
             )
         );
         while (!g.ui_manager.skipDialogue) yield return null;
@@ -45,7 +45,7 @@ public class NPC_Witch1 : InteractibleObject
             g.ui_manager.DialogueBox(
                 "???",
                 "A flower must be picked.<wait=0.3> A flower unlike any other in Sedörnia.<wait=0.3> Ash and crimson in its coloring.<wait=0.3> Believed to be the crystallized tears of a dead god.",
-                null, SFX.Dialogue2, false, 40
+                null, SFX.Edith1_2, false, 40
             )
         );
         while (!g.ui_manager.skipDialogue) yield return null;
@@ -55,7 +55,7 @@ public class NPC_Witch1 : InteractibleObject
             g.ui_manager.DialogueBox(
                 "???",
                 "As thanks I shall provide you with equipment fit for a Jäger.<wait=0.3> I will be waiting in the village beyond the river.",
-                null, SFX.Dialogue3, false, 40
+                null, SFX.Edith1_3, false, 40
             )
         );
         while (!g.ui_manager.skipDialogue) yield return null;
