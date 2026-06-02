@@ -152,10 +152,10 @@ public class E3_Boss : Enemy<E3_State>
             spotLights[i].intensity = 0f;
         }
 
-        g.sound_manager.StopMusic(1f);
-
         while (Vector3.Distance(g.player.transform.position, transform.position) > 25f)
             yield return null;
+
+        g.sound_manager.StopMusic(1f);
 
         g.sound_manager.PlaySFX(SFX.TrollIntro, false, 0.5f, 1f);
 

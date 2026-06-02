@@ -34,8 +34,8 @@ public class NPC_Witch2 : InteractibleObject
 
         g.ui_manager.dialogueRoutine = StartCoroutine(
             g.ui_manager.DialogueBox(
-                "EDITH",
-                "I knew you would find your way.<wait=0.3> Do you have my payment-<wait=0.15> the flower?<wait=0.3> Oh,<wait=0.15> where are my manners?<wait=0.3> Welcome to Ingrid's Town.",
+                g.witchName,
+                "Thank you.<wait=0.3> Take this:<wait=0.15> I have enchanted it.<wait=0.3> It should make your journey a bit easier.",
                 null, SFX.TestSFX, true, 40, true
             )
         );
@@ -44,69 +44,6 @@ public class NPC_Witch2 : InteractibleObject
             yield return null;
 
         g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "ALVAR",
-                "I do have your...<wait=0.15> payment.<wait=0.3> Now where is my brother?",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "EDITH",
-                "Eskil reached the walls and stayed with refugees for days.<wait=0.3> But the cook in the poor district says he has not seen him in weeks.",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "EDITH",
-                "People have been going missing of late...<wait=0.15> and I am afraid he is one of them.",
-                null, SFX.TestSFX, false, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "ALVAR",
-                "...",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "EDITH",
-                "In return for the flower,<wait=0.15> I shall give you this:",
-                null, SFX.TestSFX, true, 40
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
 
         g.ui_manager.dialogueRoutine = StartCoroutine(
             g.ui_manager.DialogueBox("", "", null, SFX.TestSFX, false, 1, false, true)
@@ -119,41 +56,8 @@ public class NPC_Witch2 : InteractibleObject
         g.ui_manager.dialogueRoutine = StartCoroutine(
             g.ui_manager.DialogueBox(
                 "POPUP",
-                "You received the Magnetic Bullet!\n\n ",
+                "You received the Enchanted Bullet!\n ",
                 null, SFX.TestSFX, false, 40, true
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox("", "", null, SFX.TestSFX, false, 1, false, true)
-        );
-
-        g.player_stateManager.hookDisabled = false;
-
-        yield return new WaitForSeconds(0.35f);
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "EDITH",
-                "It's a silver bullet I enchanted.<wait=0.3> I thought it likely you lost equipment in the fall.",
-                null, SFX.TestSFX, false, 40, true
-            )
-        );
-
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
-
-        g.ui_manager.skipDialogue = false;
-
-        g.ui_manager.dialogueRoutine = StartCoroutine(
-            g.ui_manager.DialogueBox(
-                "EDITH",
-                "This will help you navigate the tainted forest and reach the Old City gates.<wait=0.3> That is where I suspect your brother and the others were taken.",
-                null, SFX.TestSFX, false, 40
             )
         );
 
@@ -170,7 +74,7 @@ public class NPC_Witch2 : InteractibleObject
 
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox(
             "POPUP",
-            "Quest completed!\n\n ",
+            "Quest completed!\n ",
             null, SFX.TestSFX, false, 40, true));
 
         while (!g.ui_manager.skipDialogue) yield return null;
@@ -195,54 +99,262 @@ public class NPC_Witch2 : InteractibleObject
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("ALVAR", "What happened to this island?", null, SFX.TestSFX, true, 40, true));
+        g.ui_manager.skipDialogue = false;
+
+        g.ui_manager.InitChoices("How did you know I was a Jäger?", "What happened to this island?", "That insignia...");
 
         while (!g.ui_manager.skipDialogue)
             yield return null;
 
         g.ui_manager.skipDialogue = false;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "First,<wait=0.15> I shall tell you this:", null, SFX.TestSFX, true, 40));
+        if (g.ui_manager.selectedChoice == 0)
+        {
+            g.ui_manager.selectedChoice = -1;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "How did you know I was a Jäger?", null, SFX.TestSFX, true, 40, true
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "I am old enough to remember the reign of the king’s great-grandfather.<wait=0.3> I have seen the most wonderful things,<wait=0.15> accomplished deeds great enough to be known throughout the whole of Sedörnia.", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "It's the smell.<wait=0.3> You stink of gunpowder.", null, SFX.TestSFX, true, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "Yet how many springs do you think I have left to see?<wait=0.3> Four?<wait=0.3> Five,<wait=0.15> mayhap?<wait=0.3> No magic can stop my insides from withering.", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "<cps=10>...<cps=40>The welcome I expected.", null, SFX.TestSFX, true, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "So I ask you,<wait=0.3> Alvar:", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
+        }
+        else if (g.ui_manager.selectedChoice == 1)
+        {
+            g.ui_manager.selectedChoice = -1;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "What happened to this island?", null, SFX.TestSFX, true, 40, true
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "How could I,<wait=0.15> in good conscience,<wait=0.15> as a scholar of science and magic,<wait=0.15> die without even attempting to solve the greatest mystery of our time?", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "I...<wait=0.15> dont know enough.<wait=0.3> But something has sprouted.", null, SFX.TestSFX, true, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
 
-        g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("EDITH", "But to answer the question you asked...<wait=0.15> I don’t know.<wait=0.3> Though I shall find out.", null, SFX.TestSFX, false, 40));
+            g.ui_manager.skipDialogue = false;
 
-        while (!g.ui_manager.skipDialogue)
-            yield return null;
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "Old magic,<wait=0.15> from the Age of Prosperity.", null, SFX.TestSFX, false, 40
+                    )
+                );
 
-        g.ui_manager.skipDialogue = false;
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "I see.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+        }
+        else if (g.ui_manager.selectedChoice == 2)
+        {
+            g.ui_manager.selectedChoice = -1;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "That insignia...", null, SFX.TestSFX, true, 40, true
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "You're Edith Ragnarsdotter!", null, SFX.TestSFX, false, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.witchName = "EDITH";
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "In the flesh,<wait=0.15> young Jäger.<wait=0.3> Not even a member of a great magical house is safe from the wrath of the Crown and its Jäger hunting dogs.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "Now you know my name—<wait=0.15> what might yours be?<wait=0.3> And what did you do to disgrace yourself enough to be sent here by your own kind?", null, SFX.TestSFX, false, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "I am Alvar and I came here seeking something.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "You seek something<cps=10>...<cps=40><wait=0.3> Ah,<wait=0.15> you must be seeking your death.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "To be butchered on the island where you sent so many?", null, SFX.TestSFX, false, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "...I seek to rescue my brother.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "A brother?<wait=0.3> Who could have known that a member of your order could possess such strong emotions?", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "Brother or not,<wait=0.15> your ilk only sends murderers,<wait=0.15> traitors,<wait=0.15> and filthy Askblods to this island.<wait=0.3> Thus,<wait=0.15> your brother deserves scant sympathy.", null, SFX.TestSFX, false, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "Unless you are suggesting that people sent here are actually innocent?<wait=0.3> That the Crown is mistaken?!", null, SFX.TestSFX, false, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "Do not mock me,<wait=0.15> witch.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+        }
+        else if (g.ui_manager.selectedChoice == -1)
+        {
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    "ALVAR", "Nevermind.", null, SFX.TestSFX, true, 40, true
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+
+            g.ui_manager.dialogueRoutine = StartCoroutine(
+                g.ui_manager.DialogueBox(
+                    g.witchName, "Scram.", null, SFX.TestSFX, true, 40
+                    )
+                );
+
+            while (!g.ui_manager.skipDialogue)
+                yield return null;
+
+            g.ui_manager.skipDialogue = false;
+        }
 
         g.ui_manager.dialogueRoutine = StartCoroutine(g.ui_manager.DialogueBox("", "", null, SFX.TestSFX, false, 1, false, true));
 

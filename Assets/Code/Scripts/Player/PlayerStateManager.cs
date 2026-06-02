@@ -50,6 +50,7 @@ public class PlayerStateManager : MonoBehaviour
     public Animator animator;
     public PhysicsMaterial playerMaterial;
     public PhysicsMaterial playerTownMaterial;
+    public GameObject slashTrail;
 
     //--------GAMEOBJECTS--------------------------
     [Header("Referemce Transforms")]
@@ -458,6 +459,7 @@ public class PlayerStateManager : MonoBehaviour
         animator.SetInteger("Index", 14);
         float power = airJumpCounter < 1 ? stats.jumpPower : stats.airJumpPower;
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, power, 0f);
+        SwitchState(airborneState);
         if (airJumpCounter < 1) //do not play audio on double jump
         {
             playerAudio.PlayJump();
@@ -535,9 +537,14 @@ public class PlayerStateManager : MonoBehaviour
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, stats.jumpPower, 0f);
     }
 
-    public void AttackSlash()
+    public void AttackSlashStart()
     {
-        //g.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, slashPoint.position, slashPoint.rotation);
+        slashTrail.SetActive(true);
+    }
+
+    public void AttackSlashEnd()
+    {
+        slashTrail.SetActive(false);
     }
 
     public void DealMeleeDamage(int damage)

@@ -151,8 +151,8 @@ public class SoundManager : MonoBehaviour
             newTrack.volume = x * musicVolume;
         }, volume, fadeTime).OnComplete(() =>
         {
-            currentPlayingTrack = newTrack;
             musicBaseVolume = volume;
+            currentPlayingTrack = newTrack;
         }).SetDelay(crossFade ? fadeDelay : fadeTime);
     }
 
@@ -243,6 +243,11 @@ public class SoundManager : MonoBehaviour
 
     public void StopMusic(float fadeTime = 0f, float fadeDelay = 0f)
     {
+        if (currentPlayingTrack != null)
+            Debug.Log("IT IS TRUE");
+        else
+            Debug.Log("IT IS NOT TRUE");
+
         if (currentPlayingTrack == null)
             return;
 
