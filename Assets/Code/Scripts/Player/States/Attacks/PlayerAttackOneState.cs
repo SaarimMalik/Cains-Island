@@ -13,7 +13,6 @@ public class PlayerAttackOneState : PlayerBaseState
         stateManager.animator.applyRootMotion = false;
         stateManager.rb.linearVelocity = new Vector3(stateManager.rb.linearVelocity.x, 0f, 0f); //cancel horizontal velocity
         stateManager.animator.SetInteger("Index", 5);
-        slashEffect = Global.Instance.particle_manager.PlayParticleSystem(Particle.Alvar_Slash, stateManager.slashPoint.position, stateManager.slashPoint.rotation);
         FindClosestEnemy(stateManager);
 
         if (stateManager.dashCDRoutine != null && targetEnemy != null && targetEnemy.enemyType == EnemyType.E1Troll)
