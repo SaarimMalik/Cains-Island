@@ -66,6 +66,7 @@ public class Hazard : MonoBehaviour
         g.player.gameObject.SetActive(true);
         g.player_stateManager.UnfreezePlayer();
         g.player_stateManager.SwitchState(g.player_stateManager.idleState);
+        g.player_stateManager.weapon.Reset();
         yield return new WaitForSeconds(0.5f);
 
         
