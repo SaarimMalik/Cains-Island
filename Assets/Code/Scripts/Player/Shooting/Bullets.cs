@@ -76,6 +76,7 @@ public class Bullets : MonoBehaviour
             if (((1 << collision.gameObject.layer) & g.player_stateManager.stats.whatIsGrapplable) != 0)
             {
                 hitValid = true;
+                col.enabled = false;
                 this.transform.parent = collision.transform;
                 hitTransform = collision.transform;
                 g.player_stateManager.grapplePoint = transform.position;
