@@ -5,6 +5,7 @@ public class IT_Flower : InteractibleObject
 {
     [SerializeField] private GameObject witchNpc;
     [SerializeField] private BoxCollider blocker;
+    [SerializeField] private MagicCircle magicCircle;
 
     private void Start()
     {
@@ -12,6 +13,8 @@ public class IT_Flower : InteractibleObject
         {
             gameObject.SetActive(false);
         }
+
+        magicCircle.SpawnCircle();
     }
 
     public override void OnInteract()
@@ -49,6 +52,7 @@ public class IT_Flower : InteractibleObject
 
         g.player_stateManager.inputHandler.inputDisabled = false;
 
+        magicCircle.DespawnCircle();
         blocker.enabled = false;
     }
 }

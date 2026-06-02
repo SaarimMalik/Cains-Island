@@ -15,9 +15,9 @@ public class MagicCircle : MonoBehaviour
 
     ParticleSystem.ShapeModule shape;
 
-    public bool expandSparks = false;
-    public bool allahuakbar = false;
-    public bool despawn = false;
+    //public bool expandSparks = false;
+    //public bool allahuakbar = false;
+    //public bool despawn = false;
     void Start()
     {
         shape = sparkEffects.shape;
@@ -27,9 +27,9 @@ public class MagicCircle : MonoBehaviour
         sparkEffects.gameObject.SetActive(false);
     }
 
-    void SpawnCircle()
+    public void SpawnCircle()
     {
-        expandSparks = true;
+        //expandSparks = true;
 
         sparkEffects.gameObject.SetActive(true);
         DOTween.To(() => shape.radius, x => shape.radius = x, sparkMaxRadius, spawnRate);
@@ -37,34 +37,33 @@ public class MagicCircle : MonoBehaviour
     }
 
 
-    void DespawnCircle()
+    public void DespawnCircle()
     {
-        expandSparks = true;
+        //expandSparks = true;
 
-        
         DOTween.To(() => shape.radius, x => shape.radius = x, 0.0001f, deSpawnRate).OnComplete(() => { sparkEffects.gameObject.SetActive(false); });
         magicCircle.transform.DOScale(0f, deSpawnRate);
         
     }
     
 
-    // Update is called once per frame
-    void Update()
-    {
-        if(allahuakbar)
-        {
-            if(!expandSparks)
-            {
-                if(despawn)
-                {
-                    DespawnCircle();
-                }
-                else
-                {
-                    SpawnCircle();
-                }
+    //// Update is called once per frame
+    //void Update()
+    //{
+    //    if(allahuakbar)
+    //    {
+    //        if(!expandSparks)
+    //        {
+    //            if(despawn)
+    //            {
+    //                DespawnCircle();
+    //            }
+    //            else
+    //            {
+    //                SpawnCircle();
+    //            }
                 
-            }
-        }
-    }
+    //        }
+    //    }
+    //}
 }

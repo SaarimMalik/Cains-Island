@@ -4857,6 +4857,7 @@ GameObject:
   - component: {fileID: 5127566028794565212}
   - component: {fileID: 164307330890573076}
   - component: {fileID: 1918948605919404909}
+  - component: {fileID: 1946545097850209142}
   m_Layer: 0
   m_Name: MagicCircle
   m_TagString: Untagged
@@ -4874,7 +4875,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 104.79164, y: 0.726, z: 29.30686}
-  m_LocalScale: {x: 4.8029895, y: 4.8029895, z: 4.8029895}
+  m_LocalScale: {x: 4.5, y: 4.5, z: 4.5}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8514237623286789729}
@@ -4959,3 +4960,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1946545097850209142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7809557592239779421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4235aa218b70dc64d8cebffdbfd15837, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagicCircle
+  magicCircle: {fileID: 7809557592239779421}
+  sparkEffects: {fileID: 2367974385819238395}
+  spawnRate: 1
+  deSpawnRate: 2
+  sparkMaxRadius: 4.5
+  circleMaxSize: 4.5
