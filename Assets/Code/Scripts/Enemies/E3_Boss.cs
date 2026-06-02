@@ -143,8 +143,80 @@ public class E3_Boss : Enemy<E3_State>
             light.intensity = 0f;
     }
 
+    private IEnumerator FadeStep(int fadeOutIndex, int fullIndex, int fadeInIndex, float duration)
+    {
+        float timeElapsed = 0f;
+
+        while (timeElapsed < duration)
+        {
+            float t = timeElapsed / duration;
+
+            if (fadeOutIndex >= 0)
+                spotLights[fadeOutIndex].intensity = Mathf.Lerp(targetIntensities[fadeOutIndex], 0f, t);
+
+            if (fullIndex >= 0)
+                spotLights[fullIndex].intensity = targetIntensities[fullIndex];
+
+            if (fadeInIndex >= 0)
+                spotLights[fadeInIndex].intensity = Mathf.Lerp(0f, targetIntensities[fadeInIndex], t);
+
+            timeElapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (fadeOutIndex >= 0)
+            spotLights[fadeOutIndex].intensity = 0f;
+
+        if (fullIndex >= 0)
+            spotLights[fullIndex].intensity = targetIntensities[fullIndex];
+
+        if (fadeInIndex >= 0)
+            spotLights[fadeInIndex].intensity = targetIntensities[fadeInIndex];
+    }
+
+    private IEnumerator LightsLoop()
+    {
+        float fadeDuration = 1.5f;
+        int count = spotLights.Length - 1;
+
+        if (count == 0)
+            yield break;
+
+        for (int i = 0; i < count; i++)
+            spotLights[i].intensity = 0f;
+
+        if (count == 1)
+        {
+            while (true)
+            {
+                yield return FadeStep(-1, -1, 0, fadeDuration);
+                yield return FadeStep(0, -1, -1, fadeDuration);
+            }
+        }
+
+        yield return FadeStep(-1, -1, 0, fadeDuration);
+
+        if (count > 1)
+            yield return FadeStep(-1, 0, 1, fadeDuration);
+
+        int step = 2;
+
+        while (true)
+        {
+            int fadeOutIndex = (step - 2) % count;
+            int fullIndex = (step - 1) % count;
+            int fadeInIndex = step % count;
+
+            yield return FadeStep(fadeOutIndex, fullIndex, fadeInIndex, fadeDuration);
+            step++;
+        }
+    }
+
     private IEnumerator A_SCREAM()
     {
+        if (g.hasSeenBossIntro)
+            bgTroll.SetActive(false);
+
         targetIntensities = new float[spotLights.Length];
         for (int i = 0; i < targetIntensities.Length; i++)
         {
@@ -155,55 +227,82 @@ public class E3_Boss : Enemy<E3_State>
         while (Vector3.Distance(g.player.transform.position, transform.position) > 25f)
             yield return null;
 
-        g.sound_manager.StopMusic(1f);
+        if (!g.hasSeenBossIntro)
+        {
+            g.sound_manager.StopMusic(1f);
 
-        g.sound_manager.PlaySFX(SFX.TrollIntro, false, 0.5f, 1f);
+            g.player_inputHandler.inputDisabled = true;
 
-        g.player_inputHandler.inputDisabled = true;
+            g.sound_manager.PlaySFX(SFX.TrollIntro, false, 0.5f, 1f);
 
-        yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(2f);
 
-        StartCoroutine(PanInSpotLights());
+            StartCoroutine(PanInSpotLights());
 
-        ParticleSystem lightParticles = g.particle_manager.PlayParticleSystem(Particle.Troll_LightUp, new Vector3(102.01f, 15.39f, 9.58f), Quaternion.Euler(-90f, 0, 0));
-        var e = lightParticles.emission;
-        e.rateOverTime = 0;
-        DOTween.To(() => lightParticles.emission.rateOverTime.constant,
-            x =>
-            {
-                var emission = lightParticles.emission;
-                emission.rateOverTime = x;
-            },
-            30f,
-            16.2f);
+            ParticleSystem lightParticles = g.particle_manager.PlayParticleSystem(Particle.Troll_LightUp, new Vector3(102.01f, 15.39f, 9.58f), Quaternion.Euler(-90f, 0, 0));
+            var e = lightParticles.emission;
+            e.rateOverTime = 0;
+            DOTween.To(() => lightParticles.emission.rateOverTime.constant,
+                x =>
+                {
+                    var emission = lightParticles.emission;
+                    emission.rateOverTime = x;
+                },
+                30f,
+                16.2f);
 
-        yield return new WaitForSeconds(16.2f);
+            yield return new WaitForSeconds(16.2f);
 
-        is_halfSecond.GenerateImpulseWithForce(0.2f);
-        bgTroll.SetActive(false);
+            is_halfSecond.GenerateImpulseWithForce(0.2f);
+            bgTroll.SetActive(false);
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither, new Vector3(103.1f, 19.18f, 9.8f), Quaternion.Euler(90, 0, 0));
+            g.particle_manager.PlayParticleSystem(Particle.Troll_StoneWither, new Vector3(103.1f, 19.18f, 9.8f), Quaternion.Euler(90, 0, 0));
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither, new Vector3(103.1f, 19.18f, 9.8f), Quaternion.Euler(90, 0, 0));
+            g.particle_manager.PlayParticleSystem(Particle.Troll_SmokeWither, new Vector3(103.1f, 19.18f, 9.8f), Quaternion.Euler(90, 0, 0));
 
-        yield return new WaitForSeconds(4.3f);
+            yield return new WaitForSeconds(4.3f);
 
-        ac.Play("Attack2");
-        yield return new WaitForSeconds(0.3f);
+            ac.Play("Attack2");
+            yield return new WaitForSeconds(0.3f);
 
-        transform.DOMove(landPos.position + new Vector3(0, enemyHeight / 2f), 0.3f).SetEase(Ease.Linear);
+            transform.DOMove(landPos.position + new Vector3(0, enemyHeight / 2f), 0.3f).SetEase(Ease.Linear);
 
-        yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.3f);
 
-        is_halfSecond.GenerateImpulseWithForce(1f);
+            is_halfSecond.GenerateImpulseWithForce(1f);
 
-        g.particle_manager.PlayParticleSystem(Particle.Troll_SpawnLand, landPos.position + Vector3.left, Quaternion.Euler(-90, 0, 0));
+            g.particle_manager.PlayParticleSystem(Particle.Troll_SpawnLand, landPos.position + Vector3.left, Quaternion.Euler(-90, 0, 0));
 
-        yield return new WaitForSeconds(0.4f);
+            yield return new WaitForSeconds(0.4f);
 
-        ac.Play("Idle");
+            ac.Play("Idle");
 
-        yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.5f);
+        }
+        else
+        {
+            SoundEffect intro = g.sound_manager.PlaySFX(SFX.TrollIntro, false, 0.5f, 1f);
+            intro.audioSource.Pause();
+            intro.audioSource.time = 22.5f;
+            intro.audioSource.Play();
+
+            ac.Play("Attack2");
+            yield return new WaitForSeconds(0.3f);
+
+            transform.DOMove(landPos.position + new Vector3(0, enemyHeight / 2f), 0.3f).SetEase(Ease.Linear);
+
+            yield return new WaitForSeconds(0.3f);
+
+            is_halfSecond.GenerateImpulseWithForce(1f);
+
+            g.particle_manager.PlayParticleSystem(Particle.Troll_SpawnLand, landPos.position + Vector3.left, Quaternion.Euler(-90, 0, 0));
+
+            yield return new WaitForSeconds(0.4f);
+
+            ac.Play("Idle");
+
+            yield return new WaitForSeconds(0.5f);
+        }
 
         g.ui_manager.FadeInBossBar();
 
@@ -211,9 +310,13 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(1f);
 
+        StartCoroutine(LightsLoop());
+
         g.combat_tracker.RegisterEnemy(this);
         updateHealthbar = true;
         g.player_inputHandler.inputDisabled = false;
+
+        g.hasSeenBossIntro = true;
     }
 
     private IEnumerator A_REPOSITION()
