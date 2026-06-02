@@ -33,6 +33,7 @@ public class OnboardingManager : MonoBehaviour
 
     private bool grapplePressBuffered;
     private bool grappleWasHeldLastFrame;
+    private bool grappleTutorialCompleted = false;
 
     [Header("Scene objects:")]
     [SerializeField] private CustomPassVolume highlightsPassVolume;
@@ -70,6 +71,9 @@ public class OnboardingManager : MonoBehaviour
             return;
         }
 
+        if (g.hasDoneGrappleTutorial)
+            grappleTutorial.gameObject.SetActive(true);
+
         //highlightsPass = highlightsPassVolume.customPasses.Find(p => p is HighlightsMaskPass) as HighlightsMaskPass;
     }
 
@@ -77,7 +81,6 @@ public class OnboardingManager : MonoBehaviour
     {
         grapplePressBuffered = false;
         grappleWasHeldLastFrame = false;
-        couldGrapple = false;
     }
 
     void Update()
@@ -87,8 +90,6 @@ public class OnboardingManager : MonoBehaviour
             doneMeleeTutorial = false;
             SendSignal(OnboardingType.Shoot);
         }
-
-        grappleTutorial.SetActive(!g.player_stateManager.hookDisabled);
 
         if (activeOnboardingType != OnboardingType.None)
         {
@@ -262,12 +263,15 @@ public class OnboardingManager : MonoBehaviour
 
                                 if (grapplePressBuffered)
                                 {
+                                    grappleTutorialCompleted = true;
                                     EndOnboarding();
                                     ResetGrappleTutorialState();
 
                                     g.input.move.SetDisabled(false);
                                     g.input.jump.SetDisabled(false);
                                     g.input.dash.SetDisabled(false);
+
+                                    g.hasDoneGrappleTutorial = true;
 
                                     return;
                                 }
@@ -332,8 +336,12 @@ public class OnboardingManager : MonoBehaviour
                 }
             case OnboardingType.Grapple:
                 {
+                    if (g.player_stateManager.hookDisabled)
+                        return;
+
                     StartOnboarding(type, "Switch gun", "2", smallKeySprite);
                     ResetGrappleTutorialState();
+
 
                     break;
                 }
