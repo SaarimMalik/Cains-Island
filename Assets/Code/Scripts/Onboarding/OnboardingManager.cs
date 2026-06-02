@@ -71,7 +71,7 @@ public class OnboardingManager : MonoBehaviour
             return;
         }
 
-        if (g.hasDoneGrappleTutorial)
+        if (!g.hasDoneGrappleTutorial)
             grappleTutorial.gameObject.SetActive(true);
 
         //highlightsPass = highlightsPassVolume.customPasses.Find(p => p is HighlightsMaskPass) as HighlightsMaskPass;
@@ -261,7 +261,7 @@ public class OnboardingManager : MonoBehaviour
                                 g.ui_manager.onboardingKeyText.text = "Q";
                                 g.ui_manager.onboardingKey.sprite = smallKeySprite;
 
-                                if (grapplePressBuffered)
+                                if (g.input.grapple.GetDown())
                                 {
                                     grappleTutorialCompleted = true;
                                     EndOnboarding();
