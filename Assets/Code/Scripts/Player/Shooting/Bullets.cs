@@ -35,10 +35,7 @@ public class Bullets : MonoBehaviour
 
     private void Update()
     {
-        if(hitValid)
-        {
-            rb.isKinematic = true;
-        }
+        
     }
 
     private void FixedUpdate()
@@ -49,7 +46,7 @@ public class Bullets : MonoBehaviour
         }
         else
         {
-                       rb.linearVelocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.isKinematic = true;
         }
     }
@@ -76,6 +73,7 @@ public class Bullets : MonoBehaviour
             if (((1 << collision.gameObject.layer) & g.player_stateManager.stats.whatIsGrapplable) != 0)
             {
                 hitValid = true;
+                col.enabled = false;
                 this.transform.parent = collision.transform;
                 hitTransform = collision.transform;
                 g.player_stateManager.grapplePoint = transform.position;
