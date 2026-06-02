@@ -29,7 +29,7 @@ Transform:
   m_LocalRotation: {x: -1, y: -0, z: -0, w: 0}
   m_LocalPosition: {x: 0.010085335, y: 0.015704423, z: 0}
   m_LocalScale: {x: 0.52105045, y: 0.52105045, z: 0.52105045}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 349958512158660119}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -287,8 +287,8 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.04
-      minScalar: 0.02
+      scalar: 0.08
+      minScalar: 0.04
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -604,7 +604,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 100
+    maxNumParticles: 800
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -666,9 +666,9 @@ ParticleSystem:
     enabled: 1
     type: 8
     angle: 0
-    length: 0.1
+    length: 0.3
     boxThickness: {x: 0, y: 0, z: 0}
-    radiusThickness: 0
+    radiusThickness: 0.2
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
@@ -751,7 +751,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 1
+      value: 4.5
       mode: 0
       spread: 0
       speed:
@@ -870,7 +870,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 50
+      scalar: 300
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -997,11 +997,11 @@ ParticleSystem:
         - serializedVersion: 3
           time: 1
           value: 0
-          inSlope: -2.9456275
-          outSlope: -2.9456275
+          inSlope: -3.4279678
+          outSlope: -3.4279678
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.11209446
+          inWeight: 0.057851255
           outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -4821,7 +4821,7 @@ ParticleSystemRenderer:
   m_MaxParticleSize: 0.5
   m_CameraVelocityScale: 0
   m_VelocityScale: 0
-  m_LengthScale: 7
+  m_LengthScale: 8.5
   m_SortingFudge: 0
   m_NormalDirection: 1
   m_ShadowBias: 0
@@ -4874,8 +4874,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 104.79164, y: 0.726, z: 29.30686}
-  m_LocalScale: {x: 1.9192, y: 1.9192, z: 1.9192}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 4.8029895, y: 4.8029895, z: 4.8029895}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8514237623286789729}
   m_Father: {fileID: 0}
