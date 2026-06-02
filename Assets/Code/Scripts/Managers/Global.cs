@@ -61,6 +61,8 @@ public class Global : MonoBehaviour
 
     public string witchName = "???";
 
+    public bool hasDoneGrappleTutorial = false;
+
     void Awake()
     {
         instance = this;
