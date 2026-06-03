@@ -96,6 +96,8 @@ public class NPC_Witch2 : InteractibleObject
         g.player_stateManager.hookDisabled = false;
 
         g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
+
+        g.ui_manager.QuestPopupAppear("- Exit the town and climb the tree");
     }
 
     private IEnumerator AfterQuestIdleDialogue()
