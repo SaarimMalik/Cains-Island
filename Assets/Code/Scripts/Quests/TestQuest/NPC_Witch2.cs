@@ -27,6 +27,8 @@ public class NPC_Witch2 : InteractibleObject
 
     private IEnumerator QuestCompleteDialogue()
     {
+        g.sound_manager.PlayMusic(Music.DialogueMusic, 1f, true, 0.4f);
+
         g.ui_manager.QuestPopupDisappear();
 
         g.player_stateManager.inputHandler.inputDisabled = true;
@@ -92,6 +94,8 @@ public class NPC_Witch2 : InteractibleObject
 
         g.player_stateManager.inputHandler.inputDisabled = false;
         g.player_stateManager.hookDisabled = false;
+
+        g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
     }
 
     private IEnumerator AfterQuestIdleDialogue()
@@ -110,6 +114,8 @@ public class NPC_Witch2 : InteractibleObject
 
         if (g.ui_manager.selectedChoice == 0)
         {
+            g.sound_manager.PlayMusic(Music.DialogueMusic, 1f, true, 0.4f);
+
             g.ui_manager.selectedChoice = -1;
 
             g.ui_manager.dialogueRoutine = StartCoroutine(
@@ -144,9 +150,13 @@ public class NPC_Witch2 : InteractibleObject
                 yield return null;
 
             g.ui_manager.skipDialogue = false;
+
+            g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
         }
         else if (g.ui_manager.selectedChoice == 1)
         {
+            g.sound_manager.PlayMusic(Music.DialogueMusic, 1f, true, 0.4f);
+
             g.ui_manager.selectedChoice = -1;
 
             g.ui_manager.dialogueRoutine = StartCoroutine(
@@ -181,9 +191,13 @@ public class NPC_Witch2 : InteractibleObject
                 yield return null;
 
             g.ui_manager.skipDialogue = false;
+
+            g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
         }
         else if (g.ui_manager.selectedChoice == 2)
         {
+            g.sound_manager.PlayMusic(Music.DialogueMusic, 1f, true, 0.4f);
+
             g.ui_manager.selectedChoice = -1;
 
             g.ui_manager.dialogueRoutine = StartCoroutine(
@@ -319,6 +333,8 @@ public class NPC_Witch2 : InteractibleObject
                 yield return null;
 
             g.ui_manager.skipDialogue = false;
+
+            g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
         }
         else if (g.ui_manager.selectedChoice == -1)
         {
