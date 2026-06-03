@@ -28,6 +28,8 @@ public class NPC_Witch1 : InteractibleObject
 
     private IEnumerator GiveQuestDialogue()
     {
+        g.sound_manager.PlayMusic(Music.DialogueMusic, 1f, true, 0.4f);
+
         g.player_stateManager.inputHandler.inputDisabled = true;
         g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
@@ -85,6 +87,8 @@ public class NPC_Witch1 : InteractibleObject
         SetInteractible(true);
         g.player_stateManager.inputHandler.inputDisabled = false;
         //stuckZone.dialogeDone = true;
+
+        g.sound_manager.PlayMusic(g.current_room.roomAudio, 1f, true);
     }
 
     private IEnumerator AfterGiveQuestIdleDialogue()

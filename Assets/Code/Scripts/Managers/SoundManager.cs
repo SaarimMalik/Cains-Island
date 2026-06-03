@@ -15,7 +15,10 @@ public enum Music
     Ambience1,
     Ambience2,
     BossMusic,
-    TownMusic
+    TownMusic,
+    FillFromCombat1,
+    FillToCombat1,
+    DialogueMusic
 }
 
 public enum SFX
@@ -66,7 +69,8 @@ public enum SFX
     Edith3_3_5,
     Edith3_3_6,
     Edith3_3_7,
-    FallOffWall
+    FallOffWall,
+    Heal
 }
 
 [System.Serializable]

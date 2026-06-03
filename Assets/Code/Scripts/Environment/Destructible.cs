@@ -42,12 +42,12 @@ public class Destructible : MonoBehaviour
             if(destroyOnContact)
             {
                 DestroyObject();
-                Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, m_volume, m_pitch);
+                Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, 1f, 1f);
             }
             else if(Global.Instance.player_stateManager.justGrappled)
             {
                 DestroyObject();
-                Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, m_volume, m_pitch);
+                Global.Instance.sound_manager.PlaySFX(m_breakSFX, false, 1f, 1f);
             }
             
         }
