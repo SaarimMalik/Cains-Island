@@ -75,6 +75,7 @@ public class E3_Boss : Enemy<E3_State>
     private EnemyAction a_heavyPunch;
     private EnemyAction a_attackString;
     private EnemyAction a_retreat;
+    [SerializeField] private GameObject EarthQuake;
 
     public override void DefineStatesAndActions()
     {
@@ -388,8 +389,7 @@ public class E3_Boss : Enemy<E3_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
             3f,
-            null,
-            true);
+            null);
 
         BoxCollider rightShockwave = g.hitbox_manager.SpawnBoxHitbox(
             HitboxTarget.Player,
@@ -398,8 +398,16 @@ public class E3_Boss : Enemy<E3_State>
             Quaternion.Euler(0, 0, 0),
             new Vector3(1, 1, 1),
             3f,
-            null,
-            true);
+            null);
+
+        GameObject trailLeft = Instantiate(EarthQuake);
+        GameObject trailRight = Instantiate(EarthQuake);
+
+        trailLeft.transform.position = leftShockwave.transform.position;
+        trailRight.transform.position = rightShockwave.transform.position;
+
+        trailLeft.transform.parent = leftShockwave.transform;
+        trailRight.transform.parent = rightShockwave.transform;
 
         leftShockwave.transform.DOMoveX(transform.position.x - 50f, 3f).SetEase(Ease.Linear);
         rightShockwave.transform.DOMoveX(transform.position.x + 50f, 3f).SetEase(Ease.Linear);
