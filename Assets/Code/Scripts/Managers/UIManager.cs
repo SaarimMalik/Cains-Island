@@ -47,6 +47,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
+    public Image introLogoImage;
 
     [Header("Boss UI:")]
     public Image bossBarParent;
@@ -276,16 +277,44 @@ public class UIManager : MonoBehaviour
         exitChoiceButton.GetComponentInChildren<TMP_Text>().DOFade(1f, 0.5f).SetId("ChoiceFadeRoutine");
     }
 
+    public void StartStartGameRoutine()
+    {
+        StartCoroutine(StartGame());
+    }
+
     public IEnumerator StartGame()
     {
         g.restartingScene = true;
 
-        g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
+        blackFadeImage.DOFade(1f, 0.5f);
 
         yield return new WaitForSeconds(0.55f);
+
+        if (!g.hasSeenGameIntro)
+        {
+            yield return new WaitForSeconds(3f);
+
+            introLogoImage.DOFade(1f, 2f);
+
+            yield return new WaitForSeconds(8f);
+
+            introLogoImage.DOFade(0f, 1f);
+            g.sound_manager.StopMusic(1f);
+
+            yield return new WaitForSeconds(3f);
+
+            g.sound_manager.PlaySFX(SFX.FallOffWall, false, 0.75f, 1f);
+
+            yield return new WaitForSeconds(0.5f);
+
+            g.hasSeenGameIntro = true;
+        }
+
         SceneManager.LoadScene("OnboardingScene");
 
-        g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
+        yield return new WaitForSeconds(1f);
+
+        blackFadeImage.DOFade(0f, 0.5f);
         g.sound_manager.PlayMusic(Music.ExplorationMusic, 1f, true);
     }
 

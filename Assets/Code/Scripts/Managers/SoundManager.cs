@@ -65,7 +65,8 @@ public enum SFX
     Edith3_3_4,
     Edith3_3_5,
     Edith3_3_6,
-    Edith3_3_7
+    Edith3_3_7,
+    FallOffWall
 }
 
 [System.Serializable]

@@ -90,7 +90,7 @@ public class MainMenu : MonoBehaviour
     private void StartGame()
     {
         ActivateButtons(false);
-        StartCoroutine(g.ui_manager.StartGame());
+        g.ui_manager.StartStartGameRoutine();
     }
 
     private IEnumerator BackgroundColorCycle()
