@@ -14,7 +14,7 @@ public class IT_Flower : InteractibleObject
             gameObject.SetActive(false);
         }
 
-        magicCircle.SpawnCircle();
+        magicCircle.SpawnCircle(false);
     }
 
     public override void OnInteract()

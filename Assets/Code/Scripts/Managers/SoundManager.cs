@@ -71,7 +71,9 @@ public enum SFX
     Edith3_3_6,
     Edith3_3_7,
     FallOffWall,
-    Heal
+    Heal,
+    CircleAppear,
+    CircleDisappear
 }
 
 [System.Serializable]
