@@ -47,8 +47,16 @@ public class UIManager : MonoBehaviour
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
+
+    [Header("Intro:")]
     public Image introLogoImage;
     public TMP_Text introText;
+
+    [Header("Outro:")]
+    public Image outroBG;
+    public Image outroTransform;
+    public Image outroLogo;
+    public TMP_Text outroText;
 
     [Header("Boss UI:")]
     public Image bossBarParent;
