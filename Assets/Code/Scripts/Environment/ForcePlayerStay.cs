@@ -67,8 +67,8 @@ public class ForcePlayerStay : MonoBehaviour
         if(enemies.Count <= 0 && boundsSpawned)
         {
 
-            leftCircle.DespawnCircle();
-            rightCircle.DespawnCircle();
+            leftCircle.DespawnCircle(true);
+            rightCircle.DespawnCircle(false);
             Invoke(nameof(DespawnZone), 2f);
         }
         

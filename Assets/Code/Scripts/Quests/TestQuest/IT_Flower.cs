@@ -52,7 +52,7 @@ public class IT_Flower : InteractibleObject
 
         g.player_stateManager.inputHandler.inputDisabled = false;
 
-        magicCircle.DespawnCircle();
+        magicCircle.DespawnCircle(true);
         blocker.enabled = false;
     }
 }

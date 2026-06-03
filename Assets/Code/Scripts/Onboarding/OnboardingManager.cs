@@ -177,7 +177,7 @@ public class OnboardingManager : MonoBehaviour
                             g.input.jump.SetDisabled(false);
                             g.input.dash.SetDisabled(false);
 
-                            mc.DespawnCircle();
+                            mc.DespawnCircle(true);
                         }
 
                         break;

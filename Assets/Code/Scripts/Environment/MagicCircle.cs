@@ -40,11 +40,13 @@ public class MagicCircle : MonoBehaviour
     }
 
 
-    public void DespawnCircle()
+    public void DespawnCircle(bool playSound)
     {
         //expandSparks = true;
 
-        Global.Instance.sound_manager.PlaySFX(SFX.CircleDisappear, false, 1f, 1f);
+        if (playSound)
+            Global.Instance.sound_manager.PlaySFX(SFX.CircleDisappear, false, 1f, 1f);
+
         DOTween.To(() => shape.radius, x => shape.radius = x, 0.0001f, deSpawnRate).OnComplete(() => { sparkEffects.gameObject.SetActive(false); });
         magicCircle.transform.DOScale(0f, deSpawnRate);
         

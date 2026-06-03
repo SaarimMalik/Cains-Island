@@ -272,8 +272,6 @@ public class E3_Boss : Enemy<E3_State>
 
             transform.DOMove(landPos.position + new Vector3(0, enemyHeight / 2f), 0.3f).SetEase(Ease.Linear);
 
-            g.sound_manager.PlayMusic(Music.BossMusic, 0f, false);
-
             yield return new WaitForSeconds(0.3f);
 
             is_halfSecond.GenerateImpulseWithForce(1f);
@@ -311,6 +309,8 @@ public class E3_Boss : Enemy<E3_State>
             yield return new WaitForSeconds(0.5f);
         }
 
+        g.sound_manager.PlayMusic(Music.BossMusic, 0f, false);
+
         g.ui_manager.FadeInBossBar();
 
         //g.sound_manager.PlaySFX(SFX.TrollScream, false, 0.6f, 1f);
@@ -319,7 +319,6 @@ public class E3_Boss : Enemy<E3_State>
 
         StartCoroutine(LightsLoop());
 
-        g.combat_tracker.RegisterEnemy(this);
         updateHealthbar = true;
         g.player_inputHandler.inputDisabled = false;
 
