@@ -47,6 +47,7 @@ public class UIManager : MonoBehaviour
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
+    public TMP_Text doubleJumpText;
 
     [Header("Intro:")]
     public Image introLogoImage;
@@ -325,6 +326,7 @@ public class UIManager : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
 
             g.hasSeenGameIntro = true;
+            g.player_stateManager.currentHealth = 25;
         }
 
         SceneManager.LoadScene("OnboardingScene");

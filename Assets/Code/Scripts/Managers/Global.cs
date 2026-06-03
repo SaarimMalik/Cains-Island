@@ -64,6 +64,7 @@ public class Global : MonoBehaviour
     public bool hasDoneGrappleTutorial = false;
     public bool hasSeenBossIntro = false;
     public bool hasSeenGameIntro = false;
+    public bool hasSeenHealTutorial = false;
 
     void Awake()
     {

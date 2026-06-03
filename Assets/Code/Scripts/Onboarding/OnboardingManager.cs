@@ -18,7 +18,9 @@ public enum OnboardingType
     Melee,
     Shoot,
     Dash,
-    Grapple
+    Grapple,
+    Heal,
+    DoubleJump
 }
 
 public class OnboardingManager : MonoBehaviour
@@ -42,6 +44,7 @@ public class OnboardingManager : MonoBehaviour
     [SerializeField] private Enemy flyingEnemy;
     [SerializeField] private Enemy groundEnemy;
     [SerializeField] private GameObject grappleTutorial;
+    [SerializeField] private MagicCircle mc;
 
     [Header("Screen Cover Arrays:")]
     [SerializeField] private GameObject[] moveHighlights;
@@ -75,6 +78,8 @@ public class OnboardingManager : MonoBehaviour
             grappleTutorial.gameObject.SetActive(true);
 
         //highlightsPass = highlightsPassVolume.customPasses.Find(p => p is HighlightsMaskPass) as HighlightsMaskPass;
+
+        mc.SpawnCircle(false);
     }
 
     private void ResetGrappleTutorialState()
@@ -89,6 +94,11 @@ public class OnboardingManager : MonoBehaviour
         {
             doneMeleeTutorial = false;
             SendSignal(OnboardingType.Shoot);
+        }
+
+        if (!g.hasSeenHealTutorial && g.player_stateManager.healBar >= 100)
+        {
+            SendSignal(OnboardingType.Heal);
         }
 
         if (activeOnboardingType != OnboardingType.None)
@@ -112,6 +122,11 @@ public class OnboardingManager : MonoBehaviour
                         {
                             EndOnboarding();
                             g.player_stateManager.Jump();
+
+                            g.ui_manager.doubleJumpText.DOFade(1f, 1f).SetDelay(0.5f).OnComplete(() =>
+                            {
+                                g.ui_manager.doubleJumpText.DOFade(0f, 1f).SetDelay(1f);
+                            });
                         }
 
                         break;
@@ -161,6 +176,8 @@ public class OnboardingManager : MonoBehaviour
                             g.input.move.SetDisabled(false);
                             g.input.jump.SetDisabled(false);
                             g.input.dash.SetDisabled(false);
+
+                            mc.DespawnCircle();
                         }
 
                         break;
@@ -284,6 +301,19 @@ public class OnboardingManager : MonoBehaviour
 
                         break;
                     }
+                case OnboardingType.Heal:
+                    {
+                        g.ui_manager.onboardingKeyText.font = regularTutorialFont;
+                        if (g.input.heal.GetDown())
+                        {
+                            EndOnboarding();
+                            g.player_stateManager.UseHealBar();
+
+                            g.player_stateManager.SwitchState(g.player_stateManager.idleState);
+                        }
+
+                        break;
+                    }
             }
         }
     }
@@ -342,6 +372,13 @@ public class OnboardingManager : MonoBehaviour
                     StartOnboarding(type, "Switch gun", "2", smallKeySprite);
                     ResetGrappleTutorialState();
 
+
+                    break;
+                }
+            case OnboardingType.Heal:
+                {
+                    StartOnboarding(type, "Heal", "1", smallKeySprite);
+                    g.hasSeenHealTutorial = true;
 
                     break;
                 }

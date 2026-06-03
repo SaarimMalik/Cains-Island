@@ -844,17 +844,17 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(7f);
 
-        g.ui_manager.outroLogo.DOFade(1f, 5f);
+        g.ui_manager.outroLogo.DOFade(1f, 5f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(5f);
 
-        g.ui_manager.outroBG.DOFade(1f, 5f);
+        g.ui_manager.outroBG.DOFade(1f, 5f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(3f);
 
         g.sound_manager.PlayMusic(Music.OutroMusic, 0f, false, 0.5f, 1f, 0, false);
 
-        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(8500f, 100f).SetEase(Ease.Linear);
+        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(8750f, 100f).SetEase(Ease.Linear);
         g.ui_manager.outroBG.rectTransform.DOLocalMoveY(1080f, 100f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(100f);
