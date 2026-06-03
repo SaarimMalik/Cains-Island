@@ -244,6 +244,7 @@ public class PlayerStateManager : MonoBehaviour
         if (healBar >= 100)
         {
             currentHealth = g.math.CapInteger(currentHealth + 50, 0, 100);
+            g.sound_manager.PlaySFX(SFX.Heal, false, 1f, 1f);
             healBar = 0;
         }
     }

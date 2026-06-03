@@ -267,6 +267,8 @@ public class E3_Boss : Enemy<E3_State>
 
             transform.DOMove(landPos.position + new Vector3(0, enemyHeight / 2f), 0.3f).SetEase(Ease.Linear);
 
+            g.sound_manager.PlayMusic(Music.BossMusic, 0f, false);
+
             yield return new WaitForSeconds(0.3f);
 
             is_halfSecond.GenerateImpulseWithForce(1f);
