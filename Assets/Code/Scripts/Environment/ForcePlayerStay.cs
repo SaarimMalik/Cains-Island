@@ -85,8 +85,8 @@ public class ForcePlayerStay : MonoBehaviour
         leftBounds.gameObject.SetActive(true);
         rightBounds.gameObject.SetActive(true);
 
-        leftCircle.SpawnCircle();
-        rightCircle.SpawnCircle();
+        leftCircle.SpawnCircle(true);
+        rightCircle.SpawnCircle(true);
 
         boundsSpawned = true;
     }

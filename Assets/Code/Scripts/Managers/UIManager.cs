@@ -47,7 +47,16 @@ public class UIManager : MonoBehaviour
 
     [Header("Screen Effects:")]
     public Image blackFadeImage;
+
+    [Header("Intro:")]
     public Image introLogoImage;
+    public TMP_Text introText;
+
+    [Header("Outro:")]
+    public Image outroBG;
+    public Image outroTransform;
+    public Image outroLogo;
+    public TMP_Text outroText;
 
     [Header("Boss UI:")]
     public Image bossBarParent;
@@ -294,14 +303,22 @@ public class UIManager : MonoBehaviour
         {
             yield return new WaitForSeconds(3f);
 
-            introLogoImage.DOFade(1f, 2f);
+            introLogoImage.DOFade(1f, 6f);
+
+            yield return new WaitForSeconds(6f);
+
+            introText.DOFade(1f, 6f);
 
             yield return new WaitForSeconds(8f);
 
-            introLogoImage.DOFade(0f, 1f);
-            g.sound_manager.StopMusic(1f);
+            introLogoImage.DOFade(0f, 4f).OnComplete(() => { introLogoImage.gameObject.SetActive(false); });
 
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(6f);
+
+            introText.DOFade(0f, 4f).OnComplete(() => { introText.gameObject.SetActive(false); });
+            g.sound_manager.StopMusic(4f);
+
+            yield return new WaitForSeconds(4f);
 
             g.sound_manager.PlaySFX(SFX.FallOffWall, false, 0.75f, 1f);
 
