@@ -18,7 +18,8 @@ public enum Music
     TownMusic,
     FillFromCombat1,
     FillToCombat1,
-    DialogueMusic
+    DialogueMusic,
+    OutroMusic
 }
 
 public enum SFX

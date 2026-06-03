@@ -8,12 +8,14 @@ using UnityEditor.Animations;
 #endif
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public enum E3_State
 {
     Scream,
     Reposition,
     Attack,
+    Dead
 }
 
 public class E3_Boss : Enemy<E3_State>
@@ -77,16 +79,18 @@ public class E3_Boss : Enemy<E3_State>
     public override void DefineStatesAndActions()
     {
         // States:
-        stateStart = new UnityAction[3];
-        stateUpdate = new UnityAction[3];
+        stateStart = new UnityAction[4];
+        stateUpdate = new UnityAction[4];
 
         stateStart[(int)E3_State.Scream] = ScreamStart;
         stateStart[(int)E3_State.Reposition] = RepositionStart;
         stateStart[(int)E3_State.Attack] = AttackStart;
+        stateStart[(int)E3_State.Dead] = DeadStart;
 
         stateUpdate[(int)E3_State.Scream] = ScreamUpdate;
         stateUpdate[(int)E3_State.Reposition] = RepositionUpdate;
         stateUpdate[(int)E3_State.Attack] = AttackUpdate;
+        stateUpdate[(int)E3_State.Dead] = DeadUpdate;
 
         // Actions:
         a_scream = new EnemyAction(this);
@@ -636,6 +640,9 @@ public class E3_Boss : Enemy<E3_State>
 
     public override void OnUpdate()
     {
+        if (state == E3_State.Dead)
+            return;
+
         if (groundSlamCooldown > 0)
             groundSlamCooldown -= Time.deltaTime;
 
@@ -739,6 +746,16 @@ public class E3_Boss : Enemy<E3_State>
         }
     }
 
+    private void DeadStart()
+    {
+
+    }
+
+    private void DeadUpdate()
+    {
+
+    }
+
     public override void OnFixedUpdate()
     {
 
@@ -810,8 +827,40 @@ public class E3_Boss : Enemy<E3_State>
             g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir());
         }
 
-        yield return null;
+        g.sound_manager.StopMusic(0f);
 
-        g.combat_tracker.UnregisterEnemy(this);
+        meshObject.gameObject.SetActive(false);
+        ChangeState(E3_State.Dead);
+
+        updateHealthbar = false;
+        hp = 1000;
+
+        yield return new WaitForSeconds(2f);
+
+        g.player_stateManager.FreezePlayer();
+        g.sound_manager.StopAllSFXs();
+
+        g.ui_manager.blackFadeImage.DOFade(1f, 5f);
+
+        yield return new WaitForSeconds(7f);
+
+        g.ui_manager.outroLogo.DOFade(1f, 5f);
+
+        yield return new WaitForSeconds(5f);
+
+        g.ui_manager.outroBG.DOFade(1f, 5f);
+
+        yield return new WaitForSeconds(3f);
+
+        g.sound_manager.PlayMusic(Music.OutroMusic, 0f, false);
+
+        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(8000f, 90f).SetEase(Ease.Linear);
+        g.ui_manager.outroBG.rectTransform.DOLocalMoveY(1080f, 90f).SetEase(Ease.Linear);
+
+        yield return new WaitForSeconds(90f);
+
+        g.ui_manager.blackFadeImage.color = new Color(0, 0, 0, 0);
+
+        SceneManager.LoadScene("MainMenu");
     }
 }
