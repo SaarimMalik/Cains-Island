@@ -6,6 +6,8 @@ public enum Particle
     Alvar_TakeDamage,
     Alvar_LethalDamage,
     Alvar_Slash,
+    BloodSplash_1,
+    BloodSplash_2,
     E1_TakeDamage,
     E1_LethalDamage,
     Troll_SpawnLand,
