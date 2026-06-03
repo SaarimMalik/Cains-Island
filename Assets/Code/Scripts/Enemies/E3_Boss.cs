@@ -852,12 +852,12 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(3f);
 
-        g.sound_manager.PlayMusic(Music.OutroMusic, 0f, false);
+        g.sound_manager.PlayMusic(Music.OutroMusic, 0f, false, 0.5f, 1f, 0, false);
 
-        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(8000f, 90f).SetEase(Ease.Linear);
-        g.ui_manager.outroBG.rectTransform.DOLocalMoveY(1080f, 90f).SetEase(Ease.Linear);
+        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(8500f, 100f).SetEase(Ease.Linear);
+        g.ui_manager.outroBG.rectTransform.DOLocalMoveY(1080f, 100f).SetEase(Ease.Linear);
 
-        yield return new WaitForSeconds(90f);
+        yield return new WaitForSeconds(100f);
 
         g.ui_manager.blackFadeImage.color = new Color(0, 0, 0, 0);
 
