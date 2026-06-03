@@ -53,9 +53,19 @@ public enum SFX
     TrollRetreat,
     TrollScream,
     TrollIntro,
-    Dialogue1,
-    Dialogue2,
-    Dialogue3,
+    Edith1_1,
+    Edith1_2,
+    Edith1_3,
+    Edith2_1,
+    Edith3_1_1,
+    Edith3_2_1,
+    Edith3_3_1,
+    Edith3_3_2,
+    Edith3_3_3,
+    Edith3_3_4,
+    Edith3_3_5,
+    Edith3_3_6,
+    Edith3_3_7
 }
 
 [System.Serializable]

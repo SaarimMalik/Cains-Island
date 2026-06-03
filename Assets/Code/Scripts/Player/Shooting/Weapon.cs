@@ -19,8 +19,8 @@ public class Weapon : MonoBehaviour
     public Transform shootPoint;
     private Bullets bulletScript;
     private Bullets grappleScript;
-    private bool canShoot;
-    private bool canShootGrapple;
+    [SerializeField] private bool canShoot;
+    [SerializeField] private bool canShootGrapple;
     private MeshRenderer meshRenderer;
     public bool grappleMode = false;
 
@@ -69,12 +69,19 @@ public class Weapon : MonoBehaviour
             if (!grappleMode && canShoot)
             {
                 if (stateManager.inputHandler.CheckAttack())
+                {
+                    Debug.Log("Fired");
                     StartCoroutine(ShootBullet());
+                }
+                    
             }
             else if (grappleMode && canShootGrapple)
             {
                 if (stateManager.inputHandler.CheckAttack())
+                {
+                    Debug.Log("Fired");
                     StartCoroutine(ShootGrapple());
+                }
             }
         }
     }
@@ -136,6 +143,12 @@ public class Weapon : MonoBehaviour
         canShootGrapple = true;
     }
 
+    public void Reset()
+    {
+        StopAllCoroutines();
+        canShoot = true;
+        canShootGrapple = true;
+    }
     public void Push()
     {
         if(hurtBulletCopy !=null)

@@ -9,6 +9,8 @@ public class Hazard : MonoBehaviour
     private float hurtCooldown = 0f;
     public int damage;
     private Vector3 damageDir;
+
+    [SerializeField] private Transform respawnPoint;
     void Awake()
     {
         if (Global.initialized)
@@ -47,21 +49,29 @@ public class Hazard : MonoBehaviour
     {
         g.player_stateManager.DamagePlayer(damage, Vector2.left);
 
-        g.player_stateManager.rb.linearVelocity += damageDir * 7.5f;
-        //g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
+        //g.player_stateManager.rb.linearVelocity += damageDir * 7.5f;
+        g.ui_manager.blackFadeImage.DOFade(1f, 0.5f);
 
-        //g.player_stateManager.inputHandler.inputDisabled = true;
-        //g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
-        //yield return new WaitForSeconds(0.5f);
-
-        //g.player_stateManager.rb.linearVelocity = Vector3.zero;
-
-        //g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
-        //g.player.transform.position = g.path_finding.GroundNodeClosestToPoint(g.player.transform.position, 100f).position + new Vector2(0, 1.3f / 2f);
+        g.player_stateManager.inputHandler.inputDisabled = true;
+        g.player.gameObject.SetActive(false);
+        g.player_stateManager.rb.linearVelocity = Vector3.zero;
 
         yield return new WaitForSeconds(0.5f);
 
+        g.player_stateManager.rb.linearVelocity = Vector3.zero;
+
+        g.ui_manager.blackFadeImage.DOFade(0f, 0.5f);
+        g.player.transform.position = respawnPoint.position;
+        g.player.gameObject.SetActive(true);
+        g.player_stateManager.UnfreezePlayer();
+        g.player_stateManager.SwitchState(g.player_stateManager.idleState);
+        g.player_stateManager.weapon.Reset();
+        yield return new WaitForSeconds(0.5f);
+
+        
         g.player_stateManager.inputHandler.inputDisabled = false;
+        
+
     }
 }

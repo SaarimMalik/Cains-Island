@@ -13,6 +13,8 @@ public class OBTrigger : MonoBehaviour
             onboarding_manager.SendSignal(type);
 
             gameObject.SetActive(false);
+
+            Debug.Log("ran");
         }
     }
 }

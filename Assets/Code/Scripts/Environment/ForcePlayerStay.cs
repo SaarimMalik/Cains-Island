@@ -16,6 +16,8 @@ public class ForcePlayerStay : MonoBehaviour
 
     public BoxCollider leftBounds;
     public BoxCollider rightBounds;
+    [SerializeField] private MagicCircle leftCircle;
+    [SerializeField] private MagicCircle rightCircle;
 
     public GameObject roomObject;
     private BoxCollider roomCollider;
@@ -41,15 +43,6 @@ public class ForcePlayerStay : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            
-        }
-
-    }
-
     // Update is called once per frame
     void Update()
     {
@@ -73,23 +66,27 @@ public class ForcePlayerStay : MonoBehaviour
 
         if(enemies.Count <= 0 && boundsSpawned)
         {
-            Debug.Log("Freed");
-            CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
-            camBounds.BoundingVolume = roomCollider;
-            gameObject.SetActive(false);
+
+            leftCircle.DespawnCircle();
+            rightCircle.DespawnCircle();
+            Invoke(nameof(DespawnZone), 2f);
         }
         
     }
 
+    private void DespawnZone()
+    {
+        gameObject.SetActive(false );   
+    }
+
     private void SpawnBounds()
     {
-        Debug.Log("Spawned Bounds!");
+        //Debug.Log("Spawned Bounds!");
         leftBounds.gameObject.SetActive(true);
         rightBounds.gameObject.SetActive(true);
 
-        CinemachineConfiner3D camBounds = g.followCam.GetComponent<CinemachineConfiner3D>();
-
-        camBounds.BoundingVolume = bCollider;
+        leftCircle.SpawnCircle();
+        rightCircle.SpawnCircle();
 
         boundsSpawned = true;
     }
