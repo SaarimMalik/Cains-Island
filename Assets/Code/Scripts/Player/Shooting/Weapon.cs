@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.VFX;
 public class Weapon : MonoBehaviour
 {
     public GameObject hurtBullet;
@@ -15,6 +16,7 @@ public class Weapon : MonoBehaviour
     public TrailRenderer weaponTrail;
     public Material trailNormalMaterial;
     public Material trailGrappleMaterial;
+    public VisualEffect muzzleFlash;
 
     public Transform shootPoint;
     private Bullets bulletScript;
@@ -72,6 +74,7 @@ public class Weapon : MonoBehaviour
                 {
                     Debug.Log("Fired");
                     StartCoroutine(ShootBullet());
+                    muzzleFlash.Play();
                 }
                     
             }
