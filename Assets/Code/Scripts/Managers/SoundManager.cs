@@ -73,7 +73,8 @@ public enum SFX
     FallOffWall,
     Heal,
     CircleAppear,
-    CircleDisappear
+    CircleDisappear,
+    HealthPickup
 }
 
 [System.Serializable]

@@ -48,7 +48,12 @@ public class PlayerAudio : MonoBehaviour
 
     public void PlayHitStunned()
     {
-        g.sound_manager.PlaySFX(SFX.PullLoop, false, 1f, 1f);
+        g.sound_manager.PlaySFX(SFX.Hitstun, false, 1f, 1f);
+    }
+
+    public void PlayHealthPickup()
+    {
+        g.sound_manager.PlaySFX(SFX.HealthPickup, false, 1f, 1f);
     }
 
     public void PlayPullLoop()

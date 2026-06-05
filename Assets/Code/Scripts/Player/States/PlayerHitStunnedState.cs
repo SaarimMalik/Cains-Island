@@ -7,6 +7,8 @@ public class PlayerHitStunnedState : PlayerBaseState
         stateManager.animator.SetInteger("Index", 8);
         stateManager.rb.linearVelocity = new Vector3(0f, stateManager.rb.linearVelocity.y, 0f); //kill horizontal velocity
         stateManager.inputHandler.inputDisabled = true;
+
+        stateManager.playerAudio.PlayHitStunned();
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
