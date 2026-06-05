@@ -15827,7 +15827,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0eeb35b7222cf1c42a9cd244afecbaab, type: 3}
+  m_Resource: {fileID: 8300000, guid: 645585a3ba38109458b62b41d816e3eb, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -15943,7 +15943,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 886251e9a18ece04ea8e61686c173e1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePositionComposer
-  CameraDistance: 8
+  CameraDistance: 12
   DeadZoneDepth: 0
   Composition:
     ScreenPosition: {x: 0.010184623, y: 0.1563572}
@@ -16013,13 +16013,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 635950518}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.36463693, y: 0.41801903, z: -0.18728946, w: 0.8106928}
+  m_LocalRotation: {x: 0.29043332, y: 0.64470804, z: -0.28928515, w: 0.6452241}
   m_LocalPosition: {x: 277.07074, y: 2.4062855, z: -25.5115}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 48.4, y: 54.6, z: 0.102}
+  m_LocalEulerAnglesHint: {x: 48.4, y: 90, z: 0.102}
 --- !u!1 &636105417
 GameObject:
   m_ObjectHideFlags: 0
@@ -29187,7 +29187,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 24300002, guid: a44e9428a60416049924d5bae72aebc4, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 175d8245efec4ba4bac0c29d297deff0, type: 3}
+  m_Resource: {fileID: 8300000, guid: cbf1c88de00ef604c95151402646ad96, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
