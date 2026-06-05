@@ -298,8 +298,6 @@ public class PlayerStateManager : MonoBehaviour
         p.accelDuration = 0.4f;
 
         p.transform.localScale *= Random.Range(1f, 1.4f);
-
-       
     }
 
     //------STATE METHODS--------
