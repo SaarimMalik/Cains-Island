@@ -11,13 +11,36 @@ public class PlayerRunningState : PlayerBaseState
         stateManager.playerAudio.PlayRunning();
 
         stateManager.animator.applyRootMotion = false;
-        stateManager.animator.SetInteger("Index", 1); //play running animation
-        stateManager.airJumpCounter = 0;
+        
+        if (stateManager.aiming && moveInput != stateManager.direction)
+        {
+            stateManager.animator.SetInteger("Index", 20); //backwards running animation
+        }
+        else if (stateManager.aiming && moveInput == stateManager.direction)
+        {
+            stateManager.animator.SetInteger("Index", 1); //forwards running animation
+        }
+        else
+        {
+            stateManager.animator.SetInteger("Index", 1); //forwards running animation
+
+        }
+
+            stateManager.airJumpCounter = 0;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
     {
         moveInput = stateManager.inputHandler.CheckMove();
+
+        if (stateManager.aiming && moveInput != stateManager.direction)
+        {
+            stateManager.animator.SetInteger("Index", 20); //backwards running animation
+        }
+        else if(stateManager.aiming && moveInput == stateManager.direction)
+        {
+            stateManager.animator.SetInteger("Index", 1); //forwards running animation
+        }
 
         //-------CHECK FOR TRANSITIONS---------
         if (stateManager.hitStunned)
