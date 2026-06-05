@@ -152302,6 +152302,22 @@ PrefabInstance:
       propertyPath: InitialModule.startLifetime.scalar
       value: 2.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[1].time
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[2].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
+      propertyPath: SizeModule.curve.maxCurve.m_Curve.Array.data[2].value
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2913287014081025204, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
       propertyPath: m_Name
       value: SmokeVFX (8)
@@ -154352,18 +154368,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 341823191}
     m_Modifications:
-    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
-      propertyPath: lengthInSec
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
-      propertyPath: InitialModule.startSize.scalar
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 1337184375282892683, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 2.5
-      objectReference: {fileID: 0}
     - target: {fileID: 2913287014081025204, guid: a98c9e16e7bb0574296447a7dfc85845, type: 3}
       propertyPath: m_Name
       value: SmokeVFX
