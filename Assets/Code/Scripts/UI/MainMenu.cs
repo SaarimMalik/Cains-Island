@@ -90,6 +90,8 @@ public class MainMenu : MonoBehaviour
     private void StartGame()
     {
         ActivateButtons(false);
+        startButton.gameObject.SetActive(false);
+        quitButton.gameObject.SetActive(false);
         g.ui_manager.StartStartGameRoutine();
     }
 

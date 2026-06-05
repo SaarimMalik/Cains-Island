@@ -720,20 +720,7 @@ public class UIManager : MonoBehaviour
 
     public void QuiteToMainMenu()
     {
-        FadeOutBossBar();
-        TogglePauseMenu(false);
-        ToggleHud(false);
-        gamePaused = false;
-        Time.timeScale = 1f;
-        g.player_inputHandler.inputDisabled = false;
-        //g.sound_manager.StopAllSFXs();
-        //g.sound_manager.StopMusic();
-        g.player_stateManager.Reset();
-        g.respawn_manager.ResetCheckpoints();
-
-        g.save_data.UpdateListedRoomPersistentObjects();
-
-        SceneManager.LoadScene("MainMenu");
+        Application.Quit();
     }
 
     public void OpenPanel(GameObject paneltToOpen)

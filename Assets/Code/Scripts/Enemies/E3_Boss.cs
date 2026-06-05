@@ -863,12 +863,15 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(2f);
 
-        g.player_stateManager.FreezePlayer();
         g.sound_manager.StopAllSFXs();
 
         g.ui_manager.blackFadeImage.DOFade(1f, 5f);
 
-        yield return new WaitForSeconds(7f);
+        yield return new WaitForSeconds(5f);
+
+        g.player.SetActive(false);
+
+        yield return new WaitForSeconds(2f);
 
         g.ui_manager.outroLogo.DOFade(1f, 5f).SetEase(Ease.Linear);
 
@@ -885,8 +888,6 @@ public class E3_Boss : Enemy<E3_State>
 
         yield return new WaitForSeconds(100f);
 
-        g.ui_manager.blackFadeImage.color = new Color(0, 0, 0, 0);
-
-        SceneManager.LoadScene("MainMenu");
+        Application.Quit();
     }
 }
