@@ -822,7 +822,7 @@ public class E3_Boss : Enemy<E3_State>
 
             for (int i = 0; i < 20; i++)
                 g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir().normalized);
-
+            g.sound_manager.PlaySFX(SFX.HealthPickup, false, 1f, 1f);
             shielded = false;
         }
 
@@ -852,7 +852,7 @@ public class E3_Boss : Enemy<E3_State>
         {
             g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir());
         }
-
+        g.sound_manager.PlaySFX(SFX.HealthPickup, false, 1f, 1f);
         g.sound_manager.StopMusic(0f);
 
         meshObject.gameObject.SetActive(false);

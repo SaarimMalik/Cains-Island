@@ -299,7 +299,7 @@ public class PlayerStateManager : MonoBehaviour
 
         p.transform.localScale *= Random.Range(1f, 1.4f);
 
-        g.sound_manager.PlaySFX(SFX.HealthPickup, false, 1f, 1f);
+       
     }
 
     //------STATE METHODS--------

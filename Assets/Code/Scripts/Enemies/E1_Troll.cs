@@ -623,7 +623,7 @@ public class E1_Troll : Enemy<E1_State>
         {
             g.player_stateManager.SpawnHealthPickup(transform.position, g.math.RandomDir());
         }
-
+        g.sound_manager.PlaySFX(SFX.HealthPickup, false, 1f, 1f);
         yield return null;
     }
 }
