@@ -69,9 +69,12 @@ public class Hazard : MonoBehaviour
         g.player_stateManager.weapon.Reset();
         yield return new WaitForSeconds(0.5f);
 
-        
-        g.player_stateManager.inputHandler.inputDisabled = false;
-        
+        StartCoroutine(delay());
+    }
 
+    private IEnumerator delay()
+    {
+        yield return new WaitForSeconds(1f);
+        g.player_stateManager.inputHandler.inputDisabled = false;
     }
 }
