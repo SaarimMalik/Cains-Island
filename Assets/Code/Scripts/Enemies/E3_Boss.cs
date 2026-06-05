@@ -48,9 +48,14 @@ public class E3_Boss : Enemy<E3_State>
     private float rushingSinCounterMovementTimer = 0f;
     [SerializeField] private Transform meshChildObject;
 
+    [SerializeField] private GameObject thingObject;
+    [SerializeField] private ParticleSystem[] thingParticles;
+
     private int faceDirection = -1;
 
     [SerializeField] private Animator ac;
+
+    [SerializeField] private ParticleSystem canBreakShieldParticle;
 
     [SerializeField] private Transform[] edgeNodePositions;
     private PathNode[] edgeNodes;
@@ -232,10 +237,10 @@ public class E3_Boss : Enemy<E3_State>
         while (Vector3.Distance(g.player.transform.position, transform.position) > 25f)
             yield return null;
 
+        g.sound_manager.StopMusic(1f);
+
         if (!g.hasSeenBossIntro)
         {
-            g.sound_manager.StopMusic(1f);
-
             g.player_inputHandler.inputDisabled = true;
 
             g.sound_manager.PlaySFX(SFX.TrollIntro, false, 0.5f, 1f);
@@ -307,6 +312,10 @@ public class E3_Boss : Enemy<E3_State>
             ac.Play("Idle");
 
             yield return new WaitForSeconds(0.5f);
+
+            g.sound_manager.musicTracks[(int)Music.BossMusic].Stop();
+            g.sound_manager.musicTracks[(int)Music.BossMusic].volume = 1f;
+            g.sound_manager.currentPlayingTrack = g.sound_manager.musicTracks[(int)Music.TestTrack1];
         }
 
         g.sound_manager.PlayMusic(Music.BossMusic, 0f, false);
@@ -464,6 +473,10 @@ public class E3_Boss : Enemy<E3_State>
         transform.DOJump(transform.position, 1f, 1, 0.3f);
         shieldVulnerable = true;
 
+        //thingObject.transform.position = transform.position;
+        foreach (ParticleSystem p in thingParticles)
+            p.Play();
+
         currentNode = g.path_finding.GroundNodeClosestToPoint(footPosition.position, 2f);
 
         yield return new WaitForSeconds(0.5f);
@@ -473,6 +486,9 @@ public class E3_Boss : Enemy<E3_State>
         yield return new WaitForSeconds(2.5f);
 
         shieldVulnerable = false;
+
+        foreach (ParticleSystem p in thingParticles)
+            p.Stop();
 
         rushCooldown = 12f;
     }
@@ -795,6 +811,9 @@ public class E3_Boss : Enemy<E3_State>
             shields--;
             shieldVulnerable = false;
 
+            foreach (ParticleSystem p in thingParticles)
+                p.Stop();
+
             g.ui_manager.blueBossBarFill.DOFade(0, 0.5f);
             g.ui_manager.blueBossBarBG.DOFade(0, 0.5f);
 
@@ -861,7 +880,7 @@ public class E3_Boss : Enemy<E3_State>
 
         g.sound_manager.PlayMusic(Music.OutroMusic, 0f, false, 0.5f, 1f, 0, false);
 
-        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(8750f, 100f).SetEase(Ease.Linear);
+        g.ui_manager.outroTransform.rectTransform.DOLocalMoveY(12000f, 100f).SetEase(Ease.Linear);
         g.ui_manager.outroBG.rectTransform.DOLocalMoveY(1080f, 100f).SetEase(Ease.Linear);
 
         yield return new WaitForSeconds(100f);

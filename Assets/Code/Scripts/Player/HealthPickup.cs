@@ -16,6 +16,8 @@ public class HealthPickup : MonoBehaviour
     public float decelDuration = 0.15f;
     public float accelDuration = 0.35f;
 
+    private float reachTimer = 0.5f;
+
     void Awake()
     {
         g = Global.Instance;
@@ -47,9 +49,14 @@ public class HealthPickup : MonoBehaviour
 
         if (g.math.AToB(transform.position, target).magnitude <= reachThreshold)
         {
-            g.player_stateManager.FillHealBar(4);
+            reachTimer -= Time.deltaTime;
 
-            Destroy(gameObject);
+            if (reachTimer <= 0)
+            {
+                g.player_stateManager.FillHealBar(4);
+
+                Destroy(gameObject);
+            }
         }
     }
 }
