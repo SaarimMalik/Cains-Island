@@ -45,6 +45,7 @@ public class OnboardingManager : MonoBehaviour
     [SerializeField] private Enemy groundEnemy;
     [SerializeField] private GameObject grappleTutorial;
     [SerializeField] private MagicCircle mc;
+    [SerializeField] private GameObject blocker;
 
     [Header("Screen Cover Arrays:")]
     [SerializeField] private GameObject[] moveHighlights;
@@ -75,7 +76,18 @@ public class OnboardingManager : MonoBehaviour
         }
 
         if (!g.hasDoneGrappleTutorial)
+        {
             grappleTutorial.gameObject.SetActive(true);
+        }
+
+        if (!g.hasDoneGrappleTutorial && !g.player_stateManager.hookDisabled)
+        {
+            blocker.SetActive(true);
+        }
+        else
+        {
+            blocker.SetActive(false);
+        }
 
         //highlightsPass = highlightsPassVolume.customPasses.Find(p => p is HighlightsMaskPass) as HighlightsMaskPass;
 
@@ -256,6 +268,8 @@ public class OnboardingManager : MonoBehaviour
                         {
                             if (g.input.aim.Get())
                             {
+                                blocker.SetActive(false);
+
                                 g.ui_manager.onboardingKeyText.font = regularTutorialFont;
                                 g.ui_manager.onboardingText.text = "Shoot";
                                 g.ui_manager.onboardingKeyText.text = "";
