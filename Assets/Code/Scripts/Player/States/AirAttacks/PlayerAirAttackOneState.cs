@@ -66,8 +66,11 @@ public class PlayerAirAttackOneState : PlayerBaseState
 
         if(closestEnemy !=null)
         {
-            targetEnemy = closestEnemy;
-            stateManager.playerCollider.enabled = false;
+            if(!Physics.Raycast(stateManager.transform.position, stateManager.g.math.AToB(stateManager.transform.position, closestEnemy.transform.position).normalized, Vector3.Distance(stateManager.transform.position, closestEnemy.transform.position), stateManager.stats.whatIsWalkable))
+            {
+                targetEnemy = closestEnemy;
+                stateManager.playerCollider.enabled = false;
+            }
         }
     }
 

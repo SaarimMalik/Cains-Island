@@ -11,6 +11,7 @@ public class PlayerRunningState : PlayerBaseState
         stateManager.playerAudio.PlayRunning();
 
         stateManager.animator.applyRootMotion = false;
+        
         if (stateManager.aiming && moveInput != stateManager.direction)
         {
             stateManager.animator.SetInteger("Index", 20); //backwards running animation
@@ -19,8 +20,13 @@ public class PlayerRunningState : PlayerBaseState
         {
             stateManager.animator.SetInteger("Index", 1); //forwards running animation
         }
+        else
+        {
+            stateManager.animator.SetInteger("Index", 1); //forwards running animation
 
-        stateManager.airJumpCounter = 0;
+        }
+
+            stateManager.airJumpCounter = 0;
     }
 
     public override void UpdateState(PlayerStateManager stateManager)
